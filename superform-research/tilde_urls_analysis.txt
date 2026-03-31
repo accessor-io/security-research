@@ -1,0 +1,32 @@
+# URLs containing "~/" and their indices
+# Analysis from chatlogs/urls file
+
+Found 6 URLs containing "~/":
+
+1. Line 4800:
+   URL: http://libunix.ku.edu.tr/search~/a?searchscope=7&searchtype=ex4&searcharg=9780387984353
+   ~/ index: 29
+
+2. Line 4855:
+   URL: http://opac.library.usyd.edu.au/search/~?searchtype=i&searcharg=9780387984353&searchscope=3&SORT=A
+   ~/ index: 37
+
+3. Line 4861:
+   URL: http://libcat.qut.edu.au/search/~?searchtype=i&searcharg=9780387984353&searchscope=8&SORT=D&submit=Search
+   ~/ index: 32
+
+4. Line 4884:
+   URL: http://nbinet3.ncl.edu.tw/search~S10*cht?/i9780387984353
+   ~/ index: 29
+
+5. Line 4885:
+   URL: http://ustlib.ust.edu.ph/search~S9/?searchtype=i&searcharg=9780387984353&searchscope=9&SORT=D&extended=1&SUBMIT=Search&searchlimits=&searchorigarg=i9780387984353
+   ~/ index: 28
+
+6. Line 4897:
+   URL: https://opac.mmu.edu.my/search~S1/?searchtype=X&searcharg=9780387984353
+   ~/ index: 27## Analysis:All URLs containing "~/" appear to be library catalog search URLs with the following patterns:1. `search~/` - Used in Turkish university library (KU) and Malaysian university (MMU)
+2. `search/~` - Used in Australian university libraries (USYD, QUT)The "~/" appears in the path portion of these URLs, typically indicating:
+- Directory navigation in web applications
+- URL-encoded paths in library systems
+- Part of the search endpoint routingIndices range from 27-37 characters into the URL, depending on the domain length.

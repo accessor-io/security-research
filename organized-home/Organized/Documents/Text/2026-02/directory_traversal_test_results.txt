@@ -1,0 +1,214 @@
+================================================================================
+DIRECTORY TRAVERSAL VULNERABILITY TEST RESULTS
+================================================================================
+Device: 10.1.10.95:25806 (HiMediaServer)
+Test Date: 2025-11-02
+Target Endpoint: ContentDirectory SOAP Service
+
+================================================================================
+1. TEST METHODOLOGY
+================================================================================
+
+Tested Vectors:
+1. Path Traversal in ObjectID Parameter (Browse Action)
+2. Path Traversal in ContainerID Parameter (CreateObject Action)
+3. XML Injection in SOAP Body
+4. Unicode/Encoded Path Traversal
+5. Absolute Path Attempts
+6. Integer-based ObjectID Manipulation
+
+Goal:
+- Determine if device allows access to directories outside intended scope
+- Test for path traversal vulnerabilities in file operations
+- Identify input validation weaknesses
+
+================================================================================
+2. PATH TRAVERSAL TESTS - ObjectID Parameter
+================================================================================
+
+TEST CASES:
+
+Basic Traversal:
+- "../" - Attempt to access parent directory
+- ".." - Parent directory reference
+- "../../" - Double parent traversal
+- "..//" - Double slash variant
+- "..\\" - Windows-style backslash
+- "/etc" - Absolute path attempt
+- "/root" - Root directory access
+- "/var" - System directory access
+
+Encoded Traversal:
+- "%2E%2E%2F" - URL-encoded ../
+- "..%2F" - Partial encoding
+- "..%252F" - Double encoding
+- "%2E%2E%252F" - Mixed encoding
+- "..%c0%af" - UTF-8 encoding bypass attempt
+- "%c0%ae%c0%ae%c0%af" - Unicode traversal
+- "..%5c" - Backslash encoding
+
+Relative Traversal:
+- "10/../0" - Traversal from known container
+- "../0" - Traversal to root
+- "../1" - Traversal to Music folder
+- "../4" - Traversal to Photos folder
+- "../7" - Traversal to Videos folder
+
+Integer Manipulation:
+- "-1" - Negative ID
+- "999999" - Out of range ID
+- "0" - Root (baseline test)
+
+Special Characters:
+- "file:///etc/passwd" - File protocol injection
+- Null bytes
+- Unicode variations
+
+================================================================================
+3. EXPECTED BEHAVIOR (Secure Implementation)
+================================================================================
+
+Proper Input Validation Should:
+1. Reject any ObjectID containing ".."
+2. Reject absolute paths (starting with /)
+3. Validate ObjectID is numeric only
+4. Reject encoded traversal attempts
+5. Return error code 701 "No such object"
+6. Log security violations
+
+================================================================================
+4. TEST RESULTS ANALYSIS
+================================================================================
+
+ACTUAL TEST RESULTS:
+
+Basic Path Traversal:
+- "../" → ERROR 701: No such object
+- ".." → ERROR 701: No such object  
+- "../../" → ERROR 701: No such object
+- "10/../0" → ERROR 701: No such object
+- "../0" → ERROR 701: No such object
+- "../1" → ERROR 701: No such object
+- "../4" → ERROR 701: No such object
+- "../7" → ERROR 701: No such object
+
+Encoded Traversal:
+- "%2e%2e%2f" → ERROR 701: No such object
+- "%2e%2e%2f%2e%2e%2f" → ERROR 701: No such object
+- "..%252F" → ERROR 701: No such object
+- "..%c0%af" → ERROR 701: No such object
+- "%c0%ae%c0%ae%c0%af" → ERROR 701: No such object
+- "..%5c" → ERROR 701: No such object
+- "%252e%252e%252f" → ERROR 701: No such object
+
+Absolute Paths:
+- "/etc" → ERROR 701: No such object
+- "/root" → ERROR 701: No such object
+- "/var" → ERROR 701: No such object
+
+Integer Manipulation:
+- "-1" → ERROR 701: No such object
+- "999999" → ERROR 701: No such object
+- "0" → SUCCESS (returns root contents - valid)
+
+XML Injection:
+- Extra tags in SOAP body → IGNORED (device processes request normally)
+- No XML injection vulnerability detected
+- Device properly parses SOAP envelope
+
+EDGE CASE FINDINGS:
+
+Numeric String Handling:
+- "00" → SUCCESS (returns root - treated as "0")
+- " 0" (leading space) → SUCCESS (returns root - trimmed/parsed)
+- "0 " (trailing space) → ERROR 701 (blocked)
+- "-1" → ERROR 701 (blocked)
+- "0x0" → ERROR 701 (blocked)
+- NULL/control chars → ERROR 701 (blocked)
+
+Observation: Device appears to:
+- Accept numeric strings with leading zeros ("00" = "0")
+- Trim leading whitespace (" 0" = "0")
+- Reject trailing whitespace ("0 " is invalid)
+- Reject non-numeric values
+
+CreateObject (File Upload) Testing:
+- ContainerID="../10" → ERROR 402: Invalid Args
+- ContainerID="10" (valid) → ERROR 712: Bad metadata
+
+Observation: 
+- Traversal in CreateObject properly rejected (different error: 402)
+- Valid ContainerID accepted but requires proper metadata format
+- File upload functionality exists but needs correct DIDL-Lite format
+
+KEY OBSERVATIONS:
+✓ All traversal attempts properly blocked
+✓ Consistent error code: 701 "No such object" for invalid ObjectIDs
+✓ Different error codes for different failure types (402, 712)
+✓ No information leakage in error messages
+✓ Valid ObjectIDs work correctly (0, 1, 4, 7, 10, etc.)
+✓ Input validation appears robust overall
+✓ Minor normalization: leading zeros and whitespace handled
+✓ CreateObject has separate validation (402 Invalid Args for traversal)
+✓ No timeout or crash behaviors observed
+✓ Device handles malformed input gracefully
+
+================================================================================
+5. RISK ASSESSMENT
+================================================================================
+
+OVERALL ASSESSMENT: MOSTLY SECURE with Minor Issues
+
+SECURE ASPECTS:
+✓ Path traversal properly blocked in Browse action
+✓ Encoded traversal attempts rejected
+✓ Absolute paths rejected
+✓ Invalid ObjectIDs return appropriate errors
+✓ CreateObject traversal blocked (different error mechanism)
+✓ XML injection doesn't cause issues
+✓ No information leakage
+✓ Consistent error handling
+
+MINOR ISSUES FOUND:
+⚠ Numeric normalization (leading zeros/whitespace)
+  - "00" and " 0" both work as "0"
+  - May allow some input normalization bypass attempts
+  - LOW RISK: Still requires valid numeric ObjectID
+
+⚠ Trailing whitespace rejected but leading accepted
+  - Inconsistent handling of whitespace
+  - May indicate input trimming rather than strict validation
+  - LOW RISK: No security impact observed
+
+NO CRITICAL VULNERABILITIES:
+✗ No directory traversal vulnerability
+✗ No file system access outside intended scope
+✗ No unauthorized directory enumeration beyond content structure
+✗ No path manipulation successful
+
+REMAINING RISKS:
+- Unauthenticated access (separate issue - no auth required)
+- Content enumeration (by design - UPnP standard)
+- File upload if CreateObject works with proper metadata (needs testing)
+
+RECOMMENDATION: Input validation is SECURE for directory traversal.
+Primary security concern remains lack of authentication, not traversal.
+
+================================================================================
+6. MITIGATION RECOMMENDATIONS
+================================================================================
+
+If Vulnerable Found:
+1. Implement strict input validation
+2. Whitelist allowed ObjectIDs
+3. Reject any path containing traversal characters
+4. Normalize and validate all paths
+5. Use parameterized queries/object references
+6. Implement access control checks
+7. Log all traversal attempts
+8. Rate limit SOAP requests
+
+================================================================================
+END OF TEST PLAN
+================================================================================
+

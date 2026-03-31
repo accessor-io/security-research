@@ -1,0 +1,351 @@
+DIRECT EVIDENCE STRATEGY: LINKING IP ADDRESSES TO MAKAYLA ALLISA FENNELL
+=========================================================================
+
+CURRENT SITUATION:
+==================
+We have:
+- IP addresses from attacks (73.15.155.38, 98.51.0.114, 174.202.102.205, etc.)
+- Court records showing Makayla Allisa Fennell's identity and addresses
+- BUT: No direct connection between IPs and the person yet
+
+GOAL: Find direct evidence linking IPs to Makayla Allisa Fennell
+
+STRATEGY 1: ISP SUBPOENA - DIRECT CONNECTION
+============================================
+
+PRIMARY TARGET: COMCAST (AS7922)
+--------------------------------
+IP Addresses:
+- 73.15.155.38 (San Francisco, CA)
+- 98.51.0.114 (San Jose, CA - mobile)
+- 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (SF IPv6)
+
+Action: Subpoena Comcast for account holder information
+Request:
+- Account holder name for each IP at time of attack
+- Service address for each IP
+- Billing address
+- Phone numbers
+- Email addresses
+- Payment information
+
+Cross-Reference:
+- Compare account holder name to "Makayla Allisa Fennell"
+- Compare service addresses to known addresses:
+  * 2304 Warfield Wy C, San Jose CA 95122 (from Napa case)
+  * 765 Geary Street, San Francisco (suspected)
+- Match phone numbers to known numbers:
+  * 415-799-1189
+  * 831-295-8951
+
+VERIZON MOBILE (174.202.102.205)
+---------------------------------
+IP: 174.202.102.205 (Indianapolis, Verizon Mobile)
+Date: October 11, 2025, 10:21 PM
+Attack: Instacart fraud using fake identity "Timothy Beasley"
+
+Action: Subpoena Verizon for:
+- Account holder for IP at that date/time
+- Cell tower location data (precise location)
+- Device information (IMEI, phone number)
+- Account billing address
+- Phone number associated with device
+
+Cross-Reference:
+- Check if account holder is Makayla Allisa Fennell
+- Check if billing address matches known addresses
+- Check if phone number matches known numbers
+- Verify cell tower location matches known addresses
+
+STRATEGY 2: ADDRESS CORRELATION
+================================
+
+KNOWN ADDRESSES FROM COURT RECORDS:
+-----------------------------------
+1. 2304 Warfield Wy C, San Jose CA 95122 (2021)
+   - From: Napa County Criminal Case 21CR000362
+   - Date: 2021
+   - Significance: Recent address in Bay Area
+
+2. San Jose, CA (general area)
+   - IP 98.51.0.114 geolocated to: San Jose, CA 95126
+   - Distance from 2304 Warfield Wy: ~4 miles
+   - Same city, same ISP (Comcast)
+
+3. San Francisco, CA (general area)
+   - IP 73.15.155.38 geolocated to: San Francisco, CA 94102
+   - Suspected address: 765 Geary Street, San Francisco
+
+CORRELATION ANALYSIS:
+---------------------
+- San Jose address (2304 Warfield Wy) is in same city as attack IP (98.51.0.114)
+- Both use Comcast (AS7922)
+- Address is from 2021, IP attack is from 2025
+- If Comcast account shows 2304 Warfield Wy for IP 98.51.0.114 = DIRECT EVIDENCE
+
+STRATEGY 3: COURT RECORDS DIGITAL EVIDENCE
+===========================================
+
+SEARCH COURT RECORDS FOR:
+-------------------------
+1. IP addresses mentioned in cases
+2. Computer/device information
+3. Digital evidence
+4. Online accounts
+5. Email addresses
+6. Usernames
+7. Service provider information
+
+Cases to Review:
+- Napa County Case 21CR000362 (2021)
+- Merced County Case CRL003916 (2010)
+- All 391 "Michael Albert Fennell" cases
+- San Bernardino name change case
+
+Look for:
+- Any mention of IP addresses
+- Computer crimes
+- Digital evidence
+- Online activity
+- Email addresses
+- Social media accounts
+- Device information
+
+STRATEGY 4: ONLINE ACCOUNT INVESTIGATION
+=========================================
+
+SEARCH FOR ONLINE ACCOUNTS:
+---------------------------
+1. Email addresses:
+   - timbeasley620@gmail.com (fake email from Instacart attack)
+   - Check if linked to real identity
+   - Check account creation details
+   - Check recovery email/phone
+
+2. Social media:
+   - Search "Makayla Allisa Fennell"
+   - Search "Michael Albert Fennell"
+   - Check for location tags
+   - Check for IP-based login locations
+   - Check for device information
+
+3. Service accounts:
+   - Instacart (we know account was compromised)
+   - Other services that might show IP history
+   - Check for account recovery attempts
+   - Check for password reset attempts
+
+4. Public records:
+   - Property records (765 Geary Street)
+   - Utility records (Comcast, electricity, water)
+   - Voter registration
+   - DMV records
+
+STRATEGY 5: DEVICE FINGERPRINTING
+==================================
+
+FROM INSTACART ATTACK:
+----------------------
+- Device: Mobile
+- Signature: Drawn on device
+- IP: 174.202.102.205 (Verizon Mobile)
+- Date: October 11, 2025, 10:21 PM
+
+Investigation:
+- DocuSign may have device fingerprint
+- Instacart may have device information
+- Verizon can provide device IMEI
+- Device IMEI can be linked to person
+
+STRATEGY 6: TIMELINE CORRELATION
+=================================
+
+CREATE TIMELINE:
+----------------
+Court Records:
+- 2010: Merced County (false ID)
+- 2018: San Bernardino (name change, in prison)
+- 2021: Napa County (drug possession, San Jose address)
+- 2025: Attacks on your accounts
+
+IP Attacks:
+- 2025: Multiple attacks from Bay Area IPs
+- October 11, 2025: Instacart attack from Indianapolis IP
+
+Correlation:
+- 2021 address in San Jose
+- 2025 attacks from San Jose IP (98.51.0.114)
+- Same city, same ISP
+- Timeframe matches (person was in San Jose in 2021, attacks in 2025)
+
+STRATEGY 7: PROPERTY RECORDS
+=============================
+
+CHECK PROPERTY RECORDS:
+-----------------------
+1. 765 Geary Street, San Francisco
+   - Owner records
+   - Tenant records
+   - Utility records
+   - Service provider records (Comcast)
+
+2. 2304 Warfield Wy C, San Jose CA 95122
+   - Owner records
+   - Tenant records
+   - Utility records
+   - Service provider records (Comcast)
+
+3. Cross-reference:
+   - If Makayla Allisa Fennell is on property records
+   - And Comcast shows service at that address
+   - And IP attacks come from that Comcast account
+   - = DIRECT EVIDENCE
+
+STRATEGY 8: PHONE NUMBER CORRELATION
+=====================================
+
+KNOWN PHONE NUMBERS:
+--------------------
+- 415-799-1189 (VoIP, Bandwidth.com)
+- 831-295-8951 (VoIP, Bandwidth.com)
+
+Investigation:
+- Check if phone numbers are linked to:
+  * Comcast accounts
+  * Verizon accounts
+  * Property records
+  * Court records
+  * Online accounts
+
+STRATEGY 9: EMAIL INVESTIGATION
+================================
+
+FAKE EMAIL FROM ATTACK:
+-----------------------
+- timbeasley620@gmail.com
+- Used in Instacart fraud
+
+Investigation:
+- Check Gmail account details
+- Check account creation IP
+- Check recovery email/phone
+- Check account activity
+- Check if linked to real identity
+
+REAL EMAIL SEARCH:
+------------------
+- Search court records for email addresses
+- Search public records for email addresses
+- Check if any emails match known accounts
+
+STRATEGY 10: SUBPOENA OPPORTUNITIES
+===================================
+
+IMMEDIATE SUBPOENAS:
+-------------------
+1. Comcast (3 Bay Area IPs)
+   - Account holder names
+   - Service addresses
+   - Billing information
+   - Phone numbers
+
+2. Verizon (Indianapolis IP)
+   - Account holder
+   - Cell tower location
+   - Device information
+   - Phone number
+
+3. Instacart
+   - Account information
+   - IP logs
+   - Device information
+   - Payment information
+
+4. DocuSign
+   - Signature metadata
+   - Device fingerprint
+   - IP information
+   - Account details
+
+5. Gmail (timbeasley620@gmail.com)
+   - Account creation IP
+   - Account holder information
+   - Recovery information
+   - Account activity
+
+PRIORITY ACTIONS:
+=================
+
+1. IMMEDIATE (Today):
+   - File police report with all evidence
+   - Request subpoenas for Comcast and Verizon
+   - Request property records for 765 Geary Street and 2304 Warfield Wy
+
+2. SHORT TERM (This Week):
+   - Review all 391 court cases for digital evidence
+   - Search online accounts and social media
+   - Check property and utility records
+
+3. MEDIUM TERM (This Month):
+   - Execute subpoenas
+   - Cross-reference all data
+   - Build direct evidence case
+
+EXPECTED DIRECT EVIDENCE:
+=========================
+
+Best Case Scenario:
+- Comcast account for IP 98.51.0.114 shows:
+  * Account holder: Makayla Allisa Fennell
+  * Service address: 2304 Warfield Wy C, San Jose CA 95122
+  * Phone: 415-799-1189 or 831-295-8951
+  = DIRECT CONNECTION
+
+- Verizon account for IP 174.202.102.205 shows:
+  * Account holder: Makayla Allisa Fennell
+  * Billing address matches known address
+  * Phone number matches known number
+  = DIRECT CONNECTION
+
+- Property records show:
+  * Makayla Allisa Fennell at 765 Geary Street
+  * Comcast service at that address
+  * IP attacks from that Comcast account
+  = DIRECT CONNECTION
+
+This is the path to DIRECT EVIDENCE!
+
+
+CRITICAL CONNECTION POINTS TO VERIFY:
+=====================================
+
+1. SAN JOSE ADDRESS + SAN JOSE IP:
+   Address: 2304 Warfield Wy C, San Jose CA 95122 (2021)
+   IP: 98.51.0.114 (San Jose, CA 95126 - Comcast)
+   Connection: Same city, same ISP, timeframe matches
+   Action: Subpoena Comcast to verify if IP belongs to account at this address
+
+2. INDIANAPOLIS IP + INDIANA CONNECTION:
+   IP: 174.202.102.205 (Indianapolis, Verizon Mobile)
+   Court Records: Thomas Albert Fennell in Indiana (possible relative)
+   Connection: User is from Indiana, origin used Indiana IP
+   Action: Subpoena Verizon to verify account holder
+
+3. FAKE IDENTITY + REAL IDENTITY:
+   Fake: Timothy Beasley, timbeasley620@gmail.com
+   Real: Makayla Allisa Fennell (formerly Michael Albert Fennell)
+   Connection: Pattern of false identity (2010 false ID charge)
+   Action: Investigate fake email, check if linked to real identity
+
+4. PATTERN OF FALSE IDENTITY:
+   2010: False identification to peace officer (Merced County)
+   2025: False identity "Timothy Beasley" (Instacart fraud)
+   Connection: Same behavior pattern over 15 years
+   Action: Use pattern as evidence of same person
+
+5. GEOGRAPHIC CLUSTERING:
+   Court Records: Multiple California cases (Bay Area)
+   IP Attacks: Multiple Bay Area IPs (Comcast)
+   Connection: Same geographic area
+   Action: Verify if court addresses match IP service addresses
+

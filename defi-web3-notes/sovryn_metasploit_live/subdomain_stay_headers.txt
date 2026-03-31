@@ -1,0 +1,29 @@
+RHOSTS => stay.sovryn.app
+VHOST => stay.sovryn.app
+THREADS => 10
+[+] 104.26.0.181:80      : CF-RAY: 99d87d660ee5cd6e-SJC
+[+] 172.67.68.94:80      : CF-RAY: 99d87d660a634e35-SJC
+[+] 104.26.1.181:80      : CF-RAY: 99d87d65f8ea7ad3-SJC
+[+] 172.67.68.94:80      : LOCATION: https://stay.sovryn.app/
+[+] 104.26.0.181:80      : LOCATION: https://stay.sovryn.app/
+[+] 104.26.1.181:80      : LOCATION: https://stay.sovryn.app/
+[+] 104.26.0.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 172.67.68.94:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.1.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.0.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=fD89XipZEA7xmCeKFdDMrirlzFjOm806FeDpcWt1aJY5bfv6bpdgvDaYPG5of5jDTkZVJ2SDiJLWeajo%2BipZqiIj79UaOH6FCqXSOkAz"}]}
+[+] 172.67.68.94:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=D%2F5%2BPgJtsV3shen%2F0zfAeIfeQzOo7BBo7clq71CtlUn0Ugqxe8Q8TvJfcHNrN7iv7Q%2BZGnWflfW3QpJnaDrAN4IMCtc0i%2FlqUNsI%2BMqf"}]}
+[+] 104.26.1.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=HVODh7z1pMobKucZR%2FwSYxiW%2BefxcZDxxviiXyprWWUGDsJ4WMmqagG2aWnozRAC1BitF7kKpG%2Fk02WcrNuOhlRGdX3aW7uKekC%2F%2BUMx"}]}
+[+] 172.67.68.94:80      : SERVER: cloudflare
+[+] 104.26.0.181:80      : SERVER: cloudflare
+[+] 104.26.1.181:80      : SERVER: cloudflare
+[+] 172.67.68.94:80      : detected 5 headers
+[+] 104.26.0.181:80      : detected 5 headers
+[*] Scanned 2 of 6 hosts (33% complete)
+[+] 104.26.1.181:80      : detected 5 headers
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 4 of 6 hosts (66% complete)
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

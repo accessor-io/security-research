@@ -1,0 +1,4084 @@
+=== develop ===
+commit 11019f9877065b36995d2f49559c5458408db1f6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-24 08:19:05 -0700
+
+    docs: comprehensive project documentation suite
+    
+    - REQUIREMENTS.md: Detailed feature specifications and system requirements
+    - ROADMAP.md: Development roadmap and feature planning
+    - STANDARDS.md: Protocol compliance and implementation standards
+    - THREAT_MODEL.md: Security threat analysis and mitigation strategies
+    - api-spec.yaml: Complete OpenAPI specification for REST endpoints
+    - ENS-TOOLS-OVERVIEW.md: High-level project overview and architecture
+    - .cursorignore: Development environment configuration
+
+A	.cursorignore
+A	ENS-TOOLS-OVERVIEW.md
+A	docs/REQUIREMENTS.md
+A	docs/ROADMAP.md
+A	docs/STANDARDS.md
+A	docs/THREAT_MODEL.md
+A	docs/api-spec.yaml
+
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+
+=== feature/advanced-services ===
+commit 0f12545614e273da9581eb4ac16b05fecf0f7d9f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-12 21:24:46 -0700
+
+    fix: resolve TypeScript errors in backend controllers and config
+    
+    - Fix ENS controller to use correct ENSManager service methods
+    - Update production config cache structure to match type definitions
+    - Fix Joi import syntax in config files
+    - Install missing dependencies (express-validator, joi)
+    - Resolve service method name mismatches in ENS controller
+    - Update gitignore to exclude documentation files
+
+M	package-lock.json
+M	package.json
+M	src/backend/config/index.ts
+M	src/backend/config/production.ts
+M	src/backend/controllers/ens.ts
+
+commit 649542791f74d86b81e2cb5e1c2f9fe9295d8bb0
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-12 21:06:05 -0700
+
+    feat: implement real blockchain integration and remove mock code
+    
+    - Replace mock ENS services with real blockchain contract interactions
+    - Implement real wallet connection using MetaMask and other providers
+    - Add real API endpoints for ENS resolution, availability, and records
+    - Remove all placeholder, mock, and unused code
+    - Fix build configuration and dependencies
+    - Update gitignore to exclude documentation files
+    - Wire all services to use actual ENS contracts and RPC endpoints
+
+A	.github/workflows/ci.yml
+M	.gitignore
+A	.husky/pre-commit
+A	.husky/pre-push
+M	README.md
+A	api/availability.ts
+A	api/health.ts
+A	api/records.ts
+A	api/resolve.ts
+A	api/reverse.ts
+M	babel.config.js
+D	data/quantum-test-patterns.json
+M	dist/bundle.js
+D	dist/bundle.js.LICENSE.txt
+M	dist/index.html
+M	docs/standards.md
+A	foundry.toml
+M	nodemon.json
+M	package-lock.json
+M	package.json
+M	public/index.html
+A	scripts/Resolve.s.sol
+M	scripts/enhanced-build.sh
+M	server.js
+M	services/ens-monitoring.js
+M	src/App.css
+M	src/App.js
+M	src/backend/controllers/ens.ts
+M	src/backend/server.ts
+A	src/backend/service-registry.ts
+M	src/frontend/App.tsx
+M	src/frontend/components/BaseComponent.tsx
+A	src/frontend/components/NetworkSwitcher.tsx
+A	src/frontend/hooks/index.ts
+M	src/frontend/hooks/useAsyncState.ts
+A	src/frontend/hooks/useBackend.ts
+A	src/frontend/hooks/useEns.ts
+A	src/frontend/pages/Records.tsx
+A	src/frontend/pages/Resolve.tsx
+A	src/frontend/pages/Reverse.tsx
+A	src/frontend/providers/Web3Provider.tsx
+A	src/frontend/slices/index.ts
+M	src/frontend/slices/settingsSlice.ts
+M	src/frontend/store/index.ts
+M	src/frontend/theme.ts
+A	src/frontend/utils/ensUtils.ts
+A	src/frontend/utils/walletBridge.ts
+M	src/index.js
+A	src/shared/types/generated/ens.ts
+M	src/shared/types/index.ts
+A	src/types/wallet-connector-react.d.ts
+M	vercel.json
+M	webpack.config.js
+
+commit c39755af1b9e00ff42152343c95f694ff36124c9
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-09 23:03:45 -0700
+
+    update standardized scripting
+
+M	.DS_Store
+M	.cursorrules
+A	.env.test
+A	.eslintignore
+M	.eslintrc.js
+A	.eslintrc.json
+A	.vscode/launch.json
+A	.vscode/tasks.json
+D	ACCOUNT_CONNECTION_KITS_README.md
+D	ENS_MANAGEMENT_README.md
+D	ENS_OPERATIONS_README.md
+M	PRODUCTION_DEPLOYMENT.md
+M	babel.config.js
+D	coverage/.DS_Store
+M	coverage/index.html
+M	coverage/lcov-report/index.html
+M	coverage/lcov-report/public/js/account-connector.js.html
+M	coverage/lcov-report/public/js/activity-panel.js.html
+M	coverage/lcov-report/public/js/app.js.html
+M	coverage/lcov-report/public/js/connection-manager.js.html
+M	coverage/lcov-report/public/js/contracts-library.js.html
+A	coverage/lcov-report/public/js/dashboard.js.html
+M	coverage/lcov-report/public/js/enhanced-utils.js.html
+M	coverage/lcov-report/public/js/ens-advanced-ui.js.html
+A	coverage/lcov-report/public/js/ens-batch-operations.js.html
+M	coverage/lcov-report/public/js/ens-management-component.js.html
+M	coverage/lcov-report/public/js/ens-management.js.html
+A	coverage/lcov-report/public/js/ens-monitoring-dashboard.js.html
+M	coverage/lcov-report/public/js/ens-registration.js.html
+M	coverage/lcov-report/public/js/ens-resolver.js.html
+M	coverage/lcov-report/public/js/ens-search.js.html
+M	coverage/lcov-report/public/js/ens-workflow-studio.js.html
+M	coverage/lcov-report/public/js/forms.js.html
+M	coverage/lcov-report/public/js/history.js.html
+M	coverage/lcov-report/public/js/index.html
+A	coverage/lcov-report/public/js/integration-test.js.html
+M	coverage/lcov-report/public/js/lookup-history.js.html
+D	coverage/lcov-report/public/js/modern-app.js.html
+A	coverage/lcov-report/public/js/modern-dashboard.js.html
+A	coverage/lcov-report/public/js/modern-navigation.js.html
+A	coverage/lcov-report/public/js/modern-tool-interfaces.js.html
+M	coverage/lcov-report/public/js/navigation.js.html
+M	coverage/lcov-report/public/js/network-switcher.js.html
+M	coverage/lcov-report/public/js/react-loader.js.html
+M	coverage/lcov-report/public/js/search-panel.js.html
+A	coverage/lcov-report/public/js/services/ens-batch-service.js.html
+A	coverage/lcov-report/public/js/services/ens-monitoring-service.js.html
+R069	coverage/lcov-report/src/controllers/index.html	coverage/lcov-report/public/js/services/index.html
+M	coverage/lcov-report/public/js/stats.js.html
+M	coverage/lcov-report/public/js/subdomain-browser.js.html
+M	coverage/lcov-report/public/js/testcomponent-component.js.html
+M	coverage/lcov-report/public/js/typescript-bridge.js.html
+M	coverage/lcov-report/public/js/utils.js.html
+M	coverage/lcov-report/public/js/wallet-connector-react.js.html
+M	coverage/lcov-report/public/js/wallet-selector.js.html
+M	coverage/lcov-report/public/js/wallet.js.html
+M	coverage/lcov-report/public/js/workflow-manager.js.html
+M	coverage/lcov-report/public/js/workflow-staging.js.html
+M	coverage/lcov-report/src/config/index.html
+M	coverage/lcov-report/src/config/index.js.html
+D	coverage/lcov-report/src/controllers/admin.js.html
+D	coverage/lcov-report/src/controllers/auth.js.html
+D	coverage/lcov-report/src/middleware/index.html
+D	coverage/lcov-report/src/middleware/logging.js.html
+M	coverage/lcov-report/src/services/ens-network-manager.js.html
+M	coverage/lcov-report/src/services/ens.js.html
+M	coverage/lcov-report/src/services/index.html
+M	coverage/lcov-report/src/services/resolver-client.js.html
+M	coverage/lcov-report/src/types/config.js.html
+M	coverage/lcov-report/src/types/ens.js.html
+M	coverage/lcov-report/src/types/errors.js.html
+M	coverage/lcov-report/src/types/index.html
+M	coverage/lcov-report/src/types/web3.js.html
+M	coverage/lcov-report/src/utils/index.html
+M	coverage/lcov-report/src/utils/workflow-output.js.html
+M	coverage/lcov.info
+M	coverage/public/js/account-connector.js.html
+M	coverage/public/js/activity-panel.js.html
+M	coverage/public/js/app.js.html
+M	coverage/public/js/connection-manager.js.html
+M	coverage/public/js/contracts-library.js.html
+A	coverage/public/js/dashboard.js.html
+M	coverage/public/js/enhanced-utils.js.html
+M	coverage/public/js/ens-advanced-ui.js.html
+A	coverage/public/js/ens-batch-operations.js.html
+M	coverage/public/js/ens-management-component.js.html
+M	coverage/public/js/ens-management.js.html
+A	coverage/public/js/ens-monitoring-dashboard.js.html
+M	coverage/public/js/ens-registration.js.html
+M	coverage/public/js/ens-resolver.js.html
+M	coverage/public/js/ens-search.js.html
+M	coverage/public/js/ens-workflow-studio.js.html
+M	coverage/public/js/forms.js.html
+M	coverage/public/js/history.js.html
+M	coverage/public/js/index.html
+A	coverage/public/js/integration-test.js.html
+M	coverage/public/js/lookup-history.js.html
+D	coverage/public/js/modern-app.js.html
+A	coverage/public/js/modern-dashboard.js.html
+A	coverage/public/js/modern-navigation.js.html
+A	coverage/public/js/modern-tool-interfaces.js.html
+M	coverage/public/js/navigation.js.html
+M	coverage/public/js/network-switcher.js.html
+M	coverage/public/js/react-loader.js.html
+M	coverage/public/js/search-panel.js.html
+A	coverage/public/js/services/ens-batch-service.js.html
+A	coverage/public/js/services/ens-monitoring-service.js.html
+R069	coverage/src/controllers/index.html	coverage/public/js/services/index.html
+M	coverage/public/js/stats.js.html
+M	coverage/public/js/subdomain-browser.js.html
+M	coverage/public/js/testcomponent-component.js.html
+M	coverage/public/js/typescript-bridge.js.html
+M	coverage/public/js/utils.js.html
+M	coverage/public/js/wallet-connector-react.js.html
+M	coverage/public/js/wallet-selector.js.html
+M	coverage/public/js/wallet.js.html
+M	coverage/public/js/workflow-manager.js.html
+M	coverage/public/js/workflow-staging.js.html
+M	coverage/src/config/index.html
+M	coverage/src/config/index.js.html
+D	coverage/src/controllers/admin.js.html
+D	coverage/src/controllers/auth.js.html
+D	coverage/src/middleware/index.html
+D	coverage/src/middleware/logging.js.html
+M	coverage/src/services/ens-network-manager.js.html
+M	coverage/src/services/ens.js.html
+M	coverage/src/services/index.html
+M	coverage/src/services/resolver-client.js.html
+M	coverage/src/types/config.js.html
+M	coverage/src/types/ens.js.html
+M	coverage/src/types/errors.js.html
+M	coverage/src/types/index.html
+M	coverage/src/types/web3.js.html
+M	coverage/src/utils/index.html
+M	coverage/src/utils/workflow-output.js.html
+M	cursor-tasks.js
+M	data/.DS_Store
+D	data/bidi-classes.txt
+D	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+D	data/idna-mapping.txt
+D	data/joining-types.txt
+A	data/quantum-test-patterns.json
+M	deployment/.DS_Store
+M	deployment/aws/task-definition.json
+M	deployment/azure/container-instance.yaml
+M	deployment/gcp/cloud-run.yaml
+M	deployment/helm/.DS_Store
+M	deployment/helm/Chart.yaml
+M	deployment/helm/templates/_helpers.tpl
+M	deployment/helm/templates/backup-cronjob.yaml
+M	deployment/helm/templates/deployment.yaml
+M	deployment/helm/templates/grafana-dashboard.yaml
+M	deployment/helm/templates/hpa.yaml
+M	deployment/helm/templates/ingress.yaml
+M	deployment/helm/templates/networkpolicy.yaml
+M	deployment/helm/templates/notes.txt
+M	deployment/helm/templates/secrets.yaml
+M	deployment/helm/templates/service.yaml
+M	deployment/helm/templates/serviceaccount.yaml
+M	deployment/helm/templates/servicemonitor.yaml
+M	deployment/helm/values.yaml
+M	deployment/kubernetes/ens-dashboard.yaml
+D	dist/.DS_Store
+D	dist/app.d.ts
+D	dist/app.d.ts.map
+D	dist/app.js
+D	dist/app.js.map
+A	dist/bundle.js
+A	dist/bundle.js.LICENSE.txt
+D	dist/client/index.d.ts
+D	dist/client/index.d.ts.map
+D	dist/client/index.js
+D	dist/client/index.js.map
+D	dist/config/index.d.ts
+D	dist/config/index.d.ts.map
+D	dist/config/index.js
+D	dist/config/index.js.map
+D	dist/config/production.d.ts
+D	dist/config/production.d.ts.map
+D	dist/config/production.js
+D	dist/config/production.js.map
+D	dist/controllers/admin.d.ts
+D	dist/controllers/admin.d.ts.map
+D	dist/controllers/admin.js
+D	dist/controllers/admin.js.map
+D	dist/controllers/auth.d.ts
+D	dist/controllers/auth.d.ts.map
+D	dist/controllers/auth.js
+D	dist/controllers/auth.js.map
+D	dist/controllers/ens.d.ts
+D	dist/controllers/ens.d.ts.map
+D	dist/controllers/ens.js
+D	dist/controllers/ens.js.map
+D	dist/controllers/health.d.ts
+D	dist/controllers/health.d.ts.map
+D	dist/controllers/health.js
+D	dist/controllers/health.js.map
+D	dist/controllers/index.d.ts
+D	dist/controllers/index.d.ts.map
+D	dist/controllers/index.js
+D	dist/controllers/index.js.map
+D	dist/extension/content-script.d.ts
+D	dist/extension/content-script.d.ts.map
+D	dist/extension/content-script.js
+D	dist/extension/content-script.js.map
+A	dist/index.html
+D	dist/middleware/error.d.ts
+D	dist/middleware/error.d.ts.map
+D	dist/middleware/error.js
+D	dist/middleware/error.js.map
+D	dist/middleware/logging.d.ts
+D	dist/middleware/logging.d.ts.map
+D	dist/middleware/logging.js
+D	dist/middleware/logging.js.map
+D	dist/middleware/security.d.ts
+D	dist/middleware/security.d.ts.map
+D	dist/middleware/security.js
+D	dist/middleware/security.js.map
+D	dist/performance/CacheManager.d.ts
+D	dist/performance/CacheManager.d.ts.map
+D	dist/performance/CacheManager.js
+D	dist/performance/CacheManager.js.map
+D	dist/performance/PerformanceMonitor.d.ts
+D	dist/performance/PerformanceMonitor.d.ts.map
+D	dist/performance/PerformanceMonitor.js
+D	dist/performance/PerformanceMonitor.js.map
+D	dist/sdk/.DS_Store
+D	dist/sdk/core/BatchManager.d.ts
+D	dist/sdk/core/BatchManager.d.ts.map
+D	dist/sdk/core/BatchManager.js
+D	dist/sdk/core/BatchManager.js.map
+D	dist/sdk/core/RegistrarClient.d.ts
+D	dist/sdk/core/RegistrarClient.d.ts.map
+D	dist/sdk/core/RegistrarClient.js
+D	dist/sdk/core/RegistrarClient.js.map
+D	dist/sdk/core/RegistryClient.d.ts
+D	dist/sdk/core/RegistryClient.d.ts.map
+D	dist/sdk/core/RegistryClient.js
+D	dist/sdk/core/RegistryClient.js.map
+D	dist/sdk/core/ResolverClient.d.ts
+D	dist/sdk/core/ResolverClient.d.ts.map
+D	dist/sdk/core/ResolverClient.js
+D	dist/sdk/core/ResolverClient.js.map
+D	dist/sdk/index.d.ts
+D	dist/sdk/index.d.ts.map
+D	dist/sdk/index.js
+D	dist/sdk/index.js.map
+D	dist/security/SecurityManager.d.ts
+D	dist/security/SecurityManager.d.ts.map
+D	dist/security/SecurityManager.js
+D	dist/security/SecurityManager.js.map
+D	dist/server.d.ts
+D	dist/server.d.ts.map
+D	dist/server.js
+D	dist/server.js.map
+D	dist/services/account-abstraction.d.ts
+D	dist/services/account-abstraction.d.ts.map
+D	dist/services/account-abstraction.js
+D	dist/services/account-abstraction.js.map
+D	dist/services/automation-engine.d.ts
+D	dist/services/automation-engine.d.ts.map
+D	dist/services/automation-engine.js
+D	dist/services/automation-engine.js.map
+D	dist/services/batch-executor.d.ts
+D	dist/services/batch-executor.d.ts.map
+D	dist/services/batch-executor.js
+D	dist/services/batch-executor.js.map
+D	dist/services/batch-history-manager.d.ts
+D	dist/services/batch-history-manager.d.ts.map
+D	dist/services/batch-history-manager.js
+D	dist/services/batch-history-manager.js.map
+D	dist/services/cache-manager.d.ts
+D	dist/services/cache-manager.d.ts.map
+D	dist/services/cache-manager.js
+D	dist/services/cache-manager.js.map
+D	dist/services/ccip-gateway.d.ts
+D	dist/services/ccip-gateway.d.ts.map
+D	dist/services/ccip-gateway.js
+D	dist/services/ccip-gateway.js.map
+D	dist/services/chaos-engineer.d.ts
+D	dist/services/chaos-engineer.d.ts.map
+D	dist/services/chaos-engineer.js
+D	dist/services/chaos-engineer.js.map
+D	dist/services/comprehensive-history-manager.d.ts
+D	dist/services/comprehensive-history-manager.d.ts.map
+D	dist/services/comprehensive-history-manager.js
+D	dist/services/comprehensive-history-manager.js.map
+D	dist/services/customization-system.d.ts
+D	dist/services/customization-system.d.ts.map
+D	dist/services/customization-system.js
+D	dist/services/customization-system.js.map
+D	dist/services/dnssec-validator.d.ts
+D	dist/services/dnssec-validator.d.ts.map
+D	dist/services/dnssec-validator.js
+D	dist/services/dnssec-validator.js.map
+D	dist/services/encrypted-settings.d.ts
+D	dist/services/encrypted-settings.d.ts.map
+D	dist/services/encrypted-settings.js
+D	dist/services/encrypted-settings.js.map
+D	dist/services/end-to-end-validator.d.ts
+D	dist/services/end-to-end-validator.d.ts.map
+D	dist/services/end-to-end-validator.js
+D	dist/services/end-to-end-validator.js.map
+D	dist/services/ens-contracts.d.ts
+D	dist/services/ens-contracts.d.ts.map
+D	dist/services/ens-contracts.js
+D	dist/services/ens-contracts.js.map
+D	dist/services/ens-indexer.d.ts
+D	dist/services/ens-indexer.d.ts.map
+D	dist/services/ens-indexer.js
+D	dist/services/ens-indexer.js.map
+D	dist/services/ens-manager.d.ts
+D	dist/services/ens-manager.d.ts.map
+D	dist/services/ens-manager.js
+D	dist/services/ens-manager.js.map
+D	dist/services/ens-network-manager.d.ts
+D	dist/services/ens-network-manager.d.ts.map
+D	dist/services/ens-network-manager.js
+D	dist/services/ens-network-manager.js.map
+D	dist/services/ens-service.d.ts
+D	dist/services/ens-service.d.ts.map
+D	dist/services/ens-service.js
+D	dist/services/ens-service.js.map
+D	dist/services/ens.d.ts
+D	dist/services/ens.d.ts.map
+D	dist/services/ens.js
+D	dist/services/ens.js.map
+D	dist/services/fuzzing-engine.d.ts
+D	dist/services/fuzzing-engine.d.ts.map
+D	dist/services/fuzzing-engine.js
+D	dist/services/fuzzing-engine.js.map
+D	dist/services/gas-optimizer.d.ts
+D	dist/services/gas-optimizer.d.ts.map
+D	dist/services/gas-optimizer.js
+D	dist/services/gas-optimizer.js.map
+D	dist/services/global-action-tracker.d.ts
+D	dist/services/global-action-tracker.d.ts.map
+D	dist/services/global-action-tracker.js
+D	dist/services/global-action-tracker.js.map
+D	dist/services/history-integration-example.d.ts
+D	dist/services/history-integration-example.d.ts.map
+D	dist/services/history-integration-example.js
+D	dist/services/history-integration-example.js.map
+D	dist/services/history-manager.d.ts
+D	dist/services/history-manager.d.ts.map
+D	dist/services/history-manager.js
+D	dist/services/history-manager.js.map
+D	dist/services/namewrapper-client.d.ts
+D	dist/services/namewrapper-client.d.ts.map
+D	dist/services/namewrapper-client.js
+D	dist/services/namewrapper-client.js.map
+D	dist/services/paymaster-service.d.ts
+D	dist/services/paymaster-service.d.ts.map
+D	dist/services/paymaster-service.js
+D	dist/services/paymaster-service.js.map
+D	dist/services/precise-control-system.d.ts
+D	dist/services/precise-control-system.d.ts.map
+D	dist/services/precise-control-system.js
+D	dist/services/precise-control-system.js.map
+D	dist/services/pricing-engine.d.ts
+D	dist/services/pricing-engine.d.ts.map
+D	dist/services/pricing-engine.js
+D	dist/services/pricing-engine.js.map
+D	dist/services/push-notification-service.d.ts
+D	dist/services/push-notification-service.d.ts.map
+D	dist/services/push-notification-service.js
+D	dist/services/push-notification-service.js.map
+D	dist/services/registrar-client.d.ts
+D	dist/services/registrar-client.d.ts.map
+D	dist/services/registrar-client.js
+D	dist/services/registrar-client.js.map
+D	dist/services/registry-client.d.ts
+D	dist/services/registry-client.d.ts.map
+D	dist/services/registry-client.js
+D	dist/services/registry-client.js.map
+D	dist/services/resolver-client.d.ts
+D	dist/services/resolver-client.d.ts.map
+D	dist/services/resolver-client.js
+D	dist/services/resolver-client.js.map
+D	dist/services/reverse-client.d.ts
+D	dist/services/reverse-client.d.ts.map
+D	dist/services/reverse-client.js
+D	dist/services/reverse-client.js.map
+D	dist/services/search-api.d.ts
+D	dist/services/search-api.d.ts.map
+D	dist/services/search-api.js
+D	dist/services/search-api.js.map
+D	dist/services/staging-manager.d.ts
+D	dist/services/staging-manager.d.ts.map
+D	dist/services/staging-manager.js
+D	dist/services/staging-manager.js.map
+D	dist/services/ui-layer-manager.d.ts
+D	dist/services/ui-layer-manager.d.ts.map
+D	dist/services/ui-layer-manager.js
+D	dist/services/ui-layer-manager.js.map
+D	dist/services/uts46-normalizer.d.ts
+D	dist/services/uts46-normalizer.d.ts.map
+D	dist/services/uts46-normalizer.js
+D	dist/services/uts46-normalizer.js.map
+D	dist/services/wallet-connection.d.ts
+D	dist/services/wallet-connection.d.ts.map
+D	dist/services/wallet-connection.js
+D	dist/services/wallet-connection.js.map
+D	dist/services/web3-provider.d.ts
+D	dist/services/web3-provider.d.ts.map
+D	dist/services/web3-provider.js
+D	dist/services/web3-provider.js.map
+D	dist/services/zkp-service.d.ts
+D	dist/services/zkp-service.d.ts.map
+D	dist/services/zkp-service.js
+D	dist/services/zkp-service.js.map
+D	dist/types/api.d.ts
+D	dist/types/api.d.ts.map
+D	dist/types/api.js
+D	dist/types/api.js.map
+D	dist/types/config.d.ts
+D	dist/types/config.d.ts.map
+D	dist/types/config.js
+D	dist/types/config.js.map
+D	dist/types/ens.d.ts
+D	dist/types/ens.d.ts.map
+D	dist/types/ens.js
+D	dist/types/ens.js.map
+D	dist/types/errors.d.ts
+D	dist/types/errors.d.ts.map
+D	dist/types/errors.js
+D	dist/types/errors.js.map
+D	dist/types/index.d.ts
+D	dist/types/index.d.ts.map
+D	dist/types/index.js
+D	dist/types/index.js.map
+D	dist/types/ui.d.ts
+D	dist/types/ui.d.ts.map
+D	dist/types/ui.js
+D	dist/types/ui.js.map
+D	dist/types/web3.d.ts
+D	dist/types/web3.d.ts.map
+D	dist/types/web3.js
+D	dist/types/web3.js.map
+D	dist/utils/error-handler.d.ts
+D	dist/utils/error-handler.d.ts.map
+D	dist/utils/error-handler.js
+D	dist/utils/error-handler.js.map
+D	dist/utils/error-handling.d.ts
+D	dist/utils/error-handling.d.ts.map
+D	dist/utils/error-handling.js
+D	dist/utils/error-handling.js.map
+D	dist/utils/index.d.ts
+D	dist/utils/index.d.ts.map
+D	dist/utils/index.js
+D	dist/utils/index.js.map
+D	dist/utils/validation.d.ts
+D	dist/utils/validation.d.ts.map
+D	dist/utils/validation.js
+D	dist/utils/validation.js.map
+D	dist/utils/workflow-output.d.ts
+D	dist/utils/workflow-output.d.ts.map
+D	dist/utils/workflow-output.js
+D	dist/utils/workflow-output.js.map
+D	dist/web/.DS_Store
+D	dist/web/hooks/useAsyncState.d.ts
+D	dist/web/hooks/useAsyncState.d.ts.map
+D	dist/web/hooks/useAsyncState.js
+D	dist/web/hooks/useAsyncState.js.map
+D	dist/web/slices/settingsSlice.d.ts
+D	dist/web/slices/settingsSlice.d.ts.map
+D	dist/web/slices/settingsSlice.js
+D	dist/web/slices/settingsSlice.js.map
+D	dist/web/store/index.d.ts
+D	dist/web/store/index.d.ts.map
+D	dist/web/store/index.js
+D	dist/web/store/index.js.map
+M	docker/Dockerfile
+M	docker/docker-compose.yml
+A	docs/BUILD_DEBUG_QUICK_REF.md
+A	docs/build-debugging-guide.md
+D	ens_contract_addresses.md
+M	index.js
+M	jest.config.js
+A	nodemon.json
+M	package-lock.json
+M	package.json
+M	public/index.html
+M	scripts/build-production.sh
+M	scripts/deploy.sh
+A	server.js
+M	services/ens-monitoring.js
+M	src/.DS_Store
+A	src/App.css
+A	src/App.js
+R100	src/app.ts	src/backend/app.ts
+R097	src/client/index.ts	src/backend/client/index.ts
+R099	src/config/index.ts	src/backend/config/index.ts
+R099	src/config/production.ts	src/backend/config/production.ts
+R100	src/controllers/admin.ts	src/backend/controllers/admin.ts
+R100	src/controllers/auth.ts	src/backend/controllers/auth.ts
+R099	src/controllers/ens.ts	src/backend/controllers/ens.ts
+R100	src/controllers/health.ts	src/backend/controllers/health.ts
+R100	src/controllers/index.ts	src/backend/controllers/index.ts
+R099	src/extension/content-script.ts	src/backend/extension/content-script.ts
+R100	src/middleware/error.ts	src/backend/middleware/error.ts
+R099	src/middleware/logging.ts	src/backend/middleware/logging.ts
+R100	src/middleware/security.ts	src/backend/middleware/security.ts
+R100	src/performance/CacheManager.ts	src/backend/performance/CacheManager.ts
+R100	src/performance/PerformanceMonitor.ts	src/backend/performance/PerformanceMonitor.ts
+R098	src/sdk/.DS_Store	src/backend/sdk/.DS_Store
+R100	src/sdk/core/BatchManager.ts	src/backend/sdk/core/BatchManager.ts
+R091	src/sdk/core/RegistrarClient.ts	src/backend/sdk/core/RegistrarClient.ts
+R097	src/sdk/core/RegistryClient.ts	src/backend/sdk/core/RegistryClient.ts
+R099	src/sdk/core/ResolverClient.ts	src/backend/sdk/core/ResolverClient.ts
+R099	src/sdk/index.ts	src/backend/sdk/index.ts
+R100	src/security/SecurityManager.ts	src/backend/security/SecurityManager.ts
+R100	src/server.ts	src/backend/server.ts
+R099	src/services/account-abstraction.ts	src/backend/services/account-abstraction.ts
+R099	src/services/automation-engine.ts	src/backend/services/automation-engine.ts
+R099	src/services/batch-executor.ts	src/backend/services/batch-executor.ts
+R100	src/services/batch-history-manager.ts	src/backend/services/batch-history-manager.ts
+R099	src/services/cache-manager.ts	src/backend/services/cache-manager.ts
+R099	src/services/ccip-gateway.ts	src/backend/services/ccip-gateway.ts
+R099	src/services/chaos-engineer.ts	src/backend/services/chaos-engineer.ts
+R100	src/services/comprehensive-history-manager.ts	src/backend/services/comprehensive-history-manager.ts
+R099	src/services/customization-system.ts	src/backend/services/customization-system.ts
+R099	src/services/dnssec-validator.ts	src/backend/services/dnssec-validator.ts
+R098	src/services/encrypted-settings.ts	src/backend/services/encrypted-settings.ts
+R099	src/services/end-to-end-validator.ts	src/backend/services/end-to-end-validator.ts
+R100	src/services/ens-contracts.ts	src/backend/services/ens-contracts.ts
+R099	src/services/ens-indexer.ts	src/backend/services/ens-indexer.ts
+R099	src/services/ens-manager.ts	src/backend/services/ens-manager.ts
+R099	src/services/ens-network-manager.ts	src/backend/services/ens-network-manager.ts
+R096	src/services/ens-service.ts	src/backend/services/ens-service.ts
+R098	src/services/ens.ts	src/backend/services/ens.ts
+R099	src/services/fuzzing-engine.ts	src/backend/services/fuzzing-engine.ts
+R100	src/services/gas-optimizer.ts	src/backend/services/gas-optimizer.ts
+R100	src/services/global-action-tracker.ts	src/backend/services/global-action-tracker.ts
+R099	src/services/history-manager.ts	src/backend/services/history-manager.ts
+R099	src/services/namewrapper-client.ts	src/backend/services/namewrapper-client.ts
+R099	src/services/paymaster-service.ts	src/backend/services/paymaster-service.ts
+R099	src/services/precise-control-system.ts	src/backend/services/precise-control-system.ts
+R099	src/services/pricing-engine.ts	src/backend/services/pricing-engine.ts
+R099	src/services/push-notification-service.ts	src/backend/services/push-notification-service.ts
+R099	src/services/registrar-client.ts	src/backend/services/registrar-client.ts
+R099	src/services/registry-client.ts	src/backend/services/registry-client.ts
+R099	src/services/resolver-client.ts	src/backend/services/resolver-client.ts
+R099	src/services/reverse-client.ts	src/backend/services/reverse-client.ts
+R099	src/services/search-api.ts	src/backend/services/search-api.ts
+R099	src/services/staging-manager.ts	src/backend/services/staging-manager.ts
+R099	src/services/ui-layer-manager.ts	src/backend/services/ui-layer-manager.ts
+R100	src/services/uts46-normalizer.ts	src/backend/services/uts46-normalizer.ts
+R099	src/services/wallet-connection.ts	src/backend/services/wallet-connection.ts
+R100	src/services/web3-provider.ts	src/backend/services/web3-provider.ts
+R099	src/services/zkp-service.ts	src/backend/services/zkp-service.ts
+A	src/backend/types/types
+R100	src/utils/error-handler.ts	src/backend/utils/error-handler.ts
+R088	src/utils/error-handling.ts	src/backend/utils/error-handling.ts
+R100	src/utils/index.ts	src/backend/utils/index.ts
+R098	src/utils/validation.ts	src/backend/utils/validation.ts
+R100	src/utils/workflow-output.ts	src/backend/utils/workflow-output.ts
+D	src/config/index.js
+A	src/frontend/App.tsx
+R100	src/web/components/AdvancedENSTools.tsx	src/frontend/components/AdvancedENSTools.tsx
+R100	src/web/components/BaseComponent.tsx	src/frontend/components/BaseComponent.tsx
+R099	src/web/components/BatchQueue.tsx	src/frontend/components/BatchQueue.tsx
+R100	src/web/components/ComprehensiveHistoryManager.tsx	src/frontend/components/ComprehensiveHistoryManager.tsx
+R099	src/web/components/DomainCard.tsx	src/frontend/components/DomainCard.tsx
+R099	src/web/components/DomainGrid.tsx	src/frontend/components/DomainGrid.tsx
+R100	src/web/components/ENSDNSImporter.tsx	src/frontend/components/ENSDNSImporter.tsx
+R099	src/web/components/ENSDashboard.tsx	src/frontend/components/ENSDashboard.tsx
+R100	src/web/components/ENSMobileInterface.tsx	src/frontend/components/ENSMobileInterface.tsx
+R100	src/web/components/ENSProfileEditor.tsx	src/frontend/components/ENSProfileEditor.tsx
+R100	src/web/components/ENSRegistrationWizard.tsx	src/frontend/components/ENSRegistrationWizard.tsx
+R100	src/web/components/ENSRenewalManager.tsx	src/frontend/components/ENSRenewalManager.tsx
+R100	src/web/components/ENSReverseResolver.tsx	src/frontend/components/ENSReverseResolver.tsx
+R100	src/web/components/ENSSearchInterface.tsx	src/frontend/components/ENSSearchInterface.tsx
+R100	src/web/components/ExpertENSToolsApplication.tsx	src/frontend/components/ExpertENSToolsApplication.tsx
+R099	src/web/components/SearchAndFilter.tsx	src/frontend/components/SearchAndFilter.tsx
+R100	src/web/components/SelectSettings.tsx	src/frontend/components/SelectSettings.tsx
+R100	src/web/components/SelectStaging.tsx	src/frontend/components/SelectStaging.tsx
+R099	src/web/components/StatisticsPanel.tsx	src/frontend/components/StatisticsPanel.tsx
+A	src/frontend/components/atoms/Badge.tsx
+A	src/frontend/components/atoms/Button.tsx
+A	src/frontend/components/atoms/Card.tsx
+A	src/frontend/components/atoms/Icon.tsx
+A	src/frontend/components/atoms/Input.tsx
+A	src/frontend/components/atoms/Loading.tsx
+A	src/frontend/components/atoms/Typography.tsx
+A	src/frontend/components/atoms/index.ts
+A	src/frontend/components/index.ts
+A	src/frontend/components/molecules/DataTable.tsx
+A	src/frontend/components/molecules/NavigationItem.tsx
+A	src/frontend/components/molecules/SearchInput.tsx
+A	src/frontend/components/molecules/StatCard.tsx
+A	src/frontend/components/molecules/index.ts
+A	src/frontend/components/organisms/Dashboard.tsx
+A	src/frontend/components/organisms/Header.tsx
+A	src/frontend/components/organisms/Sidebar.tsx
+A	src/frontend/components/organisms/index.ts
+A	src/frontend/components/templates/DashboardPage.tsx
+A	src/frontend/components/templates/MainLayout.tsx
+A	src/frontend/components/templates/index.ts
+R100	src/web/hooks/useAsyncState.ts	src/frontend/hooks/useAsyncState.ts
+A	src/frontend/index.tsx
+R097	src/web/slices/settingsSlice.ts	src/frontend/slices/settingsSlice.ts
+R100	src/web/store/index.ts	src/frontend/store/index.ts
+A	src/frontend/theme.ts
+A	src/index.js
+D	src/services/ens-network-manager.js
+D	src/services/ens.js
+D	src/services/resolver-client.js
+R100	src/types/api.ts	src/shared/types/api.ts
+R100	src/types/config.ts	src/shared/types/config.ts
+R100	src/types/ens.ts	src/shared/types/ens.ts
+R100	src/types/errors.ts	src/shared/types/errors.ts
+R100	src/types/express.d.ts	src/shared/types/express.d.ts
+R100	src/types/index.ts	src/shared/types/index.ts
+R100	src/types/ui.ts	src/shared/types/ui.ts
+R100	src/types/web3.ts	src/shared/types/web3.ts
+D	src/types/config.js
+D	src/types/ens.js
+D	src/types/errors.js
+D	src/types/web3.js
+D	src/utils/workflow-output.js
+D	src/web/.DS_Store
+D	src/web/App.tsx
+M	tasks/README.md
+A	tasks/commands/build-debug.js
+M	tasks/commands/code-gen.js
+A	tasks/commands/lint-fix.js
+M	tests/.DS_Store
+M	tests/integration/ENSDashboard.integration.test.ts
+M	tests/setup.js
+M	tests/unit/BatchManager.test.ts
+M	tests/unit/RegistryClient.test.ts
+M	tests/unit/services/ens-service.test.ts
+M	tests/unit/utils/error-handling.test.ts
+A	tree.txt
+M	tsconfig.json
+D	types/config.js
+D	types/web3.js
+M	webpack.config.js
+
+commit 1e632abc7af5edb6dc3db9c70a79345a26bea68f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-29 20:02:27 -0700
+
+    feat: expand advanced ens tooling
+
+A	.DS_Store
+M	.cursorrules
+M	.eslintrc.js
+A	.prettierignore
+A	.prettierrc
+A	.prettierrc.js
+A	PRODUCTION_DEPLOYMENT.md
+M	config/chains.json
+A	config/ens-addresses.json
+M	config/ens-config.js
+A	config/index.js
+A	coverage/.DS_Store
+M	coverage/index.html
+M	coverage/lcov-report/index.html
+M	coverage/lcov-report/public/js/account-connector.js.html
+M	coverage/lcov-report/public/js/activity-panel.js.html
+M	coverage/lcov-report/public/js/app.js.html
+M	coverage/lcov-report/public/js/connection-manager.js.html
+M	coverage/lcov-report/public/js/contracts-library.js.html
+M	coverage/lcov-report/public/js/enhanced-utils.js.html
+A	coverage/lcov-report/public/js/ens-advanced-ui.js.html
+M	coverage/lcov-report/public/js/ens-management-component.js.html
+M	coverage/lcov-report/public/js/ens-management.js.html
+A	coverage/lcov-report/public/js/ens-registration.js.html
+A	coverage/lcov-report/public/js/ens-resolver.js.html
+A	coverage/lcov-report/public/js/ens-search.js.html
+A	coverage/lcov-report/public/js/ens-workflow-studio.js.html
+M	coverage/lcov-report/public/js/forms.js.html
+M	coverage/lcov-report/public/js/history.js.html
+M	coverage/lcov-report/public/js/index.html
+M	coverage/lcov-report/public/js/lookup-history.js.html
+A	coverage/lcov-report/public/js/modern-app.js.html
+M	coverage/lcov-report/public/js/navigation.js.html
+M	coverage/lcov-report/public/js/network-switcher.js.html
+A	coverage/lcov-report/public/js/react-loader.js.html
+M	coverage/lcov-report/public/js/search-panel.js.html
+M	coverage/lcov-report/public/js/stats.js.html
+M	coverage/lcov-report/public/js/subdomain-browser.js.html
+M	coverage/lcov-report/public/js/testcomponent-component.js.html
+A	coverage/lcov-report/public/js/typescript-bridge.js.html
+M	coverage/lcov-report/public/js/utils.js.html
+M	coverage/lcov-report/public/js/wallet-connector-react.js.html
+M	coverage/lcov-report/public/js/wallet-selector.js.html
+M	coverage/lcov-report/public/js/wallet.js.html
+M	coverage/lcov-report/public/js/workflow-manager.js.html
+M	coverage/lcov-report/public/js/workflow-staging.js.html
+A	coverage/lcov-report/src/config/index.html
+A	coverage/lcov-report/src/config/index.js.html
+M	coverage/lcov-report/src/controllers/admin.js.html
+M	coverage/lcov-report/src/controllers/auth.js.html
+M	coverage/lcov-report/src/controllers/index.html
+A	coverage/lcov-report/src/middleware/index.html
+A	coverage/lcov-report/src/middleware/logging.js.html
+A	coverage/lcov-report/src/services/ens-network-manager.js.html
+M	coverage/lcov-report/src/services/ens.js.html
+M	coverage/lcov-report/src/services/index.html
+A	coverage/lcov-report/src/services/resolver-client.js.html
+A	coverage/lcov-report/src/types/config.js.html
+A	coverage/lcov-report/src/types/ens.js.html
+A	coverage/lcov-report/src/types/errors.js.html
+A	coverage/lcov-report/src/types/index.html
+A	coverage/lcov-report/src/types/web3.js.html
+M	coverage/lcov-report/src/utils/index.html
+M	coverage/lcov-report/src/utils/workflow-output.js.html
+M	coverage/lcov.info
+M	coverage/public/js/account-connector.js.html
+M	coverage/public/js/activity-panel.js.html
+M	coverage/public/js/app.js.html
+M	coverage/public/js/connection-manager.js.html
+M	coverage/public/js/contracts-library.js.html
+M	coverage/public/js/enhanced-utils.js.html
+A	coverage/public/js/ens-advanced-ui.js.html
+M	coverage/public/js/ens-management-component.js.html
+M	coverage/public/js/ens-management.js.html
+A	coverage/public/js/ens-registration.js.html
+A	coverage/public/js/ens-resolver.js.html
+A	coverage/public/js/ens-search.js.html
+A	coverage/public/js/ens-workflow-studio.js.html
+M	coverage/public/js/forms.js.html
+M	coverage/public/js/history.js.html
+M	coverage/public/js/index.html
+M	coverage/public/js/lookup-history.js.html
+A	coverage/public/js/modern-app.js.html
+M	coverage/public/js/navigation.js.html
+M	coverage/public/js/network-switcher.js.html
+A	coverage/public/js/react-loader.js.html
+M	coverage/public/js/search-panel.js.html
+M	coverage/public/js/stats.js.html
+M	coverage/public/js/subdomain-browser.js.html
+M	coverage/public/js/testcomponent-component.js.html
+A	coverage/public/js/typescript-bridge.js.html
+M	coverage/public/js/utils.js.html
+M	coverage/public/js/wallet-connector-react.js.html
+M	coverage/public/js/wallet-selector.js.html
+M	coverage/public/js/wallet.js.html
+M	coverage/public/js/workflow-manager.js.html
+M	coverage/public/js/workflow-staging.js.html
+A	coverage/src/config/index.html
+A	coverage/src/config/index.js.html
+M	coverage/src/controllers/admin.js.html
+M	coverage/src/controllers/auth.js.html
+M	coverage/src/controllers/index.html
+A	coverage/src/middleware/index.html
+A	coverage/src/middleware/logging.js.html
+A	coverage/src/services/ens-network-manager.js.html
+M	coverage/src/services/ens.js.html
+M	coverage/src/services/index.html
+A	coverage/src/services/resolver-client.js.html
+A	coverage/src/types/config.js.html
+A	coverage/src/types/ens.js.html
+A	coverage/src/types/errors.js.html
+A	coverage/src/types/index.html
+A	coverage/src/types/web3.js.html
+M	coverage/src/utils/index.html
+M	coverage/src/utils/workflow-output.js.html
+A	data/.DS_Store
+M	data/users/user-mapping.json
+A	deployment/.DS_Store
+A	deployment/aws/task-definition.json
+A	deployment/azure/container-instance.yaml
+A	deployment/gcp/cloud-run.yaml
+A	deployment/helm/.DS_Store
+A	deployment/helm/Chart.yaml
+A	deployment/helm/templates/_helpers.tpl
+A	deployment/helm/templates/backup-cronjob.yaml
+A	deployment/helm/templates/deployment.yaml
+A	deployment/helm/templates/grafana-dashboard.yaml
+A	deployment/helm/templates/hpa.yaml
+A	deployment/helm/templates/ingress.yaml
+A	deployment/helm/templates/networkpolicy.yaml
+A	deployment/helm/templates/notes.txt
+A	deployment/helm/templates/secrets.yaml
+A	deployment/helm/templates/service.yaml
+A	deployment/helm/templates/serviceaccount.yaml
+A	deployment/helm/templates/servicemonitor.yaml
+A	deployment/helm/templates/tests/test-advanced-search.yaml
+A	deployment/helm/templates/tests/test-analytics.yaml
+A	deployment/helm/templates/tests/test-api-access.yaml
+A	deployment/helm/templates/tests/test-api.yaml
+A	deployment/helm/templates/tests/test-batch-operations.yaml
+A	deployment/helm/templates/tests/test-connection.yaml
+A	deployment/helm/templates/tests/test-dns-import.yaml
+A	deployment/helm/templates/tests/test-ens-resolution.yaml
+A	deployment/helm/templates/tests/test-grafana-dashboard.yaml
+A	deployment/helm/templates/tests/test-health.yaml
+A	deployment/helm/templates/tests/test-metrics.yaml
+A	deployment/helm/templates/tests/test-multichain.yaml
+A	deployment/helm/templates/tests/test-notifications.yaml
+A	deployment/helm/templates/tests/test-resolver-tools.yaml
+A	deployment/helm/templates/tests/test-reverse-resolution.yaml
+A	deployment/helm/templates/tests/test-subdomain-management.yaml
+A	deployment/helm/templates/tests/test-webhooks.yaml
+A	deployment/helm/values.yaml
+A	deployment/kubernetes/ens-dashboard.yaml
+A	dist/.DS_Store
+A	dist/app.d.ts
+A	dist/app.d.ts.map
+A	dist/app.js
+A	dist/app.js.map
+A	dist/client/index.d.ts
+A	dist/client/index.d.ts.map
+A	dist/client/index.js
+A	dist/client/index.js.map
+A	dist/config/index.d.ts
+A	dist/config/index.d.ts.map
+A	dist/config/index.js
+A	dist/config/index.js.map
+A	dist/config/production.d.ts
+A	dist/config/production.d.ts.map
+A	dist/config/production.js
+A	dist/config/production.js.map
+A	dist/controllers/admin.d.ts
+A	dist/controllers/admin.d.ts.map
+A	dist/controllers/admin.js
+A	dist/controllers/admin.js.map
+A	dist/controllers/auth.d.ts
+A	dist/controllers/auth.d.ts.map
+A	dist/controllers/auth.js
+A	dist/controllers/auth.js.map
+A	dist/controllers/ens.d.ts
+A	dist/controllers/ens.d.ts.map
+A	dist/controllers/ens.js
+A	dist/controllers/ens.js.map
+A	dist/controllers/health.d.ts
+A	dist/controllers/health.d.ts.map
+A	dist/controllers/health.js
+A	dist/controllers/health.js.map
+A	dist/controllers/index.d.ts
+A	dist/controllers/index.d.ts.map
+A	dist/controllers/index.js
+A	dist/controllers/index.js.map
+A	dist/extension/content-script.d.ts
+A	dist/extension/content-script.d.ts.map
+A	dist/extension/content-script.js
+A	dist/extension/content-script.js.map
+A	dist/middleware/error.d.ts
+A	dist/middleware/error.d.ts.map
+A	dist/middleware/error.js
+A	dist/middleware/error.js.map
+A	dist/middleware/logging.d.ts
+A	dist/middleware/logging.d.ts.map
+A	dist/middleware/logging.js
+A	dist/middleware/logging.js.map
+A	dist/middleware/security.d.ts
+A	dist/middleware/security.d.ts.map
+A	dist/middleware/security.js
+A	dist/middleware/security.js.map
+A	dist/performance/CacheManager.d.ts
+A	dist/performance/CacheManager.d.ts.map
+A	dist/performance/CacheManager.js
+A	dist/performance/CacheManager.js.map
+A	dist/performance/PerformanceMonitor.d.ts
+A	dist/performance/PerformanceMonitor.d.ts.map
+A	dist/performance/PerformanceMonitor.js
+A	dist/performance/PerformanceMonitor.js.map
+A	dist/sdk/.DS_Store
+A	dist/sdk/core/BatchManager.d.ts
+A	dist/sdk/core/BatchManager.d.ts.map
+A	dist/sdk/core/BatchManager.js
+A	dist/sdk/core/BatchManager.js.map
+A	dist/sdk/core/RegistrarClient.d.ts
+A	dist/sdk/core/RegistrarClient.d.ts.map
+A	dist/sdk/core/RegistrarClient.js
+A	dist/sdk/core/RegistrarClient.js.map
+A	dist/sdk/core/RegistryClient.d.ts
+A	dist/sdk/core/RegistryClient.d.ts.map
+A	dist/sdk/core/RegistryClient.js
+A	dist/sdk/core/RegistryClient.js.map
+A	dist/sdk/core/ResolverClient.d.ts
+A	dist/sdk/core/ResolverClient.d.ts.map
+A	dist/sdk/core/ResolverClient.js
+A	dist/sdk/core/ResolverClient.js.map
+A	dist/sdk/index.d.ts
+A	dist/sdk/index.d.ts.map
+A	dist/sdk/index.js
+A	dist/sdk/index.js.map
+A	dist/security/SecurityManager.d.ts
+A	dist/security/SecurityManager.d.ts.map
+A	dist/security/SecurityManager.js
+A	dist/security/SecurityManager.js.map
+A	dist/server.d.ts
+A	dist/server.d.ts.map
+A	dist/server.js
+A	dist/server.js.map
+A	dist/services/account-abstraction.d.ts
+A	dist/services/account-abstraction.d.ts.map
+A	dist/services/account-abstraction.js
+A	dist/services/account-abstraction.js.map
+A	dist/services/automation-engine.d.ts
+A	dist/services/automation-engine.d.ts.map
+A	dist/services/automation-engine.js
+A	dist/services/automation-engine.js.map
+A	dist/services/batch-executor.d.ts
+A	dist/services/batch-executor.d.ts.map
+A	dist/services/batch-executor.js
+A	dist/services/batch-executor.js.map
+A	dist/services/batch-history-manager.d.ts
+A	dist/services/batch-history-manager.d.ts.map
+A	dist/services/batch-history-manager.js
+A	dist/services/batch-history-manager.js.map
+A	dist/services/cache-manager.d.ts
+A	dist/services/cache-manager.d.ts.map
+A	dist/services/cache-manager.js
+A	dist/services/cache-manager.js.map
+A	dist/services/ccip-gateway.d.ts
+A	dist/services/ccip-gateway.d.ts.map
+A	dist/services/ccip-gateway.js
+A	dist/services/ccip-gateway.js.map
+A	dist/services/chaos-engineer.d.ts
+A	dist/services/chaos-engineer.d.ts.map
+A	dist/services/chaos-engineer.js
+A	dist/services/chaos-engineer.js.map
+A	dist/services/comprehensive-history-manager.d.ts
+A	dist/services/comprehensive-history-manager.d.ts.map
+A	dist/services/comprehensive-history-manager.js
+A	dist/services/comprehensive-history-manager.js.map
+A	dist/services/customization-system.d.ts
+A	dist/services/customization-system.d.ts.map
+A	dist/services/customization-system.js
+A	dist/services/customization-system.js.map
+A	dist/services/dnssec-validator.d.ts
+A	dist/services/dnssec-validator.d.ts.map
+A	dist/services/dnssec-validator.js
+A	dist/services/dnssec-validator.js.map
+A	dist/services/encrypted-settings.d.ts
+A	dist/services/encrypted-settings.d.ts.map
+A	dist/services/encrypted-settings.js
+A	dist/services/encrypted-settings.js.map
+A	dist/services/end-to-end-validator.d.ts
+A	dist/services/end-to-end-validator.d.ts.map
+A	dist/services/end-to-end-validator.js
+A	dist/services/end-to-end-validator.js.map
+A	dist/services/ens-contracts.d.ts
+A	dist/services/ens-contracts.d.ts.map
+A	dist/services/ens-contracts.js
+A	dist/services/ens-contracts.js.map
+A	dist/services/ens-indexer.d.ts
+A	dist/services/ens-indexer.d.ts.map
+A	dist/services/ens-indexer.js
+A	dist/services/ens-indexer.js.map
+A	dist/services/ens-manager.d.ts
+A	dist/services/ens-manager.d.ts.map
+A	dist/services/ens-manager.js
+A	dist/services/ens-manager.js.map
+A	dist/services/ens-network-manager.d.ts
+A	dist/services/ens-network-manager.d.ts.map
+A	dist/services/ens-network-manager.js
+A	dist/services/ens-network-manager.js.map
+A	dist/services/ens-service.d.ts
+A	dist/services/ens-service.d.ts.map
+A	dist/services/ens-service.js
+A	dist/services/ens-service.js.map
+A	dist/services/ens.d.ts
+A	dist/services/ens.d.ts.map
+A	dist/services/ens.js
+A	dist/services/ens.js.map
+A	dist/services/fuzzing-engine.d.ts
+A	dist/services/fuzzing-engine.d.ts.map
+A	dist/services/fuzzing-engine.js
+A	dist/services/fuzzing-engine.js.map
+A	dist/services/gas-optimizer.d.ts
+A	dist/services/gas-optimizer.d.ts.map
+A	dist/services/gas-optimizer.js
+A	dist/services/gas-optimizer.js.map
+A	dist/services/global-action-tracker.d.ts
+A	dist/services/global-action-tracker.d.ts.map
+A	dist/services/global-action-tracker.js
+A	dist/services/global-action-tracker.js.map
+A	dist/services/history-integration-example.d.ts
+A	dist/services/history-integration-example.d.ts.map
+A	dist/services/history-integration-example.js
+A	dist/services/history-integration-example.js.map
+A	dist/services/history-manager.d.ts
+A	dist/services/history-manager.d.ts.map
+A	dist/services/history-manager.js
+A	dist/services/history-manager.js.map
+A	dist/services/namewrapper-client.d.ts
+A	dist/services/namewrapper-client.d.ts.map
+A	dist/services/namewrapper-client.js
+A	dist/services/namewrapper-client.js.map
+A	dist/services/paymaster-service.d.ts
+A	dist/services/paymaster-service.d.ts.map
+A	dist/services/paymaster-service.js
+A	dist/services/paymaster-service.js.map
+A	dist/services/precise-control-system.d.ts
+A	dist/services/precise-control-system.d.ts.map
+A	dist/services/precise-control-system.js
+A	dist/services/precise-control-system.js.map
+A	dist/services/pricing-engine.d.ts
+A	dist/services/pricing-engine.d.ts.map
+A	dist/services/pricing-engine.js
+A	dist/services/pricing-engine.js.map
+A	dist/services/push-notification-service.d.ts
+A	dist/services/push-notification-service.d.ts.map
+A	dist/services/push-notification-service.js
+A	dist/services/push-notification-service.js.map
+A	dist/services/registrar-client.d.ts
+A	dist/services/registrar-client.d.ts.map
+A	dist/services/registrar-client.js
+A	dist/services/registrar-client.js.map
+A	dist/services/registry-client.d.ts
+A	dist/services/registry-client.d.ts.map
+A	dist/services/registry-client.js
+A	dist/services/registry-client.js.map
+A	dist/services/resolver-client.d.ts
+A	dist/services/resolver-client.d.ts.map
+A	dist/services/resolver-client.js
+A	dist/services/resolver-client.js.map
+A	dist/services/reverse-client.d.ts
+A	dist/services/reverse-client.d.ts.map
+A	dist/services/reverse-client.js
+A	dist/services/reverse-client.js.map
+A	dist/services/search-api.d.ts
+A	dist/services/search-api.d.ts.map
+A	dist/services/search-api.js
+A	dist/services/search-api.js.map
+A	dist/services/staging-manager.d.ts
+A	dist/services/staging-manager.d.ts.map
+A	dist/services/staging-manager.js
+A	dist/services/staging-manager.js.map
+A	dist/services/ui-layer-manager.d.ts
+A	dist/services/ui-layer-manager.d.ts.map
+A	dist/services/ui-layer-manager.js
+A	dist/services/ui-layer-manager.js.map
+A	dist/services/uts46-normalizer.d.ts
+A	dist/services/uts46-normalizer.d.ts.map
+A	dist/services/uts46-normalizer.js
+A	dist/services/uts46-normalizer.js.map
+A	dist/services/wallet-connection.d.ts
+A	dist/services/wallet-connection.d.ts.map
+A	dist/services/wallet-connection.js
+A	dist/services/wallet-connection.js.map
+A	dist/services/web3-provider.d.ts
+A	dist/services/web3-provider.d.ts.map
+A	dist/services/web3-provider.js
+A	dist/services/web3-provider.js.map
+A	dist/services/zkp-service.d.ts
+A	dist/services/zkp-service.d.ts.map
+A	dist/services/zkp-service.js
+A	dist/services/zkp-service.js.map
+A	dist/types/api.d.ts
+A	dist/types/api.d.ts.map
+A	dist/types/api.js
+A	dist/types/api.js.map
+A	dist/types/config.d.ts
+A	dist/types/config.d.ts.map
+A	dist/types/config.js
+A	dist/types/config.js.map
+A	dist/types/ens.d.ts
+A	dist/types/ens.d.ts.map
+A	dist/types/ens.js
+A	dist/types/ens.js.map
+A	dist/types/errors.d.ts
+A	dist/types/errors.d.ts.map
+A	dist/types/errors.js
+A	dist/types/errors.js.map
+A	dist/types/index.d.ts
+A	dist/types/index.d.ts.map
+A	dist/types/index.js
+A	dist/types/index.js.map
+A	dist/types/ui.d.ts
+A	dist/types/ui.d.ts.map
+A	dist/types/ui.js
+A	dist/types/ui.js.map
+A	dist/types/web3.d.ts
+A	dist/types/web3.d.ts.map
+A	dist/types/web3.js
+A	dist/types/web3.js.map
+A	dist/utils/error-handler.d.ts
+A	dist/utils/error-handler.d.ts.map
+A	dist/utils/error-handler.js
+A	dist/utils/error-handler.js.map
+A	dist/utils/error-handling.d.ts
+A	dist/utils/error-handling.d.ts.map
+A	dist/utils/error-handling.js
+A	dist/utils/error-handling.js.map
+A	dist/utils/index.d.ts
+A	dist/utils/index.d.ts.map
+A	dist/utils/index.js
+A	dist/utils/index.js.map
+A	dist/utils/validation.d.ts
+A	dist/utils/validation.d.ts.map
+A	dist/utils/validation.js
+A	dist/utils/validation.js.map
+A	dist/utils/workflow-output.d.ts
+A	dist/utils/workflow-output.d.ts.map
+A	dist/utils/workflow-output.js
+A	dist/utils/workflow-output.js.map
+A	dist/web/.DS_Store
+A	dist/web/hooks/useAsyncState.d.ts
+A	dist/web/hooks/useAsyncState.d.ts.map
+A	dist/web/hooks/useAsyncState.js
+A	dist/web/hooks/useAsyncState.js.map
+A	dist/web/slices/settingsSlice.d.ts
+A	dist/web/slices/settingsSlice.d.ts.map
+A	dist/web/slices/settingsSlice.js
+A	dist/web/slices/settingsSlice.js.map
+A	dist/web/store/index.d.ts
+A	dist/web/store/index.d.ts.map
+A	dist/web/store/index.js
+A	dist/web/store/index.js.map
+A	docker/Dockerfile
+A	docker/docker-compose.yml
+A	docs/standards.md
+D	examples/ens-operations.js
+M	index.js
+M	jest.config.js
+A	middleware/logging.js
+M	package-lock.json
+M	package.json
+A	public/.DS_Store
+A	public/css/dashboard.css
+A	public/diagnostic.html
+M	public/index.html
+M	public/js/account-connector.js
+M	public/js/app.js
+A	public/js/dashboard.js
+A	public/js/ens-registration.js
+A	public/js/ens-resolver.js
+A	public/js/ens-search.js
+A	public/js/modern-app.js
+A	public/js/react-loader.js
+A	public/js/typescript-bridge.js
+M	public/js/utils.js
+A	public/modern-ui.html
+A	public/test-integration.html
+A	public/test-layout.html
+M	routes/advanced.js
+M	routes/basic.js
+M	routes/workflow.js
+A	scripts/build-production.sh
+D	scripts/demo-enhanced-tools.js
+A	scripts/deploy.sh
+D	scripts/simple-demo.js
+A	security.config.js
+M	services/ens-advanced.js
+M	services/ens-basic.js
+A	src/.DS_Store
+M	src/app.ts
+A	src/config/index.js
+A	src/config/production.ts
+D	src/controllers/admin.js
+D	src/controllers/auth.js
+M	src/controllers/ens.ts
+M	src/extension/content-script.ts
+M	src/middleware/logging.ts
+M	src/middleware/security.ts
+A	src/performance/CacheManager.ts
+A	src/performance/PerformanceMonitor.ts
+A	src/sdk/.DS_Store
+A	src/sdk/core/BatchManager.ts
+A	src/sdk/core/RegistrarClient.ts
+A	src/sdk/core/RegistryClient.ts
+A	src/sdk/core/ResolverClient.ts
+M	src/sdk/index.ts
+A	src/security/SecurityManager.ts
+M	src/server.ts
+M	src/services/account-abstraction.ts
+M	src/services/automation-engine.ts
+M	src/services/batch-executor.ts
+A	src/services/batch-history-manager.ts
+M	src/services/cache-manager.ts
+M	src/services/ccip-gateway.ts
+M	src/services/chaos-engineer.ts
+A	src/services/comprehensive-history-manager.ts
+M	src/services/dnssec-validator.ts
+A	src/services/encrypted-settings.ts
+M	src/services/end-to-end-validator.ts
+M	src/services/ens-indexer.ts
+M	src/services/ens-manager.ts
+A	src/services/ens-network-manager.js
+M	src/services/ens-network-manager.ts
+A	src/services/ens-service.ts
+M	src/services/ens.js
+M	src/services/ens.ts
+M	src/services/fuzzing-engine.ts
+A	src/services/global-action-tracker.ts
+A	src/services/namewrapper-client.ts
+M	src/services/paymaster-service.ts
+M	src/services/precise-control-system.ts
+M	src/services/pricing-engine.ts
+M	src/services/push-notification-service.ts
+A	src/services/registrar-client.ts
+A	src/services/registry-client.ts
+A	src/services/resolver-client.js
+M	src/services/resolver-client.ts
+A	src/services/reverse-client.ts
+M	src/services/search-api.ts
+A	src/services/staging-manager.ts
+A	src/services/wallet-connection.ts
+A	src/services/web3-provider.ts
+M	src/services/zkp-service.ts
+A	src/types/config.js
+M	src/types/config.ts
+A	src/types/ens.js
+M	src/types/ens.ts
+A	src/types/errors.js
+M	src/types/errors.ts
+A	src/types/web3.js
+A	src/utils/error-handler.ts
+A	src/utils/error-handling.ts
+M	src/utils/index.ts
+A	src/utils/validation.ts
+A	src/utils/workflow-output.ts
+A	src/web/.DS_Store
+M	src/web/components/AdvancedENSTools.tsx
+A	src/web/components/BaseComponent.tsx
+A	src/web/components/BatchQueue.tsx
+A	src/web/components/ComprehensiveHistoryManager.tsx
+A	src/web/components/DomainCard.tsx
+A	src/web/components/DomainGrid.tsx
+M	src/web/components/ENSDNSImporter.tsx
+A	src/web/components/ENSDashboard.tsx
+M	src/web/components/ENSMobileInterface.tsx
+M	src/web/components/ENSProfileEditor.tsx
+M	src/web/components/ENSRegistrationWizard.tsx
+M	src/web/components/ENSRenewalManager.tsx
+M	src/web/components/ENSReverseResolver.tsx
+M	src/web/components/ENSSearchInterface.tsx
+M	src/web/components/ExpertENSToolsApplication.tsx
+A	src/web/components/SearchAndFilter.tsx
+A	src/web/components/SelectSettings.tsx
+A	src/web/components/SelectStaging.tsx
+A	src/web/components/StatisticsPanel.tsx
+A	src/web/hooks/useAsyncState.ts
+M	src/web/slices/settingsSlice.ts
+M	src/web/store/index.ts
+D	test.js
+A	tests/.DS_Store
+A	tests/integration/ENSDashboard.integration.test.ts
+A	tests/load/load-test.yml
+M	tests/setup.js
+A	tests/unit/.DS_Store
+A	tests/unit/BatchManager.test.ts
+A	tests/unit/RegistryClient.test.ts
+M	tests/unit/controllers/health.test.js
+A	tests/unit/public/account-connector.test.js
+M	tests/unit/public/utils.test.js
+A	tests/unit/services/ens-basic.test.js
+A	tests/unit/services/ens-service.test.ts
+M	tests/unit/services/ens.test.js
+A	tests/unit/utils/error-handling.test.ts
+M	tests/unit/utils/index.test.js
+A	tests/unit/utils/validation.test.ts
+M	tests/unit/utils/workflow-output.test.js
+M	tsconfig.json
+A	types/config.js
+A	types/web3.js
+
+commit 93ddd6ac7d12d31f61a129e3904f771b9fa10fb3
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-24 08:19:30 -0700
+
+    feat: enhance core components and infrastructure
+    
+    Examples and Scripts:
+    - Update ENS operations examples with new features
+    - Enhance demo scripts with advanced functionality
+    - Add comprehensive usage examples
+    
+    Controllers:
+    - Improve API controllers with better error handling
+    - Add authentication and authorization middleware
+    - Enhance ENS controller with advanced operations
+    
+    Services:
+    - Update core ENS services with new capabilities
+    - Improve logging and monitoring infrastructure
+    - Add comprehensive type definitions
+    
+    Types and Utils:
+    - Enhance TypeScript type definitions
+    - Add new interface definitions for advanced features
+    - Improve utility functions for better performance
+    
+    Tasks and Commands:
+    - Update ENS management commands
+    - Add batch processing capabilities
+    - Improve task automation and scheduling
+
+M	examples/ens-operations.js
+M	package-lock.json
+M	package.json
+M	public/index.html
+M	public/js/activity-panel.js
+M	public/js/contracts-library.js
+M	public/js/ens-advanced-ui.js
+M	public/js/ens-management-component.js
+M	public/js/ens-management.js
+M	public/js/ens-workflow-studio.js
+M	public/js/forms.js
+M	public/js/history.js
+M	public/js/lookup-history.js
+M	public/js/navigation.js
+M	public/js/network-switcher.js
+M	public/js/search-panel.js
+M	public/js/stats.js
+M	public/js/subdomain-browser.js
+M	public/js/testcomponent-component.js
+M	public/js/workflow-manager.js
+M	public/js/workflow-staging.js
+M	scripts/demo-enhanced-tools.js
+M	scripts/simple-demo.js
+M	src/controllers/admin.js
+M	src/controllers/auth.js
+M	src/controllers/ens.ts
+M	src/middleware/logging.ts
+M	src/services/ens.js
+M	src/services/ens.ts
+M	src/types/api.ts
+M	src/types/config.ts
+M	src/types/ens.ts
+M	src/types/errors.ts
+M	src/types/ui.ts
+M	src/types/web3.ts
+M	src/utils/workflow-output.js
+M	tasks/commands/ens-batch.js
+M	tasks/commands/ens-manager.js
+
+commit fd7657bbfd5f1d0e530ea27bc3fe7aa574a06273
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-24 08:19:23 -0700
+
+    feat: add SDK, extension, web components, and data assets
+    
+    SDK Components:
+    - Complete TypeScript SDK with ENS operations
+    - Cross-platform compatibility and type safety
+    - Comprehensive API coverage for all ENS features
+    
+    Browser Extension:
+    - Content script for web integration
+    - Background service worker for persistent operations
+    - Popup interface for extension management
+    
+    Web Components:
+    - React-based component library for ENS operations
+    - Advanced UI components with TypeScript support
+    - Mobile-responsive design system
+    - State management with Redux integration
+    
+    Data Assets:
+    - Unicode normalization data for domain names
+    - IDNA mapping tables for international domains
+    - BIDI classification data for security validation
+    - Chain configuration for multi-network support
+    
+    Configuration:
+    - Network-specific chain configurations
+    - RPC endpoint management
+    - Multi-chain deployment settings
+
+A	config/chains.json
+A	data/bidi-classes.txt
+A	data/idna-mapping.txt
+A	data/joining-types.txt
+A	src/extension/content-script.ts
+A	src/sdk/index.ts
+A	src/web/App.tsx
+A	src/web/components/AdvancedENSTools.tsx
+A	src/web/components/ENSDNSImporter.tsx
+A	src/web/components/ENSMobileInterface.tsx
+A	src/web/components/ENSProfileEditor.tsx
+A	src/web/components/ENSRegistrationWizard.tsx
+A	src/web/components/ENSRenewalManager.tsx
+A	src/web/components/ENSReverseResolver.tsx
+A	src/web/components/ENSSearchInterface.tsx
+A	src/web/components/ExpertENSToolsApplication.tsx
+A	src/web/slices/settingsSlice.ts
+A	src/web/store/index.ts
+
+commit 7fb9c2fb057127ef1272facead5cc66dc48a117c
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-24 08:18:44 -0700
+
+    feat: add comprehensive advanced services suite
+    
+    - Push Notification Service: Mobile push notifications for ENS operations
+    - Chaos Engineering Service: Resilience testing and fault injection
+    - Fuzzing Engine: Security testing with smart contract fuzzing
+    - Account Abstraction Service: Smart account management and gas abstraction
+    - Automation Engine: Workflow automation and scheduled operations
+    - Batch Executor: Efficient batch processing of ENS operations
+    - Cache Manager: Multi-tier caching with TTL management
+    - CCIP Gateway: Cross-chain interoperability protocol support
+    - Customization System: User interface and experience customization
+    - DNSSEC Validator: DNS import security validation
+    - End-to-End Validator: Comprehensive validation pipeline
+    - ENS Indexer: Advanced ENS data indexing and querying
+    - ENS Network Manager: Multi-network ENS coordination
+    - History Manager: Transaction and operation history tracking
+    - Paymaster Service: Gas sponsorship and payment management
+    - Precise Control System: Fine-grained access control
+    - Pricing Engine: Dynamic pricing and cost optimization
+    - Resolver Client: Enhanced name resolution with fallbacks
+    - Search API: Advanced search capabilities for ENS data
+    - UI Layer Manager: Cross-platform UI state management
+    - UTS46 Normalizer: Unicode domain name normalization
+    - ZKP Service: Zero-knowledge proof integration for privacy
+
+A	src/services/account-abstraction.ts
+A	src/services/automation-engine.ts
+A	src/services/batch-executor.ts
+A	src/services/cache-manager.ts
+A	src/services/ccip-gateway.ts
+A	src/services/chaos-engineer.ts
+A	src/services/customization-system.ts
+A	src/services/dnssec-validator.ts
+A	src/services/end-to-end-validator.ts
+A	src/services/ens-indexer.ts
+A	src/services/ens-network-manager.ts
+A	src/services/fuzzing-engine.ts
+A	src/services/history-manager.ts
+A	src/services/paymaster-service.ts
+A	src/services/precise-control-system.ts
+A	src/services/pricing-engine.ts
+A	src/services/push-notification-service.ts
+A	src/services/resolver-client.ts
+A	src/services/search-api.ts
+A	src/services/ui-layer-manager.ts
+A	src/services/uts46-normalizer.ts
+A	src/services/zkp-service.ts
+
+commit df123cb8b3421ca3fd5e31ca989a321ecd95d5fe
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-24 08:18:27 -0700
+
+    feat: enhance wallet connection system and UI components
+    
+    - Improve wallet connection reliability with modern connector support
+    - Add fallback to legacy wallet connection methods
+    - Enhance form handling and submission prevention
+    - Update utility functions for better user experience
+    - Add global event listeners for wallet connection buttons
+    - Implement proper error handling for wallet operations
+    - Support multiple wallet providers (MetaMask, WalletConnect, etc.)
+
+M	public/js/app.js
+M	public/js/connection-manager.js
+M	public/js/enhanced-utils.js
+M	public/js/utils.js
+M	public/js/wallet-selector.js
+M	public/js/wallet.js
+
+commit adcdeee7dbe9f80d8e000c66ad6726c6978e6ef1
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 16:28:44 -0700
+
+    refactor: remove all emojis from codebase
+    
+    - Replace emojis with descriptive text equivalents across all files
+    - Update wallet selector icons: FOX, WEB
+    - Update workflow studio icons: REGISTER, RENEW, TRANSFER, etc.
+    - Update documentation headers and feature descriptions
+    - Update console logging messages to use text instead of emojis
+    - Maintain readability while following no-emoji policy
+    - Ensure consistent text-based iconography throughout application
+    
+    This change removes all visual emojis and replaces them with clear,
+    accessible text alternatives that maintain the same semantic meaning.
+
+M	ACCOUNT_CONNECTION_KITS_README.md
+M	ENS_OPERATIONS_README.md
+A	coverage/base.css
+A	coverage/block-navigation.js
+A	coverage/favicon.png
+A	coverage/index.html
+A	coverage/lcov-report/base.css
+A	coverage/lcov-report/block-navigation.js
+A	coverage/lcov-report/favicon.png
+A	coverage/lcov-report/index.html
+A	coverage/lcov-report/prettify.css
+A	coverage/lcov-report/prettify.js
+A	coverage/lcov-report/public/js/account-connector.js.html
+A	coverage/lcov-report/public/js/activity-panel.js.html
+A	coverage/lcov-report/public/js/app.js.html
+A	coverage/lcov-report/public/js/connection-manager.js.html
+A	coverage/lcov-report/public/js/contracts-library.js.html
+A	coverage/lcov-report/public/js/enhanced-utils.js.html
+A	coverage/lcov-report/public/js/ens-management-component.js.html
+A	coverage/lcov-report/public/js/ens-management.js.html
+A	coverage/lcov-report/public/js/forms.js.html
+A	coverage/lcov-report/public/js/history.js.html
+A	coverage/lcov-report/public/js/index.html
+A	coverage/lcov-report/public/js/lookup-history.js.html
+A	coverage/lcov-report/public/js/navigation.js.html
+A	coverage/lcov-report/public/js/network-switcher.js.html
+A	coverage/lcov-report/public/js/search-panel.js.html
+A	coverage/lcov-report/public/js/stats.js.html
+A	coverage/lcov-report/public/js/subdomain-browser.js.html
+A	coverage/lcov-report/public/js/testcomponent-component.js.html
+A	coverage/lcov-report/public/js/utils.js.html
+A	coverage/lcov-report/public/js/wallet-connector-react.js.html
+A	coverage/lcov-report/public/js/wallet-selector.js.html
+A	coverage/lcov-report/public/js/wallet.js.html
+A	coverage/lcov-report/public/js/workflow-manager.js.html
+A	coverage/lcov-report/public/js/workflow-staging.js.html
+A	coverage/lcov-report/sort-arrow-sprite.png
+A	coverage/lcov-report/sorter.js
+A	coverage/lcov-report/src/controllers/admin.js.html
+A	coverage/lcov-report/src/controllers/auth.js.html
+A	coverage/lcov-report/src/controllers/index.html
+A	coverage/lcov-report/src/services/ens.js.html
+A	coverage/lcov-report/src/services/index.html
+A	coverage/lcov-report/src/utils/index.html
+A	coverage/lcov-report/src/utils/workflow-output.js.html
+A	coverage/lcov.info
+A	coverage/prettify.css
+A	coverage/prettify.js
+A	coverage/public/js/account-connector.js.html
+A	coverage/public/js/activity-panel.js.html
+A	coverage/public/js/app.js.html
+A	coverage/public/js/connection-manager.js.html
+A	coverage/public/js/contracts-library.js.html
+A	coverage/public/js/enhanced-utils.js.html
+A	coverage/public/js/ens-management-component.js.html
+A	coverage/public/js/ens-management.js.html
+A	coverage/public/js/forms.js.html
+A	coverage/public/js/history.js.html
+A	coverage/public/js/index.html
+A	coverage/public/js/lookup-history.js.html
+A	coverage/public/js/navigation.js.html
+A	coverage/public/js/network-switcher.js.html
+A	coverage/public/js/search-panel.js.html
+A	coverage/public/js/stats.js.html
+A	coverage/public/js/subdomain-browser.js.html
+A	coverage/public/js/testcomponent-component.js.html
+A	coverage/public/js/utils.js.html
+A	coverage/public/js/wallet-connector-react.js.html
+A	coverage/public/js/wallet-selector.js.html
+A	coverage/public/js/wallet.js.html
+A	coverage/public/js/workflow-manager.js.html
+A	coverage/public/js/workflow-staging.js.html
+A	coverage/sort-arrow-sprite.png
+A	coverage/sorter.js
+A	coverage/src/controllers/admin.js.html
+A	coverage/src/controllers/auth.js.html
+A	coverage/src/controllers/index.html
+A	coverage/src/services/ens.js.html
+A	coverage/src/services/index.html
+A	coverage/src/utils/index.html
+A	coverage/src/utils/workflow-output.js.html
+M	public/js/activity-panel.js
+M	public/js/ens-advanced-ui.js
+M	public/js/ens-management-component.js
+M	public/js/ens-workflow-studio.js
+M	public/js/wallet-selector.js
+M	scripts/demo-enhanced-tools.js
+M	services/ens-batch.js
+M	services/ens-monitoring.js
+M	services/ens-network-manager.js
+M	tasks/README.md
+
+commit 988911e760237fa2e1124a064db496c5d10e9f69
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:51 -0700
+
+    feat(utilities): add additional utility components and services
+    
+    - Add wallet-connector-react.js for React-based wallet integration
+    - Implement src/services/ens.js as alternative ENS service implementation
+    - Create src/utils/workflow-output.js for workflow result formatting
+    - Include proper error handling and type safety
+    - Add support for advanced ENS operations and data processing
+    
+    These utility additions provide alternative implementations and enhanced
+    functionality for different use cases and integration patterns.
+
+A	public/js/wallet-connector-react.js
+A	src/services/ens.js
+A	src/utils/workflow-output.js
+
+commit c7dc90036349de81f347bcc3e6a5da4952a1daaf
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:34 -0700
+
+    refactor(config): enhance development tools and project configuration
+    
+    - Update .cursorrules for improved AI-assisted development
+    - Refine .eslintrc.js with enhanced code quality rules
+    - Improve config/ens-config.js with better configuration management
+    - Enhance cursor-tasks.js with additional automation features
+    - Update encrypted settings for security improvements
+    - Optimize index.js with better module organization
+    - Enhance jest.config.js for comprehensive testing setup
+    - Improve scripts/dev-utils.js and enhanced-build.sh for development workflow
+    - Update tasks/README.md with better documentation
+    - Refine code generation and component enhancement tasks
+    - Improve test coverage in ens.test.js
+    
+    These configuration improvements streamline development workflow and
+    enhance code quality, testing, and project maintainability.
+
+M	.cursorrules
+M	.eslintrc.js
+M	config/ens-config.js
+M	cursor-tasks.js
+M	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+M	index.js
+M	jest.config.js
+M	scripts/dev-utils.js
+M	scripts/enhanced-build.sh
+M	tasks/README.md
+M	tasks/commands/code-gen.js
+M	tasks/commands/component-enhance.js
+M	tests/unit/services/ens.test.js
+
+commit c0e5a3cda620c9289acab9e0eea78397f4ff85cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:21 -0700
+
+    refactor(frontend): enhance UI components and user experience
+    
+    - Improve ens-management-component.js with better state management
+    - Enhance contracts-library.js with additional contract interactions
+    - Update subdomain-browser.js with improved navigation features
+    - Refine wallet.js with better connection handling
+    - Optimize workflow-staging.js for better batch operation management
+    - Add responsive design improvements and accessibility features
+    
+    These frontend enhancements provide a more polished and professional
+    user experience with improved performance and usability.
+
+M	public/js/contracts-library.js
+M	public/js/ens-management-component.js
+M	public/js/subdomain-browser.js
+M	public/js/wallet.js
+M	public/js/workflow-staging.js
+
+commit 3caa0a08c31df37418d7f9cc16ca11fdffeb4ed8
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:09 -0700
+
+    refactor(services): improve ENS service implementations and API routes
+    
+    - Enhance ens-basic.js with better error handling and validation
+    - Improve ens-history.js with comprehensive logging and tracking
+    - Update user-settings.js with enhanced configuration management
+    - Refine advanced.js routes with better middleware integration
+    - Optimize basic.js routes for improved performance
+    - Strengthen history.js routes with additional security measures
+    
+    These improvements provide more robust ENS operations with better
+    error handling, logging, and performance optimization.
+
+M	routes/advanced.js
+M	routes/basic.js
+M	routes/history.js
+M	services/ens-basic.js
+M	services/ens-history.js
+M	services/user-settings.js
+
+commit e00540bc4ba429855dacff248cbdb75c31007c34
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:58 -0700
+
+    refactor(types): enhance TypeScript type definitions and interfaces
+    
+    - Expand API type definitions with comprehensive endpoint specifications
+    - Improve configuration types for better type safety
+    - Enhance ENS-related types with additional domain properties
+    - Update index types for better module organization
+    - Add proper type guards and utility types
+    - Ensure type consistency across the application
+    
+    These type improvements provide better development experience with
+    enhanced IntelliSense, compile-time error detection, and type safety.
+
+M	src/types/api.ts
+M	src/types/config.ts
+M	src/types/ens.ts
+M	src/types/index.ts
+
+commit 4bc2c68cd6ebef544b126feba943782ffc330ff9
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:48 -0700
+
+    refactor(backend): enhance core ENS services and API controllers
+    
+    - Improve ENS controller with better error handling and validation
+    - Enhance ENS service with additional utility methods
+    - Update server configuration for better performance
+    - Strengthen security middleware with additional protections
+    - Optimize API responses and error formatting
+    - Add comprehensive input validation and sanitization
+    
+    These backend improvements provide better reliability, security, and
+    performance for the ENS management API endpoints.
+
+M	src/config/index.ts
+M	src/controllers/ens.ts
+M	src/middleware/security.ts
+M	src/server.ts
+M	src/services/ens.ts
+
+commit 1641a58ab6b6db64940c385d98e2908836bc5f67
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:31 -0700
+
+    build: enhance build configuration and dependency management
+    
+    - Add babel.config.js for modern JavaScript transpilation
+    - Update webpack.config.js with advanced optimization settings
+    - Enhance package.json with additional scripts and dependencies
+    - Update package-lock.json for dependency consistency
+    - Include proper build pipelines for development and production
+    - Add support for modern JavaScript features and optimizations
+    
+    These build improvements enable better development experience and
+    optimized production deployments with proper asset management.
+
+A	babel.config.js
+M	package-lock.json
+M	package.json
+M	webpack.config.js
+
+commit 2ae0459c7768da5db6378ebbf4f96f5873600a67
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:20 -0700
+
+    docs: add comprehensive documentation and usage examples
+    
+    - Create ACCOUNT_CONNECTION_KITS_README.md for wallet integration guide
+    - Add ENS_OPERATIONS_README.md for operation reference
+    - Include ens-operations.js with practical usage examples
+    - Document ens_contract_addresses.md for contract references
+    - Provide clear setup instructions and API usage examples
+    - Include troubleshooting guides and best practices
+    
+    This documentation enables developers and users to effectively utilize
+    the ENS management platform and integrate with various wallet providers.
+
+A	ACCOUNT_CONNECTION_KITS_README.md
+A	ENS_OPERATIONS_README.md
+A	ens_contract_addresses.md
+A	examples/ens-operations.js
+
+commit f9012575c7dde3aa9c9f168605905a4421a43669
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:09 -0700
+
+    test: add comprehensive test suite for ENS management features
+    
+    - Implement controller tests for admin, auth, and health endpoints
+    - Add frontend component tests for forms and utilities
+    - Create workflow output utility tests
+    - Include latest test results for CI/CD integration
+    - Add proper test setup and mocking for ENS operations
+    - Cover both unit and integration test scenarios
+    
+    These tests ensure the reliability and correctness of the ENS management
+    platform, covering API endpoints, UI components, and utility functions.
+
+A	tests/test-results/latest-test-results.txt
+A	tests/unit/controllers/admin.test.js
+A	tests/unit/controllers/auth.test.js
+A	tests/unit/controllers/health.test.js
+A	tests/unit/public/forms.test.js
+A	tests/unit/public/utils.test.js
+A	tests/unit/utils/index.test.js
+A	tests/unit/utils/workflow-output.test.js
+
+commit e8efcc17961d71f37340786065de20bd5dcceed5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:58 -0700
+
+    feat(scripts): add demonstration and utility scripts
+    
+    - Create demo-enhanced-tools.js for showcasing advanced ENS features
+    - Implement simple-demo.js for basic ENS operations walkthrough
+    - Include comprehensive examples and usage patterns
+    - Add proper error handling and user guidance
+    - Support for both interactive and automated demonstrations
+    
+    These scripts provide practical examples and testing utilities for
+    the ENS management features and API endpoints.
+
+A	scripts/demo-enhanced-tools.js
+A	scripts/simple-demo.js
+
+commit e2a50d1224f752313db9109216f597811ea7c304
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:47 -0700
+
+    feat(tasks): add command-line tools for ENS batch operations
+    
+    - Implement ens-batch.js for bulk domain processing and management
+    - Create ens-manager.js for comprehensive ENS administration tasks
+    - Include CLI interfaces for advanced operations
+    - Add support for automated workflows and batch processing
+    - Include proper error handling and logging
+    
+    These command-line tools enable automated ENS operations and batch
+    processing for enterprise and power users.
+
+A	tasks/commands/ens-batch.js
+A	tasks/commands/ens-manager.js
+
+commit c32a31865f6384c9eab3a87ef2318204b9fae2bc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:34 -0700
+
+    feat(routes): implement advanced API endpoints for ENS operations
+    
+    - Add ens-advanced.js routes for comprehensive domain management
+    - Create workflow.js routes for batch operations and transaction queuing
+    - Include proper error handling and validation
+    - Support for advanced ENS features like subdomains and content hashing
+    - Add middleware for authentication and rate limiting
+    
+    These routes provide the API foundation for advanced ENS functionality,
+    including workflow management, batch operations, and enterprise features.
+
+A	routes/ens-advanced.js
+A	routes/workflow.js
+
+commit 9ed90bc794df9d493c3c8c2dabcffec36267f32b
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:24 -0700
+
+    feat(services-js): add JavaScript-based ENS utility services
+    
+    - Implement ENSBatchService for bulk domain operations
+    - Create ENSMonitoringService for domain expiry tracking and alerts
+    - Add ENSNetworkManager for cross-chain ENS operations
+    - Include comprehensive error handling and retry logic
+    - Support for batch processing and monitoring automation
+    
+    These services extend the JavaScript ecosystem with advanced ENS
+    capabilities for monitoring, batch operations, and network management.
+
+A	services/ens-batch.js
+A	services/ens-monitoring.js
+A	services/ens-network-manager.js
+
+commit eb6caac0d84528ee50b0af32535492ecf6244621
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:14 -0700
+
+    feat(services): implement advanced ENS backend services
+    
+    - Add ENSContractsService for smart contract interaction management
+    - Create ENSManagerService for comprehensive domain operations
+    - Implement GasOptimizerService for transaction cost optimization
+    - Include proper error handling and transaction management
+    - Add support for batch operations and gas estimation
+    
+    These services provide the backend logic for advanced ENS operations,
+    including contract interactions, transaction optimization, and batch processing.
+
+A	src/services/ens-contracts.ts
+A	src/services/ens-manager.ts
+A	src/services/gas-optimizer.ts
+
+commit ec154a6d4cb907de9d38e784a5d0e47bc0fdb6d5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:04 -0700
+
+    feat(advanced-ui): implement advanced ENS management utilities
+    
+    - Add AccountConnector for enhanced wallet integration patterns
+    - Create ENSAdvancedUI with comprehensive domain management tools
+    - Implement LookupHistory for tracking and managing search history
+    - Add SearchPanel with advanced filtering and search capabilities
+    - Include WorkflowManager for batch operations and transaction queuing
+    
+    These components extend the ENS management capabilities with advanced
+    features for power users and enterprise-level domain operations.
+
+A	public/js/account-connector.js
+A	public/js/ens-advanced-ui.js
+A	public/js/lookup-history.js
+A	public/js/search-panel.js
+A	public/js/workflow-manager.js
+
+commit 031f8acdec6236439aa293f43accb9137368ab62
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:54 -0700
+
+    feat(components): add core UI components for enhanced ENS management
+    
+    - Add ConnectionManager for comprehensive wallet state management
+    - Implement ENSWorkflowStudio with professional design tools interface
+    - Create ActivityPanel for tracking ENS operations and history
+    - Add NetworkSwitcher for seamless blockchain network changes
+    - Include proper event handling and state synchronization
+    - Add responsive design and professional styling
+    
+    These components provide the foundation for the modern ENS management
+    interface with advanced workflow capabilities and real-time updates.
+
+A	public/js/activity-panel.js
+A	public/js/connection-manager.js
+A	public/js/ens-workflow-studio.js
+A	public/js/network-switcher.js
+
+commit 6c9ecc5405dc2d600768076dec4dd92de4a8b2cb
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:44 -0700
+
+    fix(navigation): prevent HTML UI rendering in API response results
+    
+    - Add content-type checking in handleFormSubmit function
+    - Detect HTML responses and show proper error messages instead of rendering HTML
+    - Handle JSON responses by pretty-printing them for better readability
+    - Prevent full HTML interface from appearing in results section
+    - Maintain backward compatibility for plain text responses
+    
+    This fixes the critical issue where API endpoints were returning HTML
+    instead of JSON, causing the entire application UI to appear in results.
+
+M	public/js/navigation.js
+
+commit 546cc6a768f24793476e2b6e20f96f3177929776
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:33 -0700
+
+    feat(html): integrate wallet selector and fix UI display issues
+    
+    - Add wallet-selector-fallback container div for proper component mounting
+    - Add CSS styles for wallet selector button and container
+    - Integrate wallet selector event handlers with connection manager
+    - Ensure workflow studio shows after successful wallet connection
+    - Fix welcome screen hiding and workflow studio display logic
+    
+    This resolves the issue where users couldn't connect wallets and the
+    workflow studio interface wouldn't appear after connection.
+
+M	public/index.html
+
+commit 7756d26d45e31b9f5be3768c39315dd2abd4a9b6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:23 -0700
+
+    feat(wallet-selector): implement comprehensive wallet connection component
+    
+    - Add new WalletSelector class with modal-based wallet selection
+    - Support for MetaMask, WalletConnect, Coinbase Wallet, and injected wallets
+    - Implement proper event emission with address and chainId data
+    - Add public on() method for event listener registration
+    - Include loading states and error handling
+    - Create responsive modal UI with wallet options and descriptions
+    
+    This replaces the broken modern wallet connector with a working
+    fallback that properly initializes the workflow studio on connection.
+
+A	public/js/wallet-selector.js
+
+commit c9b675bc76db262998989ce91109a07593459bd2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:13 -0700
+
+    fix(app): temporarily disable problematic route import for server startup
+    
+    - Comment out import of '../routes/ens-advanced' JavaScript module
+    - Comment out usage of ensAdvancedRoutes in Express app setup
+    - This allows the TypeScript server to compile and start successfully
+    - TODO: Convert JavaScript routes to TypeScript or create proper type definitions
+    
+    This is a temporary fix to enable server functionality while the route
+    conversion to TypeScript can be completed in a future update.
+
+M	src/app.ts
+
+commit bf8db857c524a0785edbf75e8bec38e45b76c708
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:03 -0700
+
+    fix(middleware): resolve TypeScript errors in error and logging middleware
+    
+    - Add type assertions for req.requestId and req.user properties in error middleware
+    - Handle potentially undefined req.url in logging middleware
+    - Fix implicit any type parameters in middleware functions
+    - Ensure safe access to extended Express Request properties
+    
+    These changes eliminate TypeScript compilation errors while maintaining
+    type safety and error handling functionality.
+
+M	src/middleware/error.ts
+
+commit fda63ffbd70e4242528ddec730d0bad0bac5c6f5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:38:54 -0700
+
+    fix(tsconfig): configure TypeScript for JavaScript interoperability
+    
+    - Add 'allowJs: true' to enable importing JavaScript modules
+    - Temporarily disable strict mode to allow server compilation
+    - Exclude JavaScript files and problematic directories from compilation
+    - Add Express Request interface extensions for requestId and user properties
+    
+    This resolves TypeScript compilation errors that were preventing the backend
+    server from starting, enabling proper API functionality.
+
+A	src/types/express.d.ts
+M	tsconfig.json
+
+commit 77fb77dd5afac305e1adb2bb43da08b2beb805e5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:14:32 -0700
+
+    test: add comprehensive testing infrastructure
+    
+    - Add unit tests for ENS services with mock implementations
+    - Add integration test setup and configuration
+    - Add end-to-end test directory structure
+    - Configure test setup with jest environment and utilities
+    - Add test coverage configuration and thresholds
+    - Implement comprehensive test suites for core functionality
+
+A	tests/setup.js
+A	tests/unit/services/ens.test.js
+
+commit 5fd684f62da71ae7e9c2480ed49482660e54e4ab
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:12 -0700
+
+    feat: update dependencies and enhance application features
+    
+    - Update package.json with comprehensive Web3 and enterprise dependencies
+    - Add TypeScript, webpack, testing frameworks, and security packages
+    - Enhance main application entry point with TypeScript support
+    - Update HTML template with improved Web3 integration
+    - Enhance frontend JavaScript modules with advanced ENS functionality
+    - Add comprehensive build scripts and development workflows
+    - Update environment configuration with Web3 provider settings
+    - Remove deprecated test results file and consolidate testing approach
+    - Implement security hardening and performance optimizations
+
+M	.env.example
+D	TEST_RESULTS.md
+M	index.js
+M	package-lock.json
+M	package.json
+M	public/index.html
+M	public/js/app.js
+M	public/js/forms.js
+M	public/js/history.js
+M	public/js/stats.js
+M	public/js/utils.js
+M	public/js/wallet.js
+
+commit dca40ab36e4168f7dd53d2865137fd0454f1b975
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:04 -0700
+
+    docs: update documentation and project configuration
+    
+    - Update comprehensive README with Web3 architecture and deployment guides
+    - Add detailed ENS management documentation with usage examples
+    - Create cursor rules for consistent development workflow
+    - Document API endpoints, testing procedures, and security features
+    - Add deployment guides for multiple platforms (Netlify, Vercel, IPFS)
+    - Include project structure, contributing guidelines, and roadmap
+    - Document testing strategies and code quality standards
+
+A	.cursorrules
+A	ENS_MANAGEMENT_README.md
+A	README.md
+
+commit 8590ec508b02912679b411eddd0364960911a716
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:59 -0700
+
+    feat: add deployment configurations and automation scripts
+    
+    - Add Netlify configuration for static site deployment with redirects
+    - Add Vercel configuration for serverless deployment optimization
+    - Create deployment scripts for various hosting platforms
+    - Add documentation structure for API and deployment guides
+    - Implement task automation system with cursor-tasks for development workflow
+    - Add build and deployment automation scripts
+    - Configure CI/CD pipeline support and deployment hooks
+
+A	cursor-tasks.js
+A	docs/api/README.md
+A	netlify.toml
+A	scripts/build.sh
+A	scripts/dev-utils.js
+A	scripts/enhanced-build.sh
+A	tasks/README.md
+A	tasks/commands/code-gen.js
+A	tasks/commands/component-enhance.js
+A	tasks/index.js
+A	vercel.json
+
+commit 9aef6914a770e0fe4deeaf2e195b10c1653ccfa2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:53 -0700
+
+    feat: enhance API routes and service layer for advanced ENS operations
+    
+    - Add comprehensive ENS management API routes with advanced features
+    - Enhance ENS service layer with wallet integration and advanced operations
+    - Implement ENS history tracking and analytics services
+    - Add user settings management for personalization
+    - Update basic and advanced route handlers with improved error handling
+    - Add wallet-specific ENS operations and transaction management
+    - Implement batch operations for efficient ENS processing
+    - Enhance API security and input validation across all endpoints
+
+M	routes/advanced.js
+M	routes/basic.js
+A	routes/ens-management.js
+M	routes/wallet.js
+M	services/ens-advanced.js
+M	services/ens-basic.js
+M	services/ens-history.js
+M	services/ens-wallet.js
+M	services/user-settings.js
+
+commit c3307591b06a2c18accf93a0169cbcfa3b36ab01
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:46 -0700
+
+    feat: enhance frontend with Web3 components and ENS management
+    
+    - Add comprehensive ENS management component with advanced features
+    - Implement Web3 wallet integration and contract interaction library
+    - Create enhanced utilities for ENS operations and data processing
+    - Add navigation component for improved user experience
+    - Implement subdomain browser for hierarchical ENS exploration
+    - Add workflow staging system for batch ENS operations
+    - Create test components for development and debugging
+    - Enhance existing JavaScript modules with Web3 functionality
+
+A	public/js/contracts-library.js
+A	public/js/enhanced-utils.js
+A	public/js/ens-management-component.js
+A	public/js/ens-management.js
+A	public/js/navigation.js
+A	public/js/subdomain-browser.js
+A	public/js/testcomponent-component.js
+A	public/js/workflow-staging.js
+
+commit 14febd3ab8a8b1b3ccc6503d82c551727fd35929
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:38 -0700
+
+    feat: implement TypeScript backend architecture
+    
+    - Add complete TypeScript source structure with controllers, services, middleware
+    - Implement ENS service layer with TypeScript interfaces and error handling
+    - Add configuration management for Web3 and API settings
+    - Create utility functions for Web3 operations and data processing
+    - Add comprehensive type definitions for ENS, Web3, and API contracts
+    - Implement authentication and authorization controllers
+    - Add health check and monitoring endpoints with TypeScript
+    - Create validators for input sanitization and security
+
+A	src/app.ts
+A	src/client/index.ts
+A	src/config/index.ts
+A	src/controllers/admin.js
+A	src/controllers/admin.ts
+A	src/controllers/auth.js
+A	src/controllers/auth.ts
+A	src/controllers/ens.ts
+A	src/controllers/health.ts
+A	src/controllers/index.ts
+A	src/middleware/error.ts
+A	src/middleware/logging.ts
+A	src/middleware/security.ts
+A	src/server.ts
+A	src/services/ens.ts
+A	src/types/api.ts
+A	src/types/config.ts
+A	src/types/ens.ts
+A	src/types/errors.ts
+A	src/types/index.ts
+A	src/types/ui.ts
+A	src/types/web3.ts
+A	src/utils/index.ts
+
+commit 786931043bf5cb145a2e87bb65a190fe7530e508
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:32 -0700
+
+    build: add webpack, jest, eslint, and typescript configurations
+    
+    - Add webpack config with Web3 optimizations and TypeScript support
+    - Add jest config with coverage thresholds and Web3 testing setup
+    - Add eslint config with security and code quality rules
+    - Add TypeScript config for enterprise-grade development
+    - Configure build pipeline for static deployment and bundling
+
+A	.eslintrc.js
+A	jest.config.js
+A	tsconfig.json
+A	webpack.config.js
+
+commit a32e40cf81b4ba42efbc76d3c456049f7f95afa0
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:48:17 -0700
+
+    refactor: extract inline JavaScript from HTML to organized modules
+    
+    - Create public/js/ directory structure for client-side JavaScript
+    - Split monolithic inline script into focused modules:
+      * wallet.js: Wallet connection, disconnection, and ENS name loading
+      * forms.js: Form submission handlers and event prevention
+      * history.js: History API functionality and timeline operations
+      * stats.js: ENS statistics display and calculation
+      * utils.js: Utility functions for results display and API testing
+      * app.js: Main application initialization and event handling
+    
+    - Update index.html to include separate JavaScript files
+    - Maintain global variables (connectedWallet, ensNames) for cross-module communication
+    - Preserve all existing functionality while improving code organization
+    - Enable better maintainability and debugging of client-side code
+    
+    Benefits:
+    - Cleaner HTML with proper separation of concerns
+    - Modular JavaScript files for easier maintenance
+    - Better debugging with focused file scopes
+    - Improved code reusability and organization
+    - Professional frontend architecture pattern
+
+M	public/index.html
+A	public/js/app.js
+A	public/js/forms.js
+A	public/js/history.js
+A	public/js/stats.js
+A	public/js/utils.js
+A	public/js/wallet.js
+
+commit d4aac3b846cb1da879f46fa74805b0f321e9e01f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:03:53 -0700
+
+    cleanup: remove debug logging after resolving demo API key issue
+    
+    - Remove debug console.log statements from config
+    - Remove debug logging from wallet service
+    - Restore original functionality after confirming issue is resolved
+    - Server now uses correct Infura API key consistently
+
+M	config/ens-config.js
+M	services/ens-wallet.js
+
+commit 68ff38efa42993b80813f7a56c322f4bb9828204
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:00:27 -0700
+
+    debug: add logging to identify demo API key issue
+    
+    - Add debug logging to config loading
+    - Add detailed logging to wallet service operations
+    - Track when and where demo API key is used
+    - Limit processing to first 5 names for debugging
+
+M	config/ens-config.js
+A	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+A	data/users/user-mapping.json
+M	services/ens-wallet.js
+
+commit 25fc0c2314864593095f97dd80b167bad06ab6e6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 18:48:52 -0700
+
+    fix: resolve Infura API key configuration issues
+    
+    - Load dotenv at server startup in index.js to ensure env vars are available
+    - Update ens-history.js to use centralized config instead of hardcoded mainnet URL
+    - Update test.js to use centralized configuration
+    - Fix 'invalid project id' errors by ensuring proper environment variable loading
+    - Ensure all services use consistent configuration from config/ens-config.js
+    
+    This resolves the HTTP 401 errors when querying ENS data by ensuring the correct
+    Infura API key is used instead of falling back to 'demo'.
+
+M	.env
+M	index.js
+M	services/ens-history.js
+M	test.js
+
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+
+=== feature/fix-wallet-connection-and-ui ===
+commit df123cb8b3421ca3fd5e31ca989a321ecd95d5fe
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-24 08:18:27 -0700
+
+    feat: enhance wallet connection system and UI components
+    
+    - Improve wallet connection reliability with modern connector support
+    - Add fallback to legacy wallet connection methods
+    - Enhance form handling and submission prevention
+    - Update utility functions for better user experience
+    - Add global event listeners for wallet connection buttons
+    - Implement proper error handling for wallet operations
+    - Support multiple wallet providers (MetaMask, WalletConnect, etc.)
+
+M	public/js/app.js
+M	public/js/connection-manager.js
+M	public/js/enhanced-utils.js
+M	public/js/utils.js
+M	public/js/wallet-selector.js
+M	public/js/wallet.js
+
+commit adcdeee7dbe9f80d8e000c66ad6726c6978e6ef1
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 16:28:44 -0700
+
+    refactor: remove all emojis from codebase
+    
+    - Replace emojis with descriptive text equivalents across all files
+    - Update wallet selector icons: FOX, WEB
+    - Update workflow studio icons: REGISTER, RENEW, TRANSFER, etc.
+    - Update documentation headers and feature descriptions
+    - Update console logging messages to use text instead of emojis
+    - Maintain readability while following no-emoji policy
+    - Ensure consistent text-based iconography throughout application
+    
+    This change removes all visual emojis and replaces them with clear,
+    accessible text alternatives that maintain the same semantic meaning.
+
+M	ACCOUNT_CONNECTION_KITS_README.md
+M	ENS_OPERATIONS_README.md
+A	coverage/base.css
+A	coverage/block-navigation.js
+A	coverage/favicon.png
+A	coverage/index.html
+A	coverage/lcov-report/base.css
+A	coverage/lcov-report/block-navigation.js
+A	coverage/lcov-report/favicon.png
+A	coverage/lcov-report/index.html
+A	coverage/lcov-report/prettify.css
+A	coverage/lcov-report/prettify.js
+A	coverage/lcov-report/public/js/account-connector.js.html
+A	coverage/lcov-report/public/js/activity-panel.js.html
+A	coverage/lcov-report/public/js/app.js.html
+A	coverage/lcov-report/public/js/connection-manager.js.html
+A	coverage/lcov-report/public/js/contracts-library.js.html
+A	coverage/lcov-report/public/js/enhanced-utils.js.html
+A	coverage/lcov-report/public/js/ens-management-component.js.html
+A	coverage/lcov-report/public/js/ens-management.js.html
+A	coverage/lcov-report/public/js/forms.js.html
+A	coverage/lcov-report/public/js/history.js.html
+A	coverage/lcov-report/public/js/index.html
+A	coverage/lcov-report/public/js/lookup-history.js.html
+A	coverage/lcov-report/public/js/navigation.js.html
+A	coverage/lcov-report/public/js/network-switcher.js.html
+A	coverage/lcov-report/public/js/search-panel.js.html
+A	coverage/lcov-report/public/js/stats.js.html
+A	coverage/lcov-report/public/js/subdomain-browser.js.html
+A	coverage/lcov-report/public/js/testcomponent-component.js.html
+A	coverage/lcov-report/public/js/utils.js.html
+A	coverage/lcov-report/public/js/wallet-connector-react.js.html
+A	coverage/lcov-report/public/js/wallet-selector.js.html
+A	coverage/lcov-report/public/js/wallet.js.html
+A	coverage/lcov-report/public/js/workflow-manager.js.html
+A	coverage/lcov-report/public/js/workflow-staging.js.html
+A	coverage/lcov-report/sort-arrow-sprite.png
+A	coverage/lcov-report/sorter.js
+A	coverage/lcov-report/src/controllers/admin.js.html
+A	coverage/lcov-report/src/controllers/auth.js.html
+A	coverage/lcov-report/src/controllers/index.html
+A	coverage/lcov-report/src/services/ens.js.html
+A	coverage/lcov-report/src/services/index.html
+A	coverage/lcov-report/src/utils/index.html
+A	coverage/lcov-report/src/utils/workflow-output.js.html
+A	coverage/lcov.info
+A	coverage/prettify.css
+A	coverage/prettify.js
+A	coverage/public/js/account-connector.js.html
+A	coverage/public/js/activity-panel.js.html
+A	coverage/public/js/app.js.html
+A	coverage/public/js/connection-manager.js.html
+A	coverage/public/js/contracts-library.js.html
+A	coverage/public/js/enhanced-utils.js.html
+A	coverage/public/js/ens-management-component.js.html
+A	coverage/public/js/ens-management.js.html
+A	coverage/public/js/forms.js.html
+A	coverage/public/js/history.js.html
+A	coverage/public/js/index.html
+A	coverage/public/js/lookup-history.js.html
+A	coverage/public/js/navigation.js.html
+A	coverage/public/js/network-switcher.js.html
+A	coverage/public/js/search-panel.js.html
+A	coverage/public/js/stats.js.html
+A	coverage/public/js/subdomain-browser.js.html
+A	coverage/public/js/testcomponent-component.js.html
+A	coverage/public/js/utils.js.html
+A	coverage/public/js/wallet-connector-react.js.html
+A	coverage/public/js/wallet-selector.js.html
+A	coverage/public/js/wallet.js.html
+A	coverage/public/js/workflow-manager.js.html
+A	coverage/public/js/workflow-staging.js.html
+A	coverage/sort-arrow-sprite.png
+A	coverage/sorter.js
+A	coverage/src/controllers/admin.js.html
+A	coverage/src/controllers/auth.js.html
+A	coverage/src/controllers/index.html
+A	coverage/src/services/ens.js.html
+A	coverage/src/services/index.html
+A	coverage/src/utils/index.html
+A	coverage/src/utils/workflow-output.js.html
+M	public/js/activity-panel.js
+M	public/js/ens-advanced-ui.js
+M	public/js/ens-management-component.js
+M	public/js/ens-workflow-studio.js
+M	public/js/wallet-selector.js
+M	scripts/demo-enhanced-tools.js
+M	services/ens-batch.js
+M	services/ens-monitoring.js
+M	services/ens-network-manager.js
+M	tasks/README.md
+
+commit 988911e760237fa2e1124a064db496c5d10e9f69
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:51 -0700
+
+    feat(utilities): add additional utility components and services
+    
+    - Add wallet-connector-react.js for React-based wallet integration
+    - Implement src/services/ens.js as alternative ENS service implementation
+    - Create src/utils/workflow-output.js for workflow result formatting
+    - Include proper error handling and type safety
+    - Add support for advanced ENS operations and data processing
+    
+    These utility additions provide alternative implementations and enhanced
+    functionality for different use cases and integration patterns.
+
+A	public/js/wallet-connector-react.js
+A	src/services/ens.js
+A	src/utils/workflow-output.js
+
+commit c7dc90036349de81f347bcc3e6a5da4952a1daaf
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:34 -0700
+
+    refactor(config): enhance development tools and project configuration
+    
+    - Update .cursorrules for improved AI-assisted development
+    - Refine .eslintrc.js with enhanced code quality rules
+    - Improve config/ens-config.js with better configuration management
+    - Enhance cursor-tasks.js with additional automation features
+    - Update encrypted settings for security improvements
+    - Optimize index.js with better module organization
+    - Enhance jest.config.js for comprehensive testing setup
+    - Improve scripts/dev-utils.js and enhanced-build.sh for development workflow
+    - Update tasks/README.md with better documentation
+    - Refine code generation and component enhancement tasks
+    - Improve test coverage in ens.test.js
+    
+    These configuration improvements streamline development workflow and
+    enhance code quality, testing, and project maintainability.
+
+M	.cursorrules
+M	.eslintrc.js
+M	config/ens-config.js
+M	cursor-tasks.js
+M	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+M	index.js
+M	jest.config.js
+M	scripts/dev-utils.js
+M	scripts/enhanced-build.sh
+M	tasks/README.md
+M	tasks/commands/code-gen.js
+M	tasks/commands/component-enhance.js
+M	tests/unit/services/ens.test.js
+
+commit c0e5a3cda620c9289acab9e0eea78397f4ff85cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:21 -0700
+
+    refactor(frontend): enhance UI components and user experience
+    
+    - Improve ens-management-component.js with better state management
+    - Enhance contracts-library.js with additional contract interactions
+    - Update subdomain-browser.js with improved navigation features
+    - Refine wallet.js with better connection handling
+    - Optimize workflow-staging.js for better batch operation management
+    - Add responsive design improvements and accessibility features
+    
+    These frontend enhancements provide a more polished and professional
+    user experience with improved performance and usability.
+
+M	public/js/contracts-library.js
+M	public/js/ens-management-component.js
+M	public/js/subdomain-browser.js
+M	public/js/wallet.js
+M	public/js/workflow-staging.js
+
+commit 3caa0a08c31df37418d7f9cc16ca11fdffeb4ed8
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:42:09 -0700
+
+    refactor(services): improve ENS service implementations and API routes
+    
+    - Enhance ens-basic.js with better error handling and validation
+    - Improve ens-history.js with comprehensive logging and tracking
+    - Update user-settings.js with enhanced configuration management
+    - Refine advanced.js routes with better middleware integration
+    - Optimize basic.js routes for improved performance
+    - Strengthen history.js routes with additional security measures
+    
+    These improvements provide more robust ENS operations with better
+    error handling, logging, and performance optimization.
+
+M	routes/advanced.js
+M	routes/basic.js
+M	routes/history.js
+M	services/ens-basic.js
+M	services/ens-history.js
+M	services/user-settings.js
+
+commit e00540bc4ba429855dacff248cbdb75c31007c34
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:58 -0700
+
+    refactor(types): enhance TypeScript type definitions and interfaces
+    
+    - Expand API type definitions with comprehensive endpoint specifications
+    - Improve configuration types for better type safety
+    - Enhance ENS-related types with additional domain properties
+    - Update index types for better module organization
+    - Add proper type guards and utility types
+    - Ensure type consistency across the application
+    
+    These type improvements provide better development experience with
+    enhanced IntelliSense, compile-time error detection, and type safety.
+
+M	src/types/api.ts
+M	src/types/config.ts
+M	src/types/ens.ts
+M	src/types/index.ts
+
+commit 4bc2c68cd6ebef544b126feba943782ffc330ff9
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:48 -0700
+
+    refactor(backend): enhance core ENS services and API controllers
+    
+    - Improve ENS controller with better error handling and validation
+    - Enhance ENS service with additional utility methods
+    - Update server configuration for better performance
+    - Strengthen security middleware with additional protections
+    - Optimize API responses and error formatting
+    - Add comprehensive input validation and sanitization
+    
+    These backend improvements provide better reliability, security, and
+    performance for the ENS management API endpoints.
+
+M	src/config/index.ts
+M	src/controllers/ens.ts
+M	src/middleware/security.ts
+M	src/server.ts
+M	src/services/ens.ts
+
+commit 1641a58ab6b6db64940c385d98e2908836bc5f67
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:31 -0700
+
+    build: enhance build configuration and dependency management
+    
+    - Add babel.config.js for modern JavaScript transpilation
+    - Update webpack.config.js with advanced optimization settings
+    - Enhance package.json with additional scripts and dependencies
+    - Update package-lock.json for dependency consistency
+    - Include proper build pipelines for development and production
+    - Add support for modern JavaScript features and optimizations
+    
+    These build improvements enable better development experience and
+    optimized production deployments with proper asset management.
+
+A	babel.config.js
+M	package-lock.json
+M	package.json
+M	webpack.config.js
+
+commit 2ae0459c7768da5db6378ebbf4f96f5873600a67
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:20 -0700
+
+    docs: add comprehensive documentation and usage examples
+    
+    - Create ACCOUNT_CONNECTION_KITS_README.md for wallet integration guide
+    - Add ENS_OPERATIONS_README.md for operation reference
+    - Include ens-operations.js with practical usage examples
+    - Document ens_contract_addresses.md for contract references
+    - Provide clear setup instructions and API usage examples
+    - Include troubleshooting guides and best practices
+    
+    This documentation enables developers and users to effectively utilize
+    the ENS management platform and integrate with various wallet providers.
+
+A	ACCOUNT_CONNECTION_KITS_README.md
+A	ENS_OPERATIONS_README.md
+A	ens_contract_addresses.md
+A	examples/ens-operations.js
+
+commit f9012575c7dde3aa9c9f168605905a4421a43669
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:41:09 -0700
+
+    test: add comprehensive test suite for ENS management features
+    
+    - Implement controller tests for admin, auth, and health endpoints
+    - Add frontend component tests for forms and utilities
+    - Create workflow output utility tests
+    - Include latest test results for CI/CD integration
+    - Add proper test setup and mocking for ENS operations
+    - Cover both unit and integration test scenarios
+    
+    These tests ensure the reliability and correctness of the ENS management
+    platform, covering API endpoints, UI components, and utility functions.
+
+A	tests/test-results/latest-test-results.txt
+A	tests/unit/controllers/admin.test.js
+A	tests/unit/controllers/auth.test.js
+A	tests/unit/controllers/health.test.js
+A	tests/unit/public/forms.test.js
+A	tests/unit/public/utils.test.js
+A	tests/unit/utils/index.test.js
+A	tests/unit/utils/workflow-output.test.js
+
+commit e8efcc17961d71f37340786065de20bd5dcceed5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:58 -0700
+
+    feat(scripts): add demonstration and utility scripts
+    
+    - Create demo-enhanced-tools.js for showcasing advanced ENS features
+    - Implement simple-demo.js for basic ENS operations walkthrough
+    - Include comprehensive examples and usage patterns
+    - Add proper error handling and user guidance
+    - Support for both interactive and automated demonstrations
+    
+    These scripts provide practical examples and testing utilities for
+    the ENS management features and API endpoints.
+
+A	scripts/demo-enhanced-tools.js
+A	scripts/simple-demo.js
+
+commit e2a50d1224f752313db9109216f597811ea7c304
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:47 -0700
+
+    feat(tasks): add command-line tools for ENS batch operations
+    
+    - Implement ens-batch.js for bulk domain processing and management
+    - Create ens-manager.js for comprehensive ENS administration tasks
+    - Include CLI interfaces for advanced operations
+    - Add support for automated workflows and batch processing
+    - Include proper error handling and logging
+    
+    These command-line tools enable automated ENS operations and batch
+    processing for enterprise and power users.
+
+A	tasks/commands/ens-batch.js
+A	tasks/commands/ens-manager.js
+
+commit c32a31865f6384c9eab3a87ef2318204b9fae2bc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:34 -0700
+
+    feat(routes): implement advanced API endpoints for ENS operations
+    
+    - Add ens-advanced.js routes for comprehensive domain management
+    - Create workflow.js routes for batch operations and transaction queuing
+    - Include proper error handling and validation
+    - Support for advanced ENS features like subdomains and content hashing
+    - Add middleware for authentication and rate limiting
+    
+    These routes provide the API foundation for advanced ENS functionality,
+    including workflow management, batch operations, and enterprise features.
+
+A	routes/ens-advanced.js
+A	routes/workflow.js
+
+commit 9ed90bc794df9d493c3c8c2dabcffec36267f32b
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:24 -0700
+
+    feat(services-js): add JavaScript-based ENS utility services
+    
+    - Implement ENSBatchService for bulk domain operations
+    - Create ENSMonitoringService for domain expiry tracking and alerts
+    - Add ENSNetworkManager for cross-chain ENS operations
+    - Include comprehensive error handling and retry logic
+    - Support for batch processing and monitoring automation
+    
+    These services extend the JavaScript ecosystem with advanced ENS
+    capabilities for monitoring, batch operations, and network management.
+
+A	services/ens-batch.js
+A	services/ens-monitoring.js
+A	services/ens-network-manager.js
+
+commit eb6caac0d84528ee50b0af32535492ecf6244621
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:14 -0700
+
+    feat(services): implement advanced ENS backend services
+    
+    - Add ENSContractsService for smart contract interaction management
+    - Create ENSManagerService for comprehensive domain operations
+    - Implement GasOptimizerService for transaction cost optimization
+    - Include proper error handling and transaction management
+    - Add support for batch operations and gas estimation
+    
+    These services provide the backend logic for advanced ENS operations,
+    including contract interactions, transaction optimization, and batch processing.
+
+A	src/services/ens-contracts.ts
+A	src/services/ens-manager.ts
+A	src/services/gas-optimizer.ts
+
+commit ec154a6d4cb907de9d38e784a5d0e47bc0fdb6d5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:40:04 -0700
+
+    feat(advanced-ui): implement advanced ENS management utilities
+    
+    - Add AccountConnector for enhanced wallet integration patterns
+    - Create ENSAdvancedUI with comprehensive domain management tools
+    - Implement LookupHistory for tracking and managing search history
+    - Add SearchPanel with advanced filtering and search capabilities
+    - Include WorkflowManager for batch operations and transaction queuing
+    
+    These components extend the ENS management capabilities with advanced
+    features for power users and enterprise-level domain operations.
+
+A	public/js/account-connector.js
+A	public/js/ens-advanced-ui.js
+A	public/js/lookup-history.js
+A	public/js/search-panel.js
+A	public/js/workflow-manager.js
+
+commit 031f8acdec6236439aa293f43accb9137368ab62
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:54 -0700
+
+    feat(components): add core UI components for enhanced ENS management
+    
+    - Add ConnectionManager for comprehensive wallet state management
+    - Implement ENSWorkflowStudio with professional design tools interface
+    - Create ActivityPanel for tracking ENS operations and history
+    - Add NetworkSwitcher for seamless blockchain network changes
+    - Include proper event handling and state synchronization
+    - Add responsive design and professional styling
+    
+    These components provide the foundation for the modern ENS management
+    interface with advanced workflow capabilities and real-time updates.
+
+A	public/js/activity-panel.js
+A	public/js/connection-manager.js
+A	public/js/ens-workflow-studio.js
+A	public/js/network-switcher.js
+
+commit 6c9ecc5405dc2d600768076dec4dd92de4a8b2cb
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:44 -0700
+
+    fix(navigation): prevent HTML UI rendering in API response results
+    
+    - Add content-type checking in handleFormSubmit function
+    - Detect HTML responses and show proper error messages instead of rendering HTML
+    - Handle JSON responses by pretty-printing them for better readability
+    - Prevent full HTML interface from appearing in results section
+    - Maintain backward compatibility for plain text responses
+    
+    This fixes the critical issue where API endpoints were returning HTML
+    instead of JSON, causing the entire application UI to appear in results.
+
+M	public/js/navigation.js
+
+commit 546cc6a768f24793476e2b6e20f96f3177929776
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:33 -0700
+
+    feat(html): integrate wallet selector and fix UI display issues
+    
+    - Add wallet-selector-fallback container div for proper component mounting
+    - Add CSS styles for wallet selector button and container
+    - Integrate wallet selector event handlers with connection manager
+    - Ensure workflow studio shows after successful wallet connection
+    - Fix welcome screen hiding and workflow studio display logic
+    
+    This resolves the issue where users couldn't connect wallets and the
+    workflow studio interface wouldn't appear after connection.
+
+M	public/index.html
+
+commit 7756d26d45e31b9f5be3768c39315dd2abd4a9b6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:23 -0700
+
+    feat(wallet-selector): implement comprehensive wallet connection component
+    
+    - Add new WalletSelector class with modal-based wallet selection
+    - Support for MetaMask, WalletConnect, Coinbase Wallet, and injected wallets
+    - Implement proper event emission with address and chainId data
+    - Add public on() method for event listener registration
+    - Include loading states and error handling
+    - Create responsive modal UI with wallet options and descriptions
+    
+    This replaces the broken modern wallet connector with a working
+    fallback that properly initializes the workflow studio on connection.
+
+A	public/js/wallet-selector.js
+
+commit c9b675bc76db262998989ce91109a07593459bd2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:13 -0700
+
+    fix(app): temporarily disable problematic route import for server startup
+    
+    - Comment out import of '../routes/ens-advanced' JavaScript module
+    - Comment out usage of ensAdvancedRoutes in Express app setup
+    - This allows the TypeScript server to compile and start successfully
+    - TODO: Convert JavaScript routes to TypeScript or create proper type definitions
+    
+    This is a temporary fix to enable server functionality while the route
+    conversion to TypeScript can be completed in a future update.
+
+M	src/app.ts
+
+commit bf8db857c524a0785edbf75e8bec38e45b76c708
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:39:03 -0700
+
+    fix(middleware): resolve TypeScript errors in error and logging middleware
+    
+    - Add type assertions for req.requestId and req.user properties in error middleware
+    - Handle potentially undefined req.url in logging middleware
+    - Fix implicit any type parameters in middleware functions
+    - Ensure safe access to extended Express Request properties
+    
+    These changes eliminate TypeScript compilation errors while maintaining
+    type safety and error handling functionality.
+
+M	src/middleware/error.ts
+
+commit fda63ffbd70e4242528ddec730d0bad0bac5c6f5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-22 15:38:54 -0700
+
+    fix(tsconfig): configure TypeScript for JavaScript interoperability
+    
+    - Add 'allowJs: true' to enable importing JavaScript modules
+    - Temporarily disable strict mode to allow server compilation
+    - Exclude JavaScript files and problematic directories from compilation
+    - Add Express Request interface extensions for requestId and user properties
+    
+    This resolves TypeScript compilation errors that were preventing the backend
+    server from starting, enabling proper API functionality.
+
+A	src/types/express.d.ts
+M	tsconfig.json
+
+commit 77fb77dd5afac305e1adb2bb43da08b2beb805e5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:14:32 -0700
+
+    test: add comprehensive testing infrastructure
+    
+    - Add unit tests for ENS services with mock implementations
+    - Add integration test setup and configuration
+    - Add end-to-end test directory structure
+    - Configure test setup with jest environment and utilities
+    - Add test coverage configuration and thresholds
+    - Implement comprehensive test suites for core functionality
+
+A	tests/setup.js
+A	tests/unit/services/ens.test.js
+
+commit 5fd684f62da71ae7e9c2480ed49482660e54e4ab
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:12 -0700
+
+    feat: update dependencies and enhance application features
+    
+    - Update package.json with comprehensive Web3 and enterprise dependencies
+    - Add TypeScript, webpack, testing frameworks, and security packages
+    - Enhance main application entry point with TypeScript support
+    - Update HTML template with improved Web3 integration
+    - Enhance frontend JavaScript modules with advanced ENS functionality
+    - Add comprehensive build scripts and development workflows
+    - Update environment configuration with Web3 provider settings
+    - Remove deprecated test results file and consolidate testing approach
+    - Implement security hardening and performance optimizations
+
+M	.env.example
+D	TEST_RESULTS.md
+M	index.js
+M	package-lock.json
+M	package.json
+M	public/index.html
+M	public/js/app.js
+M	public/js/forms.js
+M	public/js/history.js
+M	public/js/stats.js
+M	public/js/utils.js
+M	public/js/wallet.js
+
+commit dca40ab36e4168f7dd53d2865137fd0454f1b975
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:04 -0700
+
+    docs: update documentation and project configuration
+    
+    - Update comprehensive README with Web3 architecture and deployment guides
+    - Add detailed ENS management documentation with usage examples
+    - Create cursor rules for consistent development workflow
+    - Document API endpoints, testing procedures, and security features
+    - Add deployment guides for multiple platforms (Netlify, Vercel, IPFS)
+    - Include project structure, contributing guidelines, and roadmap
+    - Document testing strategies and code quality standards
+
+A	.cursorrules
+A	ENS_MANAGEMENT_README.md
+A	README.md
+
+commit 8590ec508b02912679b411eddd0364960911a716
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:59 -0700
+
+    feat: add deployment configurations and automation scripts
+    
+    - Add Netlify configuration for static site deployment with redirects
+    - Add Vercel configuration for serverless deployment optimization
+    - Create deployment scripts for various hosting platforms
+    - Add documentation structure for API and deployment guides
+    - Implement task automation system with cursor-tasks for development workflow
+    - Add build and deployment automation scripts
+    - Configure CI/CD pipeline support and deployment hooks
+
+A	cursor-tasks.js
+A	docs/api/README.md
+A	netlify.toml
+A	scripts/build.sh
+A	scripts/dev-utils.js
+A	scripts/enhanced-build.sh
+A	tasks/README.md
+A	tasks/commands/code-gen.js
+A	tasks/commands/component-enhance.js
+A	tasks/index.js
+A	vercel.json
+
+commit 9aef6914a770e0fe4deeaf2e195b10c1653ccfa2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:53 -0700
+
+    feat: enhance API routes and service layer for advanced ENS operations
+    
+    - Add comprehensive ENS management API routes with advanced features
+    - Enhance ENS service layer with wallet integration and advanced operations
+    - Implement ENS history tracking and analytics services
+    - Add user settings management for personalization
+    - Update basic and advanced route handlers with improved error handling
+    - Add wallet-specific ENS operations and transaction management
+    - Implement batch operations for efficient ENS processing
+    - Enhance API security and input validation across all endpoints
+
+M	routes/advanced.js
+M	routes/basic.js
+A	routes/ens-management.js
+M	routes/wallet.js
+M	services/ens-advanced.js
+M	services/ens-basic.js
+M	services/ens-history.js
+M	services/ens-wallet.js
+M	services/user-settings.js
+
+commit c3307591b06a2c18accf93a0169cbcfa3b36ab01
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:46 -0700
+
+    feat: enhance frontend with Web3 components and ENS management
+    
+    - Add comprehensive ENS management component with advanced features
+    - Implement Web3 wallet integration and contract interaction library
+    - Create enhanced utilities for ENS operations and data processing
+    - Add navigation component for improved user experience
+    - Implement subdomain browser for hierarchical ENS exploration
+    - Add workflow staging system for batch ENS operations
+    - Create test components for development and debugging
+    - Enhance existing JavaScript modules with Web3 functionality
+
+A	public/js/contracts-library.js
+A	public/js/enhanced-utils.js
+A	public/js/ens-management-component.js
+A	public/js/ens-management.js
+A	public/js/navigation.js
+A	public/js/subdomain-browser.js
+A	public/js/testcomponent-component.js
+A	public/js/workflow-staging.js
+
+commit 14febd3ab8a8b1b3ccc6503d82c551727fd35929
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:38 -0700
+
+    feat: implement TypeScript backend architecture
+    
+    - Add complete TypeScript source structure with controllers, services, middleware
+    - Implement ENS service layer with TypeScript interfaces and error handling
+    - Add configuration management for Web3 and API settings
+    - Create utility functions for Web3 operations and data processing
+    - Add comprehensive type definitions for ENS, Web3, and API contracts
+    - Implement authentication and authorization controllers
+    - Add health check and monitoring endpoints with TypeScript
+    - Create validators for input sanitization and security
+
+A	src/app.ts
+A	src/client/index.ts
+A	src/config/index.ts
+A	src/controllers/admin.js
+A	src/controllers/admin.ts
+A	src/controllers/auth.js
+A	src/controllers/auth.ts
+A	src/controllers/ens.ts
+A	src/controllers/health.ts
+A	src/controllers/index.ts
+A	src/middleware/error.ts
+A	src/middleware/logging.ts
+A	src/middleware/security.ts
+A	src/server.ts
+A	src/services/ens.ts
+A	src/types/api.ts
+A	src/types/config.ts
+A	src/types/ens.ts
+A	src/types/errors.ts
+A	src/types/index.ts
+A	src/types/ui.ts
+A	src/types/web3.ts
+A	src/utils/index.ts
+
+commit 786931043bf5cb145a2e87bb65a190fe7530e508
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:32 -0700
+
+    build: add webpack, jest, eslint, and typescript configurations
+    
+    - Add webpack config with Web3 optimizations and TypeScript support
+    - Add jest config with coverage thresholds and Web3 testing setup
+    - Add eslint config with security and code quality rules
+    - Add TypeScript config for enterprise-grade development
+    - Configure build pipeline for static deployment and bundling
+
+A	.eslintrc.js
+A	jest.config.js
+A	tsconfig.json
+A	webpack.config.js
+
+commit a32e40cf81b4ba42efbc76d3c456049f7f95afa0
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:48:17 -0700
+
+    refactor: extract inline JavaScript from HTML to organized modules
+    
+    - Create public/js/ directory structure for client-side JavaScript
+    - Split monolithic inline script into focused modules:
+      * wallet.js: Wallet connection, disconnection, and ENS name loading
+      * forms.js: Form submission handlers and event prevention
+      * history.js: History API functionality and timeline operations
+      * stats.js: ENS statistics display and calculation
+      * utils.js: Utility functions for results display and API testing
+      * app.js: Main application initialization and event handling
+    
+    - Update index.html to include separate JavaScript files
+    - Maintain global variables (connectedWallet, ensNames) for cross-module communication
+    - Preserve all existing functionality while improving code organization
+    - Enable better maintainability and debugging of client-side code
+    
+    Benefits:
+    - Cleaner HTML with proper separation of concerns
+    - Modular JavaScript files for easier maintenance
+    - Better debugging with focused file scopes
+    - Improved code reusability and organization
+    - Professional frontend architecture pattern
+
+M	public/index.html
+A	public/js/app.js
+A	public/js/forms.js
+A	public/js/history.js
+A	public/js/stats.js
+A	public/js/utils.js
+A	public/js/wallet.js
+
+commit d4aac3b846cb1da879f46fa74805b0f321e9e01f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:03:53 -0700
+
+    cleanup: remove debug logging after resolving demo API key issue
+    
+    - Remove debug console.log statements from config
+    - Remove debug logging from wallet service
+    - Restore original functionality after confirming issue is resolved
+    - Server now uses correct Infura API key consistently
+
+M	config/ens-config.js
+M	services/ens-wallet.js
+
+commit 68ff38efa42993b80813f7a56c322f4bb9828204
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:00:27 -0700
+
+    debug: add logging to identify demo API key issue
+    
+    - Add debug logging to config loading
+    - Add detailed logging to wallet service operations
+    - Track when and where demo API key is used
+    - Limit processing to first 5 names for debugging
+
+M	config/ens-config.js
+A	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+A	data/users/user-mapping.json
+M	services/ens-wallet.js
+
+commit 25fc0c2314864593095f97dd80b167bad06ab6e6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 18:48:52 -0700
+
+    fix: resolve Infura API key configuration issues
+    
+    - Load dotenv at server startup in index.js to ensure env vars are available
+    - Update ens-history.js to use centralized config instead of hardcoded mainnet URL
+    - Update test.js to use centralized configuration
+    - Fix 'invalid project id' errors by ensuring proper environment variable loading
+    - Ensure all services use consistent configuration from config/ens-config.js
+    
+    This resolves the HTTP 401 errors when querying ENS data by ensuring the correct
+    Infura API key is used instead of falling back to 'demo'.
+
+M	.env
+M	index.js
+M	services/ens-history.js
+M	test.js
+
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+
+=== feature/security-hardening ===
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+
+=== feature/typescript-migration ===
+commit 77fb77dd5afac305e1adb2bb43da08b2beb805e5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:14:32 -0700
+
+    test: add comprehensive testing infrastructure
+    
+    - Add unit tests for ENS services with mock implementations
+    - Add integration test setup and configuration
+    - Add end-to-end test directory structure
+    - Configure test setup with jest environment and utilities
+    - Add test coverage configuration and thresholds
+    - Implement comprehensive test suites for core functionality
+
+A	tests/setup.js
+A	tests/unit/services/ens.test.js
+
+commit 5fd684f62da71ae7e9c2480ed49482660e54e4ab
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:12 -0700
+
+    feat: update dependencies and enhance application features
+    
+    - Update package.json with comprehensive Web3 and enterprise dependencies
+    - Add TypeScript, webpack, testing frameworks, and security packages
+    - Enhance main application entry point with TypeScript support
+    - Update HTML template with improved Web3 integration
+    - Enhance frontend JavaScript modules with advanced ENS functionality
+    - Add comprehensive build scripts and development workflows
+    - Update environment configuration with Web3 provider settings
+    - Remove deprecated test results file and consolidate testing approach
+    - Implement security hardening and performance optimizations
+
+M	.env.example
+D	TEST_RESULTS.md
+M	index.js
+M	package-lock.json
+M	package.json
+M	public/index.html
+M	public/js/app.js
+M	public/js/forms.js
+M	public/js/history.js
+M	public/js/stats.js
+M	public/js/utils.js
+M	public/js/wallet.js
+
+commit dca40ab36e4168f7dd53d2865137fd0454f1b975
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:04 -0700
+
+    docs: update documentation and project configuration
+    
+    - Update comprehensive README with Web3 architecture and deployment guides
+    - Add detailed ENS management documentation with usage examples
+    - Create cursor rules for consistent development workflow
+    - Document API endpoints, testing procedures, and security features
+    - Add deployment guides for multiple platforms (Netlify, Vercel, IPFS)
+    - Include project structure, contributing guidelines, and roadmap
+    - Document testing strategies and code quality standards
+
+A	.cursorrules
+A	ENS_MANAGEMENT_README.md
+A	README.md
+
+commit 8590ec508b02912679b411eddd0364960911a716
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:59 -0700
+
+    feat: add deployment configurations and automation scripts
+    
+    - Add Netlify configuration for static site deployment with redirects
+    - Add Vercel configuration for serverless deployment optimization
+    - Create deployment scripts for various hosting platforms
+    - Add documentation structure for API and deployment guides
+    - Implement task automation system with cursor-tasks for development workflow
+    - Add build and deployment automation scripts
+    - Configure CI/CD pipeline support and deployment hooks
+
+A	cursor-tasks.js
+A	docs/api/README.md
+A	netlify.toml
+A	scripts/build.sh
+A	scripts/dev-utils.js
+A	scripts/enhanced-build.sh
+A	tasks/README.md
+A	tasks/commands/code-gen.js
+A	tasks/commands/component-enhance.js
+A	tasks/index.js
+A	vercel.json
+
+commit 9aef6914a770e0fe4deeaf2e195b10c1653ccfa2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:53 -0700
+
+    feat: enhance API routes and service layer for advanced ENS operations
+    
+    - Add comprehensive ENS management API routes with advanced features
+    - Enhance ENS service layer with wallet integration and advanced operations
+    - Implement ENS history tracking and analytics services
+    - Add user settings management for personalization
+    - Update basic and advanced route handlers with improved error handling
+    - Add wallet-specific ENS operations and transaction management
+    - Implement batch operations for efficient ENS processing
+    - Enhance API security and input validation across all endpoints
+
+M	routes/advanced.js
+M	routes/basic.js
+A	routes/ens-management.js
+M	routes/wallet.js
+M	services/ens-advanced.js
+M	services/ens-basic.js
+M	services/ens-history.js
+M	services/ens-wallet.js
+M	services/user-settings.js
+
+commit c3307591b06a2c18accf93a0169cbcfa3b36ab01
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:46 -0700
+
+    feat: enhance frontend with Web3 components and ENS management
+    
+    - Add comprehensive ENS management component with advanced features
+    - Implement Web3 wallet integration and contract interaction library
+    - Create enhanced utilities for ENS operations and data processing
+    - Add navigation component for improved user experience
+    - Implement subdomain browser for hierarchical ENS exploration
+    - Add workflow staging system for batch ENS operations
+    - Create test components for development and debugging
+    - Enhance existing JavaScript modules with Web3 functionality
+
+A	public/js/contracts-library.js
+A	public/js/enhanced-utils.js
+A	public/js/ens-management-component.js
+A	public/js/ens-management.js
+A	public/js/navigation.js
+A	public/js/subdomain-browser.js
+A	public/js/testcomponent-component.js
+A	public/js/workflow-staging.js
+
+commit 14febd3ab8a8b1b3ccc6503d82c551727fd35929
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:38 -0700
+
+    feat: implement TypeScript backend architecture
+    
+    - Add complete TypeScript source structure with controllers, services, middleware
+    - Implement ENS service layer with TypeScript interfaces and error handling
+    - Add configuration management for Web3 and API settings
+    - Create utility functions for Web3 operations and data processing
+    - Add comprehensive type definitions for ENS, Web3, and API contracts
+    - Implement authentication and authorization controllers
+    - Add health check and monitoring endpoints with TypeScript
+    - Create validators for input sanitization and security
+
+A	src/app.ts
+A	src/client/index.ts
+A	src/config/index.ts
+A	src/controllers/admin.js
+A	src/controllers/admin.ts
+A	src/controllers/auth.js
+A	src/controllers/auth.ts
+A	src/controllers/ens.ts
+A	src/controllers/health.ts
+A	src/controllers/index.ts
+A	src/middleware/error.ts
+A	src/middleware/logging.ts
+A	src/middleware/security.ts
+A	src/server.ts
+A	src/services/ens.ts
+A	src/types/api.ts
+A	src/types/config.ts
+A	src/types/ens.ts
+A	src/types/errors.ts
+A	src/types/index.ts
+A	src/types/ui.ts
+A	src/types/web3.ts
+A	src/utils/index.ts
+
+commit 786931043bf5cb145a2e87bb65a190fe7530e508
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:32 -0700
+
+    build: add webpack, jest, eslint, and typescript configurations
+    
+    - Add webpack config with Web3 optimizations and TypeScript support
+    - Add jest config with coverage thresholds and Web3 testing setup
+    - Add eslint config with security and code quality rules
+    - Add TypeScript config for enterprise-grade development
+    - Configure build pipeline for static deployment and bundling
+
+A	.eslintrc.js
+A	jest.config.js
+A	tsconfig.json
+A	webpack.config.js
+
+commit a32e40cf81b4ba42efbc76d3c456049f7f95afa0
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:48:17 -0700
+
+    refactor: extract inline JavaScript from HTML to organized modules
+    
+    - Create public/js/ directory structure for client-side JavaScript
+    - Split monolithic inline script into focused modules:
+      * wallet.js: Wallet connection, disconnection, and ENS name loading
+      * forms.js: Form submission handlers and event prevention
+      * history.js: History API functionality and timeline operations
+      * stats.js: ENS statistics display and calculation
+      * utils.js: Utility functions for results display and API testing
+      * app.js: Main application initialization and event handling
+    
+    - Update index.html to include separate JavaScript files
+    - Maintain global variables (connectedWallet, ensNames) for cross-module communication
+    - Preserve all existing functionality while improving code organization
+    - Enable better maintainability and debugging of client-side code
+    
+    Benefits:
+    - Cleaner HTML with proper separation of concerns
+    - Modular JavaScript files for easier maintenance
+    - Better debugging with focused file scopes
+    - Improved code reusability and organization
+    - Professional frontend architecture pattern
+
+M	public/index.html
+A	public/js/app.js
+A	public/js/forms.js
+A	public/js/history.js
+A	public/js/stats.js
+A	public/js/utils.js
+A	public/js/wallet.js
+
+commit d4aac3b846cb1da879f46fa74805b0f321e9e01f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:03:53 -0700
+
+    cleanup: remove debug logging after resolving demo API key issue
+    
+    - Remove debug console.log statements from config
+    - Remove debug logging from wallet service
+    - Restore original functionality after confirming issue is resolved
+    - Server now uses correct Infura API key consistently
+
+M	config/ens-config.js
+M	services/ens-wallet.js
+
+commit 68ff38efa42993b80813f7a56c322f4bb9828204
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:00:27 -0700
+
+    debug: add logging to identify demo API key issue
+    
+    - Add debug logging to config loading
+    - Add detailed logging to wallet service operations
+    - Track when and where demo API key is used
+    - Limit processing to first 5 names for debugging
+
+M	config/ens-config.js
+A	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+A	data/users/user-mapping.json
+M	services/ens-wallet.js
+
+commit 25fc0c2314864593095f97dd80b167bad06ab6e6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 18:48:52 -0700
+
+    fix: resolve Infura API key configuration issues
+    
+    - Load dotenv at server startup in index.js to ensure env vars are available
+    - Update ens-history.js to use centralized config instead of hardcoded mainnet URL
+    - Update test.js to use centralized configuration
+    - Fix 'invalid project id' errors by ensuring proper environment variable loading
+    - Ensure all services use consistent configuration from config/ens-config.js
+    
+    This resolves the HTTP 401 errors when querying ENS data by ensuring the correct
+    Infura API key is used instead of falling back to 'demo'.
+
+M	.env
+M	index.js
+M	services/ens-history.js
+M	test.js
+
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+
+=== feature/wallet-integration ===
+commit 1bda41f714d12d03bf77018a3d1a206652584f56
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:46 -0700
+
+    feat: enhance frontend with Web3 components and ENS management
+    
+    - Add comprehensive ENS management component with advanced features
+    - Implement Web3 wallet integration and contract interaction library
+    - Create enhanced utilities for ENS operations and data processing
+    - Add navigation component for improved user experience
+    - Implement subdomain browser for hierarchical ENS exploration
+    - Add workflow staging system for batch ENS operations
+    - Create test components for development and debugging
+    - Enhance existing JavaScript modules with Web3 functionality
+
+A	public/js/contracts-library.js
+A	public/js/enhanced-utils.js
+A	public/js/ens-management-component.js
+A	public/js/ens-management.js
+A	public/js/navigation.js
+A	public/js/subdomain-browser.js
+A	public/js/testcomponent-component.js
+A	public/js/workflow-staging.js
+
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+
+=== main ===
+commit 77fb77dd5afac305e1adb2bb43da08b2beb805e5
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:14:32 -0700
+
+    test: add comprehensive testing infrastructure
+    
+    - Add unit tests for ENS services with mock implementations
+    - Add integration test setup and configuration
+    - Add end-to-end test directory structure
+    - Configure test setup with jest environment and utilities
+    - Add test coverage configuration and thresholds
+    - Implement comprehensive test suites for core functionality
+
+A	tests/setup.js
+A	tests/unit/services/ens.test.js
+
+commit 5fd684f62da71ae7e9c2480ed49482660e54e4ab
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:12 -0700
+
+    feat: update dependencies and enhance application features
+    
+    - Update package.json with comprehensive Web3 and enterprise dependencies
+    - Add TypeScript, webpack, testing frameworks, and security packages
+    - Enhance main application entry point with TypeScript support
+    - Update HTML template with improved Web3 integration
+    - Enhance frontend JavaScript modules with advanced ENS functionality
+    - Add comprehensive build scripts and development workflows
+    - Update environment configuration with Web3 provider settings
+    - Remove deprecated test results file and consolidate testing approach
+    - Implement security hardening and performance optimizations
+
+M	.env.example
+D	TEST_RESULTS.md
+M	index.js
+M	package-lock.json
+M	package.json
+M	public/index.html
+M	public/js/app.js
+M	public/js/forms.js
+M	public/js/history.js
+M	public/js/stats.js
+M	public/js/utils.js
+M	public/js/wallet.js
+
+commit dca40ab36e4168f7dd53d2865137fd0454f1b975
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:13:04 -0700
+
+    docs: update documentation and project configuration
+    
+    - Update comprehensive README with Web3 architecture and deployment guides
+    - Add detailed ENS management documentation with usage examples
+    - Create cursor rules for consistent development workflow
+    - Document API endpoints, testing procedures, and security features
+    - Add deployment guides for multiple platforms (Netlify, Vercel, IPFS)
+    - Include project structure, contributing guidelines, and roadmap
+    - Document testing strategies and code quality standards
+
+A	.cursorrules
+A	ENS_MANAGEMENT_README.md
+A	README.md
+
+commit 8590ec508b02912679b411eddd0364960911a716
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:59 -0700
+
+    feat: add deployment configurations and automation scripts
+    
+    - Add Netlify configuration for static site deployment with redirects
+    - Add Vercel configuration for serverless deployment optimization
+    - Create deployment scripts for various hosting platforms
+    - Add documentation structure for API and deployment guides
+    - Implement task automation system with cursor-tasks for development workflow
+    - Add build and deployment automation scripts
+    - Configure CI/CD pipeline support and deployment hooks
+
+A	cursor-tasks.js
+A	docs/api/README.md
+A	netlify.toml
+A	scripts/build.sh
+A	scripts/dev-utils.js
+A	scripts/enhanced-build.sh
+A	tasks/README.md
+A	tasks/commands/code-gen.js
+A	tasks/commands/component-enhance.js
+A	tasks/index.js
+A	vercel.json
+
+commit 9aef6914a770e0fe4deeaf2e195b10c1653ccfa2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:53 -0700
+
+    feat: enhance API routes and service layer for advanced ENS operations
+    
+    - Add comprehensive ENS management API routes with advanced features
+    - Enhance ENS service layer with wallet integration and advanced operations
+    - Implement ENS history tracking and analytics services
+    - Add user settings management for personalization
+    - Update basic and advanced route handlers with improved error handling
+    - Add wallet-specific ENS operations and transaction management
+    - Implement batch operations for efficient ENS processing
+    - Enhance API security and input validation across all endpoints
+
+M	routes/advanced.js
+M	routes/basic.js
+A	routes/ens-management.js
+M	routes/wallet.js
+M	services/ens-advanced.js
+M	services/ens-basic.js
+M	services/ens-history.js
+M	services/ens-wallet.js
+M	services/user-settings.js
+
+commit c3307591b06a2c18accf93a0169cbcfa3b36ab01
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:46 -0700
+
+    feat: enhance frontend with Web3 components and ENS management
+    
+    - Add comprehensive ENS management component with advanced features
+    - Implement Web3 wallet integration and contract interaction library
+    - Create enhanced utilities for ENS operations and data processing
+    - Add navigation component for improved user experience
+    - Implement subdomain browser for hierarchical ENS exploration
+    - Add workflow staging system for batch ENS operations
+    - Create test components for development and debugging
+    - Enhance existing JavaScript modules with Web3 functionality
+
+A	public/js/contracts-library.js
+A	public/js/enhanced-utils.js
+A	public/js/ens-management-component.js
+A	public/js/ens-management.js
+A	public/js/navigation.js
+A	public/js/subdomain-browser.js
+A	public/js/testcomponent-component.js
+A	public/js/workflow-staging.js
+
+commit 14febd3ab8a8b1b3ccc6503d82c551727fd35929
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:38 -0700
+
+    feat: implement TypeScript backend architecture
+    
+    - Add complete TypeScript source structure with controllers, services, middleware
+    - Implement ENS service layer with TypeScript interfaces and error handling
+    - Add configuration management for Web3 and API settings
+    - Create utility functions for Web3 operations and data processing
+    - Add comprehensive type definitions for ENS, Web3, and API contracts
+    - Implement authentication and authorization controllers
+    - Add health check and monitoring endpoints with TypeScript
+    - Create validators for input sanitization and security
+
+A	src/app.ts
+A	src/client/index.ts
+A	src/config/index.ts
+A	src/controllers/admin.js
+A	src/controllers/admin.ts
+A	src/controllers/auth.js
+A	src/controllers/auth.ts
+A	src/controllers/ens.ts
+A	src/controllers/health.ts
+A	src/controllers/index.ts
+A	src/middleware/error.ts
+A	src/middleware/logging.ts
+A	src/middleware/security.ts
+A	src/server.ts
+A	src/services/ens.ts
+A	src/types/api.ts
+A	src/types/config.ts
+A	src/types/ens.ts
+A	src/types/errors.ts
+A	src/types/index.ts
+A	src/types/ui.ts
+A	src/types/web3.ts
+A	src/utils/index.ts
+
+commit 786931043bf5cb145a2e87bb65a190fe7530e508
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-19 06:12:32 -0700
+
+    build: add webpack, jest, eslint, and typescript configurations
+    
+    - Add webpack config with Web3 optimizations and TypeScript support
+    - Add jest config with coverage thresholds and Web3 testing setup
+    - Add eslint config with security and code quality rules
+    - Add TypeScript config for enterprise-grade development
+    - Configure build pipeline for static deployment and bundling
+
+A	.eslintrc.js
+A	jest.config.js
+A	tsconfig.json
+A	webpack.config.js
+
+commit a32e40cf81b4ba42efbc76d3c456049f7f95afa0
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:48:17 -0700
+
+    refactor: extract inline JavaScript from HTML to organized modules
+    
+    - Create public/js/ directory structure for client-side JavaScript
+    - Split monolithic inline script into focused modules:
+      * wallet.js: Wallet connection, disconnection, and ENS name loading
+      * forms.js: Form submission handlers and event prevention
+      * history.js: History API functionality and timeline operations
+      * stats.js: ENS statistics display and calculation
+      * utils.js: Utility functions for results display and API testing
+      * app.js: Main application initialization and event handling
+    
+    - Update index.html to include separate JavaScript files
+    - Maintain global variables (connectedWallet, ensNames) for cross-module communication
+    - Preserve all existing functionality while improving code organization
+    - Enable better maintainability and debugging of client-side code
+    
+    Benefits:
+    - Cleaner HTML with proper separation of concerns
+    - Modular JavaScript files for easier maintenance
+    - Better debugging with focused file scopes
+    - Improved code reusability and organization
+    - Professional frontend architecture pattern
+
+M	public/index.html
+A	public/js/app.js
+A	public/js/forms.js
+A	public/js/history.js
+A	public/js/stats.js
+A	public/js/utils.js
+A	public/js/wallet.js
+
+commit d4aac3b846cb1da879f46fa74805b0f321e9e01f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:03:53 -0700
+
+    cleanup: remove debug logging after resolving demo API key issue
+    
+    - Remove debug console.log statements from config
+    - Remove debug logging from wallet service
+    - Restore original functionality after confirming issue is resolved
+    - Server now uses correct Infura API key consistently
+
+M	config/ens-config.js
+M	services/ens-wallet.js
+
+commit 68ff38efa42993b80813f7a56c322f4bb9828204
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 19:00:27 -0700
+
+    debug: add logging to identify demo API key issue
+    
+    - Add debug logging to config loading
+    - Add detailed logging to wallet service operations
+    - Track when and where demo API key is used
+    - Limit processing to first 5 names for debugging
+
+M	config/ens-config.js
+A	data/encrypted-settings/616a29f653d49f35250c6f05afe0051a4ef30a3dd4d34421b34e155665bfcd70.enc
+A	data/users/user-mapping.json
+M	services/ens-wallet.js
+
+commit 25fc0c2314864593095f97dd80b167bad06ab6e6
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 18:48:52 -0700
+
+    fix: resolve Infura API key configuration issues
+    
+    - Load dotenv at server startup in index.js to ensure env vars are available
+    - Update ens-history.js to use centralized config instead of hardcoded mainnet URL
+    - Update test.js to use centralized configuration
+    - Fix 'invalid project id' errors by ensuring proper environment variable loading
+    - Ensure all services use consistent configuration from config/ens-config.js
+    
+    This resolves the HTTP 401 errors when querying ENS data by ensuring the correct
+    Infura API key is used instead of falling back to 'demo'.
+
+M	.env
+M	index.js
+M	services/ens-history.js
+M	test.js
+
+commit 1c008cbf2a6e894ed6a096991348e705dda902cc
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-09-18 16:57:44 -0700
+
+    Initial commit: ENS Tools project setup
+    
+    - Node.js/Express backend for ENS operations
+    - Wallet integration with viem
+    - Basic, Advanced, History, and Settings routes
+    - User settings management
+    - Frontend HTML interface
+    - Comprehensive test results
+    - Security-focused configuration
+
+A	.env
+A	.env.example
+A	.gitignore
+A	TEST_RESULTS.md
+A	config/ens-config.js
+A	index.js
+A	package-lock.json
+A	package.json
+A	public/index.html
+A	routes/advanced.js
+A	routes/basic.js
+A	routes/history.js
+A	routes/settings.js
+A	routes/wallet.js
+A	services/ens-advanced.js
+A	services/ens-basic.js
+A	services/ens-history.js
+A	services/ens-wallet.js
+A	services/user-settings.js
+A	test.js
+

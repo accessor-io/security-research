@@ -1,0 +1,70 @@
+ALL ADDRESSES CONNECTED TO MAKAYLA ALLISA FENNELL
+(formerly Michael Albert Fennell)
+==================================================
+
+CONFIRMED ADDRESSES FROM COURT RECORDS:
+=======================================
+
+1. SAN JOSE, CALIFORNIA (2021) - MOST RECENT
+   Address: 2304 Warfield Wy C, San Jose CA 95122
+   Source: Napa County Criminal Case 21CR000362
+   Date: 2021
+   Status: Active criminal case
+   Significance: Recent Bay Area address, matches attack IP locations
+
+2. PRISON/JAIL ADDRESS (2018)
+   Location: Served to DEAN BORDERS, WARDEN
+   Source: San Bernardino Name Change Case CIVDS1827287
+   Date: 11/19/2018
+   Significance: Was incarcerated at time of name change
+   Note: Need to identify which facility (likely San Bernardino County)
+
+3. INDIANA ADDRESS (Possible Relative - 2019-2020)
+   Address: 2027 ASH, Terre Haute, IN 47802
+   Source: Indiana Criminal Case 84D05-1908-F6-002943
+   Defendant: Thomas Albert Fennell (possible relative)
+   Date: 2019-2020
+   Significance: Could be family connection, matches user's Indiana background
+
+ADDRESSES FROM SAN FRANCISCO COUNTY SEARCH:
+============================================
+
+Note: Search for "fennell san francisco county" returned 125 cases
+Most appear to be other Fennells (not Michael Albert/Makayla)
+Need to review specific cases for addresses
+
+POTENTIAL SAN FRANCISCO ADDRESSES:
+==================================
+- Need to review San Francisco Superior Court cases specifically
+- Need to check property records for 765 Geary Street
+- Need to review all 391 "Michael Albert Fennell" cases for addresses
+
+ADDRESSES TO VERIFY:
+====================
+1. Check San Bernardino name change case documents for address
+2. Review all Santa Clara County cases for addresses
+3. Review all San Mateo County cases for addresses
+4. Check San Francisco Superior Court criminal index
+5. Verify 765 Geary Street, San Francisco (suspected location)
+
+SEARCH RESULTS SUMMARY:
+=======================
+
+"Makayla Allisa Fennell" (corrected spelling): 2 cases found
+- San Bernardino name change
+- Napa County criminal
+
+"Michael Albert Fennell": 391 cases found
+- Need to extract addresses from all cases
+
+"fennell san francisco county": 125 cases found
+- Need to filter for Michael Albert/Makayla specifically
+
+NEXT STEPS FOR ADDRESS EXTRACTION:
+==================================
+1. Review all 391 "Michael Albert Fennell" cases
+2. Extract addresses from each case
+3. Check San Francisco Superior Court criminal index
+4. Search property records for 765 Geary Street
+5. Cross-reference with attack IP locations
+

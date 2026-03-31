@@ -1,0 +1,72 @@
+Actionable Security Testing Findings - sovryn.app
+==================================================
+
+DOMAIN INFORMATION:
+===================
+- Main Domain: sovryn.app
+- IP Addresses: 104.26.0.181, 172.67.68.94, 104.26.1.181 (Cloudflare CDN)
+- Infrastructure: Cloudflare + Netlify Edge
+- HTTPS: Accessible (HTTP/2 200 OK)
+
+SUBDOMAINS DISCOVERED (from Certificate Transparency):
+=====================================================
+1. stay.sovryn.app
+2. origins.sovryn.app  
+3. bos-origins.sovryn.app
+4. forum.sovryn.app
+5. *.sovryn.app (wildcard)
+
+SECURITY HEADERS DETECTED:
+==========================
+- X-Frame-Options: DENY
+- Strict-Transport-Security: max-age=31536000
+- Content-Security-Policy: frame-ancestors 'self'
+- Server: cloudflare
+- Cache-Status: Netlify Edge
+
+KEY FINDINGS:
+=============
+1. Direct IP scanning blocked by Cloudflare (403 Forbidden)
+2. Domain-based scanning works - site is accessible via HTTPS
+3. Multiple subdomains exist that can be tested
+4. Site uses Cloudflare + Netlify infrastructure
+5. Security headers properly configured
+
+NEXT STEPS FOR TESTING:
+========================
+1. Scan actual domain (sovryn.app) with proper Host headers
+2. Test discovered subdomains:
+   - stay.sovryn.app
+   - origins.sovryn.app
+   - bos-origins.sovryn.app
+   - forum.sovryn.app
+3. Test for subdomain takeover vulnerabilities
+4. Perform application-layer testing on accessible endpoints
+5. Test API endpoints if discoverable
+6. Check for exposed admin panels or management interfaces
+7. Test for SSRF vulnerabilities
+8. Check for exposed source code repositories
+
+RECOMMENDED SCANS:
+==================
+- Subdomain enumeration (more thorough)
+- Port scanning on discovered subdomains
+- Web application vulnerability scanning on accessible domains
+- API endpoint discovery
+- Authentication bypass testing
+- Session management testing
+- Input validation testing
+
+
+
+
+
+
+
+
+
+
+
+
+
+

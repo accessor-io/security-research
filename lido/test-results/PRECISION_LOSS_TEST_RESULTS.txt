@@ -1,0 +1,148 @@
+==========================================
+PRECISION LOSS THRESHOLD TESTING
+==========================================
+
+Total Pooled Ether: 8631821.0 ETH
+Total Shares: 7081065.0 ETH
+Share Rate: 0.8203442819307768
+
+Amount (wei) | Shares | Expected Shares | Loss % | Status
+-------------|--------|-----------------|--------|--------
+           1 |          0 |        0.000000 | 100.00% |   LOST
+           2 |          1 |        0.000000 |  25.70% | PARTIAL
+           5 |          4 |        0.000000 | -18.88% |     OK
+          10 |          8 |        0.000000 | -18.88% |     OK
+          20 |         16 |        0.000000 | -18.88% |     OK
+          50 |         41 |        0.000000 | -21.85% |     OK
+         100 |         82 |        0.000000 | -21.85% |     OK
+         200 |        164 |        0.000000 | -21.85% |     OK
+         500 |        410 |        0.000000 | -21.85% |     OK
+        1000 |        820 |        0.000000 | -21.85% |     OK
+        2000 |       1640 |        0.000000 | -21.85% |     OK
+        5000 |       4101 |        0.000000 | -21.88% |     OK
+       10000 |       8203 |        0.000000 | -21.89% |     OK
+       20000 |      16406 |        0.000000 | -21.89% |     OK
+       50000 |      41017 |        0.000000 | -21.90% |     OK
+      100000 |      82034 |        0.000000 | -21.90% |     OK
+      200000 |     164068 |        0.000000 | -21.90% |     OK
+      500000 |     410172 |        0.000000 | -21.90% |     OK
+     1000000 |     820344 |        0.000000 | -21.90% |     OK
+1000000000000 | 820344281930 |        0.000001 | -21.90% |     OK
+10000000000000 | 8203442819307 |        0.000008 | -21.90% |     OK
+100000000000000 | 82034428193077 |        0.000082 | -21.90% |     OK
+1000000000000000 | 820344281930776 |        0.000820 | -21.90% |     OK
+10000000000000000 | 8203442819307768 |        0.008203 | -21.90% |     OK
+100000000000000000 | 82034428193077683 |        0.082034 | -21.90% |     OK
+1000000000000000000 | 820344281930776831 |        0.820344 | -21.90% |     OK
+10000000000000000000 | 8203442819307768314 |        8.203443 | -21.90% |     OK
+100000000000000000000 | 82034428193077683144 |       82.034428 | -21.90% |     OK
+1000000000000000000000 | 820344281930776831447 |      820.344282 | -21.90% |     OK
+
+==========================================
+PRECISION LOSS THRESHOLDS
+==========================================
+
+Threshold Analysis:
+  First amount with shares: 5 wei (5e-18 ETH)
+  Last amount with 0 shares: 1 wei (1e-18 ETH)
+  First partial loss: 2 wei (2e-18 ETH)
+
+==========================================
+ACCUMULATION SCENARIOS
+==========================================
+
+1000 x 1 wei:
+  Total Deposited: 0.000000000000 ETH
+  Shares per deposit: 0
+  Cumulative shares: 0 (0.000000000000 ETH)
+  Expected if single: 820 (0.000000000000 ETH)
+  Precision Loss: 0.000000000000 ETH (100.00%)
+
+10000 x 1 wei:
+  Total Deposited: 0.000000000000 ETH
+  Shares per deposit: 0
+  Cumulative shares: 0 (0.000000000000 ETH)
+  Expected if single: 8203 (0.000000000000 ETH)
+  Precision Loss: 0.000000000000 ETH (100.00%)
+
+100000 x 1 wei:
+  Total Deposited: 0.000000000000 ETH
+  Shares per deposit: 0
+  Cumulative shares: 0 (0.000000000000 ETH)
+  Expected if single: 82034 (0.000000000000 ETH)
+  Precision Loss: 0.000000000000 ETH (100.00%)
+
+1000 x 10 wei:
+  Total Deposited: 0.000000000000 ETH
+  Shares per deposit: 8
+  Cumulative shares: 8000 (0.000000000000 ETH)
+  Expected if single: 8203 (0.000000000000 ETH)
+  Precision Loss: 0.000000000000 ETH (2.47%)
+
+1000 x 100 wei:
+  Total Deposited: 0.000000000000 ETH
+  Shares per deposit: 82
+  Cumulative shares: 82000 (0.000000000000 ETH)
+  Expected if single: 82034 (0.000000000000 ETH)
+  Precision Loss: 0.000000000000 ETH (0.04%)
+
+1000 x 1000 wei:
+  Total Deposited: 0.000000000001 ETH
+  Shares per deposit: 820
+  Cumulative shares: 820000 (0.000000000001 ETH)
+  Expected if single: 820344 (0.000000000001 ETH)
+  Precision Loss: 0.000000000000 ETH (0.04%)
+
+==========================================
+EDGE CASE TESTING
+==========================================
+
+Minimum to get 1 share:
+  Amount: 2 wei (0.000000000000 ETH)
+  Shares: 1 (0.000000000000 ETH)
+
+Minimum to get 10 shares:
+  Amount: 13 wei (0.000000000000 ETH)
+  Shares: 10 (0.000000000000 ETH)
+
+Minimum to get 100 shares:
+  Amount: 122 wei (0.000000000000 ETH)
+  Shares: 100 (0.000000000000 ETH)
+
+Amount that gives exactly 1 share:
+  Amount: 2 wei (0.000000000000 ETH)
+  Shares: 1 (0.000000000000 ETH)
+
+==========================================
+SUMMARY
+==========================================
+
+Precision Loss Thresholds:
+  Complete loss: Deposits < 5 wei
+  Safe threshold: Deposits >= 5 wei
+  Partial loss starts: Deposits < 2 wei
+
+==========================================
+DETAILED PRECISION LOSS ANALYSIS
+==========================================
+
+Range: 1-10 wei
+  Zero shares: 1/10 (10.0%)
+  Partial loss: 0/10 (0.0%)
+  Total shares lost: 0
+
+Range: 10-100 wei
+  Zero shares: 0/10 (0.0%)
+  Partial loss: 0/10 (0.0%)
+  Total shares lost: 0
+
+Range: 100-1000 wei
+  Zero shares: 0/10 (0.0%)
+  Partial loss: 0/10 (0.0%)
+  Total shares lost: 0
+
+Range: 1000-10000 wei
+  Zero shares: 0/10 (0.0%)
+  Partial loss: 0/10 (0.0%)
+  Total shares lost: 0
+

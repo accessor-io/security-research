@@ -1,0 +1,400 @@
+================================================================================
+UPnP DEVICE ACCESS ANALYSIS: What We Can Access and Understand
+================================================================================
+Device: 10.1.10.95:25806 (HiMediaServer)
+Analysis Date: 2025-11-02
+
+================================================================================
+1. CONFIRMED ACCESSIBLE ENDPOINTS
+================================================================================
+
+ENDPOINT 1: Device Root Description
+URL: http://10.1.10.95:25806/
+Status: ACCESSIBLE
+Returns: Complete UPnP device description XML
+Contains:
+- Device UUID
+- Friendly name: "Living Room 1_8457(HiMediaServer)"
+- Manufacturer: Hisilicon Technologies Co.,Ltd
+- Model: Hisilicon MediaServer v1.1
+- DLNA capabilities: DMS-1.50
+- Upload capabilities: av-upload, image-upload, audio-upload
+- Service list with all endpoints
+
+ENDPOINT 2: ConnectionManager Service Description
+URL: http://10.1.10.95:25806/upnp/service/cms.xml
+Status: ACCESSIBLE
+Returns: Service Control Protocol Document (SCPD)
+Contains:
+- Available SOAP actions
+- Action argument lists
+- State variables
+- Data types and allowed values
+
+ENDPOINT 3: ContentDirectory Service Description
+URL: http://10.1.10.95:25806/upnp/service/cds.xml
+Status: ACCESSIBLE
+Returns: Service Control Protocol Document (SCPD)
+Contains:
+- Browse action details
+- CreateObject action details
+- Search and sort capabilities
+- State variable definitions
+
+ENDPOINT 4: ConnectionManager Control Endpoint
+URL: http://10.1.10.95:25806/upnp/service/ConnectionManager/Control
+Status: RESPONDS (requires SOAP POST)
+Returns: SOAP fault on GET requests, accepts SOAP POST
+
+ENDPOINT 5: ContentDirectory Control Endpoint
+URL: http://10.1.10.95:25806/upnp/service/ContentDirectory/cds_control
+Status: RESPONDS (requires SOAP POST)
+Returns: SOAP fault on GET requests, accepts SOAP POST
+
+ENDPOINT 6: Event Endpoints
+URLs: 
+- http://10.1.10.95:25806/upnp/service/ConnectionManager/Event
+- http://10.1.10.95:25806/upnp/service/ContentDirectory/cds_event
+Status: RESPONDS (returns 404 or requires SUBSCRIBE method)
+Purpose: UPnP eventing (GENA protocol)
+
+================================================================================
+2. INFORMATION WE CAN EXTRACT FROM ACCESSIBLE ENDPOINTS
+================================================================================
+
+FROM DEVICE DESCRIPTION:
+
+Device Identity:
+- UUID: uuid:bb5e-21ce-2222-11b2-f918-001e-b8b8-345a-
+  * Unique device identifier
+  * Can be used to track device across network changes
+  * Persistent identifier for device management
+
+Device Metadata:
+- Location: "Living Room 1_8457"
+  * Physical location hint
+  * User-assigned name
+  * Device instance number: 8457
+  * Suggests multiple HiMediaServer instances on network
+
+Device Capabilities:
+- DLNA Profile: DMS-1.50 (Digital Media Server)
+  * Standards-compliant DLNA device
+  * Supports DLNA Digital Media Server specifications
+  * Version 1.50 indicates specific feature set
+
+Upload Capabilities:
+- av-upload: Audio/Video file uploads
+- image-upload: Image file uploads
+- audio-upload: Audio file uploads
+- CONFIRMS: Device can accept file uploads via CreateObject
+
+FROM SERVICE DESCRIPTIONS:
+
+ConnectionManager Capabilities:
+- Can query protocol information (source/sink)
+- Can enumerate active connections
+- Can retrieve connection details
+- Can monitor connection status
+
+ContentDirectory Capabilities:
+- Browse: Navigate media library structure
+- Search: Query content (if GetSearchCapabilities returns values)
+- Sort: Organize results (if GetSortCapabilities returns values)
+- Create: Upload new content via CreateObject
+- Update tracking: SystemUpdateID tracks content changes
+
+================================================================================
+3. POTENTIAL ACCESSIBLE CONTENT (VIA BROWSE ACTION)
+================================================================================
+
+IF BROWSE ACTION SUCCEEDS, WE CAN ACCESS:
+
+Content Structure:
+- Root container (ObjectID=0)
+  * All media folders
+  * Shared directories
+  * Device storage locations
+
+Media Files:
+- Audio files (if any)
+- Video files (if any)
+- Image files (if any)
+- Playlists
+- Metadata
+
+Directory Structure:
+- Folder hierarchy
+- File paths (may reveal filesystem structure)
+- Content organization
+- Sharing configuration
+
+Media Metadata:
+- File names
+- File sizes
+- Content types (MIME types)
+- Duration (for media files)
+- Resolution (for images/video)
+- Bitrates (for audio/video)
+- Creation dates
+
+================================================================================
+4. ACCESSIBLE FUNCTIONALITY VIA SOAP ACTIONS
+================================================================================
+
+READ-ONLY OPERATIONS (Information Gathering):
+
+1. GetProtocolInfo (ConnectionManager)
+   Purpose: Discover supported protocols
+   Returns: Source and sink protocol information
+   Use Case: Understand what media formats device handles
+   Security Impact: LOW - Information disclosure
+
+2. GetCurrentConnectionIDs (ConnectionManager)
+   Purpose: List active media connections
+   Returns: Connection ID list
+   Use Case: See what's currently streaming/connected
+   Security Impact: LOW - Activity monitoring
+
+3. GetCurrentConnectionInfo (ConnectionManager)
+   Purpose: Get details about specific connection
+   Returns: Connection metadata
+   Use Case: Understand active sessions
+   Security Impact: LOW - Session enumeration
+
+4. GetSystemUpdateID (ContentDirectory)
+   Purpose: Get content directory version
+   Returns: Update ID number
+   Use Case: Detect content changes
+   Security Impact: LOW - Change detection
+
+5. GetSearchCapabilities (ContentDirectory)
+   Purpose: Learn search capabilities
+   Returns: Supported search criteria
+   Use Case: Understand query functionality
+   Security Impact: LOW - Capability discovery
+
+6. GetSortCapabilities (ContentDirectory)
+   Purpose: Learn sort capabilities
+   Returns: Supported sort criteria
+   Use Case: Understand result ordering
+   Security Impact: LOW - Capability discovery
+
+7. Browse (ContentDirectory)
+   Purpose: Navigate and list media content
+   Returns: DIDL-Lite XML with media items
+   Use Case: Enumerate all media files
+   Security Impact: MEDIUM - Content enumeration
+
+WRITE OPERATIONS (Potentially Dangerous):
+
+8. CreateObject (ContentDirectory)
+   Purpose: Upload/create new media content
+   Returns: Created object ID and metadata
+   Use Case: Upload files to device
+   Security Impact: HIGH - Unauthorized file creation
+   Risks:
+   * File upload without authentication
+   * Storage exhaustion
+   * Malicious content injection
+   * Path traversal if validation fails
+   * Executable file uploads
+
+================================================================================
+5. NETWORK-LEVEL INFORMATION
+================================================================================
+
+FROM DEVICE DISCOVERY:
+
+Network Context:
+- Device on 10.1.10.95 (private IP range)
+- Port 25806 (non-standard, custom configured)
+- UPnP service advertisement active
+- Device responding to HTTP requests
+
+Device Status:
+- Device is online and responsive
+- UPnP services are active
+- HTTP server is running
+- Device is discoverable on local network
+
+Network Topology:
+- Device is on same subnet (10.1.10.x)
+- Local network device (not internet-facing)
+- May be behind NAT/router
+- UPnP suggests router may support UPnP IGD
+
+================================================================================
+6. INFORMATION DISCLOSURE RISKS
+================================================================================
+
+CURRENTLY DISCLOSED:
+
+1. Device Identity:
+   - Exact model and manufacturer
+   - Software version (1.1)
+   - Device location name
+   - Device instance number
+
+2. Network Information:
+   - Local IP address
+   - Service port
+   - Available services
+   - Protocol support
+
+3. Capability Information:
+   - Supported actions
+   - Upload capabilities
+   - DLNA compliance level
+   - Service interfaces
+
+POTENTIALLY DISCLOSABLE (if Browse works):
+
+4. Media Content:
+   - All stored media files
+   - File names and paths
+   - Content metadata
+   - Directory structure
+
+5. Usage Patterns:
+   - Active connections
+   - Recently accessed content
+   - Device activity
+
+================================================================================
+7. ATTACK SURFACE ANALYSIS
+================================================================================
+
+EXPLOITABLE VECTORS:
+
+1. File Upload (CreateObject):
+   - If authentication is missing or weak
+   - Risk: HIGH
+   - Impact: Unauthorized file storage, potential RCE
+
+2. Content Enumeration (Browse):
+   - If authentication is missing
+   - Risk: MEDIUM
+   - Impact: Information disclosure, privacy violation
+
+3. Connection Manipulation:
+   - Through ConnectionManager actions
+   - Risk: LOW-MEDIUM
+   - Impact: Service disruption, information gathering
+
+4. UPnP Amplification:
+   - SSDP reflection attacks
+   - Risk: MEDIUM
+   - Impact: DDoS participation
+
+5. Network Pivoting:
+   - If device compromised
+   - Risk: HIGH
+   - Impact: Lateral movement, broader network access
+
+================================================================================
+8. WHAT WE CANNOT ACCESS (YET)
+================================================================================
+
+UNKNOWN/UNTESTED:
+
+1. Admin Interface:
+   - No admin/web interface discovered
+   - May exist on different port
+   - May require authentication
+
+2. File System Direct Access:
+   - No direct file URLs discovered
+   - Browse may reveal file URLs if working
+   - Media streaming URLs not yet discovered
+
+3. Configuration Interface:
+   - Device configuration endpoints not found
+   - May be proprietary protocol
+   - May require special client
+
+4. Firmware Update:
+   - Update endpoints not discovered
+   - May require authenticated access
+
+5. Advanced Features:
+   - Remote control interface
+   - Device management API
+   - Log access
+
+================================================================================
+9. NEXT STEPS FOR DISCOVERY
+================================================================================
+
+IMMEDIATE ACTIONS:
+
+1. Fix SOAP Request Format:
+   - Correct SOAPAction header
+   - Proper namespace declarations
+   - Test each action individually
+
+2. Successful Browse Request:
+   - Start with ObjectID=0 (root)
+   - Enumerate all containers
+   - Follow directory structure
+   - Document discovered content
+
+3. Content URL Discovery:
+   - Browse may return media URLs
+   - Test direct media streaming
+   - Verify access permissions
+
+4. Upload Testing:
+   - Attempt CreateObject with test file
+   - Verify file upload capability
+   - Test path traversal
+   - Check file size limits
+
+5. Port Scanning:
+   - Scan full port range
+   - Check for other services
+   - Look for admin interfaces
+   - Find additional APIs
+
+6. Firmware Analysis:
+   - Identify exact firmware version
+   - Research known vulnerabilities
+   - Check for exploits
+
+================================================================================
+10. SUMMARY OF ACCESSIBLE INFORMATION
+================================================================================
+
+CONFIRMED ACCESSIBLE:
+✓ Device description and metadata
+✓ Service descriptions (SCPD)
+✓ Available SOAP actions
+✓ Device capabilities
+✓ Upload functionality (advertised)
+✓ Network location
+
+POTENTIALLY ACCESSIBLE (with working SOAP):
+✓ All media content (via Browse)
+✓ Directory structure
+✓ File metadata
+✓ Active connections
+✓ Protocol support details
+
+EXPLOITABLE FUNCTIONALITY:
+✓ File upload (CreateObject) - HIGH RISK
+✓ Content enumeration (Browse) - MEDIUM RISK
+✓ Connection monitoring - LOW RISK
+
+SECURITY CONCERNS:
+- No authentication visible
+- File upload capability exposed
+- Content potentially enumerable
+- Device on local network with UPnP enabled
+- Chinese manufacturer (Hisilicon) - potential supply chain concerns
+
+================================================================================
+END OF ANALYSIS
+================================================================================
+
+
+

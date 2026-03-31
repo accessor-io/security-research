@@ -1,0 +1,9 @@
+RHOSTS => 104.26.0.181
+THREADS => 10
+[-] Auxiliary failed: SignalException SIGTERM
+[-] Call stack:
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/auxiliary/scanner.rb:152:in 'Thread#join'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/auxiliary/scanner.rb:152:in 'block in Msf::Auxiliary::Scanner#run'
+[-]   <internal:kernel>:168:in 'Kernel#loop'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/auxiliary/scanner.rb:93:in 'Msf::Auxiliary::Scanner#run'
+[*] Auxiliary module execution completed

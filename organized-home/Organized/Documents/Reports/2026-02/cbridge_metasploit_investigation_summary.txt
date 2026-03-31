@@ -1,0 +1,177 @@
+CBridge Development Ports - Metasploit Investigation Summary
+============================================================
+Date: 2025-11-10
+Target: cbridge.celer.network
+Ports: 3000, 8000, 8080
+Hosts: 35.157.26.135, 63.176.8.218
+
+INVESTIGATION CONTEXT:
+----------------------
+Based on curl analysis showing:
+- TCP connections: ACCEPTED
+- HTTP requests: TIMEOUT/RESET after ~19 seconds
+- HTTPS requests: TLS handshake fails/resets
+- Service type: UNKNOWN (may require specific protocol)
+
+FILES CREATED:
+--------------
+1. cbridge_dev_ports_metasploit.rc
+   - Main Metasploit resource script
+   - Tests all three ports (3000, 8000, 8080)
+   - Includes VHOST headers (cbridge.celer.network)
+   - Reduced timeouts (3 seconds) to avoid long waits
+   - Comprehensive vulnerability scanning
+
+2. cbridge_dev_ports_commands_advanced.txt
+   - Detailed command reference
+   - Step-by-step testing procedures
+   - Analysis notes and recommendations
+
+3. cbridge_raw_tcp_test.rb
+   - Custom Metasploit module for raw protocol testing
+   - Tests HTTP, HTTPS, WebSocket, Proxy, and raw TCP
+   - Multiple payload variations
+   - Protocol-specific testing
+
+4. cbridge_dev_ports_investigation.rc (original)
+   - Basic investigation script
+   - Initial port scanning and HTTP testing
+
+USAGE:
+------
+
+QUICK START:
+msfconsole -r /Users/acc/cbridge_dev_ports_metasploit.rc
+
+MANUAL EXECUTION:
+1. Start Metasploit: msfconsole
+2. Load workspace: workspace cbridge_dev_ports
+3. Set targets: setg RHOSTS 35.157.26.135,63.176.8.218
+4. Run individual modules as needed
+
+CUSTOM MODULE USAGE:
+1. Copy module to Metasploit modules directory:
+   cp cbridge_raw_tcp_test.rb ~/.msf4/modules/auxiliary/scanner/custom/
+2. Reload modules: reload_all
+3. Use module:
+   use auxiliary/scanner/custom/cbridge_raw_tcp_test
+   set RHOSTS 35.157.26.135,63.176.8.218
+   set RPORT 3000
+   set PROTOCOL HTTP
+   run
+
+TESTING STRATEGY:
+-----------------
+
+PHASE 1: BASIC RECONNAISSANCE
+- Port scanning (TCP)
+- HTTP version detection
+- HTTP header analysis
+- SSL/TLS enumeration
+
+PHASE 2: PROTOCOL TESTING
+- HTTP methods enumeration
+- HTTP verb tampering
+- WebSocket testing
+- Proxy testing
+- Raw TCP testing
+
+PHASE 3: VULNERABILITY SCANNING
+- SQL injection
+- XSS
+- CSRF
+- Open redirect
+- File inclusion
+- Directory traversal
+
+PHASE 4: AUTHENTICATION TESTING
+- HTTP login brute force
+- Form field discovery
+- NTLM information disclosure
+
+PHASE 5: ADVANCED TESTING
+- Custom payloads
+- Protocol confusion
+- Rate limiting bypass
+- IP whitelisting bypass
+
+KEY FINDINGS TO INVESTIGATE:
+----------------------------
+1. Why do ports accept TCP but reset HTTP?
+   - IP whitelisting?
+   - Protocol-specific requirements?
+   - Rate limiting?
+   - Authentication required?
+
+2. What protocols do these ports actually support?
+   - WebSocket?
+   - gRPC?
+   - Custom binary protocol?
+   - Proxy protocol?
+
+3. Are these ports meant to be publicly accessible?
+   - AWS Security Group misconfiguration?
+   - Internal services exposed?
+   - CDN edge server ports?
+
+4. What information can be extracted?
+   - Service banners?
+   - Error messages?
+   - Protocol negotiation?
+   - Timing information?
+
+METASPLOIT MODULES USED:
+------------------------
+- auxiliary/scanner/portscan/tcp
+- auxiliary/scanner/http/http_version
+- auxiliary/scanner/http/http_header
+- auxiliary/scanner/http/http_methods
+- auxiliary/scanner/http/http_verb_tamper
+- auxiliary/scanner/http/http_fingerprint
+- auxiliary/scanner/http/http_enum
+- auxiliary/scanner/http/dir_scanner
+- auxiliary/scanner/http/backup_file
+- auxiliary/scanner/http/http_put
+- auxiliary/scanner/http/trace_axd
+- auxiliary/scanner/http/http_login
+- auxiliary/scanner/http/http_brute
+- auxiliary/scanner/http/http_sql_injection
+- auxiliary/scanner/http/http_xss
+- auxiliary/scanner/http/http_csrf
+- auxiliary/scanner/http/http_open_redirect
+- auxiliary/scanner/http/http_file_inclusion
+- auxiliary/scanner/http/http_ntlm_info
+- auxiliary/scanner/http/http_form_field
+- auxiliary/scanner/ssl/ssl_version
+- auxiliary/scanner/ssl/ssl_cert
+- auxiliary/scanner/ssl/ssl_enum_ciphers
+
+EXPECTED OUTCOMES:
+------------------
+1. Identify actual protocols on ports 3000, 8000, 8080
+2. Discover any exposed services or interfaces
+3. Find authentication mechanisms
+4. Identify potential vulnerabilities
+5. Determine if ports should be publicly accessible
+6. Document findings for Immunefi submission
+
+NEXT STEPS:
+-----------
+1. Execute Metasploit resource script
+2. Review results in Metasploit database
+3. Analyze loot files
+4. Test custom protocols if standard HTTP fails
+5. Document all findings
+6. Update vulnerability report
+7. Prepare Immunefi submission if vulnerabilities found
+
+NOTES:
+------
+- All tests use VHOST: cbridge.celer.network
+- Timeouts set to 3 seconds to avoid long waits
+- Tests run on both IPv4 addresses
+- IPv6 addresses (2a05:d014:58f:6200::258, 2a05:d014:58f:6200::259) can be added
+- Custom module requires manual installation
+- Results saved to Metasploit database and loot directory
+
+

@@ -1,0 +1,206 @@
+[
+  {
+    "ip": "184.174.58.68",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS21769",
+    "timestamp": "2026-01-30T19:13:16.605836",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "162.209.151.139",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS40065",
+    "timestamp": "2026-01-30T19:13:45.779195",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "102.68.86.112",
+    "country": "ZA",
+    "type": "Hosting",
+    "asn": "AS327813",
+    "timestamp": "2026-01-30T19:14:16.369269",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "34.228.70.126",
+    "country": "US",
+    "type": "AWS-cloud",
+    "asn": "AS14618",
+    "timestamp": "2026-01-30T19:14:46.280076",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "60.251.238.228",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "timestamp": "2026-01-30T19:15:15.186471",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "8.208.98.161",
+    "country": "SG",
+    "type": "Alibaba-cloud",
+    "asn": "AS45102",
+    "timestamp": "2026-01-30T19:15:45.062437",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "36.228.78.238",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "timestamp": "2026-01-30T19:16:14.604829",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "150.107.202.79",
+    "country": "IN",
+    "type": "Hosting",
+    "asn": "AS43513",
+    "timestamp": "2026-01-30T19:16:44.902021",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "65.86.166.103",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS7029",
+    "timestamp": "2026-01-30T19:17:14.426813",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "114.34.210.107",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "timestamp": "2026-01-30T19:17:47.501950",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "104.239.106.23",
+    "country": "GB",
+    "type": "LT-owned",
+    "asn": "AS205659",
+    "timestamp": "2026-01-30T19:18:17.521925",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  },
+  {
+    "ip": "154.6.50.22",
+    "country": "US",
+    "type": "Mauritius-proxy",
+    "asn": "AS21743",
+    "timestamp": "2026-01-30T19:18:46.602637",
+    "smb_accessible": true,
+    "smb_version": null,
+    "netbios_name": null,
+    "shares_enumerated": false,
+    "shares": [],
+    "anonymous_access": false,
+    "eternalblue_vulnerable": null,
+    "errors": [
+      "SMB negotiation timeout"
+    ]
+  }
+]

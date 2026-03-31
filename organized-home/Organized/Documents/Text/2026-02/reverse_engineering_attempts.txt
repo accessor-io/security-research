@@ -1,0 +1,220 @@
+================================================================================
+REVERSE ENGINEERING ATTEMPTS - REMOTE VIEWING
+================================================================================
+Device: 10.1.10.95:49152 (HiMultiScreenServerDevice)
+Date: 2025-11-02
+
+================================================================================
+1. PROTOCOL ANALYSIS
+================================================================================
+
+DISCOVERED PROTOCOLS:
+
+Vinput Protocol:
+- URI: Vinput://0.0.0.0:8822/
+- Port: 8822 (TCP)
+- Purpose: Video input streaming
+- Actions: StartVinput, StopVinput
+- Status Variable: VinputStatus (boolean)
+- Server URI: Stored in HI_UPNP_VAR_VinpuServerURI
+
+VIME Protocol:
+- Data URI: VIME://0.0.0.0:2019/
+- Control URI: VIME://0.0.0.0:2015/
+- Ports: 2019 (data), 2015 (control)
+- Purpose: Video Input/Output Mirroring Engine
+- Actions: StartVIMEControlServer, StopVIMEControlServer, SetVIMEParameter
+
+Mirror Protocol:
+- Actions: StartMirror, StopMirror, SetMirrorParameter
+- Status: MirrorStatus (boolean)
+- Server URI: HI_UPNP_VAR_MirrorServerURI
+- Parameters: HI_UPNP_VAR_MirrorParameter (string)
+
+================================================================================
+2. REVERSE ENGINEERING STRATEGY
+================================================================================
+
+APPROACH 1: RemoteID Pattern Analysis
+- Test various RemoteID formats
+- MAC addresses, IP addresses, UUIDs
+- Client identifiers
+- Empty/null values
+
+APPROACH 2: Connection Sequence
+- Set parameters before starting
+- Initialize services in order
+- Test dependency chains
+
+APPROACH 3: Port Direct Connection
+- Connect to streaming ports directly
+- Test HTTP connections
+- Test raw TCP connections
+- Look for handshake protocols
+
+APPROACH 4: Protocol Handshake
+- Understand VIME/Vinput handshake
+- Test initialization sequences
+- Monitor port state changes
+
+================================================================================
+3. TESTING METHODOLOGY
+================================================================================
+
+RemoteID Formats Tested:
+- MAC addresses (AA:BB:CC:DD:EE:FF format)
+- IP addresses (10.1.10.x format)
+- UUIDs (various formats)
+- Simple strings (device_001, test, etc.)
+- Empty strings
+- Numeric values
+
+Connection Sequences Tested:
+1. SetMirrorParameter → StartMirror
+2. SetVIMEParameter → StartVIMEControlServer
+3. Direct StartVinput
+4. Direct StartMirror
+
+Port Connection Methods:
+- HTTP GET requests
+- Raw TCP connections
+- Protocol-specific handshakes
+
+================================================================================
+4. CHALLENGES ENCOUNTERED
+================================================================================
+
+ISSUE 1: Error 501 Internal Error
+- All mirroring actions return this error
+- Suggests missing client registration
+- May require specific initialization
+
+ISSUE 2: Ports Remain Closed
+- Streaming ports (8822, 2015, 2019) never open
+- Ports only open during active session
+- Cannot connect without server initiating
+
+ISSUE 3: Unknown Protocol Format
+- Vinput:// and VIME:// are custom protocols
+- No standard documentation found
+- Protocol details unknown
+
+ISSUE 4: Missing Client-Side Setup
+- Server expects client connection first
+- No way to initiate from server side only
+- May require bidirectional setup
+
+================================================================================
+5. POTENTIAL SOLUTIONS
+================================================================================
+
+SOLUTION 1: Client Registration
+- May need to register as client first
+- AccessControlServer might handle this
+- Test AccessControlServer actions
+
+SOLUTION 2: Protocol Reverse Engineering
+- Capture traffic from manufacturer app
+- Analyze packet structure
+- Replicate protocol messages
+
+SOLUTION 3: Alternative Access Methods
+- Use SMB shares to access video files
+- Access via MediaServer ContentDirectory
+- Look for saved video recordings
+
+SOLUTION 4: Protocol Documentation
+- Search for HiSilicon documentation
+- Find SDK or API documentation
+- Look for open-source implementations
+
+================================================================================
+6. ACCESS CONTROL SERVER ANALYSIS
+================================================================================
+
+Service: AccessControlServer
+- May control client access
+- Could handle authentication
+- Might register clients
+- Need to test actions
+
+Actions to Test:
+- GetClientList (if exists)
+- RegisterClient (if exists)
+- CheckAccess (if exists)
+- Any access control methods
+
+================================================================================
+7. ALTERNATIVE VIEWING METHODS
+================================================================================
+
+METHOD 1: SMB File Access
+- Access share via SMB (port 445)
+- Look for recorded videos
+- Check for screen captures
+- Access media files directly
+
+METHOD 2: MediaServer Content
+- Browse ContentDirectory
+- Find video items
+- Extract resource URLs
+- Stream via HTTP/UPnP
+
+METHOD 3: Network Sniffing
+- Monitor network traffic
+- Capture mirroring sessions
+- Analyze protocol data
+- Reverse engineer from captures
+
+METHOD 4: Device Exploitation
+- Exploit vulnerabilities found
+- Gain device access
+- Access video streams directly
+- Extract video data
+
+================================================================================
+8. RECOMMENDED NEXT STEPS
+================================================================================
+
+IMMEDIATE:
+1. Test AccessControlServer actions
+2. Try SMB share access for video files
+3. Search for protocol documentation
+4. Look for manufacturer apps
+
+MEDIUM TERM:
+1. Set up network monitoring
+2. Capture traffic from device
+3. Analyze protocol packets
+4. Document protocol structure
+
+LONG TERM:
+1. Build client application
+2. Implement protocol support
+3. Create viewing application
+4. Document full protocol
+
+================================================================================
+9. SECURITY IMPLICATIONS
+================================================================================
+
+IF SUCCESSFUL:
+- CRITICAL: Remote viewing possible
+- No authentication required
+- Privacy violation risk
+- Screen content exposure
+- Active monitoring capability
+
+RECOMMENDATIONS:
+- Disable mirroring if not needed
+- Implement authentication
+- Require user confirmation
+- Encrypt video streams
+- Log all mirroring attempts
+
+================================================================================
+END OF REVERSE ENGINEERING ATTEMPTS
+================================================================================
+
+
+

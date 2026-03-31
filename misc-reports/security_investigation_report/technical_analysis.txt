@@ -1,0 +1,159 @@
+UNAUTHORIZED ACCESS ATTEMPT ANALYSIS REPORT
+Generated: $(date)
+========================================
+
+EXECUTIVE SUMMARY:
+Multiple unauthorized access attempts detected from 6 different IP addresses spanning 4 geographic regions.
+Primary attack vector: SF Bay Area residential connections (3 IPs within 50-mile radius)
+Secondary vectors: International proxying through China, Chicago, and cloud gaming service
+
+DETAILED IP ANALYSIS:
+
+1. PRIMARY SUSPECT LOCATION - SAN FRANCISCO BAY AREA
+   
+   IP: 73.15.155.38
+   - ISP: Comcast Cable Communications (AS7922)
+   - Location: San Francisco, CA 94102
+   - Coordinates: 37.7797°N, 122.4159°W
+   - Network: 73.15.144.0/20 (4,096 address pool)
+   - Connection Type: Residential broadband
+   - Mobile: No | Proxy: No | Hosting: No
+   - Timezone: America/Los_Angeles (PST/PDT)
+   
+   IP: 98.51.0.114
+   - ISP: Comcast Cable Communications (AS7922)
+   - Location: San Jose, CA 95126 (Willow Glen area)
+   - Coordinates: 37.3209°N, 121.9126°W
+   - Network: 98.51.0.0/20 (4,096 address pool)
+   - Connection Type: MOBILE DATA CONNECTION
+   - Mobile: YES | Proxy: No | Hosting: No
+   - Distance from SF IP: ~50 miles
+   - Significance: Mobile connection suggests physical movement
+   
+   IP: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (IPv6)
+   - ISP: Comcast Cable Communications (AS7922)
+   - Location: San Francisco, CA 94102
+   - Network: 2603:3000::/24 (IPv6 block)
+   - Connection Type: Residential broadband (dual-stack)
+   - Likely same connection as 73.15.155.38 (IPv4/IPv6 pair)
+
+2. SECONDARY LOCATIONS (Possible VPN/Proxy/Compromised Device)
+
+   IP: 12.202.180.221
+   - ISP: AT&T Enterprises (AS7018)
+   - Location: Chicago, IL 60606 (Downtown Loop)
+   - Coordinates: 41.8868°N, 87.6386°W
+   - Network: 12.202.180.128/25 (SMALL POOL: only 128 addresses)
+   - Connection Type: Residential/Business
+   - Mobile: No | Proxy: No | Hosting: No
+   - Significance: Small address pool easier to trace
+   
+   IP: 112.32.250.170
+   - ISP: China Mobile Communications (AS9808)
+   - Location: Guangzhou, Guangdong Province, China
+   - Coordinates: 23.1317°N, 113.266°E
+   - Network: 112.32.240.0/20
+   - Connection Type: MOBILE DATA CONNECTION
+   - Mobile: YES | Proxy: No | Hosting: No
+   - Distance from SF: ~6,900 miles
+   
+   IP: 66.51.117.186
+   - ISP: Shadow (Cloud Gaming Service, AS396919)
+   - Location: Portland, OR (datacenter)
+   - Connection Type: Cloud computing infrastructure
+   - Purpose: Anonymization/identity obfuscation
+   - Corporate Address: 600 California St, San Francisco, CA 94108
+
+ATTACK PATTERN ANALYSIS:
+
+Geographic Clustering:
+- 3 of 6 IPs within 50-mile radius (SF Bay Area)
+- All 3 Bay Area connections use Comcast (AS7922)
+- Suggests primary origin location: SF Bay Area
+
+Connection Diversity:
+- Fixed residential broadband (SF IPv4/IPv6)
+- Mobile data (San Jose, Guangzhou)
+- Cloud service (Portland - Shadow gaming)
+- Possible business connection (Chicago - small IP pool)
+
+Sophistication Level: MODERATE
+- Understands need for anonymization (uses Shadow, international routing)
+- Makes operational security errors (direct Comcast connections without VPN)
+- Inconsistent use of privacy protections
+
+TECHNICAL INDICATORS:
+
+Network Autonomous Systems:
+- AS7922 (Comcast): 3 connections - PRIMARY PATTERN
+- AS7018 (AT&T): 1 connection
+- AS9808 (China Mobile): 1 connection  
+- AS396919 (Shadow): 1 connection
+
+Time Zone Analysis:
+- SF/San Jose/Portland: Pacific Time (UTC-8)
+- Chicago: Central Time (UTC-6)
+- Guangzhou: China Standard Time (UTC+8)
+
+ISP ABUSE CONTACTS:
+
+Comcast (Primary Target):
+- Email: abuse@comcast.net
+- Phone: +1-888-565-4329
+- Address: 1800 Bishops Gate Blvd, Mt Laurel, NJ 08054
+
+AT&T:
+- Email: abuse@att.net
+- Phone: +1-919-319-8167
+
+Shadow (Cloud Gaming):
+- Email: network@shadow.tech
+- Phone: +1-650-597-2177
+- Address: 600 California St, San Francisco, CA 94108
+
+China Mobile:
+- Email: abuse@chinamobile.com
+- Address: 29, Jinrong Ave., Xicheng District, Beijing, 100032
+
+EVIDENCE STRENGTH:
+
+STRONGEST EVIDENCE:
+1. Three Comcast IPs in Bay Area (geographic clustering)
+2. Mobile connection in San Jose (physical movement pattern)
+3. Chicago IP from small address pool (128 addresses - easier to trace)
+
+MODERATE EVIDENCE:
+1. Shadow cloud gaming IP (requires subpoena for customer data)
+2. China Mobile IP (requires international cooperation)
+
+RECOMMENDATIONS:
+
+IMMEDIATE ACTIONS:
+1. File police report with local law enforcement (SF Bay Area jurisdiction)
+2. Report to Comcast abuse with all 3 Bay Area IPs + timestamps
+3. Report to AT&T abuse (Chicago IP)
+4. Secure all affected accounts (passwords, 2FA)
+
+LAW ENFORCEMENT ACTIONS:
+1. Subpoena Comcast for account holder information for all 3 Bay Area IPs
+2. Request correlation analysis (are these IPs from same account?)
+3. Subpoena AT&T for Chicago IP account holder
+4. Subpoena Shadow for customer using 66.51.117.186
+5. Request international law enforcement assistance for China Mobile IP
+
+LEGAL BASIS:
+- 18 U.S.C. § 1030 (Computer Fraud and Abuse Act)
+- State computer crime statutes (California Penal Code § 502)
+- Unauthorized access to protected computer systems
+- Interstate/international nature elevates to federal jurisdiction
+
+NEXT STEPS FOR VICTIM:
+1. Compile complete list of login attempt timestamps
+2. Document all affected accounts/services
+3. Preserve any additional logs or evidence
+4. File police report (bring this analysis)
+5. Consider engaging cybersecurity attorney
+6. Monitor credit and financial accounts
+
+========================================
+END REPORT

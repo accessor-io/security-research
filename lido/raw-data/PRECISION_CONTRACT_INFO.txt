@@ -1,0 +1,61 @@
+PRECISION LOSS VULNERABILITY - CONTRACT INFORMATION
+===================================================
+
+CONTRACT NAME: StETH (Liquid Staked Ether)
+CONTRACT FILE: core/contracts/0.4.24/StETH.sol
+VULNERABLE FUNCTION: getSharesByPooledEth(uint256 _ethAmount)
+VULNERABLE LINES: 300-304
+
+CONTRACT ADDRESSES:
+-------------------
+Mainnet Proxy: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+Mainnet Implementation: 0x17144556fd3424EDC8Fc8A4C940B2D04936d17eb
+
+CONTRACT RELATIONSHIP:
+----------------------
+- StETH.sol is inherited by Lido.sol
+- Lido.sol is the main staking pool contract
+- Both contracts share the same proxy address
+- The precision loss function is defined in StETH.sol but used by Lido.sol
+
+VULNERABLE CODE:
+----------------
+File: core/contracts/0.4.24/StETH.sol
+Lines: 300-304
+
+```solidity
+function getSharesByPooledEth(uint256 _ethAmount) public view returns (uint256) {
+    return _ethAmount
+        .mul(_getTotalShares())
+        .div(_getTotalPooledEther());
+}
+```
+
+USAGE IN LIDO.SOL:
+------------------
+File: core/contracts/0.4.24/Lido.sol
+Line: 938
+
+```solidity
+uint256 sharesAmount = getSharesByPooledEth(msg.value);
+```
+
+This function is called during deposit submissions to calculate shares.
+
+CONTRACT VERSIONS:
+------------------
+- StETH.sol: Solidity 0.4.24
+- Lido.sol: Solidity 0.4.24
+- Both use SafeMath library for arithmetic operations
+
+INTERFACE:
+----------
+The function is also exposed through IStETH interface:
+- File: core/contracts/0.6.12/interfaces/IStETH.sol
+- Line: 13
+
+```solidity
+function getSharesByPooledEth(uint256 _pooledEthAmount) external view returns (uint256);
+```
+
+

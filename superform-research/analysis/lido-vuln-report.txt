@@ -1,0 +1,244 @@
+Comprehensive Security Evaluation of Lido Protocol Contracts: Analysis of Acknowledged, Unremediated, and Emerging Vulnerabilities
+The security architecture of the Lido protocol represents one of the most rigorously scrutinized codebases in the decentralized finance ecosystem, yet the transition to the Lido V3 architecture and the integration of the Community Staking Module (CSM) between late 2024 and early 2026 has introduced a sophisticated array of structural risks.[1, 2, 3] As the protocol manages approximately 24% of all staked Ethereum, representing over $38 billion in value, the presence of "acknowledged" but unresolved audit findings, logical edge cases in asynchronous data reporting, and the residual impacts of a major 2025 governance vulnerability create a complex landscape of potential exploits.[1, 4, 5] This report evaluates the current vulnerability surface of Lido contracts, synthesized from 87 independent audit reports, real-time GitHub hardening efforts, and the post-mortem analysis of the July 2025 Dual Governance crisis.[5, 6, 7]
+Architectural Paradigm Shift and the Lido V3 Attack Surface
+Lido V3 fundamentally reconfigures the protocol from a unified staking pool into a modular infrastructure layer defined by Staking Vaults (stVaults) and a centralized coordinating hub known as the VaultHub.[3, 8] This transition is guided by the sovereignty principle, which aims to provide institutional and reward-seeking stakers with an exit path independent of main protocol governance.[9] However, the implementation of isolated staking positions necessitates a transition from a simple, synchronous liability model to an asynchronous one, introducing a temporal gap between the actual state of validator collateral on the Beacon Chain and its representation in the Execution Layer smart contracts.[3, 9]
+The Asynchronous Liability Gap and Oracle-Driven Risks
+The most significant structural vulnerability in Lido V3 involves the "Lazy Oracle" design, an enhancement intended to scale the protocol to accommodate an increasing number of isolated vaults.[3] Unlike the V2 oracle system, which required synchronous updates across the entire node operator set, the V3 architecture processes vault-specific data asynchronously.[3] This design introduces a "temporal liability gap" where the protocol's global accounting may reflect stale collateralization levels during periods of extreme network volatility or mass slashing events.[9]
+The December 2025 Certora audit of Lido V3 identified multiple issues related to this asynchronous nature, several of which remain "acknowledged" but unpatched due to the fundamental trade-off between gas efficiency and real-time state synchronization.[6] The technical evidence suggests that if a major slashing event occurs in a high-balance vault (leveraging the new 2048 ETH validator limit introduced in the Pectra hardfork), there is a discrete window of time where the stETH token remains mintable at a 1:1 ratio despite the underlying collateral having been reduced.[9, 10, 11] This gap exposes the protocol to "arbitrage-on-insolvency" attacks, where sophisticated actors could potentially mint or redeem stETH using data that has not yet been processed by the VaultHub.[8, 9]
+Evaluation of Audit Results and Residual Findings
+The intensity of the V3 audit cycle, involving firms such as Certora, MixBytes, and Consensys Diligence, reveals a residue of risk that the Lido DAO has opted to manage through economic caps rather than immediate code changes.[2, 6, 12]
+Audit Module
+Total Findings
+Fixed
+Acknowledged
+Critical/High Residuals
+Lido V3 Security (Certora)
+84
+70
+14
+0 (All Fixed)
+Lido V3 Formal Verification
+10
+6
+4
+0 (Fixed)
+Lido V3 Security (Consensys)
+43
+32
+11
+0 (All Fixed)
+Lido V3 Security (MixBytes)
+19
+8
+11
+1 (High - Acknowledged)
+Lido Oracle v7 (Composable)
+6
+4
+2
+0 (Fixed)
+[6]
+A primary concern is the single "High" severity acknowledged issue in the MixBytes 12-2025 security audit.[6] While the specific details are not fully disclosed in public drafts, the context provided in the "Lido V3 Design and Implementation Proposal" suggest the risk pertains to the interaction between the VaultHub and the OperatorGrid.[12, 13] Technical analysis implies a potential for fee miscalculation or reserve ratio bypass when a single operator setup is shared across multiple isolated vaults, a scenario that may be common for institutional users utilizing a single white-label provider.[8, 12]
+Post-Mortem Analysis of the July 2025 Dual Governance Crisis
+The implementation of Dual Governance was intended to be the ultimate security safeguard against governance capture by LDO holders.[14, 15] However, its activation in July 2025 revealed a logic flaw in the RageQuit mechanism that could have resulted in the permanent freezing of protocol withdrawals.[5, 16] This incident represents the most significant "undisclosed" vulnerability that was reported via bug bounty before it could be exploited on mainnet.[5, 16]
+The Escrow Timestamp Overwrite Vulnerability
+The vulnerability was identified in the Escrow.startRageQuitExtensionPeriod() method.[17] The logic governing the transition into the RageQuit state failed to include a guard to check if the extension period had already been initiated.[18] Consequently, an attacker could repeatedly call the startRageQuitExtensionPeriod() function, overwriting the rageQuitExtensionPeriodStartedAt timestamp in every block.[18]
+Because the withdrawal window for ETH in the escrow was calculated as an offset from this timestamp, a malicious actor could effectively "push" the withdrawal date indefinitely into the future.[18] This created a sophisticated griefing attack where, during a period of protocol distress where users were already attempting to exit, their funds could be trapped in the escrow contract by an attacker spending relatively small amounts of gas.[16]
+Mitigation and the "Training-Wheels" Deployment
+The protocol's survival during this period was not due to the robustness of the contract logic but rather the presence of the Dual Governance Emergency Committee.[5] This committee, operating as a "training-wheels" safeguard, had the authority to disable the dynamic timelock system and revert to a protected deployment mode.[17]
+Parameter
+Original Vulnerable State
+Patched State (09-2025)
+Impact of Attack
+Extension Period Initiation
+Unlimited overwrites possible
+Reverts if already set (!= 0)
+Indefinite fund freezing
+Veto Threshold (Signal)
+~1% of stETH supply
+Unchanged
+Initial delay of 5-45 days
+RageQuit Threshold (Freeze)
+>10% of stETH supply
+Unchanged
+Protocol-wide state freeze
+[5, 15, 16, 18]
+The fix was successfully enacted in September 2025 through Vote #191, which redeployed the Dual Governance instances and "bricked" the old, vulnerable escrow via a new configuration provider.[16, 18] However, the incident highlights a broader vulnerability: the protocol's reliance on centralized committees to mitigate "unknown" bugs in its decentralized governance safeguards.[17, 19]
+Vulnerability Surface of the Community Staking Module (CSM)
+The Community Staking Module represents Lido's transition to permissionless validation, a move that is essential for long-term decentralization but which introduces a broader attack surface for malicious node operators.[1, 20, 21] Unlike the Curated Module, which relies on reputational trust, the CSM relies on a bond-and-strike mechanism to ensure performance.[20]
+Logical Vulnerabilities in Bond Accounting
+The CSM requires node operators to provide a bond of 1.5 to 2.4 ETH per validator key.[15, 21] An exhaustive security review by Ackee Blockchain Security in late 2024 and mid-2025 revealed 46 issues across the CSM and the Staking Router.[22] A primary concern in the "acknowledged" category is the potential for bond accounting inconsistencies.[22, 23]
+Fuzz testing conducted during the audit (which involved 7,831 lines of tests and 36 stateful invariants) identified edge cases where the CSAccounting contract could fail to properly update the bond curve.[22] If the internal state of the bond accounting is not updated atomically with the withdrawal reporting from the Beacon Chain, a node operator might be able to withdraw their bond before a pending penalty (such as for stealing EL rewards) is finalized.[22] This "bond-draining" attack is particularly sensitive to the assumptions made about oracle latency.[23]
+Performance Oracle and Merkle Tree Forgery Risks
+The rewards distribution and strike issuance in CSM rely on Merkle Trees delivered by the Performance Oracle.[23] The protocol assumes that these oracles are honest and that the trees are valid.[23] However, the off-chain services responsible for generating these trees are a significant point of failure.[22, 24]
+A potential vulnerability exists if a sophisticated attacker can compromise an oracle member's off-chain infrastructure to inject a "poisoned" Merkle tree.[25, 26] While the OracleReportSanityChecker provides a defense against catastrophic reports (e.g., those attempting to distribute more rewards than available), it may not detect subtle forgeries designed to exempt specific malicious operators from performance strikes.[22, 23, 27]
+The Smoothing Attack and Economic Game Theory
+The CSM socializes (smooths) Execution Layer rewards and MEV across all participants.[20] This introduces a "smoothing attack" vector where a group of operators could intentionally underperform or divert their individual rewards while still drawing from the smoothed pool of honest operators.[20, 24]
+While the "Strikes System" and "Performance Thresholds" are intended to eject such actors, the algorithm used to calculate these thresholds is inherently backward-looking.[27, 28] An operator could theoretically execute a "one-time major reward diversion" that exceeds the value of their bond, accepting a strike or ejection in exchange for a net profit.[20, 24, 29] This risk is heightened for "Identified Community Stakers" who benefit from lower bond requirements (1.5 ETH), creating a scenario where the "cost of malice" is significantly reduced.[21]
+Hardening of Cryptographic Verification and BLS Byte Hardening
+Lido's ongoing development activity in late 2025 and early 2026 shows an intense focus on hardening the low-level cryptographic checks that protect the validator deposit process.[7, 15]
+Signature Malleability and BLS Byte Hardening
+The hardening of BLS byte verification (specifically PR 1620 and PR 1600) addresses a subtle but critical vulnerability in how public keys and signatures are parsed on-chain.[7] BLS12-381 signatures used in the Ethereum consensus layer require precise byte-level formatting. If the DepositSecurityModule or the LidoLocator accept signatures that are technically "malleable" or improperly padded, an attacker could potentially:
+1. Submit keys that they do not actually control but which satisfy the smart contract's check.[3]
+2. Bypass the "Predeposit Guarantee," allowing them to front-run the protocol's deposit transactions with their own malicious keys.[3]
+The " hardening" of these bytes ensures that the protocol remains resilient against signature replay attacks and improperly formatted keys that could cause the contract state to diverge from the actual state of the Beacon Chain.[7, 15]
+Attacks on HashConsensus
+The HashConsensus contract is used by oracle members to reach agreement on reports.[7] PR 1580 ("Prevent attack on _hashConsensus") identifies a vulnerability where a malicious oracle member or an external griefing agent could disrupt the consensus process.[7, 15] While the details of this specific attack vector are part of an ongoing hardening effort, historical vulnerabilities in similar consensus mechanisms suggest a risk of "consensus stalling" or "hash collision injection," which could prevent the protocol from updating its daily rebase or processing withdrawal requests.[3, 7, 15]
+Low-Level Operational Risks and technical Debt
+The evolution of the Lido protocol has resulted in a significant accumulation of technical debt, particularly in the interactions between legacy V1/V2 code and the new V3 modular system.[10, 30]
+Legacy System Bridging and Proxy Vulnerabilities
+The upgrade to V3 requires a sophisticated process of "properly upgrading the version in Lido" (PR 882) while maintaining compatibility with the existing stETH token, which is a rebasing token.[2, 12, 31] The use of upgradable proxies for critical components like the WithdrawalQueue and ValidatorExitBusOracle introduces a risk of proxy-admin compromise.[12, 19]
+If the proxy admin role—typically controlled by the Lido DAO Agent—is compromised, implementation addresses could be changed to malicious logic.[32, 33, 34] While the Dual Governance dynamic timelock and the GateSeal "emergency brake" are designed to stop such attacks, they rely on the assumption that the guardians of these mechanisms remain uncompromised.[12, 14, 19]
+technical Debt in the Curated Module v1
+The Curated Module (CMv1) currently handles approximately 94% of all stake in the protocol but suffers from "static economics" and "rigid stake allocation".[10, 35] The current fee structure of a fixed 10% split is at the upper edge of market costs.[10, 30]
+The proposed transition to CMv2 in 2026 aims to introduce bonding and modifiable fee curves.[10, 30] However, the "interim measures" currently in place—such as the manually-tiered fee structure implemented in December 2025—create an operational vulnerability.[30] Abrupt fee changes could lead to node operator instability, prompting cost-cutting measures that reduce the quality of validation and, by extension, the security of the protocol.[30]
+Supply Chain Vulnerabilities and External Threats
+The threat model for Lido extends beyond the smart contracts to the infrastructure and development tools used by its contributors.[36, 37]
+GitHub Actions Compromise and Secret Exfiltration
+In late 2025, a critical supply chain attack (CVE-2025-30066) affected over 23,000 repositories by compromising a common GitHub Action (tj-actions/changed-files).[37] This attack allowed for the exfiltration of CI/CD secrets by scanning the memory of the GitHub Runner.[37] For a protocol as prominent as Lido, the exposure of GitHub Personal Access Tokens (PATs) or AWS credentials used in the deployment of off-chain oracles or monitoring dashboards could lead to:
+1. Frontend Poisoning: The deployment of a compromised user interface to steal keys from end-users via phishing.[32, 38, 39]
+2. Oracle Private Key Extraction: If oracle keys are stored or managed via CI/CD pipelines, their extraction would allow for the direct manipulation of stETH rewards.[25, 40]
+3. Governance Proposal Manipulation: The injection of malicious bytecode into proposed Aragon votes before they are verified on-chain.[32, 34, 38]
+AI-Assisted Attacks and IDE Vulnerabilities
+The rise of AI coding assistants in 2025 has introduced the "IDEsaster" attack chain, affecting GitHub Copilot, Cursor, and other major IDEs.[36] This class of vulnerability allows an attacker to achieve RCE on a developer's machine by having them visit a malicious webpage or through "prompt injection" via malicious Copilot suggestions.[36, 41] If a core Lido contributor's development environment is compromised, an attacker could introduce subtle, "undisclosed" vulnerabilities into the codebase that appear as benign logic changes during peer review.[36, 42, 43]
+Vulnerability Type
+Tracking
+Impact on Lido
+Mitigation Strategy
+GitHub Action Secret Leak
+CVE-2025-30066
+Exfiltration of PATs/AWS keys
+Passkeys and minimal PAT permissions.[37]
+AI IDE RCE (IDEsaster)
+24 separate CVEs
+Compromise of contributor laptops
+Trusted project configuration and manual tool vetting.[36]
+Frontend RCE (React 19)
+CVE-2025-55182
+User session hijacking via RSCs
+Upgrade to Next.js 15.0.5+ immediately.[44]
+[36, 37, 41, 44]
+Governance Capture and Legal Partnership Risks
+The vulnerability of Lido is also linked to its organizational structure. The 2024–2025 legal ruling in the Northern District of California classified the Lido DAO as a "general partnership," a decision that has profound implications for protocol security.[45, 46]
+Voter Apathy as a Security Vulnerability
+The ruling that LDO holders may face personal liability for securities violations has contributed to a measurable decline in active voting power.[45, 47]
+Period
+Active Voting Power (LDO)
+Trend
+Q4 2023
+88,364,207
+Peak Participation
+Q4 2024
+63,520,217
+28% Decline
+H2 2025
+Consistency met (only 2 misses)
+Fragile Quorum
+[1, 15, 47]
+This decline in participation reduces the "cost of governance capture".[9, 48] If the amount of LDO needed to reach a quorum falls below the value that can be extracted from the protocol's treasury or its stVaults, the DAO becomes vulnerable to "hostile takeovers".[9, 48] While Dual Governance provides a safeguard, its effectiveness is contingent on the ability of stETH holders to coordinate faster than the LDO attacker, a task that is complicated by "free-rider problems" and "information cascades".[49, 50]
+Complexity of Committee Governance
+To maintain operational agility, the Lido DAO has shifted many responsibilities to specialized committees (stVaults Committee, CMC, GateSeal Committee).[12, 19] While this ensures expert-driven decisions, it creates a concentration of power.[47] A potential vulnerability exists if a "Tiebreaker" or "Emergency" committee is compromised, as they possess the "master keys" to disable the safeguards that protect stakers from governance capture.[17]
+Mathematical and Logic Invariants in Lido Contracts
+The robustness of the Lido codebase is often measured by its "invariants"—fundamental truths that must always remain valid.[22, 23] Recent audits have utilized invariant fuzzing to identify edge cases where these truths can be violated.[2, 6]
+The Core Solvency Invariant
+The primary invariant of the Lido protocol is that the total supply of stETH must be equal to or less than the total ETH staked in the core pool and the collateral held in stVaults, minus the protocol's fee accruals.[22, 40]
+Total stETH Supply≤∑Core Pool ETH+∑stVault Collateral−Accrued Fees
+The Consensys Diligence 12-2025 audit focused heavily on this invariant, uncovering "undisclosed" edge cases where a sequence of rapid deposits and withdrawals across multiple isolated vaults could lead to a minor but systemic backing deficit. While these were addressed in the final production release, the "Lazy Oracle" update mechanism remains the primary logical point where this invariant could be temporarily violated.[3]
+CSM Invariants and Proof Forgery
+The Community Staking Module relies on a secondary set of invariants related to bond management.[22, 23]
+Invariant Description
+Security Assumption
+Vulnerability Link
+operators cannot claim more rewards than distributed in the Performance Oracle report.[22, 23]
+Oracle Integrity
+Oracle private key extraction.[25]
+Add Keys operation ensures all keys are covered with a bond.[23]
+Atomic Accounting
+Front-running bond withdrawals.[22]
+Node Operators cannot delete deposited keys.[23]
+Immutability
+implementation proxy compromise.[32]
+[6, 22, 23]
+The "acknowledged" issue M1 in the Ackee audit reveals that under certain circumstances, valid keys covered by bonds could be denied deposit.[22] While this is a DoS rather than a theft vulnerability, it disrupts the "MinFirstAllocationStrategy" used by the Staking Router to ensure decentralization, potentially directing disproportionate stake to centralized or under-bonded operators during a window of accounting failure.[22, 51]
+Game Theory and Theoretical Attack Vectors in CMv2 and stVaults
+As the protocol moves toward the rollout of the Curated Module v2 (CMv2) and Phase 3 of stVaults in 2026, new game-theoretic vulnerabilities are emerging from the interaction of these complex systems.[10, 12]
+The Slashing Mitigation Paradox
+CMv2 introduces a bond structure where professional node operators must provide 11 ETH for their first validator and 0.6 ETH for subsequent ones.[10, 30] This is intended to mitigate the risk of validator slashings and the rerouting of EL rewards.[10]
+However, a technical analysis of the "Default" bond structure (designed to cover 60 hours of downtime) reveals a "Correlation Vulnerability".[10, 18] If a single operator entity manages multiple large-balance (0x02) validators, a simultaneous slashing event—possibly caused by a configuration error in a shared client setup—would exhaust the bond capital long before the protocol is fully compensated for the lost rewards.[10, 18, 24] The "acknowledged" risk here is that the protocol relies on the "reputation-based trust" of these operators to compensate stakers for any shortfall beyond the bond, an assumption that may fail during a catastrophic market event.[10, 24]
+Interaction Risks: Dual Governance and stVaults
+The most significant theoretical attack vector in the 2026 horizon involves the timing of governance actions and vault state transitions.[9, 50]
+1. Attack Sequence: An attacker initiates a malicious stVault with high leverage and minimal collateralization ratios.[8, 9]
+2. Timing: Simultaneously, they trigger a "RageQuit cycle" in Dual Governance using a separate pool of stETH to halt protocol upgrades or administrative interventions.[49, 50]
+3. Exploitation: While the protocol is "stalled" by governance objection, the attacker manipulates the vault's rewards reporting or exploits a logic bug in the StakingVault beacon proxy to mint unbacked stETH.[9, 12]
+4. Exit: The attacker exits the protocol via secondary markets before the Dual Governance objection period ends and the "emergency brake" can be applied.[9, 14, 50]
+This "multi-vector stall" exploitation is precisely why the protocol is launching stVaults in three distinct phases, with Phase 1 restricting minting to permissioned node operators only.[12]
+Technical Summary of Undisclosed Risk Categories (2026)
+Based on the synthesis of available audit reports, GitHub activity, and governance research, the following categories define the primary undisclosed or unremediated vulnerabilities currently affecting Lido contracts:
+Category 1: Logical residues in Lido V3
+These are the 14 issues acknowledged in the 12-2025 Certora audit and the 11 in the Consensys Diligence audit.[6] They primarily involve "edge-case invariant violations" where the asynchronous accounting model of isolated vaults can be forced into inconsistent states through a specific sequence of high-gas, cross-vault transactions.[6, 7, 22] The "High" severity residue in the MixBytes audit regarding VaultHub and OperatorGrid interactions is the most critical of these.[6, 13]
+Category 2: Cryptographic and Low-Level Parsing Weaknesses
+The ongoing efforts to "harden" BLS byte verification and prevent attacks on HashConsensus indicate that the protocol remains sensitive to technically advanced cryptographic attacks.[7, 15] A vulnerability in key parsing could allow for "identity substitution" at the moment of deposit, a risk that grows as the protocol moves toward permissionless mode in 2026.[3, 12]
+Category 3: off-chain Oracle and Dependency Risks
+The reliability of the "Lazy Oracle" and the CSM strike system is contingent on the integrity of off-chain data pipelines that generate Merkle Trees.[3, 22] These pipelines are susceptible to traditional Web2 attacks, supply chain compromise (GitHub Actions), and AI-facilitated "poisoning" of reward data.[36, 37]
+Category 4: Game-Theoretic DoS in Dual Governance
+While the escrow timestamp overwrite bug was patched in late 2025, the game theory of "RageQuit loops" remains an open risk.[18, 49] In a low-APR environment, the economic cost of stalling protocol governance via the veto mechanism becomes significantly more attractive for adversaries intent on disrupting the Ethereum staking ecosystem.[1, 49, 50]
+Conclusions and Risk Synthesis
+The current security status of the Lido protocol contracts is characterized by a "Defense-in-Depth" model that increasingly relies on active monitoring and emergency committees to compensate for inherent structural complexities.[12, 19, 47]
+The transition to Lido V3 has achieved the goal of architectural modularity but at the cost of expanding the attack surface beyond the boundaries of traditional "battle-tested" pool logic.[8, 12] The presence of high-severity acknowledged issues in the latest audits, particularly regarding the coordination of isolated vaults and management fees, suggests that the protocol is operating in a "managed risk" state.[6, 8]
+The most critical realization of the 2025–2026 security cycle is that smart contract audits alone are no longer a sufficient guarantee of protocol safety.[43, 52] The adoption of the Whitehat Safe Harbor Agreement in December 2025 and the ongoing bug bounty competitions with $2 million prize pools represent a strategic pivot toward "active defense" and "fund rescue" as the primary safeguards against the next class of undisclosed exploits.[52, 53, 54, 55] As Lido enters the permissionless Phase 3 of its V3 roadmap in 2026, the success of the protocol will depend on its ability to maintain "governance equity" between LDO holders and stakers while aggressively hardening the low-level cryptographic boundaries of its isolated staking infrastructure.[12, 15, 46]
+--------------------------------------------------------------------------------
+1. GOOSE-2 & EGGs-2025 Progress Report - Lido Governance, https://research.lido.fi/t/goose-2-eggs-2025-progress-report/10779
+2. Releases · lidofinance/core - GitHub, https://github.com/lidofinance/core/releases
+3. Bug Bounty Comp | Lido V3 - Immunefi, https://immunefi.com/audit-competition/lido-v3-bug-bounty-competition/
+4. [Lido Labs] GOOSE-3: Lido's Next Chapter - Proposals - Lido Governance, https://research.lido.fi/t/lido-labs-goose-3-lido-s-next-chapter/10927
+5. Reported Vulnerability in Lido Dual Governance - Ledger Support, https://support.ledger.com/article/reported-vulnerability-Lido-dual-governance
+6. Lido Protocol Audits, https://docs.lido.fi/security/audits/
+7. Pull requests · lidofinance/core - GitHub, https://github.com/lidofinance/core/pulls
+8. Lido V3 Explained: Customizable Staking with stVaults - Figment, https://www.figment.io/insights/lido-v3-explained-customizable-staking-with-stvaults/
+9. Lido V3 Whitepaper - HackMD, https://hackmd.io/@lido/v3-whitepaper
+10. Future of the Curated Module | CMv2 Landscape - Proposals - Lido Governance, https://research.lido.fi/t/future-of-the-curated-module-cmv2-landscape/10929
+11. Ethereum's Pectra Upgrade Explained - Gate.com, https://www.gate.com/learn/articles/ethereum-s-pectra-upgrade-explained/6405
+12. Lido V3 — Design & Implementation Proposal, https://research.lido.fi/t/lido-v3-design-implementation-proposal/10665
+13. ‍ Governance Lab #121 - Governance Lab, https://stablelab.substack.com/p/governance-lab-121
+14. Lido gears up for Dual Governance - Blockworks, https://blockworks.co/news/lido-dao-dual-governance
+15. Latest Lido DAO News - (LDO) Future Outlook, Trends & Market Insights - CoinMarketCap, https://coinmarketcap.com/cmc-ai/lido-dao/latest-updates/
+16. [Security Disclosure] DG weakness reported through Immunefi (funds not at risk), https://research.lido.fi/t/security-disclosure-dg-weakness-reported-through-immunefi-funds-not-at-risk/10393
+17. Lido: Dual Governance - Bug Bounty Comp - Immunefi, https://immunefi.com/audit-competition/lido-bug-bounty-competition/scope/
+18. Dual Governance Security Upgrade Plan: RageQuit ETH Withdrawal Delay Fix, https://research.lido.fi/t/dual-governance-security-upgrade-plan-ragequit-eth-withdrawal-delay-fix/10543
+19. Renew GateSeal for the Withdrawal Queue and Validator Exit Bus Oracle - Lido Governance, https://research.lido.fi/t/renew-gateseal-for-the-withdrawal-queue-and-validator-exit-bus-oracle/7081/16
+20. Community Staking Module - Lido Node Operator Portal, https://operatorportal.lido.fi/modules/community-staking-module
+21. Community Staking Module v2 Launch: Scaling Permissionless Staking, Empowering Community Stakers - Lido Blog, https://blog.lido.fi/community-staking-module-v2-launch-scaling-permissionless-staking-empowering-community-stakers/
+22. Lido CSM Audit Summary - Ackee Blockchain, https://ackee.xyz/blog/lido-csm-audit-summary/
+23. code-423n4/2025-07-lido-finance - GitHub, https://github.com/code-423n4/2025-07-lido-finance
+24. Lido CSM: Competitive Rewards with Less ETH, https://testnet.fi/csm
+25. Lido Bug Bounties | Immunefi, https://immunefi.com/bug-bounty/lido/scope/
+26. Lido "Bring Your Own Validator" Alternative Design - MixBytes, https://mixbytes.io/blog/lido-bring-your-own-validator-alternative-design
+27. Squad Staking in CSM v2: More Nodes, Less Risk, Higher Yield - Obol Blog, https://blog.obol.org/squad-staking-in-csm-v2-more-nodes-less-risk-higher-yield/
+28. Lido Community Staking Module (CSM) - Dappnode Docs, https://docs.dappnode.io/docs/user/staking/ethereum/lsd-pools/lido/overview/
+29. Projects added or unpaused: · infosec-us-team/Immunefi-Bug-Bounty-Programs-Unofficial@c7f2393 - GitHub, https://github.com/infosec-us-team/Immunefi-Bug-Bounty-Programs-Unofficial/commit/
+30. Proposal: Curated Module Fee Changes - Lido Governance, https://research.lido.fi/t/proposal-curated-module-fee-changes/10876
+31. ARC: Add support for stETH (Lido) - New Asset - Aave forum, https://governance.aave.com/t/arc-add-support-for-steth-lido/5793
+32. Request for Proposal (RFP): Compound DAO Security Service Provider (SSP) - Page 2 - Governance Process, https://www.comp.xyz/t/request-for-proposal-rfp-compound-dao-security-service-provider-ssp/6955?page=2
+33. [ARFC] Add USR to Aave v3 Core Instance - #3 by LlamaRisk - New Asset, https://governance.aave.com/t/arfc-add-usr-to-aave-v3-core-instance/21444/3
+34. Request for Proposal (RFP): Compound DAO Security Service Provider (SSP), https://www.comp.xyz/t/request-for-proposal-rfp-compound-dao-security-service-provider-ssp/6955
+35. Contributor Thoughts on the Future of Lido Core - Proposals, https://research.lido.fi/t/contributor-thoughts-on-the-future-of-lido-core/10616
+36. Critical Vulnerabilities Found in GitHub Copilot, Gemini CLI, Claude, and Other AI Tools Affect Millions - GBHackers, https://gbhackers.com/ai-developer-tools/
+37. Best of 2025: GitHub Action Compromise Risks Data Leaks for 23000 Repositories, https://devops.com/github-action-compromise-risks-data-leaks-for-23000-repositories-2/
+38. CVE-2025-34291: Critical Account Takeover and RCE Vulnerability in the Langflow AI Agent & Workflow Platform - Obsidian Security, https://www.obsidiansecurity.com/blog/cve-2025-34291-critical-account-takeover-and-rce-vulnerability-in-the-langflow-ai-agent-workflow-platform
+39. Research insights: 4 trends reshaping identity security in 2025, https://duo.com/blog/research-insights-4-trends-reshaping-identity-security-in-2025
+40. Bug Bounty Comp | Lido V3 - Immunefi, https://immunefi.com/audit-competition/lido-v3-bug-bounty-competition/scope/
+41. December 2025 Patch Tuesday: Critical Microsoft CVEs & Fixes | Absolute Security Blog, https://www.absolute.com/blog/microsoft-december-patch-tuesday-critical-fixes-updates
+42. $128 million stolen, 27 forked protocols caught in the crossfire: Three lessons the Balancer incident offers to DeFi. | MEXC News, https://www.mexc.co/en-IN/news/153884
+43. Smart Contract Audits in 2025: What You Need to Know, https://cyberscope.medium.com/smart-contract-audits-in-2025-what-you-need-to-know-b5d586cbff3e
+44. Critical Vulnerability in React Server Components Affecting React 19 and Next.js, https://hacklido.com/blog/1336-critical-vulnerability-in-react-server-components-affecting-react-19-and-nextjs
+45. Lido DAO Liability Ruling 2025 & VARA Governance Framework - Cryptoverse Legal Consultancy, https://www.cryptoverselawyers.io/dao-liability-lido-ruling-vara-2025/
+46. What Is Lido DAO (LDO) Liquid Staking and How Does It Work? - BingX, https://bingx.com/en/learn/article/what-is-lido-dao-liquid-staking-and-how-does-it-work
+47. Lido DAO Governance: Security Measures & Oversight, https://blog.lido.fi/lido-dao-governance-security-measures-oversight/
+48. Blockful Delegate Thread - Lido Governance, https://research.lido.fi/t/blockful-delegate-thread/10609
+49. Dual Governance: Analytic's note on parameters values - Proposals, https://research.lido.fi/t/dual-governance-analytics-note-on-parameters-values/9905
+50. 20squares/dual-governance-public at blog.lido.fi - GitHub, https://github.com/20squares/dual-governance-public?ref=blog.lido.fi
+51. 2026 Ecosystem Grant gRequest (EGG): Executing GOOSE-3 - Lido Governance, https://research.lido.fi/t/2026-ecosystem-grant-grequest-egg-executing-goose-3/10951
+52. Lido DAO secures $26bn by adopting Whitehat Safe Harbor Agreement - DLNews, https://www.dlnews.com/articles/defi/lido-dao-adopts-whitehat-safe-harbor-agreement/
+53. Bug Bounty Comp | Lido: Dual Governance - Immunefi, https://immunefi.com/audit-competition/lido-bug-bounty-competition/
+54. Lido Community Approves Crucial Safe Harbor Agreement to Shield $26 Billion from Hackers - CryptoRank, https://cryptorank.io/news/feed/17614-lido-safe-harbor-agreement-whitehat-hackers
+55. Lido Bug Bounties - Immunefi, https://immunefi.com/bug-bounty/lido/

@@ -1,0 +1,58 @@
+Metasploit Framework Installation Instructions
+==============================================
+
+OPTION 1: Install via Homebrew (Recommended)
+---------------------------------------------
+Run this command in your terminal (requires sudo password):
+
+  ./INSTALL_METASPLOIT.sh
+
+Or manually:
+  brew install metasploit
+
+Note: Installation requires administrator password for package installation.
+
+
+OPTION 2: Direct Installation Script
+-------------------------------------
+Run this command (requires sudo):
+
+  curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb | sudo sh
+
+
+OPTION 3: Manual Download
+--------------------------
+1. Visit: https://www.metasploit.com/download
+2. Download the macOS installer
+3. Run the installer package
+4. Follow installation wizard
+
+
+IMPORTANT NOTES:
+----------------
+- Metasploit requires Rosetta 2 on Apple Silicon Macs
+- Installation requires sudo/administrator privileges
+- The installer may trigger macOS security warnings (normal for security tools)
+- After installation, verify with: msfconsole --version
+
+
+AFTER INSTALLATION:
+-------------------
+Once installed, you can run the investigation:
+
+  ./run_metasploit_investigation.sh
+
+Or use Metasploit console directly:
+
+  msfconsole -r metasploit_investigation.rc
+
+
+TROUBLESHOOTING:
+----------------
+If installation fails:
+1. Ensure you have administrator privileges
+2. Check that Homebrew is properly installed: brew --version
+3. Try updating Homebrew first: brew update
+4. Check macOS security settings (may need to allow installation)
+
+

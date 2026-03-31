@@ -1,0 +1,17 @@
+CRITICAL CORRECTION - USER PROXY INTERFERENCE
+=============================================
+
+DISCOVERY:
+The traceroutes showing Eastern European routing (Ukraine/Czech) were from
+the USER's own proxy located in Ukraine, NOT the origin's location.
+
+This means:
+- Traceroutes to 45.85.129.205 and 194.5.3.63 showing Ukraine origin were misleading
+- The routing pattern through 149.88.110.60 (Kyiv) was from user's proxy
+- Need to re-analyze all IPs with proxy disabled to get accurate origin location
+
+CORRECTED ANALYSIS NEEDED:
+- Re-run traceroutes to all attack IPs
+- Re-analyze routing patterns without proxy interference
+- Focus on direct connections to identify real origin location
+

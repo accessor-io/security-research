@@ -1,0 +1,2113 @@
+commit 8019c0c3037b4283e895eaf0fa17aa102efcd41c
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 01:12:44 -0700
+
+    Initial commit: ENS Enterprise Management System with unified contract registration workflow
+
+ .gitignore                                     |  111 +
+ ENSIP19-IMPLEMENTATION.md                      |  378 +++
+ ENSIP19-QUICKSTART.md                          |  259 ++
+ INTEGRATION-COMPLETE.md                        |  230 ++
+ README.md                                      |   11 +
+ index.html                                     |   15 +
+ package-lock.json                              | 3770 ++++++++++++++++++++++
+ package.json                                   |   63 +
+ src/App.tsx                                    |   99 +
+ src/Attributions.md                            |    3 +
+ src/COMPREHENSIVE-FEATURES.md                  |  653 ++++
+ src/ENS-ENTERPRISE-FEATURES.md                 |  420 +++
+ src/FIXES-APPLIED.md                           |   60 +
+ src/PRODUCTION-READY.md                        |  287 ++
+ src/components/AnalyticsDashboard.tsx          |  517 +++
+ src/components/AppSidebar.tsx                  |  276 ++
+ src/components/AuditLog.tsx                    |  307 ++
+ src/components/BestPractices.tsx               |  324 ++
+ src/components/BestPracticesView.tsx           |   32 +
+ src/components/ContractRegistration.tsx        |  614 ++++
+ src/components/ContractRegistry.tsx            |  784 +++++
+ src/components/DAORegistry.tsx                 |  644 ++++
+ src/components/Dashboard.tsx                   |  377 +++
+ src/components/DomainManagement.tsx            |  398 +++
+ src/components/DomainProfile.tsx               |  847 +++++
+ src/components/ENSIP19Registration.tsx         |  873 ++++++
+ src/components/GovernancePanel.tsx             |  345 ++
+ src/components/IntegrationRegistry.tsx         |  696 +++++
+ src/components/MetadataEditor.tsx              |  290 ++
+ src/components/MetadataTools.tsx               |  789 +++++
+ src/components/NamingToolkit.tsx               |  673 +++`+
+ src/components/ProtocolReference.tsx           |  205 ++
+ src/components/ProtocolSection.tsx             |   98 +
+ src/components/SecurityMonitor.tsx             |  354 +++
+ src/components/Settings.tsx                    |  402 +++
+ src/components/UnifiedContractRegistration.tsx | 1214 ++++++++
+ src/components/WalletConnect.tsx               |  190 ++
+ src/components/figma/ImageWithFallback.tsx     |   27 +
+ src/components/ui/accordion.tsx                |   66 +
+ src/components/ui/alert-dialog.tsx             |  157 +
+ src/components/ui/alert.tsx                    |   66 +
+ src/components/ui/aspect-ratio.tsx             |   11 +
+ src/components/ui/avatar.tsx                   |   53 +
+ src/components/ui/badge.tsx                    |   46 +
+ src/components/ui/breadcrumb.tsx               |  109 +
+ src/components/ui/button.tsx                   |   58 +
+ src/components/ui/calendar.tsx                 |   75 +
+ src/components/ui/card.tsx                     |   92 +
+ src/components/ui/carousel.tsx                 |  241 ++
+ src/components/ui/chart.tsx                    |  353 +++
+ src/components/ui/checkbox.tsx                 |   32 +
+ src/components/ui/collapsible.tsx              |   33 +
+ src/components/ui/command.tsx                  |  177 ++
+ src/components/ui/context-menu.tsx             |  252 ++
+ src/components/ui/dialog.tsx                   |  135 +
+ src/components/ui/drawer.tsx                   |  132 +
+ src/components/ui/dropdown-menu.tsx            |  257 ++
+ src/components/ui/form.tsx                     |  168 +
+ src/components/ui/hover-card.tsx               |   44 +
+ src/components/ui/input-otp.tsx                |   77 +
+ src/components/ui/input.tsx                    |   21 +
+ src/components/ui/label.tsx                    |   24 +
+ src/components/ui/menubar.tsx                  |  276 ++
+ src/components/ui/navigation-menu.tsx          |  168 +
+ src/components/ui/pagination.tsx               |  127 +
+ src/components/ui/popover.tsx                  |   48 +
+ src/components/ui/progress.tsx                 |   31 +
+ src/components/ui/radio-group.tsx              |   45 +
+ src/components/ui/resizable.tsx                |   56 +
+ src/components/ui/scroll-area.tsx              |   58 +
+ src/components/ui/select.tsx                   |  189 ++
+ src/components/ui/separator.tsx                |   28 +
+ src/components/ui/sheet.tsx                    |  139 +
+ src/components/ui/sidebar.tsx                  |  726 +++++
+ src/components/ui/skeleton.tsx                 |   13 +
+ src/components/ui/slider.tsx                   |   63 +
+ src/components/ui/sonner.tsx                   |   25 +
+ src/components/ui/switch.tsx                   |   31 +
+ src/components/ui/table.tsx                    |  116 +
+ src/components/ui/tabs.tsx                     |   66 +
+ src/components/ui/textarea.tsx                 |   18 +
+ src/components/ui/toggle-group.tsx             |   73 +
+ src/components/ui/toggle.tsx                   |   47 +
+ src/components/ui/tooltip.tsx                  |   61 +
+ src/components/ui/use-mobile.ts                |   21 +
+ src/components/ui/utils.ts                     |    6 +
+ src/guidelines/Guidelines.md                   |   61 +
+ src/index.css                                  | 3984 ++++++++++++++++++++++++
+ src/lib/ens-utils.ts                           |  307 ++
+ src/lib/ens-write-operations.ts                |  312 ++
+ src/lib/ensip19-hierarchical.ts                |  333 ++
+ src/lib/ensip19-schema.json                    |  283 ++
+ src/lib/ensip19-utils.ts                       |  520 ++++
+ src/lib/ensip19-validator.ts                   |  318 ++
+ src/lib/metadata-schemas.ts                    |  383 +++
+ src/lib/web3-provider.tsx                      |  209 ++
+ src/main.tsx                                   |    7 +
+ src/styles/globals.css                         |  189 ++
+ tsconfig.json                                  |   24 +
+ tsconfig.node.json                             |   12 +
+ vite.config.ts                                 |   60 +
+ 101 files changed, 29747 insertions(+)
+
+commit 2f8f7fc38eaf33feab40ebac77ae74f4c451df28
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 01:50:57 -0700
+
+    Add schema preview editor and supporting services
+    
+    - Add SchemaPreviewEditor component for editing ENSIP-19 schemas
+    - Add SchemaPreviewView component for displaying schema previews
+    - Add ENSContractsRegistry component for managing ENS contracts
+    - Add notification service for user notifications
+    - Add address display service for consistent address formatting
+    - Update UI components for improved styling and functionality
+    - Update domain management and profile components
+    - Update Web3 provider and ENS utilities
+    - Add schema preview editor documentation
+
+ SCHEMA-PREVIEW-EDITOR.md                | 185 ++++++++
+ src/App.tsx                             |  51 +-
+ src/components/AppSidebar.tsx           |  11 +
+ src/components/DomainManagement.tsx     | 691 ++++++++++++++++++++++++---
+ src/components/DomainProfile.tsx        |  45 +-
+ src/components/ENSContractsRegistry.tsx | 794 ++++++++++++++++++++++++++++++++
+ src/components/SchemaPreviewEditor.tsx  | 629 +++++++++++++++++++++++++
+ src/components/SchemaPreviewView.tsx    |  52 +++
+ src/components/SecurityMonitor.tsx      | 521 +++++++++++++++------
+ src/components/Settings.tsx             | 259 +++++++++--
+ src/components/WalletConnect.tsx        |   8 +-
+ src/components/ui/command.tsx           |   2 +-
+ src/components/ui/input.tsx             |   2 +-
+ src/components/ui/sidebar.tsx           |   2 +-
+ src/components/ui/sonner.tsx            |   4 +
+ src/components/ui/textarea.tsx          |   2 +-
+ src/index.css                           | 194 ++++----
+ src/lib/address-display-service.ts      |  75 +++
+ src/lib/ens-utils.ts                    |   5 +-
+ src/lib/ensip19-schema.json             |   4 +
+ src/lib/ensip19-utils.ts                |   3 +
+ src/lib/notification-service.ts         | 274 +++++++++++
+ src/lib/web3-provider.tsx               |   2 +-
+ src/main.tsx                            |  10 +-
+ src/styles/globals.css                  | 132 +++---
+ 25 files changed, 3548 insertions(+), 409 deletions(-)
+
+commit 21b93098eb6b60e382c682c03ccd73705d5e3430
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:27:01 -0700
+
+    Reorganize codebase into feature-based structure and fix import issues
+    
+    - Reorganized components into domain-specific folders (workflows, domains, metadata, security, governance, reference, registry)
+    - Reorganized library files into domain-specific modules (ens, delegation, metadata, security, services)
+    - Created barrel exports (index.ts) for all modules
+    - Fixed UI component import paths in subdirectories
+    - Fixed ENS module imports in delegation files
+    - Fixed duplicate export conflict (transferWrappedName)
+    - Added missing wrapper functions (setText, setAddr, setContenthash, setResolver)
+    - Updated all import statements to use new structure
+    - Added documentation files for implementation and organization
+
+ AUDIT-LOG-IMPLEMENTATION.md                        | 189 ++++++++++
+ DELEGATION-SYSTEM-DOCUMENTATION.md                 | 261 +++++++++++++
+ IMPLEMENTATION-COMPLETE.md                         | 127 +++++++
+ IMPLEMENTATION-SUMMARY.md                          | 183 +++++++++
+ IMPORT-REVIEW-COMPLETE.md                          | 124 ++++++
+ README.md                                          |   4 +-
+ TOOLING-ORGANIZATION-COMPLETE.md                   | 135 +++++++
+ TOOLING-ORGANIZATION.md                            | 149 ++++++++
+ index.html                                         |   2 +-
+ package.json                                       |   4 +-
+ src/App.tsx                                        |  85 +----
+ src/COMPREHENSIVE-FEATURES.md                      |   4 +-
+ src/ENS-ENTERPRISE-FEATURES.md                     |   2 +-
+ src/PRODUCTION-READY.md                            |   2 +-
+ src/components/AppSidebar.tsx                      |  50 +--
+ src/components/Dashboard.tsx                       |   8 +-
+ src/components/Settings.tsx                        |   4 +-
+ src/components/WalletConnect.tsx                   |  30 +-
+ src/components/{ => domains}/DomainManagement.tsx  | 226 +++++++----
+ src/components/{ => domains}/DomainProfile.tsx     | 294 +++++++++++++--
+ src/components/domains/index.ts                    |   3 +
+ .../{ => governance}/GovernancePanel.tsx           |  10 +-
+ src/components/governance/index.ts                 |   2 +
+ src/components/{ => metadata}/MetadataEditor.tsx   |  18 +-
+ src/components/{ => metadata}/MetadataTools.tsx    |  22 +-
+ .../{ => metadata}/SchemaPreviewEditor.tsx         |  24 +-
+ .../{ => metadata}/SchemaPreviewView.tsx           |   2 +-
+ src/components/metadata/index.ts                   |   5 +
+ src/components/{ => reference}/BestPractices.tsx   |   8 +-
+ .../{ => reference}/BestPracticesView.tsx          |   2 +-
+ src/components/{ => reference}/NamingToolkit.tsx   |  18 +-
+ .../{ => reference}/ProtocolReference.tsx          |   2 +-
+ src/components/{ => reference}/ProtocolSection.tsx |   6 +-
+ src/components/reference/index.ts                  |   6 +
+ src/components/{ => registry}/ContractRegistry.tsx |  20 +-
+ src/components/{ => registry}/DAORegistry.tsx      |  20 +-
+ .../{ => registry}/ENSContractsRegistry.tsx        | 201 ++++++++--
+ .../{ => registry}/IntegrationRegistry.tsx         |  20 +-
+ src/components/registry/index.ts                   |   5 +
+ src/components/{ => security}/AuditLog.tsx         |  12 +-
+ src/components/security/AuditLogTray.tsx           | 214 +++++++++++
+ src/components/{ => security}/SecurityMonitor.tsx  |  20 +-
+ src/components/security/index.ts                   |   4 +
+ .../{ => workflows}/ContractRegistration.tsx       |  26 +-
+ .../{ => workflows}/ENSIP19Registration.tsx        |  30 +-
+ src/components/workflows/PreflightChecker.tsx      | 420 +++++++++++++++++++++
+ .../UnifiedContractRegistration.tsx                |  32 +-
+ src/components/workflows/index.ts                  |   5 +
+ src/lib/delegation/delegation-planner.ts           | 222 +++++++++++
+ src/lib/delegation/index.ts                        |   5 +
+ src/lib/delegation/permission-service.ts           | 343 +++++++++++++++++
+ src/lib/delegation/post-verification-service.ts    | 324 ++++++++++++++++
+ src/lib/delegation/safe-transaction-bundler.ts     | 142 +++++++
+ src/lib/ens/ens-addresses.ts                       |  88 +++++
+ src/lib/ens/ens-contracts.ts                       | 310 +++++++++++++++
+ src/lib/ens/ens-helpers.ts                         | 219 +++++++++++
+ src/lib/ens/ens-status-indicators.ts               | 170 +++++++++
+ src/lib/{ => ens}/ens-utils.ts                     |   2 +-
+ src/lib/{ => ens}/ens-write-operations.ts          | 175 ++++++++-
+ src/lib/ens/index.ts                               |   8 +
+ src/lib/ens/transfer-domain.ts                     | 111 ++++++
+ src/lib/{ => metadata}/ensip19-hierarchical.ts     |   0
+ src/lib/{ => metadata}/ensip19-schema.json         |   0
+ src/lib/{ => metadata}/ensip19-utils.ts            |   0
+ src/lib/{ => metadata}/ensip19-validator.ts        |   0
+ src/lib/metadata/index.ts                          |   6 +
+ src/lib/{ => metadata}/metadata-schemas.ts         |   0
+ src/lib/metadata/metadata-templates.ts             | 203 ++++++++++
+ src/lib/security/audit-log-service.ts              | 148 ++++++++
+ src/lib/security/index.ts                          |   2 +
+ src/lib/{ => services}/address-display-service.ts  |   0
+ src/lib/services/event-tracker.ts                  | 330 ++++++++++++++++
+ src/lib/services/index.ts                          |   6 +
+ src/lib/{ => services}/notification-service.ts     |   6 +-
+ src/lib/services/user-config-service.ts            | 116 ++++++
+ src/lib/{ => services}/web3-provider.tsx           |  63 +++-
+ vercel.json                                        |  12 +
+ 77 files changed, 5646 insertions(+), 405 deletions(-)
+
+commit 2564f5c28ad31e8a031f31a86df211bcf1a3dd9f
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:28:50 -0700
+
+    Update branding to ens.tools
+
+ src/App.tsx                   | 4 ++--
+ src/components/AppSidebar.tsx | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 33995c1a2ad6822521728941e0536edb0503eacb
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:30:37 -0700
+
+    Fix toast stacking: add gap spacing between alerts
+
+ src/components/ui/sonner.tsx | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 1bdcfca53dc05cccca41cbd60a17680f62ec5c0e
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:33:13 -0700
+
+    Remove admin user section from sidebar (replaced by wallet connect)
+
+ src/components/AppSidebar.tsx | 17 -----------------
+ 1 file changed, 17 deletions(-)
+
+commit e6f909309256775c2e520ce11bedecaafe898782
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:34:53 -0700
+
+    Add toggleable notes section to expanded domain rows
+
+ src/components/domains/DomainManagement.tsx | 64 +++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+
+commit 9425050d3c7175655df0f0ea5a96560007d5cc32
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:35:25 -0700
+
+    Enhance notes section UI with subtle color and spacing
+
+ src/components/domains/DomainManagement.tsx | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+commit 34afb9b26580fdd9f5bb343bed01f43585c4422b
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:36:32 -0700
+
+    Refine notes section borders and font sizes
+
+ src/components/domains/DomainManagement.tsx | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+commit c1fa02459cc79b0d2c26a510e47ae6a2fa8f30ca
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:37:42 -0700
+
+    Fix border and font size adjustments in notes section
+
+ src/components/domains/DomainManagement.tsx | 96 +++++------------------------
+ 1 file changed, 15 insertions(+), 81 deletions(-)
+
+commit 425479a97fdcd34e5914d433c29462ef73fc5782
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:38:25 -0700
+
+    Fix import paths in App.tsx to use new file structure
+
+ src/App.tsx | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+commit ec670c7b524300e46e84be2ae987d200f569bba8
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:39:40 -0700
+
+    Replace all ENSIP-19 references with ENSIP-X and rename files accordingly
+
+ src/components/AppSidebar.tsx                      |  46 +++----
+ src/components/metadata/MetadataEditor.tsx         |  18 +--
+ src/components/metadata/MetadataTools.tsx          |  22 ++--
+ src/components/metadata/SchemaPreviewEditor.tsx    |  44 +++----
+ src/components/metadata/SchemaPreviewView.tsx      |   6 +-
+ src/components/ui/sonner.tsx                       |   6 -
+ src/components/workflows/ContractRegistration.tsx  |  26 ++--
+ ...IP19Registration.tsx => ENSIPXRegistration.tsx} |  78 +++++------
+ src/components/workflows/PreflightChecker.tsx      |  20 +--
+ .../workflows/UnifiedContractRegistration.tsx      |  90 ++++++-------
+ src/components/workflows/index.ts                  |   2 +-
+ src/lib/delegation/delegation-planner.ts           |   6 +-
+ src/lib/delegation/permission-service.ts           |   6 +-
+ src/lib/delegation/post-verification-service.ts    |   6 +-
+ src/lib/ens/ens-write-operations.ts                | 146 +++++++++------------
+ ...ip19-hierarchical.ts => ensipx-hierarchical.ts} |  16 +--
+ .../{ensip19-schema.json => ensipx-schema.json}    |   4 +-
+ .../metadata/{ensip19-utils.ts => ensipx-utils.ts} |  40 +++---
+ .../{ensip19-validator.ts => ensipx-validator.ts}  |  32 ++---
+ src/lib/metadata/index.ts                          |   6 +-
+ 20 files changed, 294 insertions(+), 326 deletions(-)
+
+commit 0a9010524b68465ffab82cf8e9ac3aa56b31fa33
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:40:49 -0700
+
+    Fix UI import paths in DomainManagement.tsx
+
+ src/components/domains/DomainManagement.tsx | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
+
+commit b7ecd8f35d28894f08f0f6e694b94d74aa7facd9
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:41:39 -0700
+
+    Fix import paths in ENSIPXRegistration.tsx
+
+ src/components/workflows/ENSIPXRegistration.tsx | 30 ++++++++++++-------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
+
+commit 70bc1cb83a777c8ca2b439696287f490b6a4f667
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-22 07:44:32 -0700
+
+    Replace mock data in AuditLog with real audit log service
+
+ src/components/security/AuditLog.tsx | 169 +++++++++++++++--------------------
+ 1 file changed, 74 insertions(+), 95 deletions(-)
+
+commit f3fd7aea987dc4071492d45cefd55779ddbd0cf1
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 07:43:11 -0700
+
+    Add ENS Name Browser with advanced filtering, sorting, and premium auction pricing
+    
+    - Added Name Browser component with live ENS data from The Graph
+    - Implemented filtering by expiration status (expiring soon, grace period, expired, premium)
+    - Added categorical quick filters (length, numbers, emoji, wrapped, resolver, subdomains)
+    - Implemented sortable columns (name, expiry date, registration date, length)
+    - Added infinite scrolling for browsing large result sets
+    - Created name watching service for tracking domains and notes
+    - Added expandable rows with full domain history
+    - Implemented premium auction price display showing current prices
+    - Added actions: watch domains, add notes, copy addresses
+    - Enhanced icon sizes globally for better visibility
+    - Included full owner address display with copy functionality
+
+ BASE-METADATA-IMPLEMENTATION.md                    |  262 +++++
+ CONTRACT-NAMING-IMPROVEMENTS.md                    |  262 +++++
+ ENS-MARKETPLACE-DOCUMENTATION.md                   |  264 +++++
+ MARKETPLACE-IMPLEMENTATION.md                      |  199 ++++
+ MARKETPLACE-SUMMARY.md                             |   70 ++
+ PRODUCTION-SEAPORT-IMPLEMENTATION.md               |  324 ++++++
+ SEAPORT-PRODUCTION-READY.md                        |  283 +++++
+ package-lock.json                                  |  178 ++-
+ package.json                                       |    4 +-
+ src/App.tsx                                        |   13 +-
+ src/components/AppSidebar.tsx                      |   18 +
+ src/components/domains/DomainManagement.tsx        |  492 ++++++--
+ src/components/domains/DomainProfile.tsx           |    8 +-
+ src/components/domains/NameBrowser.tsx             | 1221 ++++++++++++++++++++
+ src/components/domains/index.ts                    |    1 +
+ src/components/marketplace/ENSMarketplace.tsx      |  661 +++++++++++
+ src/components/marketplace/Marketplace.tsx         |  832 +++++++++++++
+ src/components/marketplace/index.ts                |    3 +
+ src/components/metadata/MetadataEditor.tsx         |   18 +-
+ src/components/metadata/MetadataTools.tsx          |   34 +-
+ src/components/metadata/SchemaPreviewEditor.tsx    |   24 +-
+ src/components/security/AuditLog.tsx               |   16 -
+ src/components/workflows/ContractRegistration.tsx  |   92 +-
+ src/components/workflows/PreflightChecker.tsx      |   20 +-
+ .../workflows/UnifiedContractRegistration.tsx      |   88 +-
+ src/lib/delegation/delegation-planner.ts           |    6 +-
+ src/lib/delegation/permission-service.ts           |    6 +-
+ src/lib/delegation/post-verification-service.ts    |    6 +-
+ src/lib/ens/ens-utils.ts                           |  698 ++++++++++-
+ src/lib/ens/ens-write-operations.ts                |   65 --
+ src/lib/metadata/ensipx-hierarchical.ts            |    2 +-
+ src/lib/metadata/ensipx-validator.ts               |    4 +-
+ src/lib/services/base-metadata-service.ts          |  335 ++++++
+ src/lib/services/ens-marketplace-service.ts        |  527 +++++++++
+ src/lib/services/etherscan-service.ts              |  220 ++++
+ src/lib/services/history-cache-service.ts          |  118 ++
+ src/lib/services/index.ts                          |   12 +
+ src/lib/services/name-browser-service.ts           |  365 ++++++
+ src/lib/services/name-watching-service.ts          |  139 +++
+ src/lib/services/opensea-marketplace-service.ts    |  639 ++++++++++
+ src/lib/services/premium-price-service.ts          |   65 ++
+ src/lib/services/seaport-advanced.ts               |  202 ++++
+ src/lib/services/seaport-error-handler.ts          |  314 +++++
+ src/lib/services/seaport-service.ts                |  493 ++++++++
+ src/lib/services/seaport-signer.ts                 |  176 +++
+ 45 files changed, 9465 insertions(+), 314 deletions(-)
+
+commit 02898fb9417afb4709b94dc0f61b653f66402c60
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:04:32 -0700
+
+    Add expandable listing details to marketplace and update branding
+    
+    - Added expandable rows to marketplace listings with detailed sale information
+    - Display full seller address, domain info, and listed price in expanded view
+    - Added Etherscan link and purchase button in expanded view
+    - Show domain type (wrapped/direct), resolver, and dates when expanded
+    - Updated branding from 'ENS Enterprise Management System' to 'ens.tools'
+    - Increased icon sizes across marketplace for better visibility
+    - Enhanced user experience with clickable rows and visual indicators
+
+ src/App.tsx                                   |   4 +-
+ src/components/AppSidebar.tsx                 |   2 +-
+ src/components/marketplace/ENSMarketplace.tsx | 162 +++++++++++++++++++++++++-
+ 3 files changed, 159 insertions(+), 9 deletions(-)
+
+commit df2979baa388dbcea6cbc99f803cf1736d086e25
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:05:15 -0700
+
+    Update all branding references from ENS Enterprise Management System to ens.tools
+    
+    - Updated documentation files to use ens.tools branding
+    - Changed references in SEAPORT-PRODUCTION-READY.md
+    - Changed references in PRODUCTION-SEAPORT-IMPLEMENTATION.md
+    - Changed references in MARKETPLACE-IMPLEMENTATION.md
+    - Changed references in ENS-ENTERPRISE-FEATURES.md
+
+ MARKETPLACE-IMPLEMENTATION.md        | 2 +-
+ PRODUCTION-SEAPORT-IMPLEMENTATION.md | 2 +-
+ SEAPORT-PRODUCTION-READY.md          | 2 +-
+ src/ENS-ENTERPRISE-FEATURES.md       | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+commit 41cc1770cca9b8efaa48f9ee4ce83dbe2a91d539
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:14:11 -0700
+
+    Add quick action buttons to domain expansion rows
+
+ src/components/Dashboard.tsx | 101 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 76 insertions(+), 25 deletions(-)
+
+commit 887a80c375e5c3f5e195493e3e98c379e2085d62
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:15:56 -0700
+
+    Add quick action buttons to domain expansion rows in DomainManagement and NameBrowser
+
+ src/components/domains/DomainManagement.tsx | 50 +++++++++++++++++++++++++++
+ src/components/domains/NameBrowser.tsx      | 52 ++++++++++++++++++++++++++++-
+ 2 files changed, 101 insertions(+), 1 deletion(-)
+
+commit 1bbf0a4069697e6ab9aa81e233cd2c812ccd329a
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:17:49 -0700
+
+    Fix Name Browser loading issue - remove problematic useEffect dependency and add better error handling
+
+ src/components/domains/NameBrowser.tsx | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+commit 580b9d96494aca64f6485111796fd4b71a6b7ca4
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:18:58 -0700
+
+    Add native wrap/unwrap actions to quick action buttons in Dashboard and DomainManagement
+
+ PRESENTATION-SCRIPT.md                      | 262 ++++++++++++++++++++++
+ PRODUCTION-SETUP.md                         | 333 ++++++++++++++++++++++++++++
+ PRODUCTION-UPDATE-SUMMARY.md                | 306 +++++++++++++++++++++++++
+ server/.env.example                         |  25 +++
+ server/api/index.ts                         |  65 ++++++
+ server/api/middleware/auth.ts               |  84 +++++++
+ server/api/middleware/error-handler.ts      |  20 ++
+ server/api/routes/analytics.ts              |  29 +++
+ server/api/routes/audit-log.ts              |  79 +++++++
+ server/api/routes/auth.ts                   |  86 +++++++
+ server/api/routes/config.ts                 |  56 +++++
+ server/api/routes/contracts.ts              | 146 ++++++++++++
+ server/api/routes/daos.ts                   | 137 ++++++++++++
+ server/api/routes/domains.ts                |  76 +++++++
+ server/api/routes/integrations.ts           | 134 +++++++++++
+ server/api/utils/logger.ts                  |  13 ++
+ server/db/index.ts                          |  64 ++++++
+ server/db/redis.ts                          |  21 ++
+ server/db/schema.sql                        | 152 +++++++++++++
+ server/package.json                         |  30 +++
+ server/tsconfig.json                        |  19 ++
+ src/components/Dashboard.tsx                |  66 +++++-
+ src/components/domains/DomainManagement.tsx |  66 +++++-
+ src/lib/ens/ens-write-operations.ts         |  38 +++-
+ src/lib/services/registry-service.ts        | 203 +++++++++++++++++
+ test.html                                   |  15 ++
+ 26 files changed, 2518 insertions(+), 7 deletions(-)
+
+commit 65074f05306b3e9319d1d257779d19ebce22be88
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:19:03 -0700
+
+    Update NameBrowser Wrap/Unwrap button to open ENS app
+
+ src/components/domains/NameBrowser.tsx | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+commit d263a3fc4cffbcf8cff288648e716b00e86ac420
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:23:44 -0700
+
+    Add focus styling to expanded domain rows with blue background and left border
+
+ src/components/domains/DomainManagement.tsx | 4 ++--
+ src/components/domains/NameBrowser.tsx      | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+commit 7eb2ada7e3f42b45df4e9e26a18681e1f0953cf2
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 08:42:45 -0700
+
+    Add loading states and disable buttons during wrap/unwrap operations
+
+ src/components/Dashboard.tsx                | 27 +++++++++++++++++++++++----
+ src/components/domains/DomainManagement.tsx | 27 +++++++++++++++++++++++----
+ 2 files changed, 46 insertions(+), 8 deletions(-)
+
+commit 63b6a3d64b2c84dce5d0efd00c1d34e23e236905
+Author: Cory L. Thorbeck <acc@accessor.io>
+Date:   2025-10-23 15:31:37 -0700
+
+    Add domain summary cards to expanded rows showing resolved address, resolver, status, and registration age
+
+ src/components/domains/DomainManagement.tsx | 87 +++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+
+commit c51d6cc06785846c2f6ca6626400f800e0c2e8f2
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 05:59:58 -0700
+
+    Improve wallet connection and UI organization
+    
+    - Reorganize sidebar menu with clearer logical groupings
+    - Add wallet selection modal with automatic wallet detection
+    - Fix wallet connection flow and provider handling
+    - Add user configuration settings for theme, preferences, and audit logs
+    - Improve error handling and connection state management
+    - Remove visual elements and clean up code
+
+ src/components/AppSidebar.tsx              | 112 +++++--
+ src/components/Settings.tsx                | 239 ++++++++++++++-
+ src/components/WalletConnect.tsx           |  90 +++++-
+ src/components/WalletSelectionModal.tsx    | 467 +++++++++++++++++++++++++++++
+ src/components/metadata/MetadataEditor.tsx |   2 +-
+ src/lib/services/web3-provider.tsx         | 273 ++++++++++++++---
+ 6 files changed, 1108 insertions(+), 75 deletions(-)
+
+commit f5583772a0eced3fefec5e618246491389e04629
+Author: acc <acc@MacBook-Pro.local>
+Date:   2025-11-01 05:59:58 -0700
+
+    Improve wallet connection and UI organization
+    
+    - Reorganize sidebar menu with clearer logical groupings
+    - Add wallet selection modal with automatic wallet detection
+    - Fix wallet connection flow and provider handling
+    - Add user configuration settings for theme, preferences, and audit logs
+    - Improve error handling and connection state management
+    - Remove visual elements and clean up code
+
+ src/components/AppSidebar.tsx              | 112 +++++--
+ src/components/Settings.tsx                | 239 ++++++++++++++-
+ src/components/WalletConnect.tsx           |  90 +++++-
+ src/components/WalletSelectionModal.tsx    | 467 +++++++++++++++++++++++++++++
+ src/components/metadata/MetadataEditor.tsx |   2 +-
+ src/lib/services/web3-provider.tsx         | 273 ++++++++++++++---
+ 6 files changed, 1108 insertions(+), 75 deletions(-)
+
+commit aea825b29b618eaba4f1ae08ccb244409967e573
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 10:07:17 -0700
+
+    feat: make cards non-transparent with progressive background colors based on nesting depth
+    
+    - Remove transparent background and backdrop blur from cards
+    - Add CardDepthContext to track nesting depth
+    - Apply progressively lighter backgrounds (white -> slate-50 -> slate-100 -> slate-200 -> slate-300) based on depth
+
+ src/components/ui/card.tsx | 38 +++++++++++++++++++++++++++++---------
+ 1 file changed, 29 insertions(+), 9 deletions(-)
+
+commit f1fef4b6db8154478ec816f6a77f773a42f61d1a
+Author: acc <acc@MacBook-Pro.local>
+Date:   2025-11-01 10:07:17 -0700
+
+    feat: make cards non-transparent with progressive background colors based on nesting depth
+    
+    - Remove transparent background and backdrop blur from cards
+    - Add CardDepthContext to track nesting depth
+    - Apply progressively lighter backgrounds (white -> slate-50 -> slate-100 -> slate-200 -> slate-300) based on depth
+
+ src/components/ui/card.tsx | 38 +++++++++++++++++++++++++++++---------
+ 1 file changed, 29 insertions(+), 9 deletions(-)
+
+commit ddeb72b6b10de944dd0c7f24a63f0e532ac4e6fb
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 10:07:18 -0700
+
+    feat: update sidebar design - remove admin user footer and make header pink
+    
+    - Remove admin user section from sidebar footer
+    - Change header gradient from violet/purple to pink/rose tones
+    - Update header icon gradient to pink/rose/fuchsia
+    - Clean up unused imports (SidebarFooter, User, Avatar, AvatarFallback)
+
+ src/components/AppSidebar.tsx | 136 +++++++++++++++++++++++-------------------
+ 1 file changed, 74 insertions(+), 62 deletions(-)
+
+commit e0ba0ef6f46886b20349ae54068ac89fc91d52b1
+Author: acc <acc@MacBook-Pro.local>
+Date:   2025-11-01 10:07:18 -0700
+
+    feat: update sidebar design - remove admin user footer and make header pink
+    
+    - Remove admin user section from sidebar footer
+    - Change header gradient from violet/purple to pink/rose tones
+    - Update header icon gradient to pink/rose/fuchsia
+    - Clean up unused imports (SidebarFooter, User, Avatar, AvatarFallback)
+
+ src/components/AppSidebar.tsx | 136 +++++++++++++++++++++++-------------------
+ 1 file changed, 74 insertions(+), 62 deletions(-)
+
+commit 1a116662eb8a8b2144fe9e3c70f800600def9fa8
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 10:07:20 -0700
+
+    feat: replace group assignment input with icon dropdown menu
+    
+    - Replace Select dropdown with icon button and DropdownMenu for group assignment
+    - Add FolderOpen icon button for unassigned domains
+    - Show predefined groups in dropdown menu with Unassign option
+    - Improve UX for group selection
+
+ src/components/domains/DomainManagement.tsx | 86 +++++++++++++++++++++++------
+ 1 file changed, 69 insertions(+), 17 deletions(-)
+
+commit 01e65abd601df02b99138bc8bf910abe2e2e3818
+Author: acc <acc@MacBook-Pro.local>
+Date:   2025-11-01 10:07:20 -0700
+
+    feat: replace group assignment input with icon dropdown menu
+    
+    - Replace Select dropdown with icon button and DropdownMenu for group assignment
+    - Add FolderOpen icon button for unassigned domains
+    - Show predefined groups in dropdown menu with Unassign option
+    - Improve UX for group selection
+
+ src/components/domains/DomainManagement.tsx | 86 +++++++++++++++++++++++------
+ 1 file changed, 69 insertions(+), 17 deletions(-)
+
+commit dd3b49c421379c3a3a4f34b7e0de569d6443f518
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 10:07:21 -0700
+
+    feat: add logging for group changes and edits
+    
+    - Track group creation events
+    - Track domain assignment/unassignment to groups
+    - Track group changes (from one group to another)
+    - Improve event formatter messages for group operations
+    - Include previous group info in change logs
+
+ src/lib/services/event-tracker.ts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit bfa9e7ed816a5a304cd91644f0d1f1401c6de7b4
+Author: acc <acc@MacBook-Pro.local>
+Date:   2025-11-01 10:07:21 -0700
+
+    feat: add logging for group changes and edits
+    
+    - Track group creation events
+    - Track domain assignment/unassignment to groups
+    - Track group changes (from one group to another)
+    - Improve event formatter messages for group operations
+    - Include previous group info in change logs
+
+ src/lib/services/event-tracker.ts | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 8b0e46fb3a1d4fe952ce3cd56f75bbc2ff9ea101
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 10:07:22 -0700
+
+    feat: add export all data feature in settings
+    
+    - Add export buttons for JSON and CSV formats
+    - Export user configuration, domain assignments, groups, and audit logs
+    - Filter audit logs by connected address
+    - Include notification and address display settings
+    - Export action is logged to audit trail
+
+ src/components/Settings.tsx | 188 +++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 168 insertions(+), 20 deletions(-)
+
+commit 5d96b49ce560ef19373f0282d9aaa286060fe2aa
+Author: acc <acc@MacBook-Pro.local>
+Date:   2025-11-01 10:07:22 -0700
+
+    feat: add export all data feature in settings
+    
+    - Add export buttons for JSON and CSV formats
+    - Export user configuration, domain assignments, groups, and audit logs
+    - Filter audit logs by connected address
+    - Include notification and address display settings
+    - Export action is logged to audit trail
+
+ src/components/Settings.tsx | 188 +++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 168 insertions(+), 20 deletions(-)
+
+commit 1e6c7b8bef88b6cb10cde3bc11b1298d6341cb03
+Author: acc <acc@accessor.io>
+Date:   2025-11-01 10:09:02 -0700
+
+    Enhance user configuration handling with encryption and improve audit logging features
+    
+    - Updated user configuration storage to support encryption, allowing for secure storage of user settings.
+    - Implemented decryption fallback for legacy unencrypted configurations.
+    - Enhanced audit logging to track transaction attempts, confirmations, and failures with detailed transaction data.
+    - Added new fields in the audit log schema for transaction tracking, including status, call data, and state changes.
+    - Improved UI components for better user experience, including updated styles and new features in the dashboard and wallet connection components.
+    - Introduced a guided workflow component for improved user navigation.
+
+ ENCRYPTION-SETUP.md                         |  174 +++
+ server/api/routes/config.ts                 |   56 +-
+ server/db/schema.sql                        |   24 +-
+ server/package-lock.json                    | 1885 +++++++++++++++++++++++++++
+ server/utils/encryption.ts                  |  127 ++
+ src/App.tsx                                 |  171 ++-
+ src/components/Dashboard.tsx                |   52 +-
+ src/components/WalletConnect.tsx            |   29 +-
+ src/components/domains/DomainProfile.tsx    |   14 +
+ src/components/security/AuditLog.tsx        |  425 +++++-
+ src/components/ui/badge.tsx                 |    6 +-
+ src/components/ui/button.tsx                |   12 +-
+ src/components/ui/input.tsx                 |    1 +
+ src/components/ui/sidebar.tsx               |    8 +-
+ src/components/workflows/GuidedWorkflow.tsx |  870 +++++++++++++
+ src/components/workflows/index.ts           |    1 +
+ src/lib/security/audit-log-service.ts       |  136 +-
+ src/lib/security/encryption-service.ts      |   70 +
+ src/lib/security/index.ts                   |    2 +
+ src/lib/security/transaction-tracker.ts     |  250 ++++
+ src/lib/services/user-config-service.ts     |   62 +-
+ src/lib/services/web3-provider.tsx          |   59 +-
+ src/styles/globals.css                      |   56 +-
+ 23 files changed, 4342 insertions(+), 148 deletions(-)
+
+commit 99617337a5530e1fff090253e72ebb1f607e3e0c
+Author: Cursor Agent <cursoragent@cursor.com>
+Date:   2025-11-05 19:23:25 +0000
+
+    feat: Add ErrorBoundary and improve error handling
+    
+    Introduces an ErrorBoundary component for graceful error presentation. Enhances error handling utilities with better message extraction, logging, and toast notifications. Adds a new 'guided-workflow' view.
+    
+    Co-authored-by: acc <acc@accessor.io>
+
+ src/App.tsx                                   |  51 ++++++----
+ src/components/ErrorBoundary.tsx              | 129 ++++++++++++++++++++++++
+ src/components/Settings.tsx                   |   5 +
+ src/components/domains/DomainManagement.tsx   |  45 ++-------
+ src/components/marketplace/ENSMarketplace.tsx |  15 ++-
+ src/lib/services/registry-service.ts          |  22 +++-
+ src/lib/utils/error-handler.ts                | 140 ++++++++++++++++++++++++++
+ 7 files changed, 344 insertions(+), 63 deletions(-)
+
+commit ba0bda653dd8c2c42bcbedc0ba654271c43b1f3d
+Author: acc <acc@accessor.io>
+Date:   2025-11-05 18:56:32 -0800
+
+    feat: add home page with feature showcase
+    
+    - Created new Home component showcasing all app features
+    - Organized features into categories: Domain Management, Security & Governance, Contract Registration, Tools & Utilities, Registries & Discovery, and Analytics
+    - Added clickable feature cards with navigation to respective views
+    - Made header logo clickable to navigate back to home
+    - Set home as default view when app loads
+    - Added hero section with CTAs and key feature highlights
+
+ src/components/Home.tsx | 356 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 356 insertions(+)
+
+commit fe1ad222a560ee0edd5b6540e710bc4a21ec8fea
+Author: acc <acc@accessor.io>
+Date:   2025-11-05 20:06:49 -0800
+
+    Improve user interface with enhanced styling and layout
+    
+    - Updated App layout with better spacing, backdrop blur, and header styling
+    - Enhanced Dashboard cards with improved shadows, borders, and hover effects
+    - Replaced stat card dark backgrounds with colorful gradients
+    - Converted Settings switches to custom toggle buttons with 'I want this' / 'I don't want this' labels
+    - Made Settings menu vertical with full-height layout and cards aligned to the right
+    - Added hover effects to toolbar icons that change color on toolbar hover
+    - Improved WalletConnect component styling with better gradients and spacing
+    - Enhanced global styles with better typography and smooth scrolling
+    - Updated card styling throughout with consistent borders, shadows, and rounded corners
+
+ src/App.tsx                      | 195 ++++------------------------------
+ src/components/BottomToolbar.tsx | 218 +++++++++++++++++++++++++++++++++++++++
+ src/components/Dashboard.tsx     |   8 +-
+ src/components/Settings.tsx      | 163 ++++++++++++++++++-----------
+ 4 files changed, 346 insertions(+), 238 deletions(-)
+
+commit 09354d094474b378bfcdaab4f8c42a8b2e39ec50
+Author: acc <acc@accessor.io>
+Date:   2025-11-05 22:36:37 -0800
+
+    Add ENS DNSSEC configuration tools
+    
+    - Created DNSSECConfig component with status checking, configuration guide, and verification
+    - Added DNSSEC view to App.tsx routing and navigation
+    - Added DNSSEC navigation item to BottomToolbar with Lock icon
+    - Integrated with existing ENS status checking utilities
+    - Includes step-by-step configuration guide, verification tools, and troubleshooting
+
+ src/App.tsx                            |   5 +-
+ src/components/BottomToolbar.tsx       |   6 +
+ src/components/dnssec/DNSSECConfig.tsx | 449 +++++++++++++++++++++++++++++++++
+ src/components/dnssec/index.ts         |   2 +
+ 4 files changed, 461 insertions(+), 1 deletion(-)
+
+commit b773fa0e80bf43cf99d17ee07d6408e643f0f06f
+Author: acc <acc@accessor.io>
+Date:   2025-11-05 22:39:23 -0800
+
+    Add additional components and utilities
+    
+    - Add ErrorBoundary component for error handling
+    - Add JazzCupBackground component
+    - Add WalletManager component
+    - Add best practices reference components
+    - Add best-practices library utilities
+    - Add custom hooks
+    - Add multi-wallet-manager service
+
+ src/components/ErrorBoundary.tsx                   | 150 ++++++
+ src/components/JazzCupBackground.tsx               | 417 ++++++++++++++++
+ src/components/WalletManager.tsx                   | 308 ++++++++++++
+ .../reference/BestPracticeRecommendations.tsx      | 328 +++++++++++++
+ .../reference/BestPracticesChecklist.tsx           | 302 ++++++++++++
+ src/components/reference/BestPracticesQuickRef.tsx | 271 +++++++++++
+ src/lib/best-practices/rules.ts                    | 527 +++++++++++++++++++++
+ src/lib/best-practices/validator.ts                | 221 +++++++++
+ src/lib/hooks/usePersistentState.ts                | 172 +++++++
+ src/lib/services/multi-wallet-manager.ts           | 357 ++++++++++++++
+ 10 files changed, 3053 insertions(+)
+
+commit 783dafbb0f3aa38e0207ce804dd028a89d9d9c57
+Merge: b773fa0 5d96b49
+Author: acc <147679457+accessor-io@users.noreply.github.com>
+Date:   2025-11-06 04:36:41 -0800
+
+    Merge branch 'main' into 2025-11-01-cwk5-d2110
+
+commit 6a37e1573a5816c7d7b3bb25518e18528e9d4d78
+Merge: 5d96b49 783dafb
+Author: acc <147679457+accessor-io@users.noreply.github.com>
+Date:   2025-11-06 04:37:19 -0800
+
+    Merge pull request #1 from accessor-io/2025-11-01-cwk5-d2110
+    
+    Enhance user configuration handling with encryption and improve audit…
+
+commit 18a5434462eca5c659ad5d54869f48b377a60f31
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 05:48:27 -0800
+
+    Add granular permissions system integration
+    
+    - Add ENSNamingDelegateGranular and GranularResolver contracts
+    - Create granular permission service for contract interactions
+    - Add GranularPermissions UI component for managing delegates
+    - Integrate granular permissions with existing permission service
+    - Update delegation planner to support granular permissions
+    - Add Permissions tab to DomainProfile
+    - Update best practices with granular permissions guidance
+    - Add validation rules for granular permission best practices
+
+ .gitignore                                         |   4 +
+ README.md                                          |   2 +-
+ contracts/ENSNamingDelegateGranular.sol            | 585 ++++++++++++
+ contracts/FeeCollection.sol                        | 347 +++++++
+ contracts/GranularResolver.sol                     | 400 +++++++++
+ contracts/interfaces/IENSRegistry.sol              |  28 +
+ contracts/interfaces/IENSResolver.sol              |  63 ++
+ .../interfaces/IGranularAssignmentController.sol   |  97 ++
+ contracts/interfaces/INameWrapper.sol              |  71 ++
+ contracts/interfaces/IOptimizedENSManager.sol      | 103 +++
+ server/api/index.ts                                |  75 +-
+ server/api/middleware/auth.ts                      |  49 +-
+ server/api/middleware/error-handler.ts             |  34 +-
+ server/api/routes/audit-log.ts                     |  24 +-
+ server/api/routes/auth.ts                          |  38 +-
+ server/api/routes/contracts.ts                     |  81 +-
+ server/db/index.ts                                 |  25 +-
+ server/package.json                                |  11 +-
+ src/App.tsx                                        |  16 +-
+ src/components/AppSidebar.tsx                      |  37 +
+ src/components/BottomToolbar.tsx                   |  16 +
+ src/components/WalletManager.tsx                   |   1 +
+ src/components/delegation/GranularPermissions.tsx  | 450 ++++++++++
+ src/components/delegation/index.ts                 |   2 +
+ src/components/dnssec/index.ts                     |   1 +
+ src/components/domains/DomainManagement.tsx        |  19 +-
+ src/components/domains/DomainProfile.tsx           |   7 +
+ src/components/domains/NameBrowser.tsx             | 115 ++-
+ src/components/metadata/MetadataEditor.tsx         | 993 ++++++++++++++++-----
+ src/components/metadata/MetadataTools.tsx          |  56 +-
+ .../reference/BestPracticeRecommendations.tsx      |  17 +
+ src/components/reference/BestPractices.tsx         | 114 ++-
+ .../reference/BestPracticesChecklist.tsx           |   1 +
+ src/components/reference/BestPracticesQuickRef.tsx |  18 +-
+ src/components/ui/chart.tsx                        |  25 +-
+ src/components/workflows/ContractRegistration.tsx  | 277 ++++--
+ src/components/workflows/GuidedWorkflow.tsx        |  26 +-
+ .../workflows/UnifiedContractRegistration.tsx      |  34 +-
+ src/lib/best-practices/rules.ts                    | 165 +++-
+ src/lib/best-practices/validator.ts                |   1 +
+ src/lib/delegation/delegation-planner.ts           |  31 +-
+ src/lib/delegation/permission-service.ts           |  65 +-
+ src/lib/ens/ens-write-operations.ts                |  60 +-
+ src/lib/ens/granular-contracts.ts                  | 104 +++
+ src/lib/ens/transfer-domain.ts                     |  38 +
+ src/lib/security/audit-log-service.ts              |  28 +
+ src/lib/services/ens-marketplace-service.ts        |  21 +
+ src/lib/services/granular-permission-service.ts    | 717 +++++++++++++++
+ src/lib/services/index.ts                          |   1 +
+ src/lib/services/name-browser-service.ts           |  54 +-
+ src/lib/services/seaport-service.ts                |  77 +-
+ src/lib/services/web3-provider.tsx                 |  11 +
+ 52 files changed, 5186 insertions(+), 449 deletions(-)
+
+commit 0c37ca93b79070a8a98feaf719b077a973fd3303
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:43 -0800
+
+    Update FeeCollection contract with enhanced functionality
+
+ contracts/FeeCollection.sol | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
+commit 9ab74c2c88d75bfea49855a4699a547007ebd72d
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:44 -0800
+
+    Consolidate Seaport service: merge advanced features and error handling into main service
+
+ src/lib/services/seaport-advanced.ts      | 202 -------
+ src/lib/services/seaport-error-handler.ts | 314 -----------
+ src/lib/services/seaport-service.ts       | 850 +++++++++++++++++++++++++++++-
+ src/lib/services/seaport-signer.ts        | 176 -------
+ 4 files changed, 848 insertions(+), 694 deletions(-)
+
+commit 931e5dd9b79d59618e1b71fcffd8cf2d971b3ca7
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:45 -0800
+
+    Enhance ENS library: add write operations, update addresses, and improve transfer functionality
+
+ src/lib/ens/ens-addresses.ts        |   8 +
+ src/lib/ens/ens-write-operations.ts | 127 +++++++
+ src/lib/ens/index.ts                |   1 +
+ src/lib/ens/register-name.ts        | 130 +++++++
+ src/lib/ens/transaction-builder.ts  | 651 ++++++++++++++++++++++++++++++++++++
+ src/lib/ens/transfer-domain.ts      |  10 +
+ 6 files changed, 927 insertions(+)
+
+commit 6fb54dd1714c90d8070e5c96ecc4cef6b83c7567
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:46 -0800
+
+    Update marketplace and permission services with new features
+
+ src/lib/services/ens-marketplace-service.ts     | 17 ++++++++++
+ src/lib/services/granular-permission-service.ts | 43 +++++++++++++++++++++++++
+ src/lib/services/index.ts                       |  4 +--
+ src/lib/services/opensea-marketplace-service.ts |  3 +-
+ src/lib/services/premium-price-service.ts       | 12 +++++--
+ 5 files changed, 72 insertions(+), 7 deletions(-)
+
+commit d381cfe4b3b2cf84b1789e2f2a5a796d7bd2b3c7
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:46 -0800
+
+    Update components: enhance domain management, delegation, and workflow features
+
+ src/components/Dashboard.tsx                       |  51 +-
+ src/components/admin/AdminPanel.tsx                | 456 ++++++++++++++
+ src/components/admin/FeeManagement.tsx             | 566 +++++++++++++++++
+ src/components/admin/MasterDatabaseView.tsx        | 690 +++++++++++++++++++++
+ src/components/admin/index.ts                      |   2 +
+ src/components/delegation/GranularPermissions.tsx  |  20 +-
+ src/components/domains/DomainManagement.tsx        | 341 +++++++++-
+ src/components/domains/DomainProfile.tsx           | 147 ++++-
+ src/components/domains/NameBrowser.tsx             |  38 +-
+ src/components/fees/FeeHistory.tsx                 | 287 +++++++++
+ src/components/fees/FeePreview.tsx                 | 191 ++++++
+ src/components/fees/index.ts                       |   3 +
+ src/components/metadata/SchemaPreviewView.tsx      |  18 +-
+ src/components/reference/NamingToolkit.tsx         |  30 +-
+ src/components/registry/ContractRegistry.tsx       | 280 ++++++++-
+ src/components/ui/domain-selector.tsx              | 123 ++++
+ src/components/workflows/ContractRegistration.tsx  |  14 +-
+ .../workflows/UnifiedContractRegistration.tsx      |  14 +-
+ 18 files changed, 3160 insertions(+), 111 deletions(-)
+
+commit 27071262ef490213fc679e8624710d9f6bbf379a
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:47 -0800
+
+    Add server infrastructure: middleware, routes, services, and database migrations
+
+ server/README.md                           |  89 +++++++
+ server/api/middleware/admin-auth.ts        | 128 ++++++++++
+ server/api/middleware/security-logger.ts   | 106 +++++++++
+ server/api/middleware/validation.ts        |  95 ++++++++
+ server/api/routes/admin.ts                 | 178 ++++++++++++++
+ server/api/routes/marketplace.ts           | 104 ++++++++
+ server/api/utils/sanitize.ts               | 117 +++++++++
+ server/db/migrations/add-admin-support.sql |  49 ++++
+ server/services/admin-service.ts           | 304 ++++++++++++++++++++++++
+ server/services/data-service.ts            | 366 +++++++++++++++++++++++++++++
+ server/services/encryption-service.ts      | 206 ++++++++++++++++
+ 11 files changed, 1742 insertions(+)
+
+commit a4192cc32eb11a2a701af712ee29c8b5ee3a5923
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:48 -0800
+
+    Add new frontend features: contexts, database layer, and enhanced service modules
+
+ src/lib/contexts/DomainContext.tsx         |   83 +++
+ src/lib/database/master-database.ts        |  614 +++++++++++++++++
+ src/lib/services/delegate-event-tracker.ts |  158 +++++
+ src/lib/services/fee-collection-service.ts | 1002 ++++++++++++++++++++++++++++
+ src/lib/services/transaction-manager.ts    |  338 ++++++++++
+ 5 files changed, 2195 insertions(+)
+
+commit ee58a1cf55d30f763edc9078e3d87105f2db407c
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:11:49 -0800
+
+    Add USDC transaction tracking utilities and server documentation
+
+ fetch_usdc_totals.sh   | 33 +++++++++++++++++++++++++++++++++
+ get_usdc_totals.js     | 24 ++++++++++++++++++++++++
+ usdc_transactions.json | 11 +++++++++++
+ 3 files changed, 68 insertions(+)
+
+commit ff9bdd914f1a9c7eb0c44800829d72bc013f0b74
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:12:05 -0800
+
+    Add documentation build artifacts to .gitignore
+
+ .gitignore | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 95c3efacda25155f75fa212d324c8e69d706d590
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 11:12:14 -0800
+
+    Update .gitignore to exclude documentation package folder
+
+ .gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 40b06b1042cf77b014f5b162828f92a8390ab1b1
+Author: acc <acc@accessor.io>
+Date:   2025-11-07 14:54:36 -0800
+
+    feat: UI improvements and industry-standard wallet connection
+    
+    - Add breadcrumb navigation to workflow modals (GuidedWorkflow, ContractRegistration, etc.)
+    - Replace black backgrounds with light overlays for better UX
+    - Update tooltip text to black for better readability
+    - Fix Firefox menu rendering issues with explicit white backgrounds
+    - Modernize wallet connection modal with categorized tabs (Popular/Mobile/Hardware/More)
+    - Improve error handling for API rate limits and network issues
+    - Add EmptyState component for better empty states
+    - Update all dialog/menu components for consistent light theme
+    - Enhance wallet selection with priority-based sorting and better visual design
+
+ .env.example                                       |  28 +
+ README.md                                          |   1 +
+ UPDATES-72-HOURS.txt                               |  32 +
+ server/README.md                                   |   1 +
+ server/api/middleware/admin-auth.ts                |   1 +
+ server/api/middleware/security-logger.ts           |   1 +
+ server/api/middleware/validation.ts                |   1 +
+ server/api/routes/admin.ts                         |   1 +
+ server/api/routes/marketplace.ts                   |   1 +
+ server/db/migrations/add-admin-support.sql         |   1 +
+ server/services/admin-service.ts                   |   1 +
+ server/services/data-service.ts                    |   1 +
+ server/services/encryption-service.ts              |   1 +
+ src/App.tsx                                        |   2 +
+ src/components/BottomToolbar.tsx                   |   2 +-
+ src/components/Dashboard.tsx                       |  19 +-
+ src/components/ErrorBoundary.tsx                   |   2 +-
+ src/components/TransactionConfirmationDialog.tsx   | 146 ++++
+ src/components/TransactionStatusPanel.tsx          | 197 +++++
+ src/components/WalletManager.tsx                   |   1 +
+ src/components/WalletSelectionModal.tsx            | 328 +++++---
+ src/components/admin/MasterDatabaseView.tsx        |   1 +
+ src/components/admin/index.ts                      |   1 +
+ src/components/delegation/GranularPermissions.tsx  |  85 +-
+ src/components/delegation/index.ts                 |   1 +
+ src/components/dnssec/index.ts                     |   1 +
+ src/components/domains/DomainProfile.tsx           | 908 ++++++++++++++++++---
+ src/components/domains/NameBrowser.tsx             |   2 +-
+ src/components/fees/FeeHistory.tsx                 |   1 +
+ src/components/fees/FeePreview.tsx                 |   1 +
+ src/components/fees/index.ts                       |   1 +
+ src/components/marketplace/ENSMarketplace.tsx      | 302 ++++++-
+ src/components/metadata/MetadataEditor.tsx         | 136 +--
+ .../reference/BestPracticesChecklist.tsx           |   1 +
+ src/components/registry/ENSContractsRegistry.tsx   |   4 +-
+ src/components/security/AuditLog.tsx               |   4 +-
+ src/components/ui/alert-dialog.tsx                 |   2 +-
+ src/components/ui/breadcrumb.tsx                   | 150 ++--
+ src/components/ui/button.tsx                       |  22 +-
+ src/components/ui/context-menu.tsx                 |   4 +-
+ src/components/ui/dialog.tsx                       |   2 +-
+ src/components/ui/drawer.tsx                       |   2 +-
+ src/components/ui/dropdown-menu.tsx                |   4 +-
+ src/components/ui/empty-state.tsx                  |  47 ++
+ src/components/ui/input.tsx                        |   2 +-
+ src/components/ui/menubar.tsx                      |   4 +-
+ src/components/ui/select.tsx                       |   2 +-
+ src/components/ui/sheet.tsx                        |   2 +-
+ src/components/ui/skeleton.tsx                     |  10 +-
+ src/components/ui/tooltip.tsx                      |   4 +-
+ src/components/workflows/ContractRegistration.tsx  |  21 +
+ src/components/workflows/ENSIPXRegistration.tsx    |   9 +
+ src/components/workflows/GuidedWorkflow.tsx        |  26 +
+ src/components/workflows/PreflightChecker.tsx      |  32 +
+ .../workflows/UnifiedContractRegistration.tsx      |   9 +
+ src/debug.tsx                                      |   3 +
+ src/index.css                                      |   2 +-
+ src/lib/best-practices/validator.ts                |   1 +
+ src/lib/contexts/DomainContext.tsx                 |   1 +
+ src/lib/database/master-database.ts                |   1 +
+ src/lib/ens/ens-contracts.ts                       |  51 ++
+ src/lib/ens/ens-utils.ts                           |  57 +-
+ src/lib/ens/ens-write-operations.ts                | 305 ++++++-
+ src/lib/ens/granular-contracts.ts                  |   1 +
+ src/lib/ens/subdomain-service.ts                   | 181 ++++
+ src/lib/hooks/useTransactionManager.ts             |  19 +
+ src/lib/services/delegate-event-tracker.ts         |  76 +-
+ src/lib/services/fee-collection-service.ts         |  23 +-
+ src/lib/services/granular-permission-service.ts    |  17 +-
+ src/lib/services/transaction-manager.ts            |  10 +-
+ src/lib/utils/error-handler.ts                     | 179 ++++
+ src/main.tsx                                       |  18 +-
+ tsconfig.json                                      |   3 +-
+ 73 files changed, 2987 insertions(+), 532 deletions(-)
+
+commit 9ebd0197dda253b26f34d7c7e0399cc6474b9afc
+Merge: 6a37e15 40b06b1
+Author: acc <147679457+accessor-io@users.noreply.github.com>
+Date:   2025-11-11 11:32:34 -0800
+
+    Merge pull request #3 from accessor-io/2025-11-01-cwk5-d2110
+    
+    2025 11 01 cwk5 d2110
+
+commit 327c7d83d48e6f7ad289717eb814a9f6d10b0da5
+Author: acc <acc@accessor.io>
+Date:   2025-11-11 11:57:49 -0800
+
+    Fix wallet connection detection and add scrolling to app views
+    
+    - Fixed WalletSelectionModal initialization error (detectWallets hoisting issue)
+    - Updated all components to use Web3ProviderCompat for RainbowKit integration
+    - Fixed wallet connection state recognition across all modules
+    - Added smooth scrolling to main app views
+    - Updated RainbowKit configuration for better wallet detection
+    - Added debugging for wallet connection state
+
+ .refactor-backup/server/.env.example               |    25 +
+ .refactor-backup/server/README.md                  |    91 +
+ .refactor-backup/server/api/index.ts               |   114 +
+ .../server/api/middleware/admin-auth.ts            |   130 +
+ .refactor-backup/server/api/middleware/auth.ts     |   117 +
+ .../server/api/middleware/error-handler.ts         |    48 +
+ .../server/api/middleware/security-logger.ts       |   108 +
+ .../server/api/middleware/validation.ts            |    97 +
+ .refactor-backup/server/api/routes/admin.ts        |   180 +
+ .refactor-backup/server/api/routes/analytics.ts    |    29 +
+ .refactor-backup/server/api/routes/audit-log.ts    |    97 +
+ .refactor-backup/server/api/routes/auth.ts         |    90 +
+ .refactor-backup/server/api/routes/config.ts       |    98 +
+ .refactor-backup/server/api/routes/contracts.ts    |   205 +
+ .refactor-backup/server/api/routes/daos.ts         |   137 +
+ .refactor-backup/server/api/routes/domains.ts      |    76 +
+ .refactor-backup/server/api/routes/integrations.ts |   134 +
+ .refactor-backup/server/api/routes/marketplace.ts  |   106 +
+ .refactor-backup/server/api/utils/logger.ts        |    13 +
+ .refactor-backup/server/api/utils/sanitize.ts      |   117 +
+ .refactor-backup/server/db/index.ts                |    87 +
+ .../server/db/migrations/add-admin-support.sql     |    51 +
+ .refactor-backup/server/db/redis.ts                |    21 +
+ .refactor-backup/server/db/schema.sql              |   170 +
+ .refactor-backup/server/package-lock.json          |  1885 +++
+ .refactor-backup/server/package.json               |    39 +
+ .refactor-backup/server/services/admin-service.ts  |   306 +
+ .refactor-backup/server/services/data-service.ts   |   368 +
+ .../server/services/encryption-service.ts          |   208 +
+ .refactor-backup/server/tsconfig.json              |    19 +
+ .refactor-backup/server/utils/encryption.ts        |   127 +
+ .refactor-backup/src/App.tsx                       |   118 +
+ .../src/components/AnalyticsDashboard.tsx          |   517 +
+ .refactor-backup/src/components/AppSidebar.tsx     |   399 +
+ .refactor-backup/src/components/BottomToolbar.tsx  |   240 +
+ .refactor-backup/src/components/Dashboard.tsx      |   509 +
+ .refactor-backup/src/components/ErrorBoundary.tsx  |   150 +
+ .refactor-backup/src/components/Home.tsx           |   356 +
+ .../src/components/JazzCupBackground.tsx           |   417 +
+ .refactor-backup/src/components/Settings.tsx       |  1046 ++
+ .../components/TransactionConfirmationDialog.tsx   |   147 +
+ .../src/components/TransactionStatusPanel.tsx      |   197 +
+ .refactor-backup/src/components/WalletConnect.tsx  |   299 +
+ .refactor-backup/src/components/WalletManager.tsx  |   311 +
+ .../src/components/WalletSelectionModal.tsx        |   622 +
+ .../src/components/admin/AdminPanel.tsx            |   456 +
+ .../src/components/admin/FeeManagement.tsx         |   566 +
+ .../src/components/admin/MasterDatabaseView.tsx    |   692 +
+ .refactor-backup/src/components/admin/index.ts     |     4 +
+ .../components/delegation/GranularPermissions.tsx  |   489 +
+ .../src/components/delegation/index.ts             |     4 +
+ .../src/components/devtools/ConsoleLogItem.tsx     |   316 +
+ .../src/components/devtools/DevTools.tsx           |   542 +
+ .../devtools/ENSConsole.refactored.example.tsx     |   392 +
+ .../src/components/devtools/ENSConsole.tsx         |  2984 +++++
+ .../src/components/devtools/ErrorBoundary.tsx      |    60 +
+ .../hooks/__tests__/useConsoleLogs.test.ts         |    67 +
+ .../src/components/devtools/hooks/index.ts         |     6 +
+ .../components/devtools/hooks/useConsoleLogs.ts    |   260 +
+ .../devtools/hooks/useDomainInspector.ts           |   118 +
+ .../components/devtools/hooks/useENSOperations.ts  |   230 +
+ .../devtools/hooks/useNetworkRequests.ts           |    88 +
+ .refactor-backup/src/components/devtools/index.ts  |     3 +
+ .../src/components/devtools/tabs/AnalyticsTab.tsx  |   229 +
+ .../src/components/devtools/tabs/ConsoleTab.tsx    |   194 +
+ .../src/components/devtools/tabs/NetworkTab.tsx    |    94 +
+ .../src/components/devtools/tabs/OperationsTab.tsx |   275 +
+ .../src/components/devtools/tabs/index.ts          |     5 +
+ .refactor-backup/src/components/devtools/types.ts  |    88 +
+ .../src/components/dnssec/DNSSECConfig.tsx         |   449 +
+ .refactor-backup/src/components/dnssec/index.ts    |     5 +
+ .../src/components/domains/DomainManagement.tsx    |  1884 +++
+ .../src/components/domains/DomainProfile.tsx       |  1954 +++
+ .../src/components/domains/NameBrowser.tsx         |  1398 ++
+ .refactor-backup/src/components/domains/index.ts   |     4 +
+ .../src/components/fees/FeeHistory.tsx             |   289 +
+ .../src/components/fees/FeePreview.tsx             |   193 +
+ .refactor-backup/src/components/fees/index.ts      |     5 +
+ .../src/components/figma/ImageWithFallback.tsx     |    27 +
+ .../src/components/governance/GovernancePanel.tsx  |   345 +
+ .../src/components/governance/index.ts             |     2 +
+ .../src/components/marketplace/ENSMarketplace.tsx  |  1061 ++
+ .../src/components/marketplace/Marketplace.tsx     |   832 ++
+ .../src/components/marketplace/index.ts            |     3 +
+ .../src/components/metadata/MetadataEditor.tsx     |   859 ++
+ .../src/components/metadata/MetadataTools.tsx      |   829 ++
+ .../components/metadata/SchemaPreviewEditor.tsx    |   629 +
+ .../src/components/metadata/SchemaPreviewView.tsx  |    66 +
+ .refactor-backup/src/components/metadata/index.ts  |     5 +
+ .../reference/BestPracticeRecommendations.tsx      |   345 +
+ .../src/components/reference/BestPractices.tsx     |   575 +
+ .../reference/BestPracticesChecklist.tsx           |   305 +
+ .../components/reference/BestPracticesQuickRef.tsx |   287 +
+ .../src/components/reference/BestPracticesView.tsx |    32 +
+ .../src/components/reference/NamingToolkit.tsx     |   671 +
+ .../src/components/reference/ProtocolReference.tsx |   205 +
+ .../src/components/reference/ProtocolSection.tsx   |    98 +
+ .refactor-backup/src/components/reference/index.ts |     6 +
+ .../src/components/registry/ContractRegistry.tsx   |  1058 ++
+ .../src/components/registry/DAORegistry.tsx        |   644 +
+ .../components/registry/ENSContractsRegistry.tsx   |   935 ++
+ .../components/registry/IntegrationRegistry.tsx    |   696 +
+ .refactor-backup/src/components/registry/index.ts  |     5 +
+ .../src/components/security/AuditLog.tsx           |   711 +
+ .../src/components/security/AuditLogTray.tsx       |   214 +
+ .../src/components/security/SecurityMonitor.tsx    |   597 +
+ .refactor-backup/src/components/security/index.ts  |     4 +
+ .refactor-backup/src/components/ui/accordion.tsx   |    66 +
+ .../src/components/ui/alert-dialog.tsx             |   157 +
+ .refactor-backup/src/components/ui/alert.tsx       |    66 +
+ .../src/components/ui/aspect-ratio.tsx             |    11 +
+ .refactor-backup/src/components/ui/avatar.tsx      |    53 +
+ .refactor-backup/src/components/ui/badge.tsx       |    46 +
+ .refactor-backup/src/components/ui/breadcrumb.tsx  |    63 +
+ .refactor-backup/src/components/ui/button.tsx      |    58 +
+ .refactor-backup/src/components/ui/calendar.tsx    |    75 +
+ .refactor-backup/src/components/ui/card.tsx        |   112 +
+ .refactor-backup/src/components/ui/carousel.tsx    |   241 +
+ .refactor-backup/src/components/ui/chart.tsx       |   374 +
+ .refactor-backup/src/components/ui/checkbox.tsx    |    32 +
+ .refactor-backup/src/components/ui/collapsible.tsx |    33 +
+ .refactor-backup/src/components/ui/command.tsx     |   177 +
+ .../src/components/ui/context-menu.tsx             |   252 +
+ .refactor-backup/src/components/ui/dialog.tsx      |   137 +
+ .../src/components/ui/domain-selector.tsx          |   123 +
+ .refactor-backup/src/components/ui/drawer.tsx      |   132 +
+ .../src/components/ui/dropdown-menu.tsx            |   257 +
+ .refactor-backup/src/components/ui/empty-state.tsx |    48 +
+ .refactor-backup/src/components/ui/form.tsx        |   168 +
+ .refactor-backup/src/components/ui/hover-card.tsx  |    44 +
+ .refactor-backup/src/components/ui/input-otp.tsx   |    77 +
+ .refactor-backup/src/components/ui/input.tsx       |    22 +
+ .refactor-backup/src/components/ui/label.tsx       |    24 +
+ .refactor-backup/src/components/ui/menubar.tsx     |   276 +
+ .../src/components/ui/navigation-menu.tsx          |   168 +
+ .refactor-backup/src/components/ui/pagination.tsx  |   127 +
+ .refactor-backup/src/components/ui/popover.tsx     |    48 +
+ .refactor-backup/src/components/ui/progress.tsx    |    31 +
+ .refactor-backup/src/components/ui/radio-group.tsx |    45 +
+ .refactor-backup/src/components/ui/resizable.tsx   |    56 +
+ .refactor-backup/src/components/ui/scroll-area.tsx |    58 +
+ .refactor-backup/src/components/ui/select.tsx      |   189 +
+ .refactor-backup/src/components/ui/separator.tsx   |    28 +
+ .refactor-backup/src/components/ui/sheet.tsx       |   139 +
+ .refactor-backup/src/components/ui/sidebar.tsx     |   726 ++
+ .refactor-backup/src/components/ui/skeleton.tsx    |    15 +
+ .refactor-backup/src/components/ui/slider.tsx      |    63 +
+ .refactor-backup/src/components/ui/sonner.tsx      |    29 +
+ .refactor-backup/src/components/ui/switch.tsx      |    31 +
+ .refactor-backup/src/components/ui/table.tsx       |   116 +
+ .refactor-backup/src/components/ui/tabs.tsx        |    66 +
+ .refactor-backup/src/components/ui/textarea.tsx    |    18 +
+ .../src/components/ui/toggle-group.tsx             |    73 +
+ .refactor-backup/src/components/ui/toggle.tsx      |    47 +
+ .refactor-backup/src/components/ui/tooltip.tsx     |    61 +
+ .refactor-backup/src/components/ui/use-mobile.ts   |    21 +
+ .refactor-backup/src/components/ui/utils.ts        |     6 +
+ .../components/workflows/ContractRegistration.tsx  |   840 ++
+ .../components/workflows/ENSIPXRegistration.tsx    |   882 ++
+ .../src/components/workflows/GuidedWorkflow.tsx    |   906 ++
+ .../src/components/workflows/PreflightChecker.tsx  |   452 +
+ .../workflows/UnifiedContractRegistration.tsx      |  1259 ++
+ .refactor-backup/src/components/workflows/index.ts |     6 +
+ .refactor-backup/src/debug.tsx                     |     4 +
+ .refactor-backup/src/index.css                     |  4000 ++++++
+ .refactor-backup/src/lib/best-practices/rules.ts   |   690 +
+ .../src/lib/best-practices/validator.ts            |   224 +
+ .../src/lib/contexts/DomainContext.tsx             |    85 +
+ .../src/lib/database/master-database.ts            |   616 +
+ .../src/lib/delegation/delegation-planner.ts       |   249 +
+ .refactor-backup/src/lib/delegation/index.ts       |     5 +
+ .../src/lib/delegation/permission-service.ts       |   396 +
+ .../lib/delegation/post-verification-service.ts    |   324 +
+ .../src/lib/delegation/safe-transaction-bundler.ts |   142 +
+ .refactor-backup/src/lib/ens/ens-addresses.ts      |    96 +
+ .refactor-backup/src/lib/ens/ens-contracts.ts      |   361 +
+ .refactor-backup/src/lib/ens/ens-helpers.ts        |   219 +
+ .../src/lib/ens/ens-status-indicators.ts           |   170 +
+ .refactor-backup/src/lib/ens/ens-utils.ts          |  1041 ++
+ .../src/lib/ens/ens-write-operations.ts            |   860 ++
+ .refactor-backup/src/lib/ens/granular-contracts.ts |   106 +
+ .refactor-backup/src/lib/ens/index.ts              |     9 +
+ .refactor-backup/src/lib/ens/register-name.ts      |   130 +
+ .refactor-backup/src/lib/ens/subdomain-service.ts  |   181 +
+ .../src/lib/ens/transaction-builder.ts             |   651 +
+ .refactor-backup/src/lib/ens/transfer-domain.ts    |   159 +
+ .../src/lib/hooks/usePersistentState.ts            |   172 +
+ .../src/lib/hooks/useTransactionManager.ts         |    20 +
+ .../src/lib/metadata/ensipx-hierarchical.ts        |   333 +
+ .../src/lib/metadata/ensipx-schema.json            |   287 +
+ .refactor-backup/src/lib/metadata/ensipx-utils.ts  |   523 +
+ .../src/lib/metadata/ensipx-validator.ts           |   318 +
+ .refactor-backup/src/lib/metadata/index.ts         |     6 +
+ .../src/lib/metadata/metadata-schemas.ts           |   383 +
+ .../src/lib/metadata/metadata-templates.ts         |   203 +
+ .refactor-backup/src/lib/schemas/README.md         |   328 +
+ .../src/lib/schemas/ens-action-executor.ts         |   153 +
+ .../src/lib/schemas/ens-action-interpreter.ts      |   500 +
+ .../src/lib/schemas/ens-action-parser.ts           |   286 +
+ .../src/lib/schemas/ens-action-template.ts         |   312 +
+ .../src/lib/schemas/ens-batch-builder.ts           |   284 +
+ .../src/lib/schemas/ens-console-schema.ts          |  1002 ++
+ .../src/lib/schemas/ens-schema-exporter.ts         |   361 +
+ .refactor-backup/src/lib/schemas/example-usage.ts  |   271 +
+ .refactor-backup/src/lib/schemas/index.ts          |   139 +
+ .../schemas/templates/batch-metadata-update.txt    |    14 +
+ .../schemas/templates/complete-domain-setup.txt    |    24 +
+ .../src/lib/schemas/templates/delegation-setup.txt |    23 +
+ .../lib/schemas/templates/multi-domain-setup.txt   |    23 +
+ .../lib/schemas/templates/subdomain-structure.txt  |    27 +
+ .../src/lib/security/audit-log-service.ts          |   321 +
+ .../src/lib/security/encryption-service.ts         |    70 +
+ .refactor-backup/src/lib/security/index.ts         |     4 +
+ .../src/lib/security/transaction-tracker.ts        |   250 +
+ .../src/lib/services/address-display-service.ts    |    75 +
+ .../src/lib/services/base-metadata-service.ts      |   335 +
+ .../src/lib/services/delegate-event-tracker.ts     |   184 +
+ .../src/lib/services/ens-marketplace-service.ts    |   565 +
+ .../src/lib/services/etherscan-service.ts          |   220 +
+ .refactor-backup/src/lib/services/event-tracker.ts |   336 +
+ .../src/lib/services/fee-collection-service.ts     |  1019 ++
+ .../lib/services/granular-permission-service.ts    |   761 ++
+ .../src/lib/services/history-cache-service.ts      |   118 +
+ .refactor-backup/src/lib/services/index.ts         |    17 +
+ .../src/lib/services/multi-wallet-manager.ts       |   357 +
+ .../src/lib/services/name-browser-service.ts       |   415 +
+ .../src/lib/services/name-watching-service.ts      |   139 +
+ .../src/lib/services/notification-service.ts       |   274 +
+ .../lib/services/opensea-marketplace-service.ts    |   638 +
+ .../src/lib/services/premium-price-service.ts      |    73 +
+ .../src/lib/services/registry-service.ts           |   203 +
+ .../src/lib/services/seaport-service.ts            |  1388 ++
+ .../src/lib/services/transaction-manager.ts        |   344 +
+ .../src/lib/services/user-config-service.ts        |   170 +
+ .../src}/lib/services/web3-provider.tsx            |    12 +-
+ .refactor-backup/src/lib/utils/error-handler.ts    |   180 +
+ .refactor-backup/src/main.tsx                      |    21 +
+ .refactor-backup/src/styles/globals.css            |   235 +
+ .refactor-backup/src/test/setup.ts                 |    11 +
+ AUDIT-LOG-IMPLEMENTATION.md                        |   189 -
+ BASE-METADATA-IMPLEMENTATION.md                    |   262 -
+ CONTRACT-NAMING-IMPROVEMENTS.md                    |   262 -
+ DELEGATION-SYSTEM-DOCUMENTATION.md                 |   261 -
+ ENCRYPTION-SETUP.md                                |   174 -
+ ENS-MARKETPLACE-DOCUMENTATION.md                   |   264 -
+ ENSIP19-IMPLEMENTATION.md                          |   378 -
+ ENSIP19-QUICKSTART.md                              |   259 -
+ IMPLEMENTATION-COMPLETE.md                         |   127 -
+ IMPLEMENTATION-SUMMARY.md                          |   183 -
+ IMPORT-REVIEW-COMPLETE.md                          |   124 -
+ INTEGRATION-COMPLETE.md                            |   230 -
+ MARKETPLACE-IMPLEMENTATION.md                      |   199 -
+ MARKETPLACE-SUMMARY.md                             |    70 -
+ PRESENTATION-SCRIPT.md                             |   262 -
+ PRODUCTION-SEAPORT-IMPLEMENTATION.md               |   324 -
+ PRODUCTION-SETUP.md                                |   333 -
+ PRODUCTION-UPDATE-SUMMARY.md                       |   306 -
+ README.md                                          |     1 +
+ SCHEMA-PREVIEW-EDITOR.md                           |   185 -
+ SEAPORT-PRODUCTION-READY.md                        |   283 -
+ TOOLING-ORGANIZATION-COMPLETE.md                   |   135 -
+ TOOLING-ORGANIZATION.md                            |   149 -
+ UPDATES-72-HOURS.txt                               |     1 +
+ docs-site/ACCESSOR-ETH-USDC-TRANSACTIONS.html      |   611 +
+ docs-site/ACTION-SCHEMA-QUICK-REFERENCE.html       |   581 +
+ docs-site/API-REFERENCE.html                       |   670 +
+ docs-site/APPLICATION-TREE.html                    |   815 ++
+ docs-site/AUDIT-LOG-IMPLEMENTATION.html            |   655 +
+ docs-site/Attributions.html                        |   442 +
+ docs-site/BASE-METADATA-IMPLEMENTATION.html        |   728 ++
+ docs-site/BEST-PRACTICES-ACTION-SCHEMA.html        |   813 ++
+ docs-site/BEST-PRACTICES.html                      |  1604 +++
+ docs-site/BUSINESS-LOGIC.html                      |   691 +
+ docs-site/CODE-USAGE.html                          |  3018 +++++
+ docs-site/COMPREHENSIVE-FEATURES.html              |  1114 ++
+ docs-site/CONDITIONS-AND-RESULTS.html              |  2106 +++
+ docs-site/CONTRACT-NAMING-IMPROVEMENTS.html        |   733 ++
+ docs-site/CONTRACTS-LIST.html                      |   688 +
+ docs-site/COST-ESTIMATE-SINCE-SEPT-10-2024.html    |   871 ++
+ docs-site/DELEGATION-SYSTEM-DOCUMENTATION.html     |   710 +
+ docs-site/DEPLOYMENT-CHECKLIST.html                |   991 ++
+ docs-site/DOCUMENTATION-INDEX.html                 |   538 +
+ docs-site/DOCUMENTATION-PACKAGE.html               |   701 +
+ docs-site/ENCRYPTION-SETUP.html                    |   619 +
+ docs-site/ENS-ACTION-SCHEMA-GUIDE.html             |   977 ++
+ docs-site/ENS-ENTERPRISE-FEATURES.html             |   789 ++
+ docs-site/ENS-MARKETPLACE-DOCUMENTATION.html       |   721 ++
+ docs-site/ENSIP19-IMPLEMENTATION.html              |   843 ++
+ docs-site/ENSIP19-QUICKSTART.html                  |   763 ++
+ docs-site/FINANCIAL-RISK-DISCLOSURE.html           |   634 +
+ docs-site/FIXES-APPLIED.html                       |   501 +
+ docs-site/FUNCTIONALITY.html                       |  2222 ++++
+ docs-site/GRANULAR-PERMISSIONS-INTEGRATION.html    |   579 +
+ docs-site/HELP-AND-SUGGESTIONS.html                |  1516 +++
+ docs-site/IMPLEMENTATION-COMPLETE.html             |   552 +
+ docs-site/IMPLEMENTATION-SUMMARY.html              |   650 +
+ docs-site/IMPORT-REVIEW-COMPLETE.html              |   571 +
+ docs-site/IMPROVEMENT-ROADMAP.html                 |   873 ++
+ docs-site/IMPROVEMENTS-IMPLEMENTED.html            |   591 +
+ docs-site/INTEGRATION-COMPLETE.html                |   726 ++
+ docs-site/LEGAL-COMPLIANCE.html                    |   634 +
+ docs-site/MARKETPLACE-IMPLEMENTATION.html          |   659 +
+ docs-site/MARKETPLACE-SUMMARY.html                 |   506 +
+ docs-site/MISSING-ENS-FUNCTIONALITY.html           |   734 ++
+ docs-site/MISSING-FUNCTIONALITY-REPORT.html        |   741 ++
+ docs-site/MODULE-CONSOLIDATION-PLAN.html           |   727 ++
+ docs-site/PRESENTATION-SCRIPT.html                 |   697 +
+ docs-site/PRIVACY-POLICY.html                      |   563 +
+ docs-site/PRODUCTION-READY.html                    |   726 ++
+ docs-site/PRODUCTION-SEAPORT-IMPLEMENTATION.html   |   746 ++
+ docs-site/PRODUCTION-SETUP.html                    |   780 ++
+ docs-site/PRODUCTION-UPDATE-SUMMARY.html           |   773 ++
+ docs-site/PROJECT-HOURS-ESTIMATE-REPORT.html       |  1476 +++
+ docs-site/PROJECT-OVERVIEW.html                    |   537 +
+ docs-site/REFACTORING-COMPLETE.html                |   675 +
+ docs-site/REFACTORING-PROGRESS.html                |   501 +
+ docs-site/REVENUE-BREAKDOWN.html                   |  1591 +++
+ docs-site/REVENUE-ESTIMATE.html                    |   628 +
+ docs-site/SCHEMA-PREVIEW-EDITOR.html               |   642 +
+ docs-site/SEAPORT-PRODUCTION-READY.html            |   666 +
+ docs-site/SECURITY-FIXES-APPLIED.html              |   652 +
+ docs-site/SECURITY-VULNERABILITIES-REPORT.html     |   832 ++
+ docs-site/SRC-Attributions.html                    |   442 +
+ docs-site/SRC-COMPREHENSIVE-FEATURES.html          |  1103 ++
+ docs-site/SRC-ENS-ENTERPRISE-FEATURES.html         |   783 ++
+ docs-site/SRC-FIXES-APPLIED.html                   |   491 +
+ docs-site/SRC-Guidelines.html                      |   480 +
+ docs-site/SRC-PRODUCTION-READY.html                |   711 +
+ docs-site/TERMINAL-USAGE.html                      |  1051 ++
+ docs-site/TERMS-OF-AGREEMENT.html                  |   618 +
+ docs-site/TOOLING-ORGANIZATION-COMPLETE.html       |   608 +
+ docs-site/TOOLING-ORGANIZATION.html                |   620 +
+ docs-site/USAGE-POLICY.html                        |   626 +
+ docs-site/USDC-TRANSACTION-CHECK.html              |   549 +
+ docs-site/USER-AGREEMENTS.html                     |   565 +
+ docs-site/WEB3-PROVIDER-DISCLOSURE.html            |   592 +
+ docs-site/index.html                               |   498 +
+ package-lock.json                                  | 12950 ++++++++++++++++---
+ package.json                                       |    31 +-
+ scripts/build-documentation-site.js                |   860 ++
+ scripts/cleanup-documentation.js                   |   304 +
+ scripts/compile-documentation.js                   |   463 +
+ scripts/consolidate-documentation.js               |   308 +
+ scripts/generate-cicd.js                           |   487 +
+ scripts/generate-documentation.js                  |  3181 +++++
+ scripts/organize-project.js                        |   569 +
+ scripts/populate-documentation.js                  |   624 +
+ scripts/refactor-organize.js                       |   664 +
+ server/README.md                                   |     1 +
+ server/api/middleware/admin-auth.ts                |     1 +
+ server/api/middleware/security-logger.ts           |     1 +
+ server/api/middleware/validation.ts                |     1 +
+ server/api/routes/admin.ts                         |     1 +
+ server/api/routes/marketplace.ts                   |     1 +
+ server/db/migrations/add-admin-support.sql         |     1 +
+ server/services/admin-service.ts                   |     1 +
+ server/services/data-service.ts                    |     1 +
+ server/services/encryption-service.ts              |     1 +
+ src/App.tsx                                        |    69 +-
+ src/Attributions.md                                |     3 -
+ src/COMPREHENSIVE-FEATURES.md                      |   653 -
+ src/ENS-ENTERPRISE-FEATURES.md                     |   420 -
+ src/FIXES-APPLIED.md                               |    60 -
+ src/PRODUCTION-READY.md                            |   287 -
+ src/components/Dashboard.tsx                       |     2 +-
+ src/components/Home.tsx                            |   355 -
+ src/components/Settings.tsx                        |   359 +-
+ src/components/TransactionConfirmationDialog.tsx   |     1 +
+ src/components/WalletConnect.tsx                   |     2 +-
+ src/components/WalletConnectRainbow.tsx            |   145 +
+ src/components/WalletManager.tsx                   |     3 +-
+ src/components/WalletSelectionModal.tsx            |   181 +-
+ src/components/admin/AdminPanel.tsx                |     2 +-
+ src/components/admin/FeeManagement.tsx             |     2 +-
+ src/components/admin/MasterDatabaseView.tsx        |     3 +-
+ src/components/admin/index.ts                      |     1 +
+ src/components/delegation/index.ts                 |     1 +
+ src/components/devtools/ConsoleLogItem.tsx         |   316 +
+ src/components/devtools/DevTools.tsx               |   542 +
+ .../devtools/ENSConsole.refactored.example.tsx     |   397 +
+ src/components/devtools/ENSConsole.tsx             |  3804 ++++++
+ src/components/devtools/ErrorBoundary.tsx          |    65 +
+ .../hooks/__tests__/useConsoleLogs.test.ts         |    72 +
+ src/components/devtools/hooks/index.ts             |    11 +
+ src/components/devtools/hooks/useConsoleLogs.ts    |   265 +
+ .../devtools/hooks/useDomainInspector.ts           |   118 +
+ src/components/devtools/hooks/useENSOperations.ts  |   235 +
+ .../devtools/hooks/useNetworkRequests.ts           |    93 +
+ src/components/devtools/index.ts                   |     3 +
+ src/components/devtools/tabs/AnalyticsTab.tsx      |   234 +
+ src/components/devtools/tabs/ConsoleTab.tsx        |   199 +
+ src/components/devtools/tabs/NetworkTab.tsx        |    99 +
+ src/components/devtools/tabs/OperationsTab.tsx     |   280 +
+ src/components/devtools/tabs/index.ts              |     5 +
+ src/components/devtools/types.ts                   |    93 +
+ src/components/dnssec/index.ts                     |     1 +
+ src/components/domains/DomainManagement.tsx        |     2 +-
+ src/components/domains/NameBrowser.tsx             |     2 +-
+ src/components/fees/FeeHistory.tsx                 |     3 +-
+ src/components/fees/FeePreview.tsx                 |     3 +-
+ src/components/fees/index.ts                       |     1 +
+ src/components/marketplace/ENSMarketplace.tsx      |   477 +-
+ src/components/marketplace/Marketplace.tsx         |   170 +-
+ src/components/metadata/MetadataEditor.tsx         |     2 +-
+ src/components/metadata/MetadataTools.tsx          |     2 +-
+ src/components/reference/BestPractices.tsx         |   141 +-
+ .../reference/BestPracticesChecklist.tsx           |     1 +
+ src/components/registry/ContractRegistry.tsx       |     2 +-
+ src/components/security/AuditLog.tsx               |   146 +-
+ src/components/security/SecurityMonitor.tsx        |     2 +-
+ src/components/ui/dialog.tsx                       |    12 +-
+ src/components/ui/domain-selector.tsx              |     2 +-
+ src/components/ui/empty-state.tsx                  |     1 +
+ src/components/workflows/ContractRegistration.tsx  |     2 +-
+ src/components/workflows/PreflightChecker.tsx      |     2 +-
+ .../workflows/UnifiedContractRegistration.tsx      |     2 +-
+ src/debug.tsx                                      |     1 +
+ src/guidelines/Guidelines.md                       |    61 -
+ src/index.css                                      |     2 +-
+ src/lib/best-practices/validator.ts                |     1 +
+ src/lib/contexts/DomainContext.tsx                 |     1 +
+ src/lib/database/master-database.ts                |     1 +
+ src/lib/ens/granular-contracts.ts                  |     1 +
+ src/lib/hooks/useTransactionManager.ts             |     1 +
+ src/lib/metadata/ensipx-utils.ts                   |     2 +-
+ src/lib/providers/RainbowKitProvider.tsx           |    49 +
+ src/lib/schemas/README.md                          |   333 +
+ src/lib/schemas/ens-action-executor.ts             |   158 +
+ src/lib/schemas/ens-action-interpreter.ts          |   505 +
+ src/lib/schemas/ens-action-parser.ts               |   291 +
+ src/lib/schemas/ens-action-template.ts             |   312 +
+ src/lib/schemas/ens-batch-builder.ts               |   289 +
+ src/lib/schemas/ens-console-schema.ts              |  1007 ++
+ src/lib/schemas/ens-schema-exporter.ts             |   361 +
+ src/lib/schemas/example-usage.ts                   |   276 +
+ src/lib/schemas/index.ts                           |   139 +
+ .../schemas/templates/batch-metadata-update.txt    |    19 +
+ .../schemas/templates/complete-domain-setup.txt    |    29 +
+ src/lib/schemas/templates/delegation-setup.txt     |    28 +
+ src/lib/schemas/templates/multi-domain-setup.txt   |    28 +
+ src/lib/schemas/templates/subdomain-structure.txt  |    32 +
+ src/lib/security/audit-log-service.ts              |    21 +-
+ src/lib/services/Web3Provider.tsx                  |   505 +
+ src/lib/services/Web3ProviderCompat.tsx            |    88 +
+ src/lib/services/index.ts                          |     3 +-
+ src/lib/services/user-config-service.ts            |    22 +
+ src/lib/utils/error-handler.ts                     |     1 +
+ src/lib/utils/marketplace-utils.ts                 |   228 +
+ src/test/setup.ts                                  |    16 +
+ vite.config.ts                                     |    11 +
+ vitest.config.ts                                   |    24 +
+ 451 files changed, 163608 insertions(+), 8521 deletions(-)
+
+commit 7c357e9d27f87cb12028e3265d3636dd97387bda
+Merge: 327c7d8 9961733
+Author: acc <acc@accessor.io>
+Date:   2025-11-11 12:04:50 -0800
+
+    Merge ErrorBoundary improvements: Add error boundary wrapper and enhance error handling
+    
+    - Integrated ErrorBoundary component into App.tsx
+    - Merged error handling utilities with recovery suggestions
+    - Added guided-workflow view type
+    - Enhanced error messages with context and recovery options
+
+commit a2c7c2d636743306630eb720460f738ed50d5357
+Author: acc <acc@accessor.io>
+Date:   2025-11-12 05:52:33 -0800
+
+    Add Kamiko-inspired marketplace component with modern UI
+    
+    - Created KamikoMarketplace component with Kamiko design patterns
+    - Integrated with existing ens.tools design system (violet/purple gradients)
+    - Added grid and table view modes for domain listings
+    - Implemented advanced search and filtering (price range, debounced search)
+    - Added domain cards with premium badges and rich information display
+    - Seaport 1.6 orderbook integration badge
+    - Enhanced marketplace components and utilities
+    - Updated App.tsx to use new KamikoMarketplace component
+
+ README.md                                          |    39 +-
+ package-lock.json                                  | 32149 ++++++++++++++-----
+ package.json                                       |     9 +
+ packages/cli/README.md                             |   178 +
+ packages/cli/package.json                          |    43 +
+ packages/cli/src/commands/approve.ts               |    98 +
+ packages/cli/src/commands/delegate.ts              |   167 +
+ packages/cli/src/commands/factory.ts               |    79 +
+ packages/cli/src/commands/granular.ts              |   272 +
+ packages/cli/src/commands/utils.ts                 |   130 +
+ packages/cli/src/config.ts                         |   120 +
+ packages/cli/src/index.ts                          |    49 +
+ packages/cli/src/utils/helpers.ts                  |   100 +
+ packages/cli/tsconfig.json                         |    29 +
+ packages/contracts/.gitignore                      |    43 +
+ packages/contracts/README.md                       |   393 +
+ packages/contracts/config/networks/addresses.js    |   154 +
+ packages/contracts/hardhat.config.js               |    63 +
+ packages/contracts/package.json                    |    54 +
+ packages/contracts/reports/.gitkeep                |     5 +
+ .../reports/test-results/test-results-full.txt     |    95 +
+ .../reports/test-results/test-results.json         |   231 +
+ .../reports/test-results/test-run-date.txt         |     1 +
+ .../contracts/scripts/deployment/deploy-gna.js     |    97 +
+ .../scripts/test-with-transaction-logging.js       |    72 +
+ packages/contracts/src/ENSNamingDelegate.sol       |   240 +
+ .../contracts/src/ENSNamingDelegateFactory.sol     |   269 +
+ .../contracts/src/ENSNamingDelegateGranular.sol    |   585 +
+ packages/contracts/src/GranularResolver.sol        |   400 +
+ packages/contracts/src/IndexedENSManager.sol       |   615 +
+ .../contracts/src/IndexedENSManagerFactory.sol     |   275 +
+ packages/contracts/src/IndexedGranularResolver.sol |   390 +
+ .../contracts/src/examples/IndexedENSExample.sol   |   282 +
+ packages/contracts/src/interfaces/IENSRegistry.sol |    28 +
+ packages/contracts/src/interfaces/IENSResolver.sol |    63 +
+ .../interfaces/IGranularAssignmentController.sol   |    97 +
+ .../src/interfaces/IIndexedENSManager.sol          |   103 +
+ packages/contracts/src/interfaces/INameWrapper.sol |    71 +
+ packages/contracts/src/scripts/deploy-indexed.js   |   133 +
+ .../src/test/TestableGranularResolver.sol          |   251 +
+ .../contracts/src/test/mocks/MockENSRegistry.sol   |    62 +
+ .../contracts/src/test/mocks/MockNameWrapper.sol   |   133 +
+ packages/contracts/test/ENSCompatibility.test.js   |   265 +
+ .../contracts/test/FullControllerAutomated.test.js |   929 +
+ .../contracts/test/GranularNameAssignment.test.js  |   386 +
+ packages/contracts/test/IndexedENSManager.test.js  |   323 +
+ packages/contracts/test/TransactionLogger.js       |   111 +
+ packages/contracts/test/mocks/MockENSRegistry.sol  |    60 +
+ packages/contracts/test/mocks/MockNameWrapper.sol  |    54 +
+ scripts/compile-documentation.js                   |     1 +
+ scripts/consolidate-documentation.js               |     1 +
+ scripts/generate-cicd.js                           |     1 +
+ src/App.tsx                                        |    49 +-
+ src/components/Settings.tsx                        |    66 +-
+ src/components/WalletConnectRainbow.tsx            |     9 +-
+ .../devtools/ENSConsole.refactored.example.tsx     |     1 +
+ src/components/devtools/ENSConsole.tsx             |   150 +-
+ src/components/devtools/ErrorBoundary.tsx          |     1 +
+ .../hooks/__tests__/useConsoleLogs.test.ts         |     1 +
+ src/components/devtools/hooks/index.ts             |     1 +
+ src/components/devtools/hooks/useConsoleLogs.ts    |     1 +
+ src/components/devtools/hooks/useENSOperations.ts  |     1 +
+ .../devtools/hooks/useNetworkRequests.ts           |     1 +
+ src/components/devtools/tabs/AnalyticsTab.tsx      |     1 +
+ src/components/devtools/tabs/ConsoleTab.tsx        |    12 +-
+ src/components/devtools/tabs/NetworkTab.tsx        |     1 +
+ src/components/devtools/tabs/OperationsTab.tsx     |     1 +
+ src/components/devtools/types.ts                   |     1 +
+ .../marketplace/ENSMarketplaceEnhanced.tsx         |   711 +
+ src/components/marketplace/KamikoMarketplace.tsx   |   737 +
+ .../marketplace/MarketplaceAnalytics.tsx           |   303 +
+ src/components/marketplace/index.ts                |     2 +
+ src/components/ui/domain-selector.tsx              |    28 +-
+ src/index.css                                      |    50 +-
+ src/lib/hooks/useIntersectionObserver.ts           |    39 +
+ src/lib/schemas/README.md                          |     1 +
+ src/lib/schemas/ens-action-executor.ts             |     1 +
+ src/lib/schemas/ens-action-interpreter.ts          |     1 +
+ src/lib/schemas/ens-action-parser.ts               |     1 +
+ src/lib/schemas/ens-batch-builder.ts               |     1 +
+ src/lib/schemas/ens-console-schema.ts              |     1 +
+ src/lib/schemas/example-usage.ts                   |     1 +
+ .../schemas/templates/batch-metadata-update.txt    |     1 +
+ .../schemas/templates/complete-domain-setup.txt    |     1 +
+ src/lib/schemas/templates/delegation-setup.txt     |     1 +
+ src/lib/schemas/templates/multi-domain-setup.txt   |     1 +
+ src/lib/schemas/templates/subdomain-structure.txt  |     1 +
+ src/lib/services/ens-marketplace-service.ts        |   166 +-
+ src/lib/services/marketplace-cache-service.ts      |   315 +
+ src/lib/services/opensea-marketplace-service.ts    |   102 +-
+ src/lib/services/watchlist-service.ts              |   385 +
+ src/lib/utils/marketplace-advanced-utils.ts        |   440 +
+ src/lib/utils/marketplace-utils.ts                 |     1 +
+ src/styles/globals.css                             |    50 +-
+ src/test/setup.ts                                  |     1 +
+ vitest.config.ts                                   |     1 +
+ 96 files changed, 35156 insertions(+), 9282 deletions(-)
+
+commit 04f3ca9d9642cca3c04e3a3a86fe9740fda1bf19
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:53:50 -0800
+
+    Add build configuration and feature flags system
+    
+    Introduces centralized build.config.ts and feature-flags.config.ts for controlling
+    view visibility and console/app mode switching. Adds npm scripts for continuous
+    build and orchestration workflows.
+
+ build.config.ts                    | 307 ++++++++++++++++++++++++++++++++++
+ package.json                       |  10 +-
+ src/config/feature-flags.config.ts | 328 +++++++++++++++++++++++++++++++++++++
+ src/hooks/useKeyboardShortcuts.ts  |  76 +++++++++
+ 4 files changed, 720 insertions(+), 1 deletion(-)
+
+commit b5e40e3f06393b979a2d27b66a3e008e537f31cb
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:54:04 -0800
+
+    Add lazy loading, keyboard shortcuts, and console/app mode switching
+    
+    Refactors App.tsx to support dual modes (console-only and full app), adds
+    Suspense wrappers for lazy loading views, integrates feature flags to
+    control view visibility, and adds keyboard navigation shortcuts (1-7, ESC).
+    Updates toolbar to dark theme with feature flag filtering.
+
+ src/App.tsx                      | 370 +++++++++++++++++++++++++++++----------
+ src/components/AppSidebar.tsx    |   4 +-
+ src/components/BottomToolbar.tsx | 101 ++++++-----
+ src/main.tsx                     |   7 +-
+ 4 files changed, 345 insertions(+), 137 deletions(-)
+
+commit 1a07c6c085bf5ce5234e69fa3347e1f87a8a87b6
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:54:16 -0800
+
+    Update UI styling with refined color scheme and aurora background
+    
+    Simplifies JazzCupBackground with subtle aurora orbs instead of hexagon patterns.
+    Updates Dashboard with cleaner stat cards and accent colors. Standardizes UI
+    component imports and adds glass morphism effects to globals.css. Refines
+    dark sidebar theme colors.
+
+ src/components/Dashboard.tsx          | 105 ++++-----
+ src/components/JazzCupBackground.tsx  | 386 +++++-----------------------------
+ src/components/ui/accordion.tsx       |   2 +-
+ src/components/ui/alert-dialog.tsx    |   4 +-
+ src/components/ui/alert.tsx           |   2 +-
+ src/components/ui/avatar.tsx          |   2 +-
+ src/components/ui/badge.tsx           |   2 +-
+ src/components/ui/breadcrumb.tsx      |   2 +-
+ src/components/ui/button.tsx          |  12 +-
+ src/components/ui/calendar.tsx        |   4 +-
+ src/components/ui/card.tsx            |   2 +-
+ src/components/ui/carousel.tsx        |   4 +-
+ src/components/ui/chart.tsx           |   2 +-
+ src/components/ui/checkbox.tsx        |   2 +-
+ src/components/ui/command.tsx         |   4 +-
+ src/components/ui/context-menu.tsx    |   2 +-
+ src/components/ui/dialog.tsx          |   2 +-
+ src/components/ui/drawer.tsx          |   2 +-
+ src/components/ui/dropdown-menu.tsx   |   2 +-
+ src/components/ui/form.tsx            |   4 +-
+ src/components/ui/hover-card.tsx      |   2 +-
+ src/components/ui/input-otp.tsx       |   2 +-
+ src/components/ui/input.tsx           |   4 +-
+ src/components/ui/label.tsx           |   2 +-
+ src/components/ui/menubar.tsx         |   2 +-
+ src/components/ui/navigation-menu.tsx |   2 +-
+ src/components/ui/pagination.tsx      |   4 +-
+ src/components/ui/popover.tsx         |   2 +-
+ src/components/ui/progress.tsx        |   2 +-
+ src/components/ui/radio-group.tsx     |   2 +-
+ src/components/ui/resizable.tsx       |   2 +-
+ src/components/ui/scroll-area.tsx     |   2 +-
+ src/components/ui/select.tsx          |   2 +-
+ src/components/ui/separator.tsx       |   2 +-
+ src/components/ui/sheet.tsx           |   2 +-
+ src/components/ui/sidebar.tsx         |  16 +-
+ src/components/ui/slider.tsx          |   2 +-
+ src/components/ui/switch.tsx          |   2 +-
+ src/components/ui/table.tsx           |   2 +-
+ src/components/ui/tabs.tsx            |   2 +-
+ src/components/ui/textarea.tsx        |   2 +-
+ src/components/ui/toggle-group.tsx    |   4 +-
+ src/components/ui/toggle.tsx          |   2 +-
+ src/components/ui/tooltip.tsx         |   2 +-
+ src/styles/globals.css                | 371 ++++++++++++++++++++++----------
+ 45 files changed, 428 insertions(+), 558 deletions(-)
+
+commit d1aa64e69908bdcc0d6db4aaf86214bfc944c318
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:54:28 -0800
+
+    Add trailing newlines to devtools and hooks files
+
+ src/components/devtools/ENSConsole.refactored.example.tsx      | 5 +++++
+ src/components/devtools/ErrorBoundary.tsx                      | 5 +++++
+ src/components/devtools/hooks/__tests__/useConsoleLogs.test.ts | 5 +++++
+ src/components/devtools/hooks/index.ts                         | 5 +++++
+ src/components/devtools/hooks/useConsoleLogs.ts                | 5 +++++
+ src/components/devtools/hooks/useENSOperations.ts              | 5 +++++
+ src/components/devtools/hooks/useNetworkRequests.ts            | 5 +++++
+ src/components/devtools/tabs/AnalyticsTab.tsx                  | 5 +++++
+ src/components/devtools/tabs/NetworkTab.tsx                    | 5 +++++
+ src/components/devtools/tabs/OperationsTab.tsx                 | 5 +++++
+ src/components/devtools/types.ts                               | 5 +++++
+ src/lib/hooks/useIntersectionObserver.ts                       | 5 +++++
+ 12 files changed, 60 insertions(+)
+
+commit 9921514e9d25c30699978b8b808abcd7137eaae9
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:54:42 -0800
+
+    Rename Web3ProviderCompat to lowercase and add feature flags utility
+    
+    Renames Web3ProviderCompat.tsx to web3provider-compat.tsx for consistency.
+    Adds feature-flags.ts utility for runtime feature flag management. Updates
+    services index exports.
+
+ src/lib/services/index.ts                          |  4 +-
+ src/lib/services/marketplace-cache-service.ts      |  5 ++
+ src/lib/services/watchlist-service.ts              |  5 ++
+ ...3ProviderCompat.tsx => web3provider-compat.tsx} |  0
+ src/lib/utils/feature-flags.ts                     | 74 ++++++++++++++++++++++
+ 5 files changed, 86 insertions(+), 2 deletions(-)
+
+commit aaa669dd47fe669f5a3b7ef5fddb2a267cbe3734
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:54:53 -0800
+
+    Remove schemas README and add trailing newlines to lib files
+
+ src/lib/schemas/README.md                          | 334 ---------------------
+ src/lib/schemas/ens-action-executor.ts             |   5 +
+ src/lib/schemas/ens-action-interpreter.ts          |   5 +
+ src/lib/schemas/ens-action-parser.ts               |   5 +
+ src/lib/schemas/ens-batch-builder.ts               |   5 +
+ src/lib/schemas/ens-console-schema.ts              |   5 +
+ src/lib/schemas/example-usage.ts                   |   5 +
+ .../schemas/templates/batch-metadata-update.txt    |   5 +
+ .../schemas/templates/complete-domain-setup.txt    |   5 +
+ src/lib/schemas/templates/delegation-setup.txt     |   5 +
+ src/lib/schemas/templates/multi-domain-setup.txt   |   5 +
+ src/lib/schemas/templates/subdomain-structure.txt  |   5 +
+ src/lib/utils/marketplace-advanced-utils.ts        |   5 +
+ src/lib/utils/marketplace-utils.ts                 |   5 +
+ 14 files changed, 65 insertions(+), 334 deletions(-)
+
+commit 56207d19d17de01d6db112c2e6130831eb36aacb
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:55:10 -0800
+
+    Add trailing newlines and minor config updates
+    
+    Updates vite.config.ts and adds trailing newlines to marketplace, domains,
+    and test setup files.
+
+ src/components/domains/DomainManagement.tsx         | 2 ++
+ src/components/marketplace/KamikoMarketplace.tsx    | 5 +++++
+ src/components/marketplace/MarketplaceAnalytics.tsx | 5 +++++
+ src/test/setup.ts                                   | 5 +++++
+ vite.config.ts                                      | 8 ++++----
+ vitest.config.ts                                    | 5 +++++
+ 6 files changed, 26 insertions(+), 4 deletions(-)
+
+commit 9be62ad82f847350720c0231e01812abc3a43e25
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:55:22 -0800
+
+    Add build automation and AI orchestration scripts
+    
+    Adds continuous build scripts for development and production workflows,
+    AI orchestration script for automated build monitoring and error fixing,
+    and cursor orchestration helper. Includes bash script for watch-mode builds.
+
+ scripts/ai-orchestrate.js              | 608 +++++++++++++++++++++++++++++++++
+ scripts/compile-documentation.js       |   5 +
+ scripts/consolidate-documentation.js   |   5 +
+ scripts/continuous-build.js            | 147 ++++++++
+ scripts/continuous-build.sh            | 100 ++++++
+ scripts/continuous-production-build.js | 150 ++++++++
+ scripts/cursor-orchestrate.js          | 363 ++++++++++++++++++++
+ scripts/generate-cicd.js               |   5 +
+ scripts/production-build.js            | 240 +++++++++++++
+ 9 files changed, 1623 insertions(+)
+
+commit ae4855f85d5416ad49e55de8d3ce09aa559e1c71
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 05:55:55 -0800
+
+    Move schemas README to docs folder and update gitignore
+    
+    Relocates lib/schemas/README.md to docs/ folder. Adds orchestration
+    status files and backup folders to .gitignore.
+
+ .gitignore                 |   7 +
+ docs/lib/schemas/README.md | 335 +++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 342 insertions(+)
+
+commit 261e9c3319631ab301c500a75e6a4143b0de838c
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 06:02:18 -0800
+
+    Fix React bugs: unused imports, stale callbacks, render-phase state updates, and separator logic
+    
+    - Remove unused `lazy` and `Skeleton` imports from App.tsx
+    - Move `getDefaultView` outside component to avoid stale closure in useCallback
+    - Replace render-phase `setCurrentView` call with useEffect for proper React lifecycle
+    - Delete duplicate build.config.ts (feature-flags.config.ts is the single source of truth)
+    - Fix BottomToolbar separator logic to track section transitions instead of filtered indices
+
+ build.config.ts                  | 307 ---------------------------------------
+ src/App.tsx                      |  55 +++----
+ src/components/BottomToolbar.tsx |  45 +++---
+ 3 files changed, 52 insertions(+), 355 deletions(-)
+
+commit 08034f1de45aa067303c65a1a640eeb637e0682d
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 06:09:45 -0800
+
+    Fix missing state variables, imports, and TypeScript errors
+    
+    - FeeManagement: Add missing marketplace fee state (marketplaceFeeBps,
+      newMarketplaceFeeBps, isSettingMarketplaceFee), fix CardDescription import
+    - AdminPanel: Fix signMessage to include account, remove unused imports,
+      fix import.meta.env access
+    - MasterDatabaseView: Add missing Eye icon, remove unused imports
+    - DevTools: Add missing cn import and Database icon
+    - ENSConsole: Add missing ChevronLeft icon, remove unused imports
+
+ src/components/admin/AdminPanel.tsx         | 15 +++------------
+ src/components/admin/FeeManagement.tsx      |  7 +++----
+ src/components/admin/MasterDatabaseView.tsx | 11 ++---------
+ src/components/devtools/DevTools.tsx        |  7 ++++---
+ src/components/devtools/ENSConsole.tsx      |  4 +---
+ 5 files changed, 13 insertions(+), 31 deletions(-)
+
+commit b0a0eb8f35fa53900e5983b6e873d0db0300c72f
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 06:20:02 -0800
+
+    Redesign UI with dark terminal aesthetic
+    
+    Major visual overhaul:
+    - Switch to dark theme with zinc/black backgrounds
+    - New color palette: lime-500 primary, cyan-500 accent
+    - Space Grotesk font for modern terminal feel
+    - Grid background with subtle glow orbs
+    - Redesigned stats cards with bold typography
+    - Updated sidebar with lime accent on active states
+    - Refined card layouts with proper dark theme borders
+    - New welcome/onboarding section for disconnected state
+    - Custom progress bars replacing shadcn component
+
+ src/App.tsx                          |  64 +++---
+ src/components/BottomToolbar.tsx     |  25 +--
+ src/components/Dashboard.tsx         | 372 ++++++++++++++++---------------
+ src/components/JazzCupBackground.tsx | 148 +++++++------
+ src/styles/globals.css               | 409 +++++++++++++++--------------------
+ 5 files changed, 476 insertions(+), 542 deletions(-)
+
+commit 53e05003fb31c5684fa86f7a91f2fd524e5ea8f4
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 09:45:55 -0800
+
+    Simplify UI: remove excessive gradients and effects
+    
+    Clean up the dashboard and component styling to use consistent
+    dark zinc colors instead of garish gradient backgrounds. Removed
+    unnecessary glow effects, blur overlays, and complex animations.
+
+ index.html                       |  42 +++--
+ src/App.tsx                      |  55 +++----
+ src/components/BottomToolbar.tsx |  92 +++++------
+ src/components/Dashboard.tsx     | 155 ++++++++----------
+ src/components/ui/badge.tsx      |  20 ++-
+ src/components/ui/button.tsx     |  30 ++--
+ src/components/ui/card.tsx       |  39 ++---
+ src/styles/globals.css           | 334 ++++++---------------------------------
+ 8 files changed, 227 insertions(+), 540 deletions(-)
+
+commit 3325e266d9bf2d6c644a6517993b4b34c0b5a673
+Author: acc <acc@accessor.io>
+Date:   2025-12-01 12:05:45 -0800
+
+    Restyle UI to match ens.tools website
+    
+    Switch from dark theme to light theme with pink/magenta accents.
+    Add geometric hero banner, pink gear logo, and update all components
+    to use white backgrounds with subtle shadows matching ens.tools design.
+
+ index.html                       |  12 ++--
+ src/App.tsx                      |  41 +++++++++---
+ src/components/BottomToolbar.tsx |  10 +--
+ src/components/Dashboard.tsx     | 130 +++++++++++++++++++--------------------
+ src/components/ui/badge.tsx      |  12 ++--
+ src/components/ui/button.tsx     |  14 ++---
+ src/components/ui/card.tsx       |   4 +-
+ src/styles/globals.css           | 115 ++++++++++++++++++++++------------
+ 8 files changed, 199 insertions(+), 139 deletions(-)

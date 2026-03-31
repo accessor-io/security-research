@@ -1,0 +1,5 @@
+RHOSTS => 104.26.0.181
+THREADS => 5
+[*] [Normal response body: 16  code: 403]
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

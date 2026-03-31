@@ -1,0 +1,13 @@
+RHOSTS => sovryn.app
+VHOST => sovryn.app
+THREADS => 20
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 4 of 6 hosts (66% complete)
+[*] Scanned 5 of 6 hosts (83% complete)
+[*] Scanned 5 of 6 hosts (83% complete)
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

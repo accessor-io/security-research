@@ -1,0 +1,58 @@
+=== PORT 3000 VERBOSE PROTOCOL TESTING ===
+Target: 35.157.26.135:3000
+
+[*] Testing HTTP/1.0 minimal...
+[*] Testing: HTTP/1.0
+Payload: 474554202f20485454502f312e305c725c6e5c725c6e...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing HTTP/1.1 with Host...
+[*] Testing: HTTP/1.1 Host
+Payload: 474554202f20485454502f312e315c725c6e486f73743a20636272696467
+652e63656c65722e6e6...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing HTTP/1.1 Connection close...
+[*] Testing: HTTP/1.1 Close
+Payload: 474554202f20485454502f312e315c725c6e486f73743a20636272696467
+652e63656c65722e6e6...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing HTTP POST...
+[*] Testing: HTTP POST
+Payload: 504f5354202f20485454502f312e315c725c6e486f73743a206362726964
+67652e63656c65722e6...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing HTTP OPTIONS...
+[*] Testing: HTTP OPTIONS
+Payload: 4f5054494f4e53202f20485454502f312e315c725c6e486f73743a206362
+72696467652e63656c6...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing HTTP HEAD...
+[*] Testing: HTTP HEAD
+Payload: 48454144202f20485454502f312e315c725c6e486f73743a206362726964
+67652e63656c65722e6...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing no Host header...
+[*] Testing: No Host
+Payload: 474554202f20485454502f312e315c725c6e5c725c6e...
+Result:
+Connection to 35.157.26.135 port 3000 [tcp/hbci] succeeded!
+---
+[*] Testing raw connection - waiting 10 seconds...
+
+[*] Testing with telnet (interactive-like)...
+
+[*] Testing connection persistence...
+/Users/acc/cbridge_port3000_verbose.sh: line 65: timeout: command not found
+
+=== TESTING COMPLETE ===

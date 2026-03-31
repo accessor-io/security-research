@@ -1,0 +1,246 @@
+========================================
+REVISED INVESTIGATION ANALYSIS
+IP: 45.43.186.47 and Moonton Emails
+Date: 2026-01-30
+========================================
+
+CRITICAL UPDATE: USER DOES NOT HAVE A MOONTON ACCOUNT
+========================================
+
+The user (clthorbe@gmail.com) reports they have NEVER created a Moonton account.
+This significantly changes the threat assessment.
+
+LEGITIMATE EMAIL VERIFICATION:
+========================================
+
+DNS Investigation Results:
+- moonton.com is LEGITIMATE (registered in China, Shanghai)
+- Resolves to AWS Singapore: 52.74.112.146, 52.220.108.53, 54.179.209.241
+- MX records: mx1.moonton.com, mx1.feishu.cn, mx2.feishu.cn
+- register-sc.moonton.com uses SendCloud (mx.sendcloud.org) for transactional emails
+- SPF record authorizes: "v=spf1 include:spf.sendcloud.org -all"
+
+CONCLUSION: The emails appear to be LEGITIMATE Moonton security notifications
+
+THREAT ASSESSMENT - REVISED:
+========================================
+
+This is NOT a phishing attack on the user.
+This IS a real attack on Moonton's systems targeting the user's email.
+
+WHAT'S ACTUALLY HAPPENING:
+========================================
+
+Scenario: Attackers are attempting to CREATE or ACCESS a Moonton account using
+the email address clthorbe@gmail.com WITHOUT the user's knowledge or consent.
+
+Attack Pattern:
+1. Attackers have the user's email address (clthorbe@gmail.com)
+2. They may have obtained it from:
+   - Data breaches from other services
+   - Email harvesting/scraping
+   - Credential dumps from gaming forums
+   - Social media exposure
+3. They are attempting to:
+   - Create NEW Moonton accounts using this email
+   - Access EXISTING accounts someone else created with this email
+   - Test if credentials work across multiple gaming platforms
+
+Why This Matters:
+- Someone may have already created a Moonton account with your email
+- Attackers are trying to take control of it
+- OR attackers are trying to create accounts for fraud/money laundering
+- Gaming accounts are valuable (can be sold, used for fraud)
+
+ATTACK ORIGIN TRIANGULATION:
+========================================
+
+Based on IP analysis of all 18 attacking sources:
+
+Geographic Distribution:
+- United States: 2 IPs
+- United Kingdom: 2 IPs  
+- Taiwan: 1 IP
+- Lithuania: 2 IPs
+- South Africa: 1 IP
+- Mauritius: 2 IPs
+- Netherlands: 1 IP
+- Australia: 1 IP
+- Asia (unspecified): 5 IPs
+
+Infrastructure Used:
+- Cloud Providers: Amazon AWS, Alibaba Cloud
+- Hosting Companies: Colocation America, CloudRadium, Host Africa
+- Traffic Networks: trafficforce UAB (Lithuania)
+- ISPs: HINET (Taiwan), Hydra Communications (UK), Cogent
+- Proxy Networks: Multiple Mauritius-based proxies
+
+TRIANGULATION CONCLUSION:
+========================================
+
+Primary Origin Indicators:
+1. LITHUANIA CONNECTION (2 IPs from same region as trafficforce UAB)
+   - 45.43.186.47 (trafficforce UAB, registered in Lithuania)
+   - 82.23.220.91 (Private customer, Lithuania)
+   
+2. COORDINATED MAURITIUS PROXIES (2 IPs, same provider)
+   - 154.6.48.38 (Cogent/Mauritius) 
+   - 154.6.50.22 (Cogent/Mauritius)
+   
+3. ASIAN INFRASTRUCTURE (5+ IPs)
+   - Taiwan, China (Alibaba Cloud), Southeast Asia
+   - Suggests operation may be based in or targeting Asian markets
+
+4. CLOUD ABUSE PATTERN
+   - Using legitimate cloud services (AWS, Alibaba)
+   - Suggests sophisticated operation with budget
+   - Not typical botnet (too expensive)
+
+LIKELY ORIGIN: Eastern European cybercrime group (Lithuania-based or using
+Lithuanian infrastructure) with distributed attack infrastructure spanning
+multiple continents. The use of trafficforce UAB (ad/traffic network) suggests
+connection to online fraud/traffic monetization schemes.
+
+ATTACK SOPHISTICATION: HIGH
+- Professional operation
+- Access to cloud infrastructure
+- Distributed across 9 countries
+- Persistent (11+ hours)
+- Automated tooling
+
+ATTACKER PROFILE:
+========================================
+
+Type: Professional cybercriminal organization
+Motivation: Financial (account theft, fraud, resale)
+Resources: Moderate to high (cloud access, proxy networks)
+Target: Gaming accounts for monetization
+Method: Credential stuffing + account creation fraud
+
+Likely Part Of:
+- Gaming account theft ring
+- Credential stuffing operation
+- Account farming for resale
+- Money laundering through gaming platforms
+
+WHY YOUR EMAIL WAS TARGETED:
+========================================
+
+Possible Reasons:
+1. Your email was in a data breach from another service
+2. Email was scraped from public sources (social media, forums)
+3. Random targeting of Gmail addresses
+4. You used similar username elsewhere that was breached
+5. Someone you know had their contacts leaked
+
+Check: https://haveibeenpwned.com for clthorbe@gmail.com
+
+IMMEDIATE ACTIONS REQUIRED:
+========================================
+
+1. CHECK IF ACCOUNT EXISTS
+   - Visit: https://account.moonton.com
+   - Try "Forgot Password" with clthorbe@gmail.com
+   - If account exists, someone created it without your permission
+   
+2. IF ACCOUNT EXISTS:
+   - Reset password immediately
+   - Take control of the account
+   - Contact Moonton support to report unauthorized creation
+   - Check for any linked payment methods
+   - Review account activity
+   
+3. IF NO ACCOUNT EXISTS:
+   - Attackers are trying to create one
+   - Consider creating account yourself to "claim" your email
+   - This prevents attackers from using your email
+   
+4. SECURE YOUR EMAIL (CRITICAL):
+   - Change Gmail password immediately
+   - Enable 2-Factor Authentication on Gmail
+   - Review Gmail security: https://myaccount.google.com/security
+   - Check for unknown devices/sessions
+   - Check for email forwarding rules
+   
+5. CHECK FOR BREACHES:
+   - Visit: https://haveibeenpwned.com
+   - Enter: clthorbe@gmail.com
+   - See which services leaked your email/password
+   
+6. MONITOR FOR OTHER ATTACKS:
+   - Watch for similar emails from other gaming services
+   - Steam, Epic Games, PlayStation, Xbox, etc.
+   - This may be part of wider campaign
+
+REPORTING:
+========================================
+
+Report to:
+1. Moonton Security: Use their official support channels
+2. Gmail: Mark emails as "Report phishing" if you want to block
+3. AbuseIPDB: Report all 18 IPs for credential stuffing
+4. trafficforce UAB: abuse@trafficforce.lt
+5. Amazon AWS: abuse@amazonaws.com (for 34.228.70.126)
+6. Alibaba Cloud: abuse@list.alibaba-inc.com (for 8.208.98.161)
+
+LONG-TERM RECOMMENDATIONS:
+========================================
+
+1. Use unique passwords for every service (password manager)
+2. Enable 2FA on all gaming and email accounts
+3. Use email aliases for gaming accounts (Gmail+ addressing)
+4. Regularly check haveibeenpwned.com
+5. Monitor credit reports for identity theft
+6. Consider email monitoring services
+7. Be cautious about where you share your email
+
+TECHNICAL INDICATORS OF COMPROMISE:
+========================================
+
+Email Headers to Check:
+- SPF: PASS (if legitimate Moonton email)
+- DKIM: PASS (if legitimate)
+- DMARC: Check alignment
+- Return-Path: Should be @sendcloud.org or @moonton.com
+- Received: headers should show SendCloud infrastructure
+
+If emails are legitimate (which DNS suggests they are), then:
+- The IPs listed are REAL attackers hitting Moonton's systems
+- Moonton is correctly notifying you of unauthorized attempts
+- This is good security practice by Moonton
+- The threat is real but Moonton is protecting you
+
+WHAT MOONTON IS DOING RIGHT:
+========================================
+
+- Sending verification codes (not auto-approving logins)
+- Including IP addresses in notifications
+- Requiring email verification for login
+- Warning users about unauthorized attempts
+
+As long as you don't use those verification codes, attackers
+CANNOT complete the login/account creation.
+
+FINAL ASSESSMENT:
+========================================
+
+THREAT LEVEL: HIGH
+LEGITIMACY: Emails appear legitimate from Moonton
+ATTACK TYPE: Credential stuffing / Account creation fraud
+ORIGIN: Likely Eastern European (Lithuania) with distributed infrastructure
+SOPHISTICATION: Professional operation
+IMMEDIATE RISK: Medium (as long as you don't use the codes)
+LONG-TERM RISK: High (your email is in attacker databases)
+
+ACTION PRIORITY: URGENT
+- Secure your Gmail account NOW
+- Check if Moonton account exists
+- Monitor for similar attacks on other platforms
+- Check haveibeenpwned.com for breach exposure
+
+========================================
+Investigation completed: 2026-01-30
+Analyst notes: User education on credential stuffing important
+Follow-up: Monitor for continued attempts over next 48 hours
+========================================
+

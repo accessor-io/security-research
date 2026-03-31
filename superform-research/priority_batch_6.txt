@@ -1,0 +1,31 @@
+=== URL HEX CHECK RESULTS ===
+
+Total URLs checked: 120
+URLs with hex strings: 0
+URLs with ETH addresses: 3
+
+=== URLs with Ethereum addresses ===
+
+URL: https://amoy.polygonscan.com
+Status: success
+ETH addresses found: 53
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4AD84f7014B7b44F723F284a85B1662337971439
+
+
+URL: https://api.calibration.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://api.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+

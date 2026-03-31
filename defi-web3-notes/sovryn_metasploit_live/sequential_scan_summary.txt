@@ -1,0 +1,116 @@
+Sequential Metasploit Security Scan Summary
+Target: sovryn.app (104.26.0.181)
+Scan Date: $(date)
+
+COMPLETED SEQUENTIAL SCANS (24 total):
+========================================
+
+1. HTTP Version Detection - sequential_http_version.txt
+   Result: Cloudflare detected (403-Forbidden)
+
+2. HTTP Headers Analysis - sequential_http_header.txt
+   Result: Security headers detected (X-FRAME-OPTIONS, SERVER: cloudflare)
+
+3. Directory Scanner - sequential_dir_scanner.txt
+   Result: Directory enumeration attempted (DICTIONARY option failed)
+
+4. Backup File Scanner - sequential_backup_file.txt
+   Result: Backup file detection completed
+
+5. Files Directory Scanner - sequential_files_dir.txt
+   Result: Files directory scan completed (403 as not found)
+
+6. SSL/TLS Version Detection - sequential_ssl_version.txt
+   Result: Server does not appear to support SSL/TLS on direct IP
+
+7. Directory Brute Force - sequential_brute_dirs.txt
+   Result: Directory brute force completed (403 as not found)
+
+8. HTTP Traversal Scanner - sequential_traversal.txt
+   Result: No trigger found for directory traversal
+
+9. Robots.txt Scanner - sequential_robots.txt
+   Result: Scan completed
+
+10. HTTP PUT Method Test - sequential_http_put.txt
+    Result: Upload failed (expected security behavior)
+
+11. HTTP TRACE Method Test - sequential_trace.txt
+    Result: Scan completed
+
+12. HTTP OPTIONS Method Test - sequential_options.txt
+    Result: Scan completed
+
+13. WebDAV Scanner - sequential_webdav.txt
+    Result: WebDAV detection completed
+
+14. SQL Injection Scanner - sequential_sql_injection.txt
+    Result: Requires QUERY param for GET requests
+
+15. Blind SQL Injection Scanner - sequential_blind_sql.txt
+    Result: Normal response body detected (code: 403)
+
+16. WordPress Scanner - sequential_wordpress.txt
+    Result: WordPress detection completed
+
+17. Tomcat Enumeration - sequential_tomcat.txt
+    Result: Tomcat detection completed (403 on admin endpoint)
+
+18. Jenkins Enumeration - sequential_jenkins.txt
+    Result: Jenkins enumeration completed
+
+19. Git Scanner - sequential_git.txt
+    Result: Git repository detection completed
+
+20. SSL Heartbleed Scanner - sequential_heartbleed.txt
+    Result: Heartbleed vulnerability check completed
+
+21. Apache UserDir Enumeration - sequential_apache_enum.txt
+    Result: EXTENSIVE - Found 150+ user directories (likely false positives behind Cloudflare)
+    Users found include: admin, administrator, root, www-data, and many system users
+
+22. DNS Enumeration - sequential_dns_enum.txt
+    Result: Module not available
+
+23. Copy of File Scanner - sequential_copy_file.txt
+    Result: File copy detection completed
+
+24. Replace Extension Scanner - sequential_replace_ext.txt
+    Result: Extension replacement testing completed
+
+25. Mod Negotiation Scanner - sequential_mod_negotiation.txt
+    Result: Apache mod_negotiation testing completed
+
+KEY FINDINGS:
+=============
+- Target is behind Cloudflare CDN (104.26.0.181)
+- All scans return 403 Forbidden responses (Cloudflare protection)
+- Apache UserDir enumeration returned extensive false positives
+- SSL/TLS not available on direct IP (Cloudflare handles SSL termination)
+- HTTP PUT method blocked (expected security behavior)
+- Multiple security headers present (X-FRAME-OPTIONS, etc.)
+- No directory traversal vulnerabilities detected
+- SQL injection scanners require specific query parameters
+
+RECOMMENDATIONS:
+================
+1. Manual testing required - Cloudflare blocks automated scans
+2. Test actual domain (sovryn.app) with proper Host headers
+3. Verify Apache UserDir findings manually (likely false positives)
+4. Perform application-layer testing beyond Cloudflare
+5. Review SSL/TLS configuration via Cloudflare dashboard
+6. Test for application-specific vulnerabilities
+
+
+
+
+
+
+
+
+
+
+
+
+
+

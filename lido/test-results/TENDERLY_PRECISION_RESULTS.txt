@@ -1,0 +1,25 @@
+PRECISION LOSS TEST ON TENDERLY MAINNET FORK
+==============================================
+RPC: https://virtual.mainnet.eu.rpc.tenderly.co/3a3d7f10-6d08-4844-a626-da94dcf54087
+Lido Contract: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+
+TEST RESULTS:
+-------------
+Total Pooled Ether: 0x0000000000000000000000000000000000000000000723dbf4b70ce8cedcf39e
+Total Shares: 0x00000000000000000000000000000000000000000005db7951e14dcf4277073a
+
+Precision Loss Test:
+- 1 wei deposit → 0 shares (PRECISION LOST)
+- 1000 wei deposit → 820 shares
+- 1 gwei (1e9 wei) deposit → 820344314 shares
+
+CONFIRMED VULNERABILITY:
+------------------------
+✓ Precision loss exists on live mainnet fork
+✓ 1 wei rounds to 0 shares
+✓ Small deposits lose precision due to integer division truncation
+
+This demonstrates the vulnerability exists in the actual deployed contract
+on Ethereum mainnet (via Tenderly fork).
+
+

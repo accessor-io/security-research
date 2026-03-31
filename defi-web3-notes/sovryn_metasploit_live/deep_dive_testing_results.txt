@@ -1,0 +1,128 @@
+DEEP DIVE TESTING RESULTS - sovryn.app
+======================================
+Test Date: $(date)
+Objective: Continue exploring for additional vulnerabilities
+
+TESTING SUMMARY:
+================
+
+1. GRAPHQL ENDPOINTS
+   ------------------
+   Tested:
+   - https://indexer.staging.sovryn.app/graphql
+   - https://indexer.staging.sovryn.app/api/graphql
+   - https://graph-wrapper.test.sovryn.app/graphql
+   - https://graph-wrapper.test.sovryn.app/api/graphql
+   
+   Results: All returned 404 or "Cannot POST"
+   Status: GraphQL endpoints not found or not accessible
+
+2. RPC ENDPOINT TESTING
+   ---------------------
+   Endpoint: https://testnet.sovryn.app/rpc
+   
+   Methods Tested:
+   - eth_accounts: Returns empty array (expected)
+   - eth_sendTransaction: Returns error "Invalid address: null, empty or invalid hex value" (reveals validation logic)
+   - personal_sendTransaction: Returns error "method parameters invalid"
+   - eth_call: Returns error "method parameters invalid"
+   - debug_traceCall: Returns error "method not found" (debug methods disabled)
+   - eth_getBalance: Works - Returns balance data
+   - eth_blockNumber: Works - Returns current block (6,999,900)
+   - eth_getCode: Works - Returns contract code
+   - eth_getStorageAt: Works - Returns storage values
+   - eth_estimateGas: Works - Returns gas estimates
+   
+   Error Message Analysis:
+   - Error messages reveal validation logic: "Invalid address: null, empty or invalid hex value"
+   - Can enumerate available RPC methods via "method not found" errors
+   - Read-only blockchain data accessible (expected for public RPC)
+   
+   Status: RPC endpoint validates inputs properly, no dangerous methods exposed
+   Information Disclosure: LOW-MEDIUM - Error messages reveal validation logic
+
+3. ADMIN ENDPOINT TESTING
+   -----------------------
+   Tested:
+   - https://indexer.staging.sovryn.app/admin
+   - https://indexer.staging.sovryn.app/api/admin
+   - https://indexer.staging.sovryn.app/v2/admin
+   - https://indexer.staging.sovryn.app/v2/30/admin
+   
+   Results:
+   - /admin: Resource not found
+   - /api/admin: Resource not found
+   - /v2/admin: Unsupported network: admin (interesting - reveals network validation)
+   - /v2/30/admin: Resource not found
+   
+   Finding: Error message reveals network validation logic
+
+4. PARAMETER MANIPULATION
+   -----------------------
+   Tested:
+   - ?limit=999999: Returns 13 pools (limit respected or max enforced)
+   - ?offset=-1: Returns OK (negative offset accepted)
+   
+   Status: Basic parameter validation present
+
+5. SQL INJECTION ATTEMPTS (URL ENCODED)
+   ------------------------------------
+   Tested multiple SQL injection payloads with proper URL encoding:
+   - Single quote injection: 1%27%20OR%20%271%27%3D%271
+   - UNION SELECT: 1%27%20UNION%20SELECT%20*%20FROM%20users
+   - Comment injection: 1%27%20OR%20%271%27%3D%271%27--
+   - Various comment variations
+   
+   Results:
+   - All SQL injection attempts returned normal pool data (13 pools)
+   - No SQL errors or unusual responses
+   - API appears to properly sanitize/validate input
+   - Status: NO SQL INJECTION VULNERABILITY DETECTED
+
+6. IDOR (IN-DIRECT OBJECT REFERENCE) TESTING
+   ------------------------------------------
+   Tested pool ID enumeration:
+   - /v2/30/pools/999999: "Pool not found"
+   - /v2/30/pools/0: "Pool not found"
+   - /v2/30/pools/-1: "Pool not found"
+   - /v2/30/pools/1: "Pool not found"
+   - /v2/30/pools/32: "Pool not found" (valid ID from list)
+   - /v2/30/pools/33: "Pool not found"
+   - /v2/30/pools/100: "Pool not found"
+   
+   Results:
+   - All non-existent pool IDs return consistent error: "Pool not found"
+   - No information disclosure about valid vs invalid IDs
+   - Proper error handling
+   - Status: NO IDOR VULNERABILITY DETECTED (endpoints use list, not individual IDs)
+
+FINDINGS SUMMARY:
+=================
+
+PROTECTED/VALIDATED:
+-------------------
+1. SQL Injection: Input properly sanitized/validated
+2. IDOR: Proper error handling, no information disclosure
+3. RPC Endpoints: Input validation present
+4. GraphQL: Endpoints not exposed
+5. Admin Endpoints: Not found or protected
+
+STILL VULNERABLE:
+----------------
+1. CORS Misconfiguration (wildcard *)
+2. Information Disclosure (feature flags, financial data, stack traces)
+3. API Key Exposure (Redash)
+4. No Rate Limiting
+5. Staging/Test Environments Publicly Accessible
+
+NEXT TESTING AREAS:
+===================
+1. Test SSRF vulnerabilities (if URL parameters exist)
+2. Test for other API endpoints (enumerate more paths)
+3. Test WebSocket endpoints
+4. Test file upload endpoints (if any)
+5. Test authentication bypass attempts
+6. Test for XXE vulnerabilities
+7. Test for deserialization vulnerabilities
+8. Review frontend code for client-side vulnerabilities
+

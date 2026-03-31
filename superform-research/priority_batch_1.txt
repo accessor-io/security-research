@@ -1,0 +1,6 @@
+=== URL HEX CHECK RESULTS ===
+
+Total URLs checked: 20
+URLs with hex strings: 0
+URLs with ETH addresses: 0
+

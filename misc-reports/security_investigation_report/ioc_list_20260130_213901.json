@@ -1,0 +1,267 @@
+{
+  "metadata": {
+    "generated": "2026-01-30T21:39:01.169716",
+    "total_ips": 9,
+    "high_threat_ips": 0,
+    "format": "STIX-like JSON"
+  },
+  "indicators": [
+    {
+      "type": "ipv4-addr",
+      "value": "102.68.86.112",
+      "labels": [],
+      "confidence": "medium",
+      "threat_score": 15.0,
+      "classification": "MINIMAL THREAT",
+      "metadata": {
+        "country": "ZA",
+        "asn": "AS327813",
+        "type": "Hosting",
+        "honeypot_score": 30
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": []
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "34.228.70.126",
+      "labels": [],
+      "confidence": "medium",
+      "threat_score": 15.0,
+      "classification": "MINIMAL THREAT",
+      "metadata": {
+        "country": "US",
+        "asn": "AS14618",
+        "type": "AWS-cloud",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": "ec2-34-228-70-126.compute-1.amazonaws.com",
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": [
+          {
+            "type": "ASN",
+            "description": "Amazon AWS - Common bulletproof hosting"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "8.208.98.161",
+      "labels": [],
+      "confidence": "medium",
+      "threat_score": 30.0,
+      "classification": "LOW THREAT",
+      "metadata": {
+        "country": "SG",
+        "asn": "AS45102",
+        "type": "Alibaba-cloud",
+        "honeypot_score": 30
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": [
+          {
+            "type": "ASN",
+            "description": "Alibaba Cloud - Frequent APT infrastructure"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "65.86.166.103",
+      "labels": [],
+      "confidence": "medium",
+      "threat_score": 0.0,
+      "classification": "MINIMAL THREAT",
+      "metadata": {
+        "country": "US",
+        "asn": "AS7029",
+        "type": "Hosting",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": []
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "45.43.186.47",
+      "labels": [],
+      "confidence": "medium",
+      "threat_score": 0.0,
+      "classification": "MINIMAL THREAT",
+      "metadata": {
+        "country": "ES",
+        "asn": "AS202496",
+        "type": "LT-owned",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": []
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "154.6.48.38",
+      "labels": [
+        "proxy"
+      ],
+      "confidence": "medium",
+      "threat_score": 30.0,
+      "classification": "LOW THREAT",
+      "metadata": {
+        "country": "US",
+        "asn": "AS21743",
+        "type": "Mauritius-proxy",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": [
+          {
+            "type": "ASN",
+            "description": "Zenlayer - Used in various threat campaigns"
+          },
+          {
+            "type": "Infrastructure",
+            "description": "Proxy infrastructure - common in C2 and data exfiltration"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "84.247.42.70",
+      "labels": [
+        "proxy"
+      ],
+      "confidence": "medium",
+      "threat_score": 15.0,
+      "classification": "MINIMAL THREAT",
+      "metadata": {
+        "country": "GB",
+        "asn": "AS25369",
+        "type": "Hosting-proxy",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": [
+          {
+            "type": "Infrastructure",
+            "description": "Proxy infrastructure - common in C2 and data exfiltration"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "45.84.102.8",
+      "labels": [
+        "proxy"
+      ],
+      "confidence": "medium",
+      "threat_score": 30.0,
+      "classification": "LOW THREAT",
+      "metadata": {
+        "country": "UY",
+        "asn": "AS137409",
+        "type": "Proxy",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": null,
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": [
+          {
+            "type": "Infrastructure",
+            "description": "Proxy infrastructure - common in C2 and data exfiltration"
+          },
+          {
+            "type": "Geographic",
+            "description": "High-risk country: UY"
+          }
+        ]
+      }
+    },
+    {
+      "type": "ipv4-addr",
+      "value": "114.32.129.18",
+      "labels": [
+        "compromised-infrastructure"
+      ],
+      "confidence": "medium",
+      "threat_score": 30.0,
+      "classification": "LOW THREAT",
+      "metadata": {
+        "country": "TW",
+        "asn": "AS3462",
+        "type": "Residential",
+        "honeypot_score": 0
+      },
+      "observables": {
+        "ptr_record": "114-32-129-18.hinet-ip.hinet.net",
+        "threat_databases": {
+          "shodan": "Not found or unavailable",
+          "virustotal": "API key required"
+        },
+        "threat_indicators": [],
+        "apt_correlation": [
+          {
+            "type": "ASN",
+            "description": "HiNet Taiwan - Multiple reports in APT campaigns"
+          },
+          {
+            "type": "Geographic",
+            "description": "High-risk country: TW"
+          }
+        ]
+      }
+    }
+  ]
+}

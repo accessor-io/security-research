@@ -1,0 +1,10 @@
+Running the 'init' command for the database:
+Existing database found, attempting to start it
+Starting database at /Users/acc/.msf4/db...pg_ctl: another server might be running; trying to start server anyway
+waiting for server to start.... done
+server started
+success
+RHOSTS => 104.26.0.181
+THREADS => 10
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

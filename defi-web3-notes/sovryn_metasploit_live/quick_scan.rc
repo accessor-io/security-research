@@ -1,0 +1,53 @@
+# Metasploit Quick Scan for sovryn.app
+# Target: 104.26.0.181
+
+# HTTP Version Detection
+use auxiliary/scanner/http/http_version
+set RHOSTS 104.26.0.181
+set THREADS 10
+run
+exit
+
+# HTTP Header Analysis
+use auxiliary/scanner/http/http_header
+set RHOSTS 104.26.0.181
+set THREADS 10
+run
+exit
+
+# HTTP Methods Enumeration
+use auxiliary/scanner/http/http_methods
+set RHOSTS 104.26.0.181
+set THREADS 10
+run
+exit
+
+# SSL Version Detection
+use auxiliary/scanner/ssl/ssl_version
+set RHOSTS 104.26.0.181
+set RPORT 443
+set THREADS 10
+run
+exit
+
+# SSL Certificate Analysis
+use auxiliary/scanner/ssl/ssl_cert
+set RHOSTS 104.26.0.181
+set RPORT 443
+set THREADS 10
+run
+exit
+
+
+
+
+
+
+
+
+
+
+
+
+
+

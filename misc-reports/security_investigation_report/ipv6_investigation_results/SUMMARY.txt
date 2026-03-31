@@ -1,0 +1,27 @@
+IPv6 INVESTIGATION SUMMARY
+==========================
+Target: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+Date: Sat Nov 22 07:25:25 PST 2025
+
+FILES GENERATED:
+- reverse_dns.txt: Reverse DNS lookup results
+- whois.txt: WHOIS registration information
+- ipapi.json: ip-api.com geolocation data
+- ipinfo.json: ipinfo.io geolocation data
+- ping6.txt: Connectivity test results
+- traceroute6.txt: Network path analysis (if available)
+- network_analysis.txt: Network prefix analysis
+- SUMMARY.txt: This file
+
+ONLINE SERVICES TO CHECK:
+1. AbuseIPDB: https://www.abuseipdb.com/check/2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+2. VirusTotal: https://www.virustotal.com/gui/ip-address/2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+3. Shodan: https://www.shodan.io/host/2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (requires account)
+4. Censys: https://search.censys.io/hosts/2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (requires account)
+5. RIPE Database: https://apps.db.ripe.net/db-web-ui/query?searchtext=2603:3024:1f00:bb00::/64
+
+NEXT STEPS:
+- Review all generated files
+- Check online services manually
+- Add findings to Maltego graph
+- Document in investigation report

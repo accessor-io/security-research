@@ -1,0 +1,186 @@
+NEW ATTACK IP ANALYSIS: 174.202.102.205
+========================================
+
+Analyzing new IP address found in investigation...
+
+DETAILED ANALYSIS: 174.202.102.205
+===================================
+
+IP: 174.202.102.205
+ISP: Verizon Business (AS6167 - CELLCO-PART)
+Location: Indianapolis, IN 46204
+Coordinates: 39.7684°N, 86.1580°W
+Network: 174.202.96.0/19 (8,192 addresses)
+Hostname: 205.sub-174-202-102.myvzw.com
+Timezone: America/Indiana/Indianapolis (EST/EDT)
+
+CRITICAL FLAGS:
+===============
+- ISP: Verizon (CELLCO-PART = Verizon Wireless)
+- Hostname: myvzw.com = Verizon Mobile Network
+- Type: MOBILE DATA CONNECTION
+- Location: Indianapolis, Indiana (Midwest)
+
+TRACEROUTE ANALYSIS:
+====================
+From your location (Petaluma) to Indianapolis:
+
+1. 10.1.10.1 [AS0] - Your gateway
+2. 96.120.89.201 [AS7922] - Comcast
+3. 96.108.161.73 [AS7922] - Comcast
+4. 68.87.193.133 [AS33651] - Level 3/CenturyLink
+5. 96.110.41.121 [AS7922] - Comcast
+6. 96.110.33.34 [AS7922] - Comcast
+7-8. [Unknown hops]
+9. 69.83.65.62 [AS6167] - Verizon
+10. 69.83.80.33 [AS6167] - Verizon
+
+Routing: Bay Area → Cross-country → Indianapolis
+Latency: 2-102ms (cross-country routing, normal)
+
+COMPARISON WITH OTHER ATTACK IPs:
+==================================
+
+MOBILE CONNECTIONS (Pattern):
+- 98.51.0.114 (San Jose, Comcast mobile) - Bay Area
+- 112.32.250.170 (Guangzhou, China Mobile) - International
+- 174.202.102.205 (Indianapolis, Verizon mobile) ← NEW
+
+This is the THIRD mobile connection identified!
+
+GEOGRAPHIC ANALYSIS:
+====================
+Indianapolis, IN:
+- Distance from SF: ~2,000 miles
+- Different region entirely (Midwest vs West Coast)
+- Mobile connection = could be traveling
+- OR: VPN/proxy exit point
+- OR: Different origin/compromised device
+
+PATTERN OBSERVATION:
+====================
+Origin uses multiple mobile connections:
+1. San Jose (Bay Area) - Local mobile
+2. Guangzhou (China) - International mobile
+3. Indianapolis (Indiana) - Cross-country mobile
+
+This suggests:
+- Origin travels frequently
+- OR: Uses mobile hotspots/VPNs
+- OR: Multiple devices/accounts
+- OR: Compromised mobile devices
+
+INVESTIGATION VALUE:
+====================
+- Verizon can be subpoenaed for customer records
+- Mobile connection = harder to trace than residential
+- But Verizon has customer account information
+- Can provide billing address, account holder
+- Can provide location data (cell tower records)
+
+LEGAL JURISDICTION:
+===================
+- Verizon is US company
+- Can be subpoenaed
+- Mobile carriers have detailed records
+- Cell tower location data available
+
+
+CROSS-REFERENCE WITH EXISTING EVIDENCE:
+========================================
+
+BAY AREA EVIDENCE (Primary):
+- 73.15.155.38 (SF, Comcast residential)
+- 98.51.0.114 (San Jose, Comcast mobile)
+- 2603:3024:1f00:bb00... (SF, Comcast IPv6)
+- 415-799-1189 (SF phone number)
+- 765 Geary Street (SF suspect address)
+
+REMOTE MOBILE CONNECTIONS:
+- 112.32.250.170 (Guangzhou, China Mobile)
+- 174.202.102.205 (Indianapolis, Verizon mobile) ← NEW
+
+POSSIBLE SCENARIOS:
+===================
+
+SCENARIO 1: Traveling Origin
+- Origin is in Bay Area (primary location)
+- Travels to other locations
+- Uses mobile data when traveling
+- Indianapolis connection = travel to Midwest
+
+SCENARIO 2: VPN/Proxy Mobile Exits
+- Origin uses VPN that exits through mobile networks
+- Mobile IPs are VPN exit points
+- Not actual travel locations
+
+SCENARIO 3: Multiple Origins/Devices
+- Different people or compromised devices
+- Some in Bay Area, some remote
+- Coordinated or independent
+
+SCENARIO 4: Compromised Mobile Devices
+- Origin compromised mobile devices
+- Using them as proxies
+- Devices in different locations
+
+VERIZON SUBPOENA INFORMATION:
+==============================
+
+For Law Enforcement:
+- Company: Verizon Business (CELLCO-PART)
+- ASN: AS6167
+- IP: 174.202.102.205
+- Date range: [INSERT ATTACK DATES]
+- Request: Customer account information, billing address, location data
+
+WHAT TO REQUEST:
+- Customer account holder name
+- Billing address
+- Phone number associated with account
+- Cell tower location data (if available)
+- Account creation date
+- Payment method
+
+MOBILE CARRIER ADVANTAGES:
+===========================
+- Cell tower location data
+- More detailed location tracking
+- Phone number associated with account
+- Billing address
+- Account holder information
+
+UPDATED ATTACK IP LIST:
+=======================
+
+RESIDENTIAL (Fixed Location):
+1. 73.15.155.38 - SF, Comcast (AS7922)
+2. 12.202.180.221 - Chicago, AT&T (AS7018)
+3. 2603:3024:1f00:bb00... - SF, Comcast IPv6
+
+MOBILE (Movement/Travel):
+4. 98.51.0.114 - San Jose, Comcast (AS7922)
+5. 112.32.250.170 - Guangzhou, China Mobile (AS9808)
+6. 174.202.102.205 - Indianapolis, Verizon (AS6167) ← NEW
+
+PROXY/CLOUD:
+7. 66.51.117.186 - Portland, Shadow Gaming (AS396919)
+8. 45.85.129.205 - Amsterdam, Servers.com (AS7979)
+9. 194.5.3.63 - Amsterdam, Servers.com (AS7979)
+
+TOTAL: 9 attack IPs identified
+- 3 Residential (2 in Bay Area)
+- 3 Mobile (1 Bay Area, 1 China, 1 Indianapolis)
+- 3 Proxy/Cloud services
+
+CONCLUSION:
+===========
+This new IP adds to the pattern of mobile connections.
+Indianapolis location is far from Bay Area, suggesting:
+- Travel
+- VPN exit point
+- Compromised device
+- Different origin
+
+But Bay Area evidence (3 Comcast IPs, phone, address) remains strongest.
+

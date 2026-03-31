@@ -1,0 +1,206 @@
+METASPLOIT ADVANCED INVESTIGATION - DEVELOPMENT PORTS
+=====================================================
+Target: cbridge.celer.network development ports (3000, 8000, 8080)
+Hosts: 35.157.26.135, 63.176.8.218
+Findings: Ports accept TCP but reset HTTP/HTTPS after ~19 seconds
+
+QUICK START:
+------------
+msfconsole -r /Users/acc/cbridge_dev_ports_metasploit.rc
+
+KEY FINDINGS FROM CURL ANALYSIS:
+--------------------------------
+- Ports 3000, 8000, 8080: TCP connections SUCCEED
+- HTTP requests: TIMEOUT/RESET after ~19 seconds
+- HTTPS requests: TLS handshake fails/resets
+- Service type: UNKNOWN (may require specific protocol)
+- Infrastructure: Amazon EC2 (eu-central-1)
+
+ADVANCED TESTING STRATEGY:
+--------------------------
+
+1. BASIC PORT SCANNING:
+   use auxiliary/scanner/portscan/tcp
+   set PORTS 3000,8000,8080
+   set THREADS 10
+   set CONNECTTIMEOUT 5
+   run
+
+2. HTTP VERSION DETECTION (with VHOST):
+   use auxiliary/scanner/http/http_version
+   set RPORT 3000
+   set VHOST cbridge.celer.network
+   set HTTPClientTimeout 3
+   run
+
+3. HTTP HEADER ANALYSIS (with VHOST):
+   use auxiliary/scanner/http/http_header
+   set RPORT 3000
+   set VHOST cbridge.celer.network
+   set HTTPClientTimeout 3
+   run
+
+4. HTTP METHODS ENUMERATION:
+   use auxiliary/scanner/http/http_methods
+   set RPORT 3000
+   set VHOST cbridge.celer.network
+   set HTTPClientTimeout 3
+   run
+
+5. HTTP VERB TAMPERING:
+   use auxiliary/scanner/http/http_verb_tamper
+   set RPORT 3000
+   set VHOST cbridge.celer.network
+   set HTTPClientTimeout 3
+   run
+
+6. SSL/TLS TESTING:
+   use auxiliary/scanner/ssl/ssl_version
+   set RPORT 3000
+   run
+
+   use auxiliary/scanner/ssl/ssl_cert
+   set RPORT 3000
+   run
+
+   use auxiliary/scanner/ssl/ssl_enum_ciphers
+   set RPORT 3000
+   run
+
+7. HTTP FINGERPRINTING:
+   use auxiliary/scanner/http/http_fingerprint
+   set RPORT 3000
+   set VHOST cbridge.celer.network
+   set HTTPClientTimeout 3
+   run
+
+8. HTTP ENUMERATION:
+   use auxiliary/scanner/http/http_enum
+   set RPORT 3000
+   set VHOST cbridge.celer.network
+   set HTTPClientTimeout 3
+   run
+
+9. VULNERABILITY SCANNING:
+   - SQL Injection: auxiliary/scanner/http/http_sql_injection
+   - XSS: auxiliary/scanner/http/http_xss
+   - CSRF: auxiliary/scanner/http/http_csrf
+   - Open Redirect: auxiliary/scanner/http/http_open_redirect
+   - File Inclusion: auxiliary/scanner/http/http_file_inclusion
+
+10. DIRECTORY SCANNING:
+    use auxiliary/scanner/http/dir_scanner
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+    set HTTPClientTimeout 3
+    run
+
+11. BACKUP FILE DISCOVERY:
+    use auxiliary/scanner/http/backup_file
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set HTTPClientTimeout 3
+    run
+
+12. HTTP PUT METHOD TESTING:
+    use auxiliary/scanner/http/http_put
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set HTTPClientTimeout 3
+    run
+
+13. HTTP TRACE METHOD TESTING:
+    use auxiliary/scanner/http/trace_axd
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set HTTPClientTimeout 3
+    run
+
+14. HTTP LOGIN BRUTE FORCE:
+    use auxiliary/scanner/http/http_login
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set USERNAME admin
+    set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+    set HTTPClientTimeout 3
+    run
+
+15. HTTP BRUTE FORCE:
+    use auxiliary/scanner/http/http_brute
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set USERNAME admin
+    set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+    set HTTPClientTimeout 3
+    run
+
+16. NTLM INFORMATION:
+    use auxiliary/scanner/http/http_ntlm_info
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set HTTPClientTimeout 3
+    run
+
+17. FORM FIELD DISCOVERY:
+    use auxiliary/scanner/http/http_form_field
+    set RPORT 3000
+    set VHOST cbridge.celer.network
+    set HTTPClientTimeout 3
+    run
+
+CUSTOM RAW TCP TESTING (if module loaded):
+------------------------------------------
+use auxiliary/scanner/custom/cbridge_raw_tcp_test
+set RHOSTS 35.157.26.135,63.176.8.218
+set RPORT 3000
+set PROTOCOL HTTP
+run
+
+set PROTOCOL HTTPS
+run
+
+set PROTOCOL WEBSOCKET
+run
+
+set PROTOCOL PROXY
+run
+
+set PROTOCOL RAW
+run
+
+REPEAT FOR PORTS 8000 AND 8080:
+--------------------------------
+Change RPORT to 8000 and 8080 and repeat all tests above.
+
+VIEW RESULTS:
+-------------
+hosts
+services
+loot
+notes
+
+ANALYSIS NOTES:
+---------------
+- Ports accept TCP connections but reset HTTP/HTTPS
+- May require specific User-Agent, headers, or protocols
+- Could be rate-limited or IP-filtered
+- May require WebSocket protocol
+- Could be proxy services requiring CONNECT method
+- May require specific authentication or tokens
+- Could be development servers with custom protocols
+
+NEXT STEPS:
+-----------
+1. Test with different User-Agents
+2. Test WebSocket connections
+3. Test proxy functionality
+4. Test with authentication headers
+5. Test rate limiting patterns
+6. Test with different HTTP versions (1.0 vs 1.1)
+7. Test with different connection types (keep-alive vs close)
+8. Test with custom headers
+9. Test raw TCP protocols
+10. Test SSL/TLS with different cipher suites
+
+

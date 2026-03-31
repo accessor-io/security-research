@@ -1,0 +1,763 @@
+327c7d83 (acc               2025-11-11 11:57:49 -0800   1) <!DOCTYPE html>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   2) <html lang="en">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   3) <head>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   4)     <meta charset="UTF-8">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   5)     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   6)     <title>ENSIP-19 Quick Start Guide - ENS Tools Documentation</title>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   7)     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   8)     <style>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   9)         * {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  10)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  11)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  12)             box-sizing: border-box;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  13)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  14)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  15)         body {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  16)             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  17)             line-height: 1.7;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  18)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  19)             background-color: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  20)             display: flex;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  21)             min-height: 100vh;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  22)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  23)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  24)         .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  25)             width: 300px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  26)             background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  27)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  28)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  29)             overflow-y: auto;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  30)             position: fixed;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  31)             height: 100vh;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  32)             left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  33)             top: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  34)             box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  35)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  36)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  37)         .sidebar-header {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  38)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  39)             background: rgba(0,0,0,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  40)             border-bottom: 1px solid rgba(255,255,255,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  41)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  42)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  43)         .sidebar h1 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  44)             font-size: 1.4em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  45)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  46)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  47)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  48)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  49)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  50)         .sidebar h2 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  51)             font-size: 0.75em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  52)             margin: 20px 20px 10px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  53)             color: #95a5a6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  54)             text-transform: uppercase;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  55)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  56)             letter-spacing: 1.5px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  57)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  58)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  59)         .sidebar ul {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  60)             list-style: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  61)             margin: 0 0 20px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  62)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  63)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  64)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  65)         .sidebar li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  66)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  67)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  68)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  69)         .sidebar a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  70)             color: #bdc3c7;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  71)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  72)             display: block;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  73)             padding: 10px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  74)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  75)             border-left: 3px solid transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  76)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  77)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  78)         .sidebar a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  79)             background: rgba(52, 152, 219, 0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  80)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  81)             border-left-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  82)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  83)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  84)         .sidebar a.active {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  85)             background: rgba(52, 152, 219, 0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  86)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  87)             border-left-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  88)             font-weight: 500;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  89)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  90)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  91)         .search-box {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  92)             width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  93)             padding: 12px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  94)             margin: 15px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  95)             border: 1px solid rgba(255,255,255,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  96)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  97)             background: rgba(0,0,0,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  98)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  99)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 100)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 101)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 102)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 103)         .search-box:focus {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 104)             outline: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 105)             border-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 106)             background: rgba(0,0,0,0.3);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 107)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 108)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 109)         .search-box::placeholder {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 110)             color: #95a5a6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 111)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 112)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 113)         .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 114)             flex: 1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 115)             margin-left: 300px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 116)             background: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 117)             padding: 50px 60px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 118)             max-width: 1100px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 119)             box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 120)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 121)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 122)         .main-content h1 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 123)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 124)             font-size: 2.5em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 125)             margin-bottom: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 126)             padding-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 127)             border-bottom: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 128)             font-weight: 700;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 129)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 130)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 131)         .main-content h2 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 132)             color: #34495e;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 133)             font-size: 1.8em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 134)             border-bottom: 2px solid #ecf0f1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 135)             padding-bottom: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 136)             margin-top: 50px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 137)             margin-bottom: 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 138)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 139)             scroll-margin-top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 140)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 141)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 142)         .main-content h3 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 143)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 144)             font-size: 1.4em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 145)             margin-top: 35px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 146)             margin-bottom: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 147)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 148)             scroll-margin-top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 149)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 150)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 151)         .main-content h4 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 152)             color: #666;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 153)             font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 154)             margin-top: 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 155)             margin-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 156)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 157)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 158)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 159)         .main-content code {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 160)             background-color: #f4f4f4;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 161)             padding: 3px 8px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 162)             border-radius: 4px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 163)             font-family: 'Fira Code', 'Courier New', monospace;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 164)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 165)             color: #e74c3c;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 166)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 167)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 168)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 169)         .main-content pre {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 170)             background-color: #2d2d2d;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 171)             color: #f8f8f2;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 172)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 173)             border-radius: 8px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 174)             overflow-x: auto;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 175)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 176)             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 177)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 178)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 179)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 180)         .main-content pre code {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 181)             background-color: transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 182)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 183)             color: inherit;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 184)             border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 185)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 186)             line-height: 1.6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 187)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 188)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 189)         .main-content blockquote {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 190)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 191)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 192)             padding: 15px 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 193)             background: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 194)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 195)             font-style: italic;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 196)             border-radius: 0 4px 4px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 197)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 198)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 199)         .main-content table {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 200)             border-collapse: collapse;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 201)             width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 202)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 203)             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 204)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 205)             overflow: hidden;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 206)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 207)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 208)         .main-content th, .main-content td {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 209)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 210)             padding: 12px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 211)             text-align: left;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 212)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 213)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 214)         .main-content th {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 215)             background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 216)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 217)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 218)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 219)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 220)         .main-content tr:nth-child(even) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 221)             background-color: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 222)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 223)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 224)         .main-content tr:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 225)             background-color: #f0f0f0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 226)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 227)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 228)         .main-content a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 229)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 230)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 231)             border-bottom: 1px solid transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 232)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 233)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 234)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 235)         .main-content a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 236)             color: #2980b9;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 237)             border-bottom-color: #2980b9;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 238)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 239)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 240)         .main-content ul, .main-content ol {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 241)             margin: 20px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 242)             padding-left: 35px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 243)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 244)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 245)         .main-content li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 246)             margin: 10px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 247)             line-height: 1.8;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 248)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 249)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 250)         .main-content li ul, .main-content li ol {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 251)             margin-top: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 252)             margin-bottom: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 253)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 254)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 255)         .main-content hr {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 256)             border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 257)             border-top: 2px solid #ecf0f1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 258)             margin: 40px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 259)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 260)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 261)         .main-content p {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 262)             margin: 15px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 263)             line-height: 1.8;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 264)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 265)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 266)         .table-of-contents {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 267)             background: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 268)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 269)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 270)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 271)             margin: 30px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 272)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 273)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 274)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 275)         .table-of-contents h3 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 276)             margin-top: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 277)             margin-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 278)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 279)             font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 280)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 281)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 282)         .table-of-contents ul {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 283)             list-style: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 284)             padding-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 285)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 286)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 287)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 288)         .table-of-contents li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 289)             margin: 8px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 290)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 291)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 292)         .table-of-contents a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 293)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 294)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 295)             display: block;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 296)             padding: 5px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 297)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 298)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 299)         .table-of-contents a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 300)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 301)             padding-left: 5px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 302)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 303)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 304)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 305)         @media (max-width: 1024px) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 306)             .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 307)                 transform: translateX(-100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 308)                 transition: transform 0.3s ease;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 309)                 z-index: 1000;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 310)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 311)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 312)             .sidebar.open {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 313)                 transform: translateX(0);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 314)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 315)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 316)             .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 317)                 margin-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 318)                 padding: 30px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 319)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 320)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 321)             .menu-toggle {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 322)                 position: fixed;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 323)                 top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 324)                 left: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 325)                 z-index: 1001;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 326)                 background: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 327)                 color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 328)                 border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 329)                 padding: 10px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 330)                 border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 331)                 cursor: pointer;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 332)                 font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 333)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 334)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 335)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 336)         @media print {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 337)             .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 338)                 display: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 339)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 340)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 341)             .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 342)                 margin-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 343)                 max-width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 344)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 345)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 346)     </style>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 347)     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 348)     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 349) </head>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 350) <body>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 351)     <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display: none;">☰</button>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 352)     <div class="sidebar" id="sidebar">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 353)         <div class="sidebar-header">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 354)             <h1>ENS Tools Docs</h1>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 355)         </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 356)         <input type="text" class="search-box" placeholder="Search documentation..." id="searchBox">
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 357)         <h2>Getting Started</h2><ul><li><a href="ENSIP19-QUICKSTART.html" class="active">ENSIP-19 Quick Start Guide</a></li><li><a href="PROJECT-OVERVIEW.html" class="">Project Overview</a></li></ul><h2>Core Documentation</h2><ul><li><a href="API-REFERENCE.html" class="">API Reference</a></li><li><a href="BUSINESS-LOGIC.html" class="">Business Logic</a></li><li><a href="CODE-USAGE.html" class="">Code Usage</a></li><li><a href="FUNCTIONALITY.html" class="">Functionality Documentation</a></li><li><a href="MISSING-ENS-FUNCTIONALITY.html" class="">Missing ENS Functionality Analysis</a></li><li><a href="MISSING-FUNCTIONALITY-REPORT.html" class="">Missing Functionality Report</a></li><li><a href="TERMINAL-USAGE.html" class="">Terminal Usage</a></li></ul><h2>Implementation</h2><ul><li><a href="AUDIT-LOG-IMPLEMENTATION.html" class="">Audit Log & User Configuration System</a></li><li><a href="BASE-METADATA-IMPLEMENTATION.html" class="">Base Chain Metadata Implementation</a></li><li><a href="ENSIP19-IMPLEMENTATION.html" class="">ENSIP-19 Implementation Summary</a></li><li><a href="GRANULAR-PERMISSIONS-INTEGRATION.html" class="">Granular Permissions Integration</a></li><li><a href="IMPLEMENTATION-COMPLETE.html" class="">Implementation Complete</a></li><li><a href="IMPLEMENTATION-SUMMARY.html" class="">Implementation Summary: Audit Log & User Configuration System</a></li><li><a href="IMPORT-REVIEW-COMPLETE.html" class="">Import Review Complete</a></li><li><a href="INTEGRATION-COMPLETE.html" class="">ENSIP-19 Integration Complete</a></li><li><a href="MARKETPLACE-IMPLEMENTATION.html" class="">Marketplace Implementation - OpenSea Seaport Integration</a></li><li><a href="MARKETPLACE-SUMMARY.html" class="">Marketplace Implementation Summary</a></li><li><a href="PRODUCTION-SEAPORT-IMPLEMENTATION.html" class="">Production-Ready Seaport Implementation</a></li><li><a href="PRODUCTION-UPDATE-SUMMARY.html" class="">Production Update Summary</a></li><li><a href="REFACTORING-COMPLETE.html" class="">ENSConsole Refactoring - Complete Implementation Guide</a></li><li><a href="TOOLING-ORGANIZATION-COMPLETE.html" class="">Tooling Organization Complete</a></li></ul><h2>Features</h2><ul><li><a href="ACCESSOR-ETH-USDC-TRANSACTIONS.html" class="">USDC Transactions to accessor.eth</a></li><li><a href="ACTION-SCHEMA-QUICK-REFERENCE.html" class="">Action Schema System - Quick Reference</a></li><li><a href="BEST-PRACTICES-ACTION-SCHEMA.html" class="">Best Practices: ENS Action Schema System</a></li><li><a href="COMPREHENSIVE-FEATURES.html" class="">Comprehensive config Features</a></li><li><a href="ENS-ACTION-SCHEMA-GUIDE.html" class="">ENS Action Schema System - Complete Guide</a></li><li><a href="ENS-ENTERPRISE-FEATURES.html" class="">config - Comprehensive Feature Guide</a></li><li><a href="ENS-MARKETPLACE-DOCUMENTATION.html" class="">ENS Marketplace Documentation</a></li><li><a href="SCHEMA-PREVIEW-EDITOR.html" class="">ENSIP-19 Schema Preview & Editor</a></li><li><a href="SRC-COMPREHENSIVE-FEATURES.html" class="">Comprehensive config Features</a></li><li><a href="SRC-ENS-ENTERPRISE-FEATURES.html" class="">config - Comprehensive Feature Guide</a></li><li><a href="USDC-TRANSACTION-CHECK.html" class="">USDC Transaction Check: accessor.eth</a></li></ul><h2>Setup & Deployment</h2><ul><li><a href="DEPLOYMENT-CHECKLIST.html" class="">Deployment Checklist - Required Updates</a></li><li><a href="ENCRYPTION-SETUP.html" class="">Encryption Setup Guide</a></li><li><a href="PRODUCTION-READY.html" class="">Production-Ready ENS Integration</a></li><li><a href="PRODUCTION-SETUP.html" class="">ENS Tools Production Setup Guide</a></li><li><a href="SEAPORT-PRODUCTION-READY.html" class="">Seaport Production-Ready Implementation Summary</a></li><li><a href="SRC-PRODUCTION-READY.html" class="">Production-Ready ENS Integration</a></li><li><a href="TOOLING-ORGANIZATION.html" class="">Tooling Organization</a></li></ul><h2>Security</h2><ul><li><a href="SECURITY-FIXES-APPLIED.html" class="">Security Fixes Applied</a></li><li><a href="SECURITY-VULNERABILITIES-REPORT.html" class="">Security Vulnerabilities Report</a></li></ul><h2>Legal & Compliance</h2><ul><li><a href="FINANCIAL-RISK-DISCLOSURE.html" class="">Financial Risk Disclosure</a></li><li><a href="LEGAL-COMPLIANCE.html" class="">Legal Compliance</a></li><li><a href="PRIVACY-POLICY.html" class="">Privacy Policy</a></li><li><a href="TERMS-OF-AGREEMENT.html" class="">Terms of Agreement</a></li><li><a href="USAGE-POLICY.html" class="">Usage Policy</a></li><li><a href="USER-AGREEMENTS.html" class="">User Agreements</a></li></ul><h2>Other</h2><ul><li><a href="APPLICATION-TREE.html" class="">ENS Tools Application Directory Tree</a></li><li><a href="Attributions.html" class="">Documentation</a></li><li><a href="BEST-PRACTICES.html" class="">Best Practices</a></li><li><a href="CONDITIONS-AND-RESULTS.html" class="">Conditions and Results</a></li><li><a href="CONTRACT-NAMING-IMPROVEMENTS.html" class="">Contract Naming & Metadata Deployment Improvements</a></li><li><a href="CONTRACTS-LIST.html" class="">Contracts List</a></li><li><a href="COST-ESTIMATE-SINCE-SEPT-10-2024.html" class="">Cost Estimate Report: Work Since September 10, 2024</a></li><li><a href="DELEGATION-SYSTEM-DOCUMENTATION.html" class="">ENS Delegation System Documentation</a></li><li><a href="DOCUMENTATION-INDEX.html" class="">Documentation Index</a></li><li><a href="DOCUMENTATION-PACKAGE.html" class="">ENS Tools Documentation Package</a></li><li><a href="FIXES-APPLIED.html" class="">Error Fixes Applied</a></li><li><a href="HELP-AND-SUGGESTIONS.html" class="">Help and Suggestions</a></li><li><a href="IMPROVEMENT-ROADMAP.html" class="">ENS Tools - Improvement Roadmap</a></li><li><a href="IMPROVEMENTS-IMPLEMENTED.html" class="">Improvements Implemented</a></li><li><a href="MODULE-CONSOLIDATION-PLAN.html" class="">Module Consolidation Plan</a></li><li><a href="PRESENTATION-SCRIPT.html" class="">config Presentation Talking Points</a></li><li><a href="PROJECT-HOURS-ESTIMATE-REPORT.html" class="">ENS.Tools Development Hours Estimate Report</a></li><li><a href="REFACTORING-PROGRESS.html" class="">ENSConsole Refactoring Progress</a></li><li><a href="REVENUE-BREAKDOWN.html" class="">Revenue Breakdown Document - config</a></li><li><a href="REVENUE-ESTIMATE.html" class="">Revenue Estimate for config</a></li><li><a href="SRC-Attributions.html" class="">Documentation</a></li><li><a href="SRC-FIXES-APPLIED.html" class="">Error Fixes Applied</a></li><li><a href="SRC-Guidelines.html" class="">General guidelines</a></li><li><a href="WEB3-PROVIDER-DISCLOSURE.html" class="">Web3 Provider Disclosure</a></li></ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 358)     </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 359)     
+327c7d83 (acc               2025-11-11 11:57:49 -0800 360)     <div class="main-content">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 361)         <div class="table-of-contents">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 362) <h3>Table of Contents</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 363) <ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 364) <li><a href="#installation">Installation</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 365) <li><a href="#using-ensip-19-registration">Using ENSIP-19 Registration</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 366)   <li><a href="#step-1-navigate-to-ensip-19-registration">Step 1: Navigate to ENSIP-19 Registration</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 367)   <li><a href="#step-2-fill-in-basic-information">Step 2: Fill in Basic Information</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 368)   <li><a href="#step-3-classify-your-contract">Step 3: Classify Your Contract</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 369)   <li><a href="#step-4-add-security-information">Step 4: Add Security Information</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 370)   <li><a href="#step-5-set-lifecycle-status">Step 5: Set Lifecycle Status</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 371)   <li><a href="#step-6-review-register">Step 6: Review &amp; Register</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 372) <li><a href="#example-register-uniswap-v4-router">Example: Register Uniswap V4 Router</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 373) <li><a href="#compliance-scoring">Compliance Scoring</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 374) <li><a href="#viewing-registered-contracts">Viewing Registered Contracts</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 375) <li><a href="#programmatic-usage">Programmatic Usage</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 376) <li><a href="#troubleshooting">Troubleshooting</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 377)   <li><a href="#version-format-errors">Version Format Errors</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 378)   <li><a href="#address-format-errors">Address Format Errors</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 379)   <li><a href="#canonical-id-errors">Canonical ID Errors</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 380)   <li><a href="#category-not-found">Category Not Found</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 381) <li><a href="#support">Support</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 382) <li><a href="#benefits-of-ensip-19-compliance">Benefits of ENSIP-19 Compliance</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 383) </ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 384) </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 385) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 386)         <h1>ENSIP-19 Quick Start Guide</h1>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 387) <h2 id="installation">Installation</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 388) <ol><ul><li>Install dependencies:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 389) <pre><code class="language-bash">npm install</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 390) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 391) This will install the new required packages:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 392) <li><code>ajv</code> - JSON Schema validator</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 393) <li><code>ajv-formats</code> - Format validators</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 394) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 395) <li>Start the development server:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 396) <pre><code class="language-bash">npm run dev</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 397) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 398) <li>Open your browser to <code>http://localhost:5173</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 399) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 400) <h2 id="using-ensip-19-registration">Using ENSIP-19 Registration</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 401) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 402) <h3 id="step-1-navigate-to-ensip-19-registration">Step 1: Navigate to ENSIP-19 Registration</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 403) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 404) <li>Click on the sidebar menu</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 405) <li>Under "Registry", click "ENSIP-19 Registration"</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 406) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 407) <h3 id="step-2-fill-in-basic-information">Step 2: Fill in Basic Information</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 408) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 409) <strong>Required fields:</strong>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 410) <li><strong>Organization</strong>: Your organization identifier (e.g., <code>uniswap</code>, <code>compound</code>)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 411)   - Lowercase, hyphen-separated only
+327c7d83 (acc               2025-11-11 11:57:49 -0800 412) <li><strong>Protocol</strong>: Protocol name (e.g., <code>uniswap</code>, <code>aave</code>)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 413) <li><strong>Role</strong>: Contract function (e.g., <code>router</code>, <code>pool</code>, <code>vault</code>)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 414) <li><strong>Version</strong>: Contract version in format <code>v1-0-0</code> (hyphen-separated)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 415) <li><strong>Chain ID</strong>: Select your deployment chain</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 416) <li><strong>Contract Address</strong>: Deployed contract address (0x...)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 417) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 418) <strong>Optional:</strong>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 419) <li><strong>Variant</strong>: Protocol variant (e.g., <code>v3</code>, <code>optimized</code>)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 420) <li><strong>Deployed Block</strong>: Block number of deployment</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 421) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 422) You'll see a <strong>Canonical ID Preview</strong> showing the generated identifier:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 423) <pre><code class="language-text">uniswap.uniswap.defi.router.v4-0-0.1</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 424) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 425) <h3 id="step-3-classify-your-contract">Step 3: Classify Your Contract</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 426) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 427) <strong>Category</strong> (required): Choose from 19 categories:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 428) <li>defi, dao, l2, infra, token, nft, gaming, social, identity, privacy, security, wallet, analytics, rwa, supply, health, finance, dev, art</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 429) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 430) <strong>Subcategory</strong> (recommended): Auto-populated based on category
+327c7d83 (acc               2025-11-11 11:57:49 -0800 431) <li>Example: For "defi", choose from: amm, lending, stablecoin, yield, perps, etc.</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 432) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 433) <strong>Standards</strong> (optional):
+327c7d83 (acc               2025-11-11 11:57:49 -0800 434) <li>ERC Standards: <code>ERC20, ERC721</code> (comma-separated)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 435) <li>Interface IDs: <code>0x01ffc9a7</code> (comma-separated)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 436) <li>Tags: <code>dex, swap, amm</code> (comma-separated)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 437) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 438) <h3 id="step-4-add-security-information">Step 4: Add Security Information</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 439) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 440) <strong>Proxy Configuration:</strong>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 441) <li>Select proxy type: immutable, transparent, uups, beacon, diamond, minimal</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 442) <li>If not immutable, provide implementation address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 443) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 444) <strong>Ownership:</strong>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 445) <li>Add contract owner addresses (comma-separated)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 446) <li>Recommended: Use multisig addresses</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 447) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 448) <strong>Audit Information:</strong>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 449) <li>Audit Firm: Name of auditor (e.g., <code>Trail of Bits</code>)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 450) <li>Audit Date: Date of audit completion</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 451) <li>Audit Report: URL to public audit report</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 452) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 453) <h3 id="step-5-set-lifecycle-status">Step 5: Set Lifecycle Status</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 454) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 455) <li><strong>Status</strong>: planning, development, testing, deployed, deprecated, discontinued</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 456) <li><strong>Deployed Since</strong>: Timestamp of deployment</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 457) <li><strong>Replaced By</strong>: For deprecated contracts, specify replacement canonical ID</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 458) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 459) <h3 id="step-6-review-register">Step 6: Review & Register</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 460) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 461) <li>Review all information</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 462) <li>Click <strong>"Validate ENSIP-19"</strong> to check compliance</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 463) <li>You'll see a compliance score (0-100)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 464) <li>If validation passes, click <strong>"Register Contract"</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 465) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 466) The system will:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 467) <li>Generate metadata hash</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 468) <li>Create ENS subdomain at <code>{contract}.{subcategory}.{category}.{org}.cns.eth</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 469) <li>Store metadata on-chain in text records:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 470)    - <code>ensip19.id</code> - Canonical identifier
+327c7d83 (acc               2025-11-11 11:57:49 -0800 471)    - <code>ensip19.hash</code> - SHA-256 metadata hash
+327c7d83 (acc               2025-11-11 11:57:49 -0800 472)    - <code>ensip19.metadata</code> - Full JSON metadata
+327c7d83 (acc               2025-11-11 11:57:49 -0800 473)    - <code>eth.contract.address</code> - Contract address
+327c7d83 (acc               2025-11-11 11:57:49 -0800 474) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 475) <h2 id="example-register-uniswap-v4-router">Example: Register Uniswap V4 Router</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 476) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 477) <pre><code class="language-text">Step 1 - Basic Information:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 478)   Organization: uniswap
+327c7d83 (acc               2025-11-11 11:57:49 -0800 479)   Protocol: uniswap
+327c7d83 (acc               2025-11-11 11:57:49 -0800 480)   Role: router
+327c7d83 (acc               2025-11-11 11:57:49 -0800 481)   Version: v4-0-0
+327c7d83 (acc               2025-11-11 11:57:49 -0800 482)   Chain ID: 1 (Ethereum Mainnet)
+327c7d83 (acc               2025-11-11 11:57:49 -0800 483)   Contract Address: 0x... (your contract)
+327c7d83 (acc               2025-11-11 11:57:49 -0800 484)   Deployed Block: 19000000
+327c7d83 (acc               2025-11-11 11:57:49 -0800 485) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 486) Step 2 - Classification:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 487)   Category: defi
+327c7d83 (acc               2025-11-11 11:57:49 -0800 488)   Subcategory: amm
+327c7d83 (acc               2025-11-11 11:57:49 -0800 489)   ERC Standards: (leave empty)
+327c7d83 (acc               2025-11-11 11:57:49 -0800 490)   Tags: dex, swap, amm
+327c7d83 (acc               2025-11-11 11:57:49 -0800 491) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 492) Step 3 - Security:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 493)   Proxy Type: uups
+327c7d83 (acc               2025-11-11 11:57:49 -0800 494)   Implementation: 0x... (implementation address)
+327c7d83 (acc               2025-11-11 11:57:49 -0800 495)   Owners: 0x... (multisig address)
+327c7d83 (acc               2025-11-11 11:57:49 -0800 496)   Audit Firm: Trail of Bits
+327c7d83 (acc               2025-11-11 11:57:49 -0800 497)   Audit Date: 2024-01-15
+327c7d83 (acc               2025-11-11 11:57:49 -0800 498)   Audit Report: https://...
+327c7d83 (acc               2025-11-11 11:57:49 -0800 499) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 500) Step 4 - Lifecycle:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 501)   Status: deployed
+327c7d83 (acc               2025-11-11 11:57:49 -0800 502)   Deployed Since: 2024-01-17T00:00:00
+327c7d83 (acc               2025-11-11 11:57:49 -0800 503) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 504) Step 5 - Review:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 505)   Click &quot;Validate ENSIP-19&quot; → Score: 95/100 (excellent)
+327c7d83 (acc               2025-11-11 11:57:49 -0800 506)   Click &quot;Register Contract&quot;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 507) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 508) Result:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 509)   Canonical ID: uniswap.uniswap.defi.router.v4-0-0.1
+327c7d83 (acc               2025-11-11 11:57:49 -0800 510)   ENS Domain: router.amm.defi.uniswap.cns.eth
+327c7d83 (acc               2025-11-11 11:57:49 -0800 511)   Metadata Hash: 0xcd788df...
+327c7d83 (acc               2025-11-11 11:57:49 -0800 512)   Status: ENSIP-19 Compliant ✓</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 513) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 514) <h2 id="compliance-scoring">Compliance Scoring</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 515) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 516) The system evaluates 6 QA standards:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 517) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 518) <table>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 519) <thead>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 520) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 521) <th>Standard</th>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 522) <th>Weight</th>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 523) <th>Description</th>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 524) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 525) </thead>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 526) <tbody>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 527) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 528) <td>Schema Validation</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 529) <td>20</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 530) <td>All required fields present and valid</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 531) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 532) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 533) <td>Canonical ID Grammar</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 534) <td>20</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 535) <td>Proper ID format</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 536) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 537) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 538) <td>Category Classification</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 539) <td>15</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 540) <td>Valid category selection</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 541) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 542) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 543) <td>Security Standards</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 544) <td>15</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 545) <td>Security metadata provided</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 546) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 547) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 548) <td>Lifecycle Management</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 549) <td>10</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 550) <td>Lifecycle status set</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 551) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 552) <tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 553) <td>Version Format</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 554) <td>10</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 555) <td>Proper version format</td>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 556) </tr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 557) </tbody>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 558) </table>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 559) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 560) <strong>Compliance Levels:</strong>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 561) <li>90-100: Excellent</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 562) <li>80-89: Good</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 563) <li>70-79: Acceptable</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 564) <li>60-69: Poor</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 565) <li>0-59: Non-compliant</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 566) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 567) <h2 id="viewing-registered-contracts">Viewing Registered Contracts</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 568) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 569) After registration, you can view your contract metadata by querying the ENS text records:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 570) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 571) <pre><code class="language-javascript">import { publicClient } from &#039;viem&#039;;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 572) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 573) const metadata = await publicClient.getEnsText({
+327c7d83 (acc               2025-11-11 11:57:49 -0800 574)   name: &#039;router.amm.defi.uniswap.cns.eth&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 575)   key: &#039;ensip19.metadata&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 576) });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 577) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 578) console.log(JSON.parse(metadata));</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 579) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 580) <h2 id="programmatic-usage">Programmatic Usage</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 581) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 582) You can also use the ENSIP-19 utilities programmatically:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 583) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 584) <pre><code class="language-typescript">import {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 585)   generateCanonicalId,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 586)   generateMetadataHash,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 587)   ENSIP19Metadata
+327c7d83 (acc               2025-11-11 11:57:49 -0800 588) } from &#039;./src/lib/ensip19-utils&#039;;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 589) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 590) import { validateENSIP19Full } from &#039;./src/lib/ensip19-validator&#039;;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 591) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 592) // Create metadata
+327c7d83 (acc               2025-11-11 11:57:49 -0800 593) const metadata: Partial&lt;ENSIP19Metadata&gt; = {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 594)   org: &#039;myorg&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 595)   protocol: &#039;myprotocol&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 596)   category: &#039;defi&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 597)   role: &#039;vault&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 598)   version: &#039;v1-0-0&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 599)   chainId: 1,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 600)   addresses: [{
+327c7d83 (acc               2025-11-11 11:57:49 -0800 601)     chainId: 1,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 602)     address: &#039;0x...&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 603)   }]
+327c7d83 (acc               2025-11-11 11:57:49 -0800 604) };
+327c7d83 (acc               2025-11-11 11:57:49 -0800 605) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 606) // Generate ID
+327c7d83 (acc               2025-11-11 11:57:49 -0800 607) metadata.id = generateCanonicalId({
+327c7d83 (acc               2025-11-11 11:57:49 -0800 608)   org: metadata.org,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 609)   protocol: metadata.protocol,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 610)   category: metadata.category,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 611)   role: metadata.role,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 612)   version: metadata.version,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 613)   chainId: metadata.chainId
+327c7d83 (acc               2025-11-11 11:57:49 -0800 614) });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 615) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 616) // Generate hash
+327c7d83 (acc               2025-11-11 11:57:49 -0800 617) metadata.metadataHash = await generateMetadataHash(metadata);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 618) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 619) // Validate
+327c7d83 (acc               2025-11-11 11:57:49 -0800 620) const result = validateENSIP19Full(metadata);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 621) console.log(result.valid); // true/false
+327c7d83 (acc               2025-11-11 11:57:49 -0800 622) console.log(result.errors); // array of errors</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 623) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 624) <h2 id="troubleshooting">Troubleshooting</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 625) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 626) <h3 id="version-format-errors">Version Format Errors</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 627) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 628) <li>Invalid: <code>v1.0.0</code> (dots not allowed)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 629) <li>Valid: <code>v1-0-0</code> (hyphens required)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 630) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 631) The system auto-converts dots to hyphens.
+327c7d83 (acc               2025-11-11 11:57:49 -0800 632) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 633) <h3 id="address-format-errors">Address Format Errors</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 634) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 635) <li>Must start with <code>0x</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 636) <li>Must be exactly 42 characters (40 hex + 0x)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 637) <li>Case-insensitive</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 638) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 639) <h3 id="canonical-id-errors">Canonical ID Errors</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 640) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 641) Ensure all fields use lowercase and hyphens only:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 642) <li>Invalid: <code>MyOrg</code> → Valid: <code>myorg</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 643) <li>Invalid: <code>my_org</code> → Valid: <code>my-org</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 644) <li>Invalid: <code>My Org</code> → Valid: <code>my-org</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 645) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 646) <h3 id="category-not-found">Category Not Found</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 647) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 648) Make sure to select from the 19 approved categories. Custom categories are not allowed.
+327c7d83 (acc               2025-11-11 11:57:49 -0800 649) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 650) <h2 id="support">Support</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 651) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 652) For detailed implementation information, see:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 653) <li><code>ENSIP19-IMPLEMENTATION.md</code> - Complete technical documentation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 654) <li><code>~/ens-metadata-tools-repo/docs/ENSIP-19.md</code> - Full ENSIP-19 specification</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 655) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 656) <h2 id="benefits-of-ensip-19-compliance">Benefits of ENSIP-19 Compliance</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 657) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 658) <li><strong>Standardization</strong>: Interoperable metadata across the ecosystem</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 659) <li><strong>Verification</strong>: Cryptographic integrity via SHA-256 hashing</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 660) <li><strong>Discovery</strong>: Hierarchical organization for easy lookup</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 661) <li><strong>Trust</strong>: Auditable on-chain metadata</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 662) <li><strong>Future-proof</strong>: Version tracking and lifecycle management</li></ul></ol>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 663) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 664) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 665) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 666) Organization: ENS Tools
+327c7d83 (acc               2025-11-11 11:57:49 -0800 667) 
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 668) Domain: https://config
+327c7d83 (acc               2025-11-11 11:57:49 -0800 669) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 670) ENSIP-19 Quickstart Guide
+327c7d83 (acc               2025-11-11 11:57:49 -0800 671) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 672) Status: PRODUCTION READY
+327c7d83 (acc               2025-11-11 11:57:49 -0800 673) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 674) Last Updated: 2025-10-22
+327c7d83 (acc               2025-11-11 11:57:49 -0800 675) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 676) Version: 2.0
+327c7d83 (acc               2025-11-11 11:57:49 -0800 677) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 678) Compliance: ENS Protocol + accessor-io/naming-convention-toolkit
+327c7d83 (acc               2025-11-11 11:57:49 -0800 679) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 680) Author: CORY L. THORBECK
+327c7d83 (acc               2025-11-11 11:57:49 -0800 681) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 682) ENS: ACCESSOR.ETH
+327c7d83 (acc               2025-11-11 11:57:49 -0800 683) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 684) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 685)     </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 686)     
+327c7d83 (acc               2025-11-11 11:57:49 -0800 687)     <script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 688)         // Search functionality
+327c7d83 (acc               2025-11-11 11:57:49 -0800 689)         const searchBox = document.getElementById('searchBox');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 690)         const links = document.querySelectorAll('.sidebar a');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 691)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 692)         searchBox.addEventListener('input', (e) => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 693)             const query = e.target.value.toLowerCase();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 694)             let visibleCount = 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 695)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 696)             links.forEach(link => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 697)                 const text = link.textContent.toLowerCase();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 698)                 const parent = link.closest('li');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 699)                 const category = link.closest('ul').previousElementSibling;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 700)                 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 701)                 if (text.includes(query) || query === '') {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 702)                     link.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 703)                     if (parent) parent.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 704)                     if (category && query !== '') category.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 705)                     visibleCount++;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 706)                 } else {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 707)                     link.style.display = 'none';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 708)                     if (parent) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 709)                         const siblings = Array.from(parent.parentElement.children);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 710)                         const hasVisible = siblings.some(s => s.querySelector('a') && s.querySelector('a').style.display !== 'none');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 711)                         if (!hasVisible && category) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 712)                             category.style.display = 'none';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 713)                         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 714)                     }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 715)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 716)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 717)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 718)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 719)         // Mobile menu toggle
+327c7d83 (acc               2025-11-11 11:57:49 -0800 720)         if (window.innerWidth <= 1024) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 721)             document.querySelector('.menu-toggle').style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 722)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 723)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 724)         // Smooth scroll for anchor links
+327c7d83 (acc               2025-11-11 11:57:49 -0800 725)         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 726)             anchor.addEventListener('click', function (e) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 727)                 e.preventDefault();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 728)                 const target = document.querySelector(this.getAttribute('href'));
+327c7d83 (acc               2025-11-11 11:57:49 -0800 729)                 if (target) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 730)                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 731)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 732)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 733)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 734)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 735)         // Highlight current section in TOC
+327c7d83 (acc               2025-11-11 11:57:49 -0800 736)         const observerOptions = {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 737)             root: null,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 738)             rootMargin: '-20% 0px -70% 0px',
+327c7d83 (acc               2025-11-11 11:57:49 -0800 739)             threshold: 0
+327c7d83 (acc               2025-11-11 11:57:49 -0800 740)         };
+327c7d83 (acc               2025-11-11 11:57:49 -0800 741)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 742)         const observer = new IntersectionObserver((entries) => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 743)             entries.forEach(entry => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 744)                 if (entry.isIntersecting) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 745)                     const id = entry.target.getAttribute('id');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 746)                     if (id) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 747)                         document.querySelectorAll('.table-of-contents a').forEach(link => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 748)                             link.classList.remove('active');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 749)                             if (link.getAttribute('href') === '#' + id) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 750)                                 link.classList.add('active');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 751)                             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 752)                         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 753)                     }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 754)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 755)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 756)         }, observerOptions);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 757)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 758)         document.querySelectorAll('h2, h3').forEach(heading => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 759)             observer.observe(heading);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 760)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 761)     </script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 762) </body>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 763) </html>

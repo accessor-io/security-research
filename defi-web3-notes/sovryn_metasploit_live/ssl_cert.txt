@@ -1,0 +1,8 @@
+Running the 'init' command for the database:
+Existing database running
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/ssl/ssl_cert
+RHOSTS => 104.26.0.181
+RPORT => 443
+THREADS => 10
+[-] Unknown command: run. Run the help command for more details.

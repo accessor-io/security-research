@@ -1,0 +1,26 @@
+LIDO FINANCE MAINNET CONTRACT ADDRESSES
+========================================
+
+CHAIN INFORMATION:
+------------------
+Network ID: 1
+Chain: Ethereum Mainnet
+Chain ID: 1
+RPC: https://eth.llamarpc.com or https://rpc.ankr.com/eth
+Explorer: https://etherscan.io
+
+CONTRACT ADDRESSES:
+-------------------
+Lido Proxy:                   0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+AccountingOracle Proxy:       0x852deD011285fe67063a08005c71a85690503Cee
+WithdrawalQueue Proxy:        0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1
+NodeOperatorsRegistry Proxy:  0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5
+LidoLocator Proxy:            0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb
+
+ETHERSCAN LINKS:
+----------------
+Lido: https://etherscan.io/address/0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+AccountingOracle: https://etherscan.io/address/0x852deD011285fe67063a08005c71a85690503Cee
+WithdrawalQueue: https://etherscan.io/address/0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1
+
+

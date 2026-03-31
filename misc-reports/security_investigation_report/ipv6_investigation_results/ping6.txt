@@ -1,0 +1,4 @@
+PING6(56=40+8+8 bytes) 2603:3024:1f00:bb00:410:993:2e4c:7be3 --> 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+
+--- 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 ping6 statistics ---
+4 packets transmitted, 0 packets received, 100.0% packet loss

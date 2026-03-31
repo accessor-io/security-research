@@ -1,0 +1,17 @@
+export SSLKEYLOGFILE=~/sslkeylog.log
+export SSLKEYLOGFILE=~/sslkeylog.log
+export SSLKEYLOGFILE=~/sslkeylog.log
+export SSLKEYLOGFILE=~/sslkeylog.log
+export SSLKEYLOGFILE=~/sslkeylog.log
+export SSLKEYLOGFILE=~/sslkeylog.log
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Juno Cash
+export PATH="$HOME/Applications/JunoCash/bin:$HOME/Applications/JunoCash:$PATH"
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

@@ -1,0 +1,60 @@
+WHAT THESE SERVICES TYPICALLY DO
+=================================
+
+128.140.76.106 (nlnetlabs.nl)
+-----------------------------
+NLnet Labs is a Dutch non-profit organization that develops and maintains:
+- DNS software (NSD, Unbound DNS resolver)
+- DNSSEC (DNS Security Extensions) tools
+- Internet infrastructure software
+
+TYPICAL ACTIVITY:
+- DNS queries/responses (port 53 UDP/TCP)
+- DNS over TLS (DoT) on port 853
+- DNS over HTTPS (DoH) on port 443
+- Software updates/downloads (port 443 HTTPS)
+- Research/testing of DNS protocols
+
+WHY IT MIGHT APPEAR:
+- System performing DNS lookups
+- DNS resolver configuration/testing
+- Research or development work
+- Legitimate DNS infrastructure access
+
+20.189.173.1 (onedscolprdwus00.westus.cloudapp.azure.com)
+----------------------------------------------------------
+Microsoft Azure OneDrive/Office 365 service endpoint
+
+TYPICAL ACTIVITY:
+- HTTPS traffic (port 443) for:
+  * OneDrive file sync/upload/download
+  * Office 365 document access
+  * SharePoint Online access
+  * Microsoft Graph API calls
+  * Authentication (OAuth, SSO)
+- TLS handshakes and encrypted data transfer
+- Large file transfers (uploading/downloading documents)
+
+WHY IT MIGHT APPEAR:
+- OneDrive syncing files
+- Office 365 document access
+- Automatic backup/sync operations
+- Microsoft account authentication
+- Office apps connecting to cloud services
+
+SECURITY ASSESSMENT:
+-------------------
+Both are LEGITIMATE services:
+- NLnet Labs: Trusted DNS infrastructure provider
+- Microsoft Azure: Official Microsoft cloud service
+
+If you're seeing these in a different capture or at different times:
+- Check the ports being used (53, 443, 853 are normal)
+- Verify TLS certificates (should be valid Microsoft/NLnet)
+- Check for unusual data volumes or timing patterns
+- Review DNS queries to see what domains are being resolved
+
+NOTE: These IPs are NOT in your current pcap file.
+The only matching traffic is mDNS multicast (224.0.0.251).
+
+

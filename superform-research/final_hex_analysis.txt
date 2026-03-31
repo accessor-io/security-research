@@ -1,0 +1,319 @@
+=== FINAL COMPREHENSIVE 32-BYTE HEX STRING SEARCH ===
+Searching across all Superform JavaScript URLs for 32-byte hex strings...
+
+=== EXACTLY 64-CHARACTER HEX STRINGS ===
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+
+Checking: 
+No 64-char hex strings found
+

@@ -1,0 +1,1058 @@
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700    1) import { useState } from 'react';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    2) import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    3) import { Button } from '../ui/button';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    4) import { Input } from '../ui/input';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    5) import { Label } from '../ui/label';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    6) import { Badge } from '../ui/badge';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    7) import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700    8) import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700    9) import {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   10)   Table,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   11)   TableBody,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   12)   TableCell,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   13)   TableHead,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   14)   TableHeader,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   15)   TableRow,
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700   16) } from '../ui/table';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   17) import {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   18)   Dialog,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   19)   DialogContent,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   20)   DialogDescription,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   21)   DialogHeader,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   22)   DialogTitle,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   23)   DialogTrigger,
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700   24) } from '../ui/dialog';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   25) import {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   26)   Select,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   27)   SelectContent,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   28)   SelectItem,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   29)   SelectTrigger,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   30)   SelectValue,
+21b93098 src/components/registry/ContractRegistry.tsx (Cory L. Thorbeck 2025-10-22 07:27:01 -0700   31) } from '../ui/select';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   32) import {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   33)   FileCode,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   34)   Search,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   35)   Plus,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   36)   ExternalLink,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   37)   CheckCircle2,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   38)   AlertTriangle,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   39)   Shield,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   40)   Lock,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   41)   Unlock,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   42)   Network,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   43)   GitBranch,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   44)   Code,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   45)   Layers,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   46)   Database,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   47)   Zap,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   48)   Users,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   49)   Activity,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   50)   TrendingUp,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   51)   Eye,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   52)   FileText,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   53)   Calendar,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   54) } from 'lucide-react';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   55) import { toast } from 'sonner';
+327c7d83 src/components/registry/ContractRegistry.tsx (acc              2025-11-11 11:57:49 -0800   56) import { useWeb3 } from '../../lib/services';
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   57) import { getAllTextRecords, formatAddress } from '../../lib/ens/ens-utils';
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   58) import { granularPermissionService, parsePermissions } from '../../lib/services/granular-permission-service';
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   59) import { namehash } from '../../lib/ens/ens-helpers';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   60) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   61) interface Contract {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   62)   id: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   63)   name: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   64)   ensName: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   65)   address: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   66)   chain: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   67)   type: 'dao' | 'treasury' | 'token' | 'nft' | 'defi' | 'registry' | 'bridge' | 'other';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   68)   status: 'active' | 'paused' | 'deprecated' | 'upgrading';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   69)   security: 'critical' | 'high' | 'medium' | 'low';
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   70)   version: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   71)   owner: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   72)   multisig: boolean;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   73)   upgradeable: boolean;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   74)   verified: boolean;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   75)   deployed: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   76)   interactions24h: number;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   77)   tvl?: string;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   78) }
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   79) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   80) interface ContractDetails {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   81)   metadata: Array<{ key: string; value: string }>;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   82)   delegates: Array<{
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   83)     address: string;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   84)     permissions: string[];
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   85)     expiresAt: bigint;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   86)     enabled: boolean;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   87)     locked: boolean;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   88)   }>;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   89) }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   90) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   91) export function ContractRegistry() {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   92)   const { publicClient } = useWeb3();
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   93)   const [searchQuery, setSearchQuery] = useState('');
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   94)   const [selectedType, setSelectedType] = useState('all');
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   95)   const [selectedChain, setSelectedChain] = useState('all');
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700   96)   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   97)   const [selectedContract, setSelectedContract] = useState<Contract | null>(null);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   98)   const [contractDetails, setContractDetails] = useState<ContractDetails | null>(null);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800   99)   const [isLoadingDetails, setIsLoadingDetails] = useState(false);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  100)   const [isDetailsDialogOpen, setIsDetailsDialogOpen] = useState(false);
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  101) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  102)   const mockContracts: Contract[] = [
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  103)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  104)       id: '1',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  105)       name: 'DAO Governor',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  106)       ensName: 'dao.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  107)       address: '0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  108)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  109)       type: 'dao',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  110)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  111)       security: 'critical',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  112)       version: '2.1.0',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  113)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  114)       multisig: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  115)       upgradeable: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  116)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  117)       deployed: '2024-01-15',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  118)       interactions24h: 1234,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  119)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  120)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  121)       id: '2',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  122)       name: 'Treasury Vault',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  123)       ensName: 'vault.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  124)       address: '0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  125)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  126)       type: 'treasury',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  127)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  128)       security: 'critical',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  129)       version: '3.0.2',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  130)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  131)       multisig: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  132)       upgradeable: false,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  133)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  134)       deployed: '2024-02-01',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  135)       interactions24h: 234,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  136)       tvl: '$2.4M',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  137)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  138)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  139)       id: '3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  140)       name: 'Governance Token',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  141)       ensName: 'token.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  142)       address: '0x1234567890123456789012345678901234567890',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  143)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  144)       type: 'token',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  145)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  146)       security: 'high',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  147)       version: '1.0.0',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  148)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  149)       multisig: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  150)       upgradeable: false,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  151)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  152)       deployed: '2023-12-01',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  153)       interactions24h: 5678,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  154)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  155)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  156)       id: '4',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  157)       name: 'NFT Collection',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  158)       ensName: 'nft.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  159)       address: '0xabcdefabcdefabcdefabcdefabcdefabcdefabcd',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  160)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  161)       type: 'nft',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  162)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  163)       security: 'high',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  164)       version: '1.2.0',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  165)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  166)       multisig: false,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  167)       upgradeable: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  168)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  169)       deployed: '2024-03-10',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  170)       interactions24h: 3456,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  171)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  172)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  173)       id: '5',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  174)       name: 'Registry Contract',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  175)       ensName: 'registry.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  176)       address: '0x9876543210987654321098765432109876543210',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  177)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  178)       type: 'registry',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  179)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  180)       security: 'high',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  181)       version: '2.5.1',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  182)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  183)       multisig: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  184)       upgradeable: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  185)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  186)       deployed: '2024-01-20',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  187)       interactions24h: 8901,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  188)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  189)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  190)       id: '6',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  191)       name: 'Bridge Contract',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  192)       ensName: 'bridge.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  193)       address: '0x3CACa7b48D0573D793d3b0279b5F0029180E83b6',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  194)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  195)       type: 'bridge',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  196)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  197)       security: 'critical',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  198)       version: '1.8.0',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  199)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  200)       multisig: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  201)       upgradeable: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  202)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  203)       deployed: '2024-02-15',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  204)       interactions24h: 2345,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  205)       tvl: '$850K',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  206)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  207)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  208)       id: '7',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  209)       name: 'Staking Pool',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  210)       ensName: 'staking.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  211)       address: '0xfedcbafedcbafedcbafedcbafedcbafedcbafed',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  212)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  213)       type: 'defi',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  214)       status: 'active',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  215)       security: 'high',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  216)       version: '2.0.0',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  217)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  218)       multisig: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  219)       upgradeable: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  220)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  221)       deployed: '2024-03-01',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  222)       interactions24h: 4567,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  223)       tvl: '$680K',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  224)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  225)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  226)       id: '8',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  227)       name: 'Legacy Registry',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  228)       ensName: 'legacy.company.eth',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  229)       address: '0x1111111111111111111111111111111111111111',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  230)       chain: 'Ethereum',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  231)       type: 'registry',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  232)       status: 'deprecated',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  233)       security: 'medium',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  234)       version: '1.0.0',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  235)       owner: '0x742d35Cc6634C0532925a3b844Bc9e7595f0f35a3',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  236)       multisig: false,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  237)       upgradeable: false,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  238)       verified: true,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  239)       deployed: '2023-06-01',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  240)       interactions24h: 12,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  241)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  242)   ];
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  243) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  244)   const contractTypes = [
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  245)     { value: 'all', label: 'All Types' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  246)     { value: 'dao', label: 'DAO' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  247)     { value: 'treasury', label: 'Treasury' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  248)     { value: 'token', label: 'Token' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  249)     { value: 'nft', label: 'NFT' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  250)     { value: 'defi', label: 'DeFi' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  251)     { value: 'registry', label: 'Registry' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  252)     { value: 'bridge', label: 'Bridge' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  253)     { value: 'other', label: 'Other' },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  254)   ];
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  255) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  256)   const chains = ['all', 'Ethereum', 'Polygon', 'Arbitrum', 'Optimism', 'Base'];
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  257) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  258)   const loadContractDetails = async (contract: Contract) => {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  259)     if (!publicClient || !contract.ensName) {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  260)       toast.error('Cannot load details: Web3 client not available or no ENS name');
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  261)       return;
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  262)     }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  263) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  264)     setIsLoadingDetails(true);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  265)     setSelectedContract(contract);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  266)     setIsDetailsDialogOpen(true);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  267) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  268)     try {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  269)       // Load metadata (text records)
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  270)       const textRecords = await getAllTextRecords(publicClient, contract.ensName);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  271)       const metadata = textRecords.map(r => ({ key: r.key, value: r.value }));
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  272) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  273)       // Load granular permissions
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  274)       const delegates: ContractDetails['delegates'] = [];
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  275)       try {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  276)         const node = namehash(contract.ensName);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  277)         granularPermissionService.setClients(publicClient);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  278)         
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  279)         const delegateInfo = await granularPermissionService.getAllDelegateInfo(node);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  280)         for (const info of delegateInfo) {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  281)           delegates.push({
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  282)             address: info.address,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  283)             permissions: info.permissions,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  284)             expiresAt: info.expiresAt,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  285)             enabled: info.enabled,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  286)             locked: info.locked,
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  287)           });
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  288)         }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  289)       } catch (error) {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  290)         console.error('Error loading granular permissions:', error);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  291)         // Silently fail - permissions may not be configured
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  292)       }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  293) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  294)       setContractDetails({ metadata, delegates });
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  295)     } catch (error) {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  296)       console.error('Error loading contract details:', error);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  297)       toast.error('Failed to load contract details');
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  298)       setContractDetails({ metadata: [], delegates: [] });
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  299)     } finally {
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  300)       setIsLoadingDetails(false);
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  301)     }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  302)   };
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  303) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  304)   const filteredContracts = mockContracts.filter((contract) => {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  305)     const matchesSearch =
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  306)       contract.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  307)       contract.ensName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  308)       contract.address.toLowerCase().includes(searchQuery.toLowerCase());
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  309)     const matchesType = selectedType === 'all' || contract.type === selectedType;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  310)     const matchesChain = selectedChain === 'all' || contract.chain === selectedChain;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  311)     return matchesSearch && matchesType && matchesChain;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  312)   });
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  313) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  314)   const stats = [
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  315)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  316)       label: 'Total Contracts',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  317)       value: mockContracts.length.toString(),
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  318)       icon: FileCode,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  319)       color: 'from-blue-500 to-blue-600',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  320)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  321)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  322)       label: 'Critical Security',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  323)       value: mockContracts.filter((c) => c.security === 'critical').length.toString(),
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  324)       icon: Shield,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  325)       color: 'from-red-500 to-red-600',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  326)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  327)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  328)       label: 'Multisig Protected',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  329)       value: mockContracts.filter((c) => c.multisig).length.toString(),
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  330)       icon: Lock,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  331)       color: 'from-emerald-500 to-emerald-600',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  332)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  333)     {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  334)       label: 'Verified',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  335)       value: mockContracts.filter((c) => c.verified).length.toString(),
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  336)       icon: CheckCircle2,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  337)       color: 'from-purple-500 to-purple-600',
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  338)     },
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  339)   ];
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  340) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  341)   return (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  342)     <div className="space-y-6">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  343)       {/* Header */}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  344)       <div className="flex items-center justify-between">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  345)         <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  346)           <h2 className="text-slate-900">Contract Registry</h2>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  347)           <p className="text-slate-600">Comprehensive smart contract management and monitoring</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  348)         </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  349)         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  350)           <DialogTrigger asChild>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  351)             <Button>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  352)               <Plus className="h-4 w-4 mr-2" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  353)               Register Contract
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  354)             </Button>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  355)           </DialogTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  356)           <DialogContent className="max-w-2xl">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  357)             <DialogHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  358)               <DialogTitle>Register New Contract</DialogTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  359)               <DialogDescription>Add a new smart contract to the registry</DialogDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  360)             </DialogHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  361)             <div className="space-y-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  362)               <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  363)                 <Label>Contract Name</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  364)                 <Input placeholder="DAO Governor" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  365)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  366)               <div className="grid grid-cols-2 gap-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  367)                 <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  368)                   <Label>ENS Name</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  369)                   <Input placeholder="dao.company.eth" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  370)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  371)                 <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  372)                   <Label>Contract Address</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  373)                   <Input placeholder="0x..." />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  374)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  375)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  376)               <div className="grid grid-cols-2 gap-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  377)                 <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  378)                   <Label>Type</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  379)                   <Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  380)                     <SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  381)                       <SelectValue placeholder="Select type" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  382)                     </SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  383)                     <SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  384)                       {contractTypes
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  385)                         .filter((t) => t.value !== 'all')
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  386)                         .map((type) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  387)                           <SelectItem key={type.value} value={type.value}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  388)                             {type.label}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  389)                           </SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  390)                         ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  391)                     </SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  392)                   </Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  393)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  394)                 <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  395)                   <Label>Chain</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  396)                   <Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  397)                     <SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  398)                       <SelectValue placeholder="Select chain" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  399)                     </SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  400)                     <SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  401)                       {chains
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  402)                         .filter((c) => c !== 'all')
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  403)                         .map((chain) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  404)                           <SelectItem key={chain} value={chain}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  405)                             {chain}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  406)                           </SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  407)                         ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  408)                     </SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  409)                   </Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  410)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  411)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  412)               <div className="grid grid-cols-2 gap-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  413)                 <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  414)                   <Label>Security Level</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  415)                   <Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  416)                     <SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  417)                       <SelectValue placeholder="Select level" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  418)                     </SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  419)                     <SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  420)                       <SelectItem value="critical">Critical</SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  421)                       <SelectItem value="high">High</SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  422)                       <SelectItem value="medium">Medium</SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  423)                       <SelectItem value="low">Low</SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  424)                     </SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  425)                   </Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  426)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  427)                 <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  428)                   <Label>Version</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  429)                   <Input placeholder="1.0.0" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  430)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  431)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  432)               <div className="flex gap-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  433)                 <Button
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  434)                   onClick={() => {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  435)                     toast.success('Contract registered successfully');
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  436)                     setIsAddDialogOpen(false);
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  437)                   }}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  438)                   className="flex-1"
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  439)                 >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  440)                   Register Contract
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  441)                 </Button>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  442)                 <Button variant="outline" onClick={() => setIsAddDialogOpen(false)}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  443)                   Cancel
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  444)                 </Button>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  445)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  446)             </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  447)           </DialogContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  448)         </Dialog>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  449)       </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  450) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  451)       {/* Stats Grid */}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  452)       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  453)         {stats.map((stat, index) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  454)           <Card key={index} className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  455)             <CardContent className="pt-6">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  456)               <div className="flex items-center justify-between">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  457)                 <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  458)                   <p className="text-slate-600">{stat.label}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  459)                   <p className="text-slate-900 mt-1">{stat.value}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  460)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  461)                 <div
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  462)                   className={`h-12 w-12 rounded-lg bg-gradient-to-br ${stat.color} flex items-center justify-center`}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  463)                 >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  464)                   <stat.icon className="h-6 w-6 text-white" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  465)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  466)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  467)             </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  468)           </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  469)         ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  470)       </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  471) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  472)       {/* Security Alert */}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  473)       <Alert className="border-red-200 bg-red-50">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  474)         <AlertTriangle className="h-4 w-4 text-red-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  475)         <AlertTitle className="text-red-900">Security Notice</AlertTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  476)         <AlertDescription className="text-red-800">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  477)           3 contracts marked as critical. Ensure multisig protection and regular security audits.
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  478)         </AlertDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  479)       </Alert>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  480) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  481)       {/* Filters */}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  482)       <Card className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  483)         <CardContent className="pt-6">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  484)           <div className="grid gap-4 md:grid-cols-3">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  485)             <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  486)               <Label>Search Contracts</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  487)               <div className="relative">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  488)                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  489)                 <Input
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  490)                   placeholder="Search by name, ENS, or address..."
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  491)                   value={searchQuery}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  492)                   onChange={(e) => setSearchQuery(e.target.value)}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  493)                   className="pl-9"
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  494)                 />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  495)               </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  496)             </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  497)             <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  498)               <Label>Contract Type</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  499)               <Select value={selectedType} onValueChange={setSelectedType}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  500)                 <SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  501)                   <SelectValue />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  502)                 </SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  503)                 <SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  504)                   {contractTypes.map((type) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  505)                     <SelectItem key={type.value} value={type.value}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  506)                       {type.label}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  507)                     </SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  508)                   ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  509)                 </SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  510)               </Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  511)             </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  512)             <div className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  513)               <Label>Chain</Label>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  514)               <Select value={selectedChain} onValueChange={setSelectedChain}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  515)                 <SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  516)                   <SelectValue />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  517)                 </SelectTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  518)                 <SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  519)                   {chains.map((chain) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  520)                     <SelectItem key={chain} value={chain}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  521)                       {chain === 'all' ? 'All Chains' : chain}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  522)                     </SelectItem>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  523)                   ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  524)                 </SelectContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  525)               </Select>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  526)             </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  527)           </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  528)         </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  529)       </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  530) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  531)       <Tabs defaultValue="grid" className="space-y-6">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  532)         <TabsList>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  533)           <TabsTrigger value="grid">Grid View</TabsTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  534)           <TabsTrigger value="table">Table View</TabsTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  535)           <TabsTrigger value="security">Security Overview</TabsTrigger>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  536)         </TabsList>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  537) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  538)         <TabsContent value="grid" className="space-y-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  539)           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  540)             {filteredContracts.map((contract) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  541)               <Card
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  542)                 key={contract.id}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  543)                 className={`border-2 hover:shadow-lg transition-shadow ${
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  544)                   contract.status === 'deprecated' ? 'opacity-60' : ''
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  545)                 }`}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  546)               >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  547)                 <CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  548)                   <div className="flex items-start justify-between">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  549)                     <div className="flex-1">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  550)                       <div className="flex items-center gap-2 mb-1">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  551)                         <CardTitle className="text-slate-900">{contract.name}</CardTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  552)                         {contract.verified && (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  553)                           <CheckCircle2 className="h-4 w-4 text-blue-600 flex-shrink-0" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  554)                         )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  555)                       </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  556)                       <CardDescription>{contract.ensName}</CardDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  557)                     </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  558)                     <Button 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  559)                       variant="ghost" 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  560)                       size="sm"
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  561)                       onClick={() => loadContractDetails(contract)}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  562)                       title="View details"
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  563)                     >
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  564)                       <Eye className="h-4 w-4" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  565)                     </Button>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  566)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  567)                   <div className="flex gap-2 mt-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  568)                     <Badge variant="secondary" className="capitalize">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  569)                       {contract.type}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  570)                     </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  571)                     <Badge
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  572)                       variant={
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  573)                         contract.security === 'critical'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  574)                           ? 'destructive'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  575)                           : contract.security === 'high'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  576)                           ? 'default'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  577)                           : 'outline'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  578)                       }
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  579)                     >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  580)                       {contract.security}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  581)                     </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  582)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  583)                 </CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  584)                 <CardContent className="space-y-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  585)                   <div className="p-2 bg-slate-50 rounded border">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  586)                     <code className="text-slate-700 break-all">{contract.address}</code>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  587)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  588)                   <div className="grid grid-cols-2 gap-3">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  589)                     <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  590)                       <p className="text-slate-600">Chain</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  591)                       <p className="text-slate-900">{contract.chain}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  592)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  593)                     <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  594)                       <p className="text-slate-600">Version</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  595)                       <p className="text-slate-900">{contract.version}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  596)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  597)                     <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  598)                       <p className="text-slate-600">Status</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  599)                       <Badge
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  600)                         variant={
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  601)                           contract.status === 'active'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  602)                             ? 'default'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  603)                             : contract.status === 'deprecated'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  604)                             ? 'destructive'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  605)                             : 'secondary'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  606)                         }
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  607)                       >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  608)                         {contract.status}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  609)                       </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  610)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  611)                     <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  612)                       <p className="text-slate-600">Deployed</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  613)                       <p className="text-slate-900">{contract.deployed}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  614)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  615)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  616)                   <div className="flex items-center justify-between pt-2 border-t">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  617)                     <div className="flex gap-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  618)                       {contract.multisig && (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  619)                         <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  620)                           <Lock className="h-3 w-3 mr-1" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  621)                           Multisig
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  622)                         </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  623)                       )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  624)                       {contract.upgradeable && (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  625)                         <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  626)                           <GitBranch className="h-3 w-3 mr-1" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  627)                           Upgradeable
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  628)                         </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  629)                       )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  630)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  631)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  632)                   {contract.tvl && (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  633)                     <div className="flex items-center justify-between p-2 bg-amber-50 rounded border border-amber-200">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  634)                       <span className="text-amber-700">TVL</span>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  635)                       <span className="text-amber-900">{contract.tvl}</span>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  636)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  637)                   )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  638)                 </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  639)               </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  640)             ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  641)           </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  642)         </TabsContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  643) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  644)         <TabsContent value="table">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  645)           <Card className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  646)             <CardContent className="pt-6">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  647)               <Table>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  648)                 <TableHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  649)                   <TableRow>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  650)                     <TableHead>Contract</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  651)                     <TableHead>Type</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  652)                     <TableHead>Security</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  653)                     <TableHead>Status</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  654)                     <TableHead>Chain</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  655)                     <TableHead>Version</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  656)                     <TableHead>Protection</TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  657)                     <TableHead></TableHead>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  658)                   </TableRow>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  659)                 </TableHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  660)                 <TableBody>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  661)                   {filteredContracts.map((contract) => (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  662)                     <TableRow key={contract.id}>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  663)                       <TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  664)                         <div className="flex items-center gap-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  665)                           <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  666)                             <div className="flex items-center gap-1">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  667)                               <p className="text-slate-900">{contract.name}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  668)                               {contract.verified && (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  669)                                 <CheckCircle2 className="h-4 w-4 text-blue-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  670)                               )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  671)                             </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  672)                             <p className="text-slate-600">{contract.ensName}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  673)                           </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  674)                         </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  675)                       </TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  676)                       <TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  677)                         <Badge variant="secondary" className="capitalize">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  678)                           {contract.type}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  679)                         </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  680)                       </TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  681)                       <TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  682)                         <Badge
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  683)                           variant={
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  684)                             contract.security === 'critical'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  685)                               ? 'destructive'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  686)                               : contract.security === 'high'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  687)                               ? 'default'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  688)                               : 'outline'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  689)                           }
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  690)                         >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  691)                           {contract.security}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  692)                         </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  693)                       </TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  694)                       <TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  695)                         <Badge
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  696)                           variant={
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  697)                             contract.status === 'active'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  698)                               ? 'default'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  699)                               : contract.status === 'deprecated'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  700)                               ? 'destructive'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  701)                               : 'secondary'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  702)                           }
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  703)                         >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  704)                           {contract.status}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  705)                         </Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  706)                       </TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  707)                       <TableCell>{contract.chain}</TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  708)                       <TableCell>{contract.version}</TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  709)                       <TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  710)                         <div className="flex gap-1">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  711)                           {contract.multisig ? (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  712)                             <Lock className="h-4 w-4 text-emerald-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  713)                           ) : (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  714)                             <Unlock className="h-4 w-4 text-amber-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  715)                           )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  716)                           {contract.upgradeable && (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  717)                             <GitBranch className="h-4 w-4 text-blue-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  718)                           )}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  719)                         </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  720)                       </TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  721)                       <TableCell>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  722)                         <Button 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  723)                           variant="ghost" 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  724)                           size="sm"
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  725)                           onClick={() => loadContractDetails(contract)}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  726)                           title="View details"
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  727)                         >
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  728)                           <Eye className="h-4 w-4" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  729)                         </Button>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  730)                       </TableCell>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  731)                     </TableRow>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  732)                   ))}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  733)                 </TableBody>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  734)               </Table>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  735)             </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  736)           </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  737)         </TabsContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  738) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  739)         <TabsContent value="security" className="space-y-6">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  740)           <div className="grid gap-6 md:grid-cols-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  741)             <Card className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  742)               <CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  743)                 <CardTitle>Security Distribution</CardTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  744)                 <CardDescription>Contracts by security level</CardDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  745)               </CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  746)               <CardContent className="space-y-3">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  747)                 {['critical', 'high', 'medium', 'low'].map((level) => {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  748)                   const count = mockContracts.filter((c) => c.security === level).length;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  749)                   return (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  750)                     <div key={level} className="space-y-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  751)                       <div className="flex items-center justify-between">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  752)                         <span className="text-slate-700 capitalize">{level}</span>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  753)                         <span className="text-slate-900">{count}</span>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  754)                       </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  755)                       <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  756)                         <div
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  757)                           className={`h-full ${
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  758)                             level === 'critical'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  759)                               ? 'bg-red-600'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  760)                               : level === 'high'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  761)                               ? 'bg-amber-600'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  762)                               : level === 'medium'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  763)                               ? 'bg-blue-600'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  764)                               : 'bg-emerald-600'
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  765)                           }`}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  766)                           style={{
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  767)                             width: `${(count / mockContracts.length) * 100}%`,
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  768)                           }}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  769)                         />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  770)                       </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  771)                     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  772)                   );
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  773)                 })}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  774)               </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  775)             </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  776) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  777)             <Card className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  778)               <CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  779)                 <CardTitle>Protection Status</CardTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  780)                 <CardDescription>Security measures deployed</CardDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  781)               </CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  782)               <CardContent className="space-y-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  783)                 <div className="flex items-center justify-between p-3 border rounded-lg bg-emerald-50">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  784)                   <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  785)                     <p className="text-emerald-700">Multisig Protected</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  786)                     <p className="text-emerald-900">{mockContracts.filter((c) => c.multisig).length} contracts</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  787)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  788)                   <Lock className="h-8 w-8 text-emerald-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  789)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  790)                 <div className="flex items-center justify-between p-3 border rounded-lg bg-blue-50">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  791)                   <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  792)                     <p className="text-blue-700">Upgradeable</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  793)                     <p className="text-blue-900">{mockContracts.filter((c) => c.upgradeable).length} contracts</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  794)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  795)                   <GitBranch className="h-8 w-8 text-blue-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  796)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  797)                 <div className="flex items-center justify-between p-3 border rounded-lg bg-purple-50">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  798)                   <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  799)                     <p className="text-purple-700">Verified</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  800)                     <p className="text-purple-900">{mockContracts.filter((c) => c.verified).length} contracts</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  801)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  802)                   <CheckCircle2 className="h-8 w-8 text-purple-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  803)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  804)               </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  805)             </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  806) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  807)             <Card className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  808)               <CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  809)                 <CardTitle>Contract Types</CardTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  810)                 <CardDescription>Distribution by category</CardDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  811)               </CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  812)               <CardContent className="space-y-3">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  813)                 {contractTypes
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  814)                   .filter((t) => t.value !== 'all')
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  815)                   .map((type) => {
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  816)                     const count = mockContracts.filter((c) => c.type === type.value).length;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  817)                     if (count === 0) return null;
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  818)                     return (
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  819)                       <div key={type.value} className="flex items-center justify-between p-2 border rounded">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  820)                         <span className="text-slate-700">{type.label}</span>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  821)                         <Badge variant="secondary">{count}</Badge>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  822)                       </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  823)                     );
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  824)                   })}
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  825)               </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  826)             </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  827) 
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  828)             <Card className="border-2">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  829)               <CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  830)                 <CardTitle>Activity Metrics</CardTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  831)                 <CardDescription>Last 24 hours</CardDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  832)               </CardHeader>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  833)               <CardContent className="space-y-4">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  834)                 <div className="flex items-center justify-between p-3 border rounded-lg">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  835)                   <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  836)                     <p className="text-slate-600">Total Interactions</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  837)                     <p className="text-slate-900">{mockContracts.reduce((sum, c) => sum + c.interactions24h, 0).toLocaleString()}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  838)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  839)                   <Activity className="h-8 w-8 text-blue-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  840)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  841)                 <div className="flex items-center justify-between p-3 border rounded-lg">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  842)                   <div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  843)                     <p className="text-slate-600">Active Contracts</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  844)                     <p className="text-slate-900">{mockContracts.filter((c) => c.status === 'active').length}</p>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  845)                   </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  846)                   <TrendingUp className="h-8 w-8 text-emerald-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  847)                 </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  848)                 <Alert className="border-blue-200 bg-blue-50">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  849)                   <Shield className="h-4 w-4 text-blue-600" />
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  850)                   <AlertTitle className="text-blue-900">Best Practices</AlertTitle>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  851)                   <AlertDescription className="text-blue-800">
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  852)                     All critical contracts should use multisig control and undergo regular security audits.
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  853)                   </AlertDescription>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  854)                 </Alert>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  855)               </CardContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  856)             </Card>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  857)           </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  858)         </TabsContent>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700  859)       </Tabs>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  860) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  861)       {/* Contract Details Dialog */}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  862)       <Dialog open={isDetailsDialogOpen} onOpenChange={setIsDetailsDialogOpen}>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  863)         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  864)           <DialogHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  865)             <DialogTitle className="flex items-center gap-2">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  866)               <FileCode className="h-5 w-5" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  867)               {selectedContract?.name} - Details
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  868)             </DialogTitle>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  869)             <DialogDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  870)               ENS Name: {selectedContract?.ensName} | Address: {formatAddress(selectedContract?.address || '')}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  871)             </DialogDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  872)           </DialogHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  873) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  874)           {isLoadingDetails ? (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  875)             <div className="flex items-center justify-center py-8">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  876)               <div className="text-slate-600">Loading contract details...</div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  877)             </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  878)           ) : (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  879)             <div className="space-y-6">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  880)               {/* Metadata Section */}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  881)               <Card>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  882)                 <CardHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  883)                   <CardTitle className="flex items-center gap-2">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  884)                     <FileText className="h-5 w-5" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  885)                     Metadata (Text Records)
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  886)                   </CardTitle>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  887)                   <CardDescription>All text records attached to this ENS name</CardDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  888)                 </CardHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  889)                 <CardContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  890)                   {contractDetails?.metadata && contractDetails.metadata.length > 0 ? (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  891)                     <div className="space-y-2">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  892)                       {contractDetails.metadata.map((record, idx) => (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  893)                         <div key={idx} className="flex items-start gap-3 p-3 border rounded-lg bg-slate-50">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  894)                           <div className="flex-1 min-w-0">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  895)                             <div className="flex items-center gap-2 mb-1">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  896)                               <Badge variant="outline" className="font-mono text-xs">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  897)                                 {record.key}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  898)                               </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  899)                             </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  900)                             <p className="text-slate-700 break-words text-sm">{record.value}</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  901)                           </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  902)                         </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  903)                       ))}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  904)                     </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  905)                   ) : (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  906)                     <Alert>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  907)                       <AlertDescription>No metadata records found for this ENS name.</AlertDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  908)                     </Alert>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  909)                   )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  910)                 </CardContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  911)               </Card>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  912) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  913)               {/* Permissions Section */}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  914)               <Card>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  915)                 <CardHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  916)                   <CardTitle className="flex items-center gap-2">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  917)                     <Shield className="h-5 w-5" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  918)                     Granular Permissions
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  919)                   </CardTitle>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  920)                   <CardDescription>Delegates and their permissions for this domain</CardDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  921)                 </CardHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  922)                 <CardContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  923)                   {contractDetails?.delegates && contractDetails.delegates.length > 0 ? (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  924)                     <div className="space-y-3">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  925)                       {contractDetails.delegates.map((delegate, idx) => (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  926)                         <div key={idx} className="p-4 border rounded-lg bg-slate-50">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  927)                           <div className="flex items-start justify-between mb-3">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  928)                             <div className="flex-1">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  929)                               <div className="flex items-center gap-2 mb-2">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  930)                                 <Users className="h-4 w-4 text-slate-600" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  931)                                 <code className="text-sm font-mono">{formatAddress(delegate.address)}</code>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  932)                                 {delegate.locked && (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  933)                                   <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  934)                                     <Lock className="h-3 w-3 mr-1" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  935)                                     Locked
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  936)                                   </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  937)                                 )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  938)                                 {!delegate.enabled && (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  939)                                   <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  940)                                     Disabled
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  941)                                   </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  942)                                 )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  943)                               </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  944)                               <div className="flex flex-wrap gap-2 mb-2">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  945)                                 {delegate.permissions.map((perm, pidx) => (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  946)                                   <Badge key={pidx} variant="secondary" className="text-xs">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  947)                                     {perm}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  948)                                   </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  949)                                 ))}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  950)                               </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  951)                               <div className="flex items-center gap-2 text-xs text-slate-600">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  952)                                 <Calendar className="h-3 w-3" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  953)                                 Expires: {delegate.expiresAt > 0n 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  954)                                   ? new Date(Number(delegate.expiresAt) * 1000).toLocaleDateString()
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  955)                                   : 'Never'}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  956)                               </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  957)                             </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  958)                           </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  959)                         </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  960)                       ))}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  961)                     </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  962)                   ) : (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  963)                     <Alert>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  964)                       <AlertDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  965)                         No granular permissions found. This contract may use traditional ownership or approval methods.
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  966)                       </AlertDescription>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  967)                     </Alert>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  968)                   )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  969)                 </CardContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  970)               </Card>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  971) 
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  972)               {/* Contract Info Summary */}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  973)               {selectedContract && (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  974)                 <Card>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  975)                   <CardHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  976)                     <CardTitle>Contract Information</CardTitle>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  977)                   </CardHeader>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  978)                   <CardContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  979)                     <div className="grid grid-cols-2 gap-4">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  980)                       <div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  981)                         <p className="text-slate-600 text-sm">Type</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  982)                         <Badge variant="secondary" className="capitalize mt-1">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  983)                           {selectedContract.type}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  984)                         </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  985)                       </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  986)                       <div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  987)                         <p className="text-slate-600 text-sm">Security Level</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  988)                         <Badge
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  989)                           variant={
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  990)                             selectedContract.security === 'critical'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  991)                               ? 'destructive'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  992)                               : selectedContract.security === 'high'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  993)                               ? 'default'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  994)                               : 'outline'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  995)                           }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  996)                           className="mt-1"
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  997)                         >
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  998)                           {selectedContract.security}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800  999)                         </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1000)                       </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1001)                       <div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1002)                         <p className="text-slate-600 text-sm">Status</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1003)                         <Badge
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1004)                           variant={
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1005)                             selectedContract.status === 'active'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1006)                               ? 'default'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1007)                               : selectedContract.status === 'deprecated'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1008)                               ? 'destructive'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1009)                               : 'secondary'
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1010)                           }
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1011)                           className="mt-1"
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1012)                         >
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1013)                           {selectedContract.status}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1014)                         </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1015)                       </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1016)                       <div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1017)                         <p className="text-slate-600 text-sm">Version</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1018)                         <p className="text-slate-900 mt-1">{selectedContract.version}</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1019)                       </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1020)                       <div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1021)                         <p className="text-slate-600 text-sm">Chain</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1022)                         <p className="text-slate-900 mt-1">{selectedContract.chain}</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1023)                       </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1024)                       <div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1025)                         <p className="text-slate-600 text-sm">Deployed</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1026)                         <p className="text-slate-900 mt-1">{selectedContract.deployed}</p>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1027)                       </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1028)                     </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1029)                     <div className="flex gap-2 mt-4 pt-4 border-t">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1030)                       {selectedContract.multisig && (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1031)                         <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1032)                           <Lock className="h-3 w-3 mr-1" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1033)                           Multisig Protected
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1034)                         </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1035)                       )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1036)                       {selectedContract.upgradeable && (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1037)                         <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1038)                           <GitBranch className="h-3 w-3 mr-1" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1039)                           Upgradeable
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1040)                         </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1041)                       )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1042)                       {selectedContract.verified && (
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1043)                         <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1044)                           <CheckCircle2 className="h-3 w-3 mr-1" />
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1045)                           Verified
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1046)                         </Badge>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1047)                       )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1048)                     </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1049)                   </CardContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1050)                 </Card>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1051)               )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1052)             </div>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1053)           )}
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1054)         </DialogContent>
+d381cfe4 src/components/registry/ContractRegistry.tsx (acc              2025-11-07 11:11:46 -0800 1055)       </Dialog>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700 1056)     </div>
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700 1057)   );
+^8019c0c src/components/ContractRegistry.tsx          (Cory L. Thorbeck 2025-10-22 01:12:44 -0700 1058) }

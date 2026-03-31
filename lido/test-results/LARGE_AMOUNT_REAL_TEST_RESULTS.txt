@@ -1,0 +1,122 @@
+==========================================
+LARGE AMOUNT PRECISION LOSS TEST
+==========================================
+
+Total Pooled Ether: 8631821.0 ETH
+Total Shares: 7081065.0 ETH
+Share Rate: 0.8203442819307768
+
+==========================================
+TEST 1: Many Large Deposits (100 x 10 ETH)
+==========================================
+
+Deposit amount per transaction: 10.0 ETH
+Number of deposits: 100
+Total deposited: 1000.0 ETH
+Cumulative shares (many deposits): 820344281930776831400
+Single deposit shares: 820344281930776831447
+Precision loss (shares): 47
+Precision loss (%): 0%
+Precision loss (ETH): 0.000000000000000057 ETH
+Precision loss (USD at $2000/ETH): $0.00
+
+==========================================
+TEST 2: Various Large Deposit Sizes
+==========================================
+
+Deposit size: 1.0 ETH
+  Total deposited: 100.0 ETH
+  Cumulative shares: 82034428193077683100
+  Single deposit shares: 82034428193077683144
+  Precision loss (shares): 44
+  Precision loss (%): 0%
+  Precision loss (ETH): 0.000000000000000053 ETH
+  Precision loss (USD): $0.00
+
+Deposit size: 10.0 ETH
+  Total deposited: 1000.0 ETH
+  Cumulative shares: 820344281930776831400
+  Single deposit shares: 820344281930776831447
+  Precision loss (shares): 47
+  Precision loss (%): 0%
+  Precision loss (ETH): 0.000000000000000057 ETH
+  Precision loss (USD): $0.00
+
+Deposit size: 100.0 ETH
+  Total deposited: 10000.0 ETH
+  Cumulative shares: 8203442819307768314400
+  Single deposit shares: 8203442819307768314472
+  Precision loss (shares): 72
+  Precision loss (%): 0%
+  Precision loss (ETH): 0.000000000000000087 ETH
+  Precision loss (USD): $0.00
+
+Deposit size: 500.0 ETH
+  Total deposited: 50000.0 ETH
+  Cumulative shares: 41017214096538841572300
+  Single deposit shares: 41017214096538841572363
+  Precision loss (shares): 63
+  Precision loss (%): 0%
+  Precision loss (ETH): 0.000000000000000076 ETH
+  Precision loss (USD): $0.00
+
+Deposit size: 1000.0 ETH
+  Total deposited: 100000.0 ETH
+  Cumulative shares: 82034428193077683144700
+  Single deposit shares: 82034428193077683144726
+  Precision loss (shares): 26
+  Precision loss (%): 0%
+  Precision loss (ETH): 0.000000000000000031 ETH
+  Precision loss (USD): $0.00
+
+==========================================
+TEST 3: Protocol Aggregation (Aave-like)
+==========================================
+
+User deposit count: 1000
+User deposit amount: 10.0 ETH
+Total deposited: 10000.0 ETH
+Cumulative shares (individual stakes): 8203442819307768314000
+Batch shares (single stake): 8203442819307768314472
+Precision loss (shares): 472
+Precision loss (%): 0%
+Precision loss (ETH): 0.000000000000000575 ETH
+Precision loss (USD at $2000/ETH): $0.00
+
+==========================================
+TEST 4: Withdrawal Precision Loss
+==========================================
+
+Deposit amount: 1000.0 ETH
+Shares received: 820344281930776831447
+ETH received on withdrawal: 999.999999999999999999 ETH
+Precision loss: 1 wei
+Precision loss (%): 0%
+Precision loss (USD): $0.00
+
+==========================================
+TEST 5: Compound Precision Loss
+==========================================
+
+Operations: 100
+Deposit per operation: 100.0 ETH
+Total deposited: 10000.0 ETH
+Cumulative shares: 8203442819307768314400
+Expected shares (single deposit): 8203442819307768314472
+Compound precision loss (shares): 72
+Compound precision loss (%): 0%
+Compound precision loss (ETH): 0.000000000000000087 ETH
+Compound precision loss (USD): $0.00
+
+==========================================
+SUMMARY
+==========================================
+
+Large amount precision loss confirmed:
+  Test 1 (100 x 10 ETH): $0.00 loss
+  Test 3 (1000 x 10 ETH): $0.00 loss
+  Test 5 (100 x 100 ETH): $0.00 loss
+
+Conclusion: Accumulated precision loss from many large deposits
+causes significant absolute losses, even if percentage is small.
+

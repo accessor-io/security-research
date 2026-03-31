@@ -1,0 +1,22 @@
+RHOSTS => 104.26.0.181
+THREADS => 20
+DICTIONARY => /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+[-] Msf::OptionValidateError One or more options failed to validate: DICTIONARY.
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:15: warning: already initialized constant Reline::FILENAME_COMPLETION_PROC
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:15: warning: previous definition of FILENAME_COMPLETION_PROC was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:16: warning: already initialized constant Reline::USERNAME_COMPLETION_PROC
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:16: warning: previous definition of USERNAME_COMPLETION_PROC was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:22: warning: already initialized constant Reline::Key
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:22: warning: previous definition of Key was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:28: warning: already initialized constant Reline::CursorPos
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:28: warning: previous definition of CursorPos was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:29: warning: already initialized constant Reline::DialogRenderInfo
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:29: warning: previous definition of DialogRenderInfo was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:41: warning: already initialized constant Reline::Core::ATTR_READER_NAMES
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:41: warning: previous definition of ATTR_READER_NAMES was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:161: warning: already initialized constant Reline::Core::DialogProc
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:161: warning: previous definition of DialogProc was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:211: warning: already initialized constant Reline::DEFAULT_DIALOG_PROC_AUTOCOMPLETE
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:211: warning: previous definition of DEFAULT_DIALOG_PROC_AUTOCOMPLETE was here
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:248: warning: already initialized constant Reline::DEFAULT_DIALOG_CONTEXT
+/opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/reline-0.6.2/lib/reline.rb:248: warning: previous definition of DEFAULT_DIALOG_CONTEXT was here

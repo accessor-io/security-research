@@ -1,0 +1,76 @@
+3325e26 (HEAD -> main, origin/main, origin/HEAD) Restyle UI to match ens.tools website
+53e0500 Simplify UI: remove excessive gradients and effects
+b0a0eb8 Redesign UI with dark terminal aesthetic
+08034f1 Fix missing state variables, imports, and TypeScript errors
+261e9c3 Fix React bugs: unused imports, stale callbacks, render-phase state updates, and separator logic
+ae4855f Move schemas README to docs folder and update gitignore
+9be62ad Add build automation and AI orchestration scripts
+56207d1 Add trailing newlines and minor config updates
+aaa669d Remove schemas README and add trailing newlines to lib files
+9921514 Rename Web3ProviderCompat to lowercase and add feature flags utility
+d1aa64e Add trailing newlines to devtools and hooks files
+1a07c6c Update UI styling with refined color scheme and aurora background
+b5e40e3 Add lazy loading, keyboard shortcuts, and console/app mode switching
+04f3ca9 Add build configuration and feature flags system
+a2c7c2d Add Kamiko-inspired marketplace component with modern UI
+7c357e9 Merge ErrorBoundary improvements: Add error boundary wrapper and enhance error handling
+327c7d8 Fix wallet connection detection and add scrolling to app views
+9ebd019 Merge pull request #3 from accessor-io/2025-11-01-cwk5-d2110
+40b06b1 (origin/test-setup, origin/2025-11-01-cwk5-d2110, 2025-11-07-ui-improvements, 2025-11-07-feature, 2025-11-01-cwk5-d2110) feat: UI improvements and industry-standard wallet connection
+95c3efa Update .gitignore to exclude documentation package folder
+ff9bdd9 Add documentation build artifacts to .gitignore
+ee58a1c Add USDC transaction tracking utilities and server documentation
+a4192cc Add new frontend features: contexts, database layer, and enhanced service modules
+2707126 Add server infrastructure: middleware, routes, services, and database migrations
+d381cfe Update components: enhance domain management, delegation, and workflow features
+6fb54dd Update marketplace and permission services with new features
+931e5dd Enhance ENS library: add write operations, update addresses, and improve transfer functionality
+9ab74c2 Consolidate Seaport service: merge advanced features and error handling into main service
+0c37ca9 Update FeeCollection contract with enhanced functionality
+18a5434 Add granular permissions system integration
+6a37e15 Merge pull request #1 from accessor-io/2025-11-01-cwk5-d2110
+783dafb Merge branch 'main' into 2025-11-01-cwk5-d2110
+b773fa0 Add additional components and utilities
+09354d0 Add ENS DNSSEC configuration tools
+fe1ad22 Improve user interface with enhanced styling and layout
+ba0bda6 feat: add home page with feature showcase
+9961733 (origin/cursor/implement-enterprise-ens-system-improvements-f69b) feat: Add ErrorBoundary and improve error handling
+1e6c7b8 Enhance user configuration handling with encryption and improve audit logging features
+5d96b49 (refs/original/refs/heads/main) feat: add export all data feature in settings
+8b0e46f feat: add export all data feature in settings
+bfa9e7e feat: add logging for group changes and edits
+dd3b49c feat: add logging for group changes and edits
+01e65ab feat: replace group assignment input with icon dropdown menu
+1a11666 feat: replace group assignment input with icon dropdown menu
+e0ba0ef (refs/original/HEAD) feat: update sidebar design - remove admin user footer and make header pink
+ddeb72b feat: update sidebar design - remove admin user footer and make header pink
+f1fef4b feat: make cards non-transparent with progressive background colors based on nesting depth
+aea825b feat: make cards non-transparent with progressive background colors based on nesting depth
+f558377 Improve wallet connection and UI organization
+c51d6cc Improve wallet connection and UI organization
+63b6a3d Add domain summary cards to expanded rows showing resolved address, resolver, status, and registration age
+7eb2ada Add loading states and disable buttons during wrap/unwrap operations
+d263a3f Add focus styling to expanded domain rows with blue background and left border
+65074f0 Update NameBrowser Wrap/Unwrap button to open ENS app
+580b9d9 Add native wrap/unwrap actions to quick action buttons in Dashboard and DomainManagement
+1bbf0a4 Fix Name Browser loading issue - remove problematic useEffect dependency and add better error handling
+887a80c Add quick action buttons to domain expansion rows in DomainManagement and NameBrowser
+41cc177 Add quick action buttons to domain expansion rows
+df2979b Update all branding references from ENS Enterprise Management System to ens.tools
+02898fb Add expandable listing details to marketplace and update branding
+f3fd7ae Add ENS Name Browser with advanced filtering, sorting, and premium auction pricing
+70bc1cb Replace mock data in AuditLog with real audit log service
+b7ecd8f Fix import paths in ENSIPXRegistration.tsx
+0a90105 Fix UI import paths in DomainManagement.tsx
+ec670c7 Replace all ENSIP-19 references with ENSIP-X and rename files accordingly
+425479a Fix import paths in App.tsx to use new file structure
+c1fa024 Fix border and font size adjustments in notes section
+34afb9b Refine notes section borders and font sizes
+9425050 Enhance notes section UI with subtle color and spacing
+e6f9093 Add toggleable notes section to expanded domain rows
+1bdcfca Remove admin user section from sidebar (replaced by wallet connect)
+33995c1 Fix toast stacking: add gap spacing between alerts
+2564f5c Update branding to ens.tools
+21b9309 Reorganize codebase into feature-based structure and fix import issues
+2f8f7fc Add schema preview editor and supporting services
+8019c0c Initial commit: ENS Enterprise Management System with unified contract registration workflow

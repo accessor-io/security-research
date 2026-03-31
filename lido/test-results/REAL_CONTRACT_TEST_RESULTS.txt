@@ -1,0 +1,117 @@
+Connecting to Ethereum mainnet...
+Lido stETH address: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+
+==========================================
+Real Protocol State Check
+==========================================
+
+Total pooled ether: 8632085.723726480795016992 ETH
+Total shares: 7081282.450048885447052191 ETH
+Share rate: 0.82034431499967636
+
+Share calculations for various amounts:
+  1.0 ETH -> 820344314999676360 shares
+  10.0 ETH -> 8203443149996763600 shares
+  100.0 ETH -> 82034431499967636001 shares
+  500.0 ETH -> 410172157499838180007 shares
+  1000.0 ETH -> 820344314999676360014 shares
+
+==========================================
+Many Deposits vs Single Deposit
+==========================================
+
+Deposit amount per transaction: 10.0 ETH
+Number of deposits: 100
+Total deposited: 1000.0 ETH
+
+Cumulative shares (many deposits): 820344314999676360000
+Single deposit shares: 820344314999676360014
+Precision loss (shares): 14
+Precision loss (%): 0.00000000 %
+Precision loss (ETH): 0.000000000000000017 ETH
+Precision loss (USD at $2000/ETH): $ 0.00
+
+==========================================
+Protocol Aggregation (Aave-like)
+==========================================
+
+User deposit count: 1000
+User deposit amount: 10.0 ETH
+
+  Processed 100/1000 deposits...
+  Processed 200/1000 deposits...
+  Processed 300/1000 deposits...
+  Processed 400/1000 deposits...
+  Processed 500/1000 deposits...
+  Processed 600/1000 deposits...
+  Processed 700/1000 deposits...
+  Processed 800/1000 deposits...
+  Processed 900/1000 deposits...
+  Processed 1000/1000 deposits...
+
+Total deposited: 10000.0 ETH
+Cumulative shares (individual stakes): 8203443149996763600000
+Batch shares (single stake): 8203443149996763600147
+Precision loss (shares): 147
+Precision loss (%): 0.00000000 %
+Precision loss (ETH): 0.000000000000000179 ETH
+Precision loss (USD at $2000/ETH): $ 0.00
+
+==========================================
+Withdrawal Precision Loss
+==========================================
+
+Deposit amount: 1000.0 ETH
+Shares received: 820344314999676360014
+ETH received on withdrawal: 999.999999999999999999 ETH
+Precision loss: 1 wei
+Precision loss (%): 0.0000000000 %
+Precision loss (USD): $ 0.00
+
+==========================================
+Various Deposit Sizes
+==========================================
+
+1 ETH (100 deposits):
+  Total deposited: 100.0 ETH
+  Cumulative shares: 82034431499967636000
+  Single deposit shares: 82034431499967636001
+  Precision loss: 1 shares
+  Precision loss (%): 0.00000000%
+  Precision loss (ETH): 0.000000000000000001 ETH
+
+10 ETH (100 deposits):
+  Total deposited: 1000.0 ETH
+  Cumulative shares: 820344314999676360000
+  Single deposit shares: 820344314999676360014
+  Precision loss: 14 shares
+  Precision loss (%): 0.00000000%
+  Precision loss (ETH): 0.000000000000000017 ETH
+
+100 ETH (100 deposits):
+  Total deposited: 10000.0 ETH
+  Cumulative shares: 8203443149996763600100
+  Single deposit shares: 8203443149996763600147
+  Precision loss: 47 shares
+  Precision loss (%): 0.00000000%
+  Precision loss (ETH): 0.000000000000000057 ETH
+
+500 ETH (100 deposits):
+  Total deposited: 50000.0 ETH
+  Cumulative shares: 41017215749983818000700
+  Single deposit shares: 41017215749983818000735
+  Precision loss: 35 shares
+  Precision loss (%): 0.00000000%
+  Precision loss (ETH): 0.000000000000000042 ETH
+
+1000 ETH (100 deposits):
+  Total deposited: 100000.0 ETH
+  Cumulative shares: 82034431499967636001400
+  Single deposit shares: 82034431499967636001470
+  Precision loss: 70 shares
+  Precision loss (%): 0.00000000%
+  Precision loss (ETH): 0.000000000000000085 ETH
+
+==========================================
+All tests completed successfully
+==========================================

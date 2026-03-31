@@ -1,0 +1,62 @@
+# Metasploit Resource Script for IP Investigation (Fixed)
+# Target: 151.101.41.91
+
+workspace -a fastly_investigation
+workspace fastly_investigation
+
+# Set global target
+setg RHOSTS 151.101.41.91
+
+# 1. Port Scanner
+use auxiliary/scanner/portscan/tcp
+set PORTS 53,80,443,8080,8443,22,21,25,110,143,993,995
+set THREADS 10
+run
+back
+
+# 2. HTTP Version Detection
+use auxiliary/scanner/http/http_version
+set RPORT 80
+run
+back
+
+# 3. HTTP Header Scanner
+use auxiliary/scanner/http/http_header
+set RPORT 80
+run
+back
+
+# 4. SSL/TLS Version Scanner
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 443
+run
+back
+
+# 5. HTTP Options/Methods
+use auxiliary/scanner/http/options
+set RPORT 80
+run
+back
+
+# 6. HTTP Title
+use auxiliary/scanner/http/title
+set RPORT 80
+run
+back
+
+# 7. SNMP Scanner
+use auxiliary/scanner/snmp/snmp_enum
+run
+back
+
+# 8. HTTP Robots.txt
+use auxiliary/scanner/http/robots_txt
+set RPORT 80
+run
+back
+
+# View results
+hosts
+services
+
+

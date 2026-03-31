@@ -1,0 +1,154 @@
+PORT 3000 INVESTIGATION FINDINGS
+=================================
+
+TARGET: 35.157.26.135:3000
+HOST: cbridge.celer.network
+
+KEY FINDINGS
+------------
+
+1. PORT STATUS: OPEN
+   - TCP connection succeeds
+   - Port accepts connections
+
+2. WAF/IDS PROTECTION: ACTIVE
+   - All suspicious requests are blocked
+   - Connection reset after ~19 seconds
+   - Pattern-based detection active
+
+3. BLOCKED PATTERNS:
+   - Command injection ($(id), backticks)
+   - Path traversal (../../../etc/passwd)
+   - SQL injection patterns
+   - XSS patterns (<script>)
+   - SSRF patterns (127.0.0.1, localhost)
+   - File upload attempts
+   - XXE patterns
+   - Deserialization attempts
+   - LDAP injection patterns
+   - Template injection patterns
+
+4. REQUEST BEHAVIOR:
+   - Connection established successfully
+   - Request sent completely
+   - No response received
+   - Connection reset after ~19 seconds
+   - Consistent reset pattern
+
+OBSERVATIONS
+------------
+
+1. Connection Reset Timing:
+   - Consistent ~19 second delay
+   - Happens after request is fully sent
+   - Indicates request analysis before blocking
+
+2. Detection Method:
+   - Pattern matching on request content
+   - Headers, paths, and parameters analyzed
+   - Both GET and POST requests blocked
+   - File uploads blocked
+
+3. Service Type:
+   - Likely HTTP-based service
+   - May be API endpoint
+   - Possibly requires authentication
+   - Could be WebSocket service
+
+NEXT STEPS
+----------
+
+1. Use Updated Script:
+   - Run: ./cbridge_port3000_service_identify.sh
+   - Uses only legitimate requests
+   - Tests common endpoints
+   - Avoids WAF triggers
+
+2. Test Legitimate Endpoints:
+   - /api, /v1, /health, /status
+   - /ping, /healthcheck, /metrics
+   - /info, /version
+
+3. Use Browser-Like Requests:
+   - Proper User-Agent strings
+   - Standard HTTP headers
+   - Accept headers
+   - Referer/Origin headers
+
+4. Test Different Methods:
+   - GET (normal browsing)
+   - POST (API calls)
+   - OPTIONS (CORS)
+   - HEAD (resource check)
+
+5. Test Protocols:
+   - HTTP/1.0 vs HTTP/1.1
+   - HTTPS/TLS
+   - WebSocket
+
+6. Space Out Requests:
+   - Add delays between requests
+   - Avoid rapid-fire requests
+   - Mimic human behavior
+
+RECOMMENDATIONS
+---------------
+
+1. AVOID:
+   - Command injection patterns
+   - Path traversal attempts
+   - SQL injection patterns
+   - XSS patterns
+   - SSRF patterns
+   - Suspicious headers
+   - Rapid requests
+
+2. USE:
+   - Browser-like User-Agents
+   - Standard HTTP headers
+   - Legitimate endpoints
+   - Proper Content-Type
+   - Accept headers
+   - Spaced-out requests
+
+3. TEST:
+   - Common API paths
+   - Health check endpoints
+   - Different HTTP methods
+   - Different protocols
+   - Different headers
+
+4. MONITOR:
+   - Connection behavior
+   - Response timing
+   - Error messages
+   - Different responses
+
+ALTERNATIVE APPROACHES
+----------------------
+
+If legitimate requests also fail:
+
+1. Test from different network
+2. Test through VPN/proxy
+3. Test with different IP
+4. Check service documentation
+5. Look for API documentation
+6. Test alternative ports (8000, 8080)
+7. Check for authentication requirements
+8. Test with proper credentials
+9. Use specialized tools (httpx, nuclei)
+10. Check service status pages
+
+CONCLUSION
+----------
+
+The service on port 3000 is:
+- Protected by active WAF/IDS
+- Blocking suspicious patterns
+- May respond to legitimate requests
+- Requires careful testing approach
+
+Updated script removes all suspicious patterns and uses only legitimate requests that should not trigger the WAF.
+
+

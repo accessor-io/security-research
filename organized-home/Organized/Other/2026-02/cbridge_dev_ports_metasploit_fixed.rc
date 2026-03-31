@@ -1,0 +1,273 @@
+workspace -a cbridge_dev_ports
+workspace cbridge_dev_ports
+setg RHOSTS 35.157.26.135 63.176.8.218
+
+use auxiliary/scanner/portscan/tcp
+set PORTS 3000,8000,8080
+set THREADS 10
+set CONNECTTIMEOUT 5
+run
+back
+
+use auxiliary/scanner/http/http_version
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_version
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_version
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_header
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_header
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_header
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/options
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/options
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/options
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/title
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/title
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/title
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_put
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_put
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_put
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/trace_axd
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/trace_axd
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/trace_axd
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/dir_scanner
+set RPORT 3000
+set VHOST cbridge.celer.network
+set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/dir_scanner
+set RPORT 8000
+set VHOST cbridge.celer.network
+set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/dir_scanner
+set RPORT 8080
+set VHOST cbridge.celer.network
+set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/backup_file
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/backup_file
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/backup_file
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_login
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HttpUsername admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_login
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HttpUsername admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/http_login
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HttpUsername admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HTTPClientTimeout 3
+run
+back
+
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 3000
+run
+back
+
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 8000
+run
+back
+
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 8080
+run
+back
+
+hosts
+services
+loot
+db_note -t host -a 35.157.26.135 -n "Ports 3000, 8000, 8080: TCP connections accepted but HTTP/HTTPS requests timeout/reset after ~19 seconds. May require specific protocols, headers, or rate limiting bypass."
+db_note -t host -a 63.176.8.218 -n "Ports 3000, 8000, 8080: TCP connections accepted but HTTP/HTTPS requests timeout/reset after ~19 seconds. May require specific protocols, headers, or rate limiting bypass."
+
+

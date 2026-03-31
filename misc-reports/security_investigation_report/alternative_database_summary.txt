@@ -1,0 +1,88 @@
+ALTERNATIVE DATABASE SEARCH SUMMARY
+====================================
+
+STATUS:
+=======
+
+Most major databases require login or CAPTCHA solving:
+- Facebook: Login required
+- Google: CAPTCHA blocking automated searches
+- LinkedIn: Login required
+- FastPeopleSearch: CAPTCHA required
+
+ACCESSIBLE DATABASES:
+====================
+
+1. TRUEPEOPLESEARCH:
+   - Free people search
+   - Search submitted for "Miriam Scott" in California
+   - Results pending
+
+2. SPOKEO (Previously searched):
+   - Found: Miriam A Scott
+   - Multiple California locations
+   - Vacaville connection (30 miles from American Canyon)
+
+3. THAT'STHEM (Previously searched):
+   - Phone 415-799-1189 → Miriam Scott
+   - Address: 817 Magnolia Rd. Marysville, CA
+
+4. JUDYRECORDS (Previously searched):
+   - Officer Jeff Scott: American Canyon PD
+   - Fennell case connection (2021)
+
+KEY FINDINGS:
+=============
+
+1. MIRIAM A SCOTT:
+   - Age 49
+   - Multiple California locations (Westminster, Vacaville, etc.)
+   - Aliases: Nathan Scott, Scott Nathan
+   - Relatives: Karen, Bert, David, Michael, Sean Scott
+
+2. OFFICER JEFF SCOTT:
+   - American Canyon Police Department
+   - Handled Makayla Fennell case (2021)
+   - Same last name as Miriam Scott
+
+3. GEOGRAPHIC CONNECTIONS:
+   - Vacaville: ~30 miles from American Canyon
+   - American Canyon: Where Fennell was arrested (2021)
+   - SF Bay Area: Multiple attack IPs clustered here
+
+RECOMMENDATIONS FOR MANUAL SEARCHES:
+====================================
+
+1. FACEBOOK:
+   - Manually search "Miriam Scott" + "American Canyon"
+   - Search "Jeff Scott" + "American Canyon Police"
+   - Check for mutual friends/connections
+   - Look for location tags in American Canyon/Vacaville
+
+2. GOOGLE:
+   - "Miriam Scott" + "American Canyon"
+   - "Jeff Scott" + "American Canyon Police"
+   - "Scott family" + "American Canyon"
+   - Check news archives, local papers
+
+3. PROPERTY RECORDS:
+   - Napa County Assessor: Search "Scott" in American Canyon
+   - Solano County Assessor: Search "Scott" in Vacaville/Benicia
+   - Check for property ownership
+
+4. BUSINESS RECORDS:
+   - California Secretary of State
+   - Search for businesses registered to Scott family
+
+5. PROFESSIONAL LICENSES:
+   - California POST (Peace Officer Standards and Training)
+   - Verify Jeff Scott's police certification
+
+6. LOCAL NEWSPAPERS:
+   - Napa Valley Register
+   - American Canyon Eagle
+   - Search archives for "Jeff Scott" or police mentions
+
+The automated tools are limited, but manual searches in these areas
+could reveal the critical connection between Jeff Scott and Miriam Scott!
+

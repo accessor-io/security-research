@@ -1,0 +1,420 @@
+{
+  "entities": {
+    "Person": [
+      {
+        "value": "Makayla Allisa Fennell",
+        "properties": "Aliases: Michael Albert Fennell; DOB: Unknown; Location: San Jose CA",
+        "notes": "Primary suspect - name changed 2018"
+      },
+      {
+        "value": "Michael Albert Fennell",
+        "properties": "Aliases: Makayla Allisa Fennell; DOB: Unknown; Location: California",
+        "notes": "Original name - changed to Makayla in 2018"
+      },
+      {
+        "value": "Miriam A Scott",
+        "properties": "Age: 49; Location: Westminster CA; Previous: Redding CA, Cypress CA, Anderson CA",
+        "notes": "Found via phone 415-799-1189"
+      },
+      {
+        "value": "Jeff Scott",
+        "properties": "Location: American Canyon CA; Occupation: Police Officer; Department: American Canyon PD",
+        "notes": "Officer in Fennell case 2021"
+      },
+      {
+        "value": "Thomas Albert Fennell",
+        "properties": "Location: Terre Haute IN; Relation: Possible relative",
+        "notes": "Indiana cases - same middle name"
+      },
+      {
+        "value": "Karen Scott",
+        "properties": "Relation: Relative of Miriam A Scott",
+        "notes": "Scott family member"
+      },
+      {
+        "value": "Bert Scott",
+        "properties": "Relation: Relative of Miriam A Scott",
+        "notes": "Scott family member"
+      },
+      {
+        "value": "David Scott",
+        "properties": "Relation: Relative of Miriam A Scott",
+        "notes": "Scott family member"
+      },
+      {
+        "value": "Michael Scott",
+        "properties": "Relation: Relative of Miriam A Scott",
+        "notes": "Scott family member"
+      },
+      {
+        "value": "Sean Scott",
+        "properties": "Relation: Relative of Miriam A Scott",
+        "notes": "Scott family member"
+      }
+    ],
+    "PhoneNumber": [
+      {
+        "value": "415-799-1189",
+        "properties": "Type: VoIP; Carrier: Bandwidth.com; Location: San Francisco CA; Associated: Miriam Scott",
+        "notes": "Found in investigation"
+      },
+      {
+        "value": "831-295-8951",
+        "properties": "Type: VoIP; Carrier: Bandwidth.com; Location: Salinas CA",
+        "notes": "Found in investigation"
+      }
+    ],
+    "IPAddress": [
+      {
+        "value": "73.15.155.38",
+        "properties": "ISP: Comcast; ASN: AS7922; Location: San Francisco CA 94102; Type: Residential",
+        "notes": "Attack IP - Bay Area"
+      },
+      {
+        "value": "98.51.0.114",
+        "properties": "ISP: Comcast; ASN: AS7922; Location: San Jose CA 95126; Type: Mobile",
+        "notes": "Attack IP - Bay Area"
+      },
+      {
+        "value": "2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9",
+        "properties": "ISP: Comcast; ASN: AS7922; Location: San Francisco CA; Type: IPv6",
+        "notes": "Attack IP - IPv6"
+      },
+      {
+        "value": "12.202.180.221",
+        "properties": "ISP: AT&T; ASN: AS7018; Location: Chicago IL; Type: Residential",
+        "notes": "Attack IP"
+      },
+      {
+        "value": "174.202.102.205",
+        "properties": "ISP: Verizon; ASN: AS701; Location: Indianapolis IN; Type: Mobile",
+        "notes": "Attack IP - Instacart fraud"
+      },
+      {
+        "value": "112.32.250.170",
+        "properties": "ISP: China Mobile; ASN: AS9808; Location: Guangzhou China; Type: Mobile",
+        "notes": "Attack IP"
+      },
+      {
+        "value": "66.51.117.186",
+        "properties": "ISP: Shadow Gaming; ASN: AS396919; Location: Portland OR; Type: Cloud/Proxy",
+        "notes": "Proxy IP"
+      },
+      {
+        "value": "45.85.129.205",
+        "properties": "ISP: Servers.com; ASN: AS7979; Location: Amsterdam Netherlands; Type: Proxy",
+        "notes": "Proxy IP"
+      },
+      {
+        "value": "194.5.3.63",
+        "properties": "ISP: Servers.com; ASN: AS7979; Location: Amsterdam Netherlands; Type: Proxy",
+        "notes": "Proxy IP"
+      }
+    ],
+    "Location": [
+      {
+        "value": "2304 Warfield Wy C San Jose CA 95122",
+        "properties": "County: Santa Clara; Source: Napa court case 2021",
+        "notes": "Fennell address from court records"
+      },
+      {
+        "value": "765 Geary Street San Francisco CA",
+        "properties": "County: San Francisco; Source: Suspected",
+        "notes": "Suspected address"
+      },
+      {
+        "value": "911 Donaldson Way East American Canyon CA 94503",
+        "properties": "County: Napa; Type: Police Department",
+        "notes": "American Canyon PD"
+      },
+      {
+        "value": "817 Magnolia Rd Marysville CA 95901",
+        "properties": "County: Yuba; Associated: Miriam Scott",
+        "notes": "Miriam Scott address"
+      },
+      {
+        "value": "2027 ASH Terre Haute IN 47802",
+        "properties": "County: Vigo; Associated: Thomas Albert Fennell",
+        "notes": "Indiana address"
+      },
+      {
+        "value": "American Canyon CA",
+        "properties": "County: Napa; Significance: Fennell case location",
+        "notes": "Case location"
+      },
+      {
+        "value": "San Jose CA",
+        "properties": "County: Santa Clara; Significance: Fennell address",
+        "notes": "Case location"
+      },
+      {
+        "value": "San Francisco CA",
+        "properties": "County: San Francisco; Significance: Attack IPs",
+        "notes": "Attack location"
+      },
+      {
+        "value": "Vacaville CA",
+        "properties": "County: Solano; Significance: Miriam Scott connection",
+        "notes": "Scott connection"
+      },
+      {
+        "value": "Benicia CA",
+        "properties": "County: Solano; Significance: Geographic proximity",
+        "notes": "Near American Canyon"
+      }
+    ],
+    "EmailAddress": [
+      {
+        "value": "timbeasley620@gmail.com",
+        "properties": "Type: Gmail; Usage: Instacart fraud; Identity: Fake (Timothy Beasley)",
+        "notes": "Fake identity email"
+      }
+    ],
+    "CourtCase": [
+      {
+        "value": "21CR000362",
+        "properties": "Court: Napa County Superior; Type: Criminal; Date: 2021-02-11; Defendant: Makayla Allisa Fennell",
+        "notes": "Napa drug case"
+      },
+      {
+        "value": "CIVDS1827287",
+        "properties": "Court: San Bernardino Superior; Type: Name Change; Date: 2018-10-18; Petitioner: Michael Albert Fennell",
+        "notes": "Name change case"
+      },
+      {
+        "value": "CRL003916",
+        "properties": "Court: Merced County; Type: Criminal; Date: 2010-09-28; Defendant: Michael Albert Fennell",
+        "notes": "False ID case"
+      },
+      {
+        "value": "84D05-1908-F6-002943",
+        "properties": "Court: Vigo Superior Court 5; Type: Criminal; Date: 2019-08-02; Defendant: Thomas Albert Fennell",
+        "notes": "Indiana case"
+      }
+    ],
+    "ASNumber": [
+      {
+        "value": "AS7922",
+        "properties": "ISP: Comcast; IPs: 3 attack IPs",
+        "notes": "Comcast ASN"
+      },
+      {
+        "value": "AS7979",
+        "properties": "ISP: Servers.com; IPs: 2 proxy IPs",
+        "notes": "Servers.com ASN"
+      },
+      {
+        "value": "AS396919",
+        "properties": "ISP: Shadow Gaming; Location: Portland OR; HQ: San Francisco CA",
+        "notes": "Shadow Gaming ASN"
+      }
+    ],
+    "Organization": [
+      {
+        "value": "American Canyon Police Department",
+        "properties": "Location: American Canyon CA; Officer: Jeff Scott",
+        "notes": "Fennell case department"
+      },
+      {
+        "value": "Comcast",
+        "properties": "Type: ISP; ASN: AS7922; Location: Multiple",
+        "notes": "Primary ISP for attacks"
+      },
+      {
+        "value": "Shadow Gaming",
+        "properties": "Type: Cloud Gaming/Proxy; HQ: 600 California St San Francisco CA",
+        "notes": "Proxy service"
+      },
+      {
+        "value": "Servers.com",
+        "properties": "Type: Hosting/Proxy; Location: Amsterdam Netherlands",
+        "notes": "Proxy service"
+      },
+      {
+        "value": "Bandwidth.com",
+        "properties": "Type: VoIP Provider; Phones: 415-799-1189, 831-295-8951",
+        "notes": "VoIP carrier"
+      },
+      {
+        "value": "Verizon",
+        "properties": "Type: Mobile Carrier; IP: 174.202.102.205",
+        "notes": "Mobile carrier"
+      }
+    ],
+    "Document": [
+      {
+        "value": "Name Change Decree 2018",
+        "properties": "Type: Court Decree; From: Michael Albert Fennell; To: Makayla Allisa Fennell",
+        "notes": "Official name change"
+      },
+      {
+        "value": "Criminal Case 21CR000362",
+        "properties": "Type: Court Case; Charges: Drug possession; Address: 2304 Warfield Wy C",
+        "notes": "Napa case"
+      },
+      {
+        "value": "Criminal Case CRL003916",
+        "properties": "Type: Court Case; Charges: False ID to peace officer",
+        "notes": "Merced case"
+      }
+    ]
+  },
+  "relationships": [
+    {
+      "type": "Relationship",
+      "value": "Makayla Allisa Fennell -> Michael Albert Fennell",
+      "properties": "Type: Name Change; Date: 2018-11-29",
+      "notes": "Name change relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "Makayla Allisa Fennell -> 2304 Warfield Wy C",
+      "properties": "Type: Address; Source: Court Case 21CR000362",
+      "notes": "Address relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "Michael Albert Fennell -> CIVDS1827287",
+      "properties": "Type: Petitioner; Date: 2018",
+      "notes": "Name change case"
+    },
+    {
+      "type": "Relationship",
+      "value": "Makayla Allisa Fennell -> 21CR000362",
+      "properties": "Type: Defendant; Date: 2021",
+      "notes": "Criminal case"
+    },
+    {
+      "type": "Relationship",
+      "value": "Jeff Scott -> 21CR000362",
+      "properties": "Type: Officer; Date: 2021",
+      "notes": "Case officer"
+    },
+    {
+      "type": "Relationship",
+      "value": "Jeff Scott -> American Canyon Police Department",
+      "properties": "Type: Employee",
+      "notes": "Employment"
+    },
+    {
+      "type": "Relationship",
+      "value": "Miriam A Scott -> 415-799-1189",
+      "properties": "Type: Associated Phone",
+      "notes": "Phone relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "415-799-1189 -> San Francisco CA",
+      "properties": "Type: Location",
+      "notes": "Phone location"
+    },
+    {
+      "type": "Relationship",
+      "value": "73.15.155.38 -> San Francisco CA",
+      "properties": "Type: Location",
+      "notes": "IP location"
+    },
+    {
+      "type": "Relationship",
+      "value": "98.51.0.114 -> San Jose CA",
+      "properties": "Type: Location",
+      "notes": "IP location"
+    },
+    {
+      "type": "Relationship",
+      "value": "73.15.155.38 -> AS7922",
+      "properties": "Type: ASN",
+      "notes": "IP to ASN"
+    },
+    {
+      "type": "Relationship",
+      "value": "98.51.0.114 -> AS7922",
+      "properties": "Type: ASN",
+      "notes": "IP to ASN"
+    },
+    {
+      "type": "Relationship",
+      "value": "Jeff Scott -> Miriam A Scott",
+      "properties": "Type: Possible Family; Evidence: Same last name",
+      "notes": "Potential family connection"
+    },
+    {
+      "type": "Relationship",
+      "value": "Miriam A Scott -> Karen Scott",
+      "properties": "Type: Relative",
+      "notes": "Family relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "Miriam A Scott -> Bert Scott",
+      "properties": "Type: Relative",
+      "notes": "Family relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "Miriam A Scott -> David Scott",
+      "properties": "Type: Relative",
+      "notes": "Family relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "Miriam A Scott -> Michael Scott",
+      "properties": "Type: Relative",
+      "notes": "Family relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "Miriam A Scott -> Sean Scott",
+      "properties": "Type: Relative",
+      "notes": "Family relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "73.15.155.38 -> Comcast",
+      "properties": "Type: ISP",
+      "notes": "IP to ISP"
+    },
+    {
+      "type": "Relationship",
+      "value": "98.51.0.114 -> Comcast",
+      "properties": "Type: ISP",
+      "notes": "IP to ISP"
+    },
+    {
+      "type": "Relationship",
+      "value": "66.51.117.186 -> Shadow Gaming",
+      "properties": "Type: Service Provider",
+      "notes": "Proxy relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "45.85.129.205 -> Servers.com",
+      "properties": "Type: Service Provider",
+      "notes": "Proxy relationship"
+    },
+    {
+      "type": "Relationship",
+      "value": "174.202.102.205 -> timbeasley620@gmail.com",
+      "properties": "Type: Used In Attack; Date: 2025-10-11",
+      "notes": "Instacart fraud"
+    },
+    {
+      "type": "Relationship",
+      "value": "Michael Albert Fennell -> CRL003916",
+      "properties": "Type: Defendant; Date: 2010",
+      "notes": "False ID case"
+    },
+    {
+      "type": "Relationship",
+      "value": "Thomas Albert Fennell -> 84D05-1908-F6-002943",
+      "properties": "Type: Defendant; Date: 2019",
+      "notes": "Indiana case"
+    },
+    {
+      "type": "Relationship",
+      "value": "Thomas Albert Fennell -> Michael Albert Fennell",
+      "properties": "Type: Possible Relative; Evidence: Same middle name",
+      "notes": "Potential family"
+    }
+  ]
+}

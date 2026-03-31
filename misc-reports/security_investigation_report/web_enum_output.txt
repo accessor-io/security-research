@@ -1,0 +1,160 @@
+======================================================================
+WEB DIRECTORY & FILE SERVER ENUMERATOR
+======================================================================
+Starting enumeration: 2026-01-30 21:43:12
+======================================================================
+
+
+======================================================================
+TARGET: 102.68.86.112 (ZA)
+Available Protocols: http, https, ssh
+======================================================================
+
+======================================================================
+Enumerating: http://102.68.86.112
+======================================================================
+  [*] Checking: /... ✓ ACCESSIBLE (Status: 200)
+      Content-Length: 615
+      Content-Type: text/html
+  [*] Checking: /admin... ✗
+  [*] Checking: /administrator... ✗
+  [*] Checking: /login... ✗
+  [*] Checking: /dashboard... ✗
+  [*] Checking: /api... ✗
+  [*] Checking: /files... ✗
+  [*] Checking: /uploads... ✗
+  [*] Checking: /download... ✗
+  [*] Checking: /downloads... ✗
+  [*] Checking: /backup... ✗
+  [*] Checking: /backups... ✗
+  [*] Checking: /data... ✗
+  [*] Checking: /share... ✗
+  [*] Checking: /shared... ✗
+  [*] Checking: /public... ✗
+  [*] Checking: /private... ✗
+  [*] Checking: /docs... ✗
+  [*] Checking: /documents... ✗
+  [*] Checking: /media... ✗
+  [*] Checking: /images... ✗
+  [*] Checking: /assets... ✗
+  [*] Checking: /static... ✗
+  [*] Checking: /tmp... ✗
+  [*] Checking: /temp... ✗
+  [*] Checking: /.git... ✗
+  [*] Checking: /.env... ✗
+  [*] Checking: /config... ✗
+  [*] Checking: /config.php... ✗
+  [*] Checking: /wp-admin... ✗
+  [*] Checking: /phpmyadmin... ✗
+  [*] Checking: /webmail... ✗
+  [*] Checking: /ftp... ✗
+  [*] Checking: /sftp... ✗
+  [*] Checking: /server-status... ✗
+  [*] Checking: /server-info... ✗
+  [*] Checking: /.well-known... ✗
+  [*] Checking: /robots.txt... ✗
+  [*] Checking: /sitemap.xml... ✗
+  [*] Checking: /.DS_Store... ✗
+  [*] Checking: /web.config... ✗
+  [*] Checking: /error_log... ✗
+
+  [*] Checking for directory listing...
+
+  [*] Checking for sensitive files...
+
+======================================================================
+Enumerating: https://102.68.86.112
+======================================================================
+  [*] Checking: /... ✓ ACCESSIBLE (Status: 200)
+      Content-Length: Unknown
+      Content-Type: text/html; charset=UTF-8
+  [*] Checking: /admin... ✗
+  [*] Checking: /administrator... ✗
+  [*] Checking: /login... ✗
+  [*] Checking: /dashboard... ✗
+  [*] Checking: /api... ✗
+  [*] Checking: /files... ✗
+  [*] Checking: /uploads... ✗
+  [*] Checking: /download... ✗
+  [*] Checking: /downloads... ✗
+  [*] Checking: /backup... ✗
+  [*] Checking: /backups... ✗
+  [*] Checking: /data... ✗
+  [*] Checking: /share... ✗
+  [*] Checking: /shared... ✗
+  [*] Checking: /public... ✗
+  [*] Checking: /private... ✗
+  [*] Checking: /docs... ✗
+  [*] Checking: /documents... ✗
+  [*] Checking: /media... ✗
+  [*] Checking: /images... ✗
+  [*] Checking: /assets... 🔒 FORBIDDEN
+  [*] Checking: /static... ✗
+  [*] Checking: /tmp... ✗
+  [*] Checking: /temp... ✗
+  [*] Checking: /.git... ✗
+  [*] Checking: /.env... ✗
+  [*] Checking: /config... ✗
+  [*] Checking: /config.php... ✗
+  [*] Checking: /wp-admin... ✗
+  [*] Checking: /phpmyadmin... ✗
+  [*] Checking: /webmail... ✗
+  [*] Checking: /ftp... ✗
+  [*] Checking: /sftp... ✗
+  [*] Checking: /server-status... ✗
+  [*] Checking: /server-info... ✗
+  [*] Checking: /.well-known... ✗
+  [*] Checking: /robots.txt... ✓ ACCESSIBLE (Status: 200)
+      Content-Length: 23
+      Content-Type: text/plain
+  [*] Checking: /sitemap.xml... ✗
+  [*] Checking: /.DS_Store... ✗
+  [*] Checking: /web.config... ✗
+  [*] Checking: /error_log... ✗
+
+  [*] Checking for directory listing...
+
+  [*] Checking for sensitive files...
+    [!] /.htaccess - Status: 200
+
+
+======================================================================
+TARGET: 34.228.70.126 (US)
+Available Protocols: ssh
+Hostname: ec2-34-228-70-126.compute-1.amazonaws.com
+======================================================================
+
+  [*] SSH available but no web services
+      SSH access requires credentials
+      Cannot enumerate without authentication
+
+
+======================================================================
+TARGET: 8.208.98.161 (SG)
+Available Protocols: ssh
+======================================================================
+
+  [*] SSH available but no web services
+      SSH access requires credentials
+      Cannot enumerate without authentication
+
+
+======================================================================
+TARGET: 65.86.166.103 (US)
+Available Protocols: ssh
+======================================================================
+
+  [*] SSH available but no web services
+      SSH access requires credentials
+      Cannot enumerate without authentication
+
+
+======================================================================
+ENUMERATION SUMMARY
+======================================================================
+
+Total Accessible Paths: 4
+Total Interesting Findings: 0
+
+[+] Results saved to: web_enumeration_results_20260130_214640.json
+======================================================================

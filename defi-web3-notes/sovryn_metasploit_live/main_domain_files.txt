@@ -1,0 +1,91 @@
+RHOSTS => sovryn.app
+VHOST => sovryn.app
+THREADS => 20
+[*] Using code '301' as not found for files with extension .null
+[*] Using code '301' as not found for files with extension .null
+[*] Using code '301' as not found for files with extension .null
+[*] Scanned 1 of 6 hosts (16% complete)
+[*] Using code '301' as not found for files with extension .backup
+[*] Using code '301' as not found for files with extension .backup
+[*] Using code '301' as not found for files with extension .backup
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Using code '301' as not found for files with extension .bak
+[*] Using code '301' as not found for files with extension .bak
+[*] Using code '301' as not found for files with extension .bak
+[*] Using code '301' as not found for files with extension .c
+[*] Using code '301' as not found for files with extension .c
+[*] Using code '301' as not found for files with extension .c
+[*] Using code '301' as not found for files with extension .cfg
+[*] Using code '301' as not found for files with extension .cfg
+[*] Using code '301' as not found for files with extension .cfg
+[*] Using code '301' as not found for files with extension .class
+[*] Using code '301' as not found for files with extension .class
+[*] Using code '301' as not found for files with extension .class
+[*] Using code '301' as not found for files with extension .copy
+[*] Using code '301' as not found for files with extension .copy
+[*] Using code '301' as not found for files with extension .copy
+[*] Using code '301' as not found for files with extension .conf
+[*] Using code '301' as not found for files with extension .conf
+[*] Using code '301' as not found for files with extension .conf
+[*] Using code '301' as not found for files with extension .exe
+[*] Using code '301' as not found for files with extension .exe
+[*] Using code '301' as not found for files with extension .exe
+[*] Using code '301' as not found for files with extension .html
+[*] Using code '301' as not found for files with extension .html
+[*] Using code '301' as not found for files with extension .html
+[*] Using code '301' as not found for files with extension .htm
+[*] Using code '301' as not found for files with extension .htm
+[*] Using code '301' as not found for files with extension .htm
+[*] Using code '301' as not found for files with extension .ini
+[*] Using code '301' as not found for files with extension .ini
+[*] Using code '301' as not found for files with extension .ini
+[*] Using code '301' as not found for files with extension .log
+[*] Using code '301' as not found for files with extension .log
+[*] Using code '301' as not found for files with extension .log
+[*] Using code '301' as not found for files with extension .old
+[*] Using code '301' as not found for files with extension .old
+[*] Using code '301' as not found for files with extension .old
+[*] Using code '301' as not found for files with extension .orig
+[*] Using code '301' as not found for files with extension .orig
+[*] Using code '301' as not found for files with extension .orig
+[*] Using code '301' as not found for files with extension .php
+[*] Using code '301' as not found for files with extension .php
+[*] Using code '301' as not found for files with extension .php
+[*] Using code '301' as not found for files with extension .tar
+[*] Using code '301' as not found for files with extension .tar
+[*] Using code '301' as not found for files with extension .tar
+[*] Using code '301' as not found for files with extension .tar.gz
+[*] Using code '301' as not found for files with extension .tar.gz
+[*] Using code '301' as not found for files with extension .tar.gz
+[*] Using code '301' as not found for files with extension .tgz
+[*] Using code '301' as not found for files with extension .tgz
+[*] Using code '301' as not found for files with extension .tgz
+[*] Using code '301' as not found for files with extension .tmp
+[*] Using code '301' as not found for files with extension .tmp
+[*] Using code '301' as not found for files with extension .tmp
+[*] Using code '301' as not found for files with extension .temp
+[*] Using code '301' as not found for files with extension .temp
+[*] Using code '301' as not found for files with extension .temp
+[*] Using code '301' as not found for files with extension .txt
+[*] Using code '301' as not found for files with extension .txt
+[*] Using code '301' as not found for files with extension .txt
+[*] Using code '301' as not found for files with extension .zip
+[*] Using code '301' as not found for files with extension .zip
+[*] Using code '301' as not found for files with extension .zip
+[*] Using code '301' as not found for files with extension ~
+[*] Using code '301' as not found for files with extension ~
+[*] Using code '301' as not found for files with extension ~
+[*] Using code '301' as not found for files with extension 
+[*] Using code '301' as not found for files with extension 
+[*] Using code '301' as not found for files with extension 
+[*] Using code '301' as not found for files with extension 
+[*] Using code '301' as not found for files with extension 
+[*] Using code '301' as not found for files with extension 
+[*] Scanned 4 of 6 hosts (66% complete)
+[*] Scanned 5 of 6 hosts (83% complete)
+[*] Scanned 5 of 6 hosts (83% complete)
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

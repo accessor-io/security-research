@@ -1,0 +1,221 @@
+================================================================================
+ADDITIONAL SECURITY TESTS AND FINDINGS
+================================================================================
+Device: 10.1.10.95:25806 (HiMediaServer)
+Test Date: 2025-11-02
+
+================================================================================
+1. CREATEOBJECT (FILE UPLOAD) TESTING
+================================================================================
+
+Test Results:
+- Attempted CreateObject with proper DIDL-Lite format
+- Response: ERROR 712 "Bad metadata"
+- File upload endpoint exists but requires specific metadata format
+- Traversal attempts in ContainerID properly rejected (Error 402)
+
+Status: File upload functionality requires proper DIDL-Lite metadata
+which needs further research to construct correctly.
+
+================================================================================
+2. MEDIA FILE DISCOVERY
+================================================================================
+
+Tested Containers:
+- Container ID 2 (All Tracks) - Empty
+- Container ID 5 (All Photos) - Empty  
+- Container ID 8 (All Videos) - Empty
+- Container ID 13 (Alarms) - Empty
+- Container ID 16 (Android) - Has 1 child (needs enumeration)
+- Container ID 46 (DCIM) - Empty
+- Container ID 49 (Download) - Empty
+- Container ID 52 (Movies) - Empty
+- Container ID 55 (Music) - Empty
+- Container ID 58 (Notifications) - Empty
+- Container ID 61 (Pictures) - Empty
+- Container ID 64 (Podcasts) - Empty
+- Container ID 67 (Ringtones) - Empty
+- Container ID 70 (dlna) - Empty
+
+Finding: All standard folders appear empty except Android folder
+which contains 1 item requiring further enumeration.
+
+================================================================================
+3. HTTP ENDPOINT DISCOVERY
+================================================================================
+
+Tested Common Endpoints:
+- /status, /info, /config, /settings, /control, /setup
+- /admin, /login, /api, /rest, /json, /xml, /wsdl
+- /index, /index.html, /favicon.ico, /robots.txt
+- /.well-known, /upnp, /dlna
+
+Result: All endpoints return 404 Not Found
+- Device only serves UPnP services on root path
+- No additional web interface discovered
+- No admin panel found
+
+================================================================================
+4. CONNECTION INFORMATION DISCLOSURE
+================================================================================
+
+GetCurrentConnectionInfo Test:
+Request: ConnectionID=0
+Response:
+- RcsID: -1
+- AVTransportID: -1
+- ProtocolInfo: (empty)
+- PeerConnectionManager: (empty)
+- PeerConnectionID: -1
+- Direction: Output
+- Status: OK
+
+Analysis:
+- Connection exists but shows default/empty values
+- No active media streaming
+- Status indicates connection is OK but idle
+- No sensitive information disclosed
+
+================================================================================
+5. INFORMATION DISCLOSURE TESTING
+================================================================================
+
+Test Vectors:
+- SQL Injection: '; DROP TABLE--
+- Path Traversal: ../../etc/passwd
+- Command Injection: $(id), `whoami`
+- XML Injection: <?xml, <script>
+- Control Characters: IFS, tabs, newlines
+
+Results:
+- All injection attempts: ERROR 701 "No such object"
+- No information leakage in error messages
+- No stack traces or system paths disclosed
+- No command execution observed
+- Consistent error handling
+
+Security Status: ✓ No information disclosure vulnerability
+
+================================================================================
+6. BUFFER OVERFLOW TESTING
+================================================================================
+
+Test: 1000 character string in ObjectID parameter
+Result: ERROR 701 "No such object"
+- Device handles long strings properly
+- No crash or timeout observed
+- No buffer overflow evident
+- Input length validation appears present
+
+Security Status: ✓ No buffer overflow vulnerability detected
+
+================================================================================
+7. UPnP SDK VULNERABILITY RESEARCH
+================================================================================
+
+SDK Identified: Portable SDK for UPnP devices/1.6.19
+
+Known Issues with UPnP:
+- Lack of authentication (by design)
+- Can be used for firewall bypass
+- SSDP amplification attacks possible
+- Historical vulnerabilities in UPnP implementations
+
+SDK Version 1.6.19:
+- Released: Needs verification of release date
+- Known CVEs: Requires specific research
+- Recommendation: Check for updates/patches
+
+================================================================================
+8. BROWSEMETADATA TESTING
+================================================================================
+
+Test: BrowseFlag=BrowseMetadata (instead of BrowseDirectChildren)
+Result: SUCCESS
+- Returns container metadata instead of children
+- Works correctly for ObjectID=10 (sdcard)
+- Returns: id, parentID, childCount, restricted, searchable
+- Useful for getting container info without listing contents
+
+Status: ✓ Function works as designed
+
+================================================================================
+9. REMAINING ENUMERATION TARGETS
+================================================================================
+
+Still Need to Enumerate:
+1. Container ID 16 (Android folder) - Has 1 child
+2. Container ID 6 (Photos > By Folder) - Has 1 child
+3. Container ID 9 (Videos > By Folder) - Has 1 child
+4. Any actual media items (items, not containers)
+5. File resource URLs when items are found
+
+Potential Discovery:
+- Actual media files with streaming URLs
+- Android app data or configuration
+- User-uploaded content
+- Shared media directories
+
+================================================================================
+10. ADDITIONAL SECURITY CONCERNS
+================================================================================
+
+IDENTIFIED RISKS:
+1. Unauthenticated Access (CRITICAL)
+   - No authentication required for any action
+   - Anyone on network can enumerate and control device
+
+2. UPnP Exposure (HIGH)
+   - Device advertises services on local network
+   - Could be exposed if router forwards ports
+   - SSDP amplification potential
+
+3. File Upload Capability (MEDIUM)
+   - CreateObject action exists
+   - Requires proper format (not yet successful)
+   - Could allow unauthorized file storage
+
+4. Firmware Version (MEDIUM)
+   - Linux 3.18.24 (2015-era kernel)
+   - Portable UPnP SDK 1.6.19 (version needs CVE check)
+   - May have unpatched vulnerabilities
+
+NOT IDENTIFIED:
+✗ Directory traversal (properly blocked)
+✗ Information disclosure (no error leakage)
+✗ Buffer overflow (handles long strings)
+✗ XML injection (proper parsing)
+✗ Command injection (blocked)
+✗ SQL injection (N/A - not applicable)
+
+================================================================================
+11. RECOMMENDATIONS
+================================================================================
+
+IMMEDIATE:
+1. Continue enumeration of remaining containers
+2. Research Portable UPnP SDK 1.6.19 CVEs
+3. Test file upload with complete DIDL-Lite format
+4. Check for media file URLs and streaming access
+
+SECURITY HARDENING:
+1. Implement authentication on SOAP endpoints
+2. Disable UPnP if not needed
+3. Update firmware if available
+4. Network segmentation/isolation
+5. Monitor UPnP traffic
+6. Disable file upload if not required
+
+INVESTIGATION:
+1. Complete directory enumeration
+2. Extract actual media file URLs
+3. Test media streaming access
+4. Verify file upload capability
+5. Check for firmware update mechanism
+
+================================================================================
+END OF ADDITIONAL SECURITY TESTS
+================================================================================
+
+
+

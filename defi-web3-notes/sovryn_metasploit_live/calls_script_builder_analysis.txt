@@ -1,0 +1,110 @@
+CALLSSCRIPTBUILDER LIBRARY ANALYSIS
+====================================
+
+OVERVIEW
+--------
+This is a Solidity library (not a contract) that builds Aragon EVM call scripts.
+Call scripts allow multiple contract calls to be executed atomically in a single
+transaction, which is essential for governance systems.
+
+LIBRARY STRUCTURE
+-----------------
+
+1. SPEC_ID Constant
+   - Value: 0x00000001 (4 bytes)
+   - Purpose: Aragon OS call script format identifier
+   - Reference: https://github.com/aragon/aragonOS/pull/182
+   - This is prepended to all call scripts to identify the format
+
+2. Context Struct
+   - Contains: bytes _result (the encoded call script)
+   - Purpose: Holds the accumulated call script data during construction
+
+FUNCTION BREAKDOWN
+------------------
+
+1. getResult(Context memory self) -> bytes memory
+   - Returns the encoded call script
+   - Pure function (no state changes)
+   - Simply returns self._result
+
+2. create() -> Context memory
+   - Creates a new empty call script
+   - Initializes with SPEC_ID (0x00000001)
+   - Returns a Context struct ready for adding calls
+
+3. create(address to, bytes memory data) -> Context memory
+   - Convenience function that creates and adds first call in one step
+   - Internally calls: addCall(create(), to, data)
+   - Returns Context with one call already added
+
+4. addCall(Context memory self, address to, bytes memory data) -> Context memory
+   - Adds a call to the existing script
+   - Encoding format per call:
+     * bytes20(to) - 20 bytes: target contract address
+     * bytes4(uint32(data.length)) - 4 bytes: length of call data
+     * data - variable length: the actual call data (function selector + params)
+   - Modifies self._result by concatenating new call data
+   - Returns modified Context
+
+CALL SCRIPT FORMAT
+------------------
+The final encoded format is:
+[SPEC_ID (4 bytes)][Call1][Call2][Call3]...
+
+Where each Call is:
+[Target Address (20 bytes)][Data Length (4 bytes)][Call Data (variable)]
+
+Example structure:
+0x00000001                    <- SPEC_ID
+0x1234...abcd                <- Target address 1 (20 bytes)
+0x00000064                   <- Data length 1 (4 bytes, 100 in decimal)
+0xabcd...                    <- Call data 1 (100 bytes)
+0x5678...ef01                <- Target address 2 (20 bytes)
+0x00000032                   <- Data length 2 (4 bytes, 50 in decimal)
+0xef01...                    <- Call data 2 (50 bytes)
+
+USAGE PATTERN
+-------------
+1. Start: ctx = CallsScriptBuilder.create()
+2. Add calls: ctx = CallsScriptBuilder.addCall(ctx, address1, data1)
+3. Add more: ctx = CallsScriptBuilder.addCall(ctx, address2, data2)
+4. Get result: bytes script = CallsScriptBuilder.getResult(ctx)
+5. Execute: Pass script to Aragon's EVM script executor
+
+SECURITY CONSIDERATIONS
+-----------------------
+- No input validation on addresses or data length
+- Data length is cast to uint32 (max ~4GB), but gas limits prevent abuse
+- Library functions are pure (no state changes)
+- The actual execution security depends on the Aragon executor contract
+- No access control in this library (it's just a builder)
+
+GAS OPTIMIZATION NOTES
+----------------------
+- Uses memory structs (not storage)
+- bytes.concat() is efficient for building byte arrays
+- Pure functions reduce gas costs
+- No loops or complex operations
+
+POTENTIAL VULNERABILITIES
+-------------------------
+1. Integer overflow: uint32(data.length) could theoretically overflow, but
+   Solidity 0.8.25 has built-in overflow protection
+2. Gas limit: Very large scripts could hit block gas limits
+3. No validation: Invalid addresses or malformed data are not checked
+4. Call script execution: Vulnerabilities would be in the executor, not this builder
+
+BYTECODE ESTIMATION
+-------------------
+This library compiles to approximately:
+- SPEC_ID constant: ~32 bytes (stored in bytecode)
+- create(): ~200-300 bytes
+- create(address, bytes): ~400-500 bytes  
+- addCall(): ~500-600 bytes
+- getResult(): ~100-150 bytes
+Total library bytecode: ~1.5-2 KB
+
+The library is deployed once and reused by contracts that link to it.
+
+

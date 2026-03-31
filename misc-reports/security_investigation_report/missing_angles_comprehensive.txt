@@ -1,0 +1,271 @@
+MISSING ANGLES AND UNEXPLORED INVESTIGATION PATHS
+==================================================
+
+WHAT WE'VE COVERED:
+===================
+
+DATABASES SEARCHED:
+-------------------
+1. JudyRecords - Court records (Fennell, Scott cases)
+2. That'sThem - People search (phone 415-799-1189)
+3. Spokeo - People search (Miriam A Scott found)
+4. Facebook - Attempted (login required)
+5. Google - Attempted (CAPTCHA blocked)
+6. LinkedIn - Attempted (login required)
+7. FastPeopleSearch - Attempted (CAPTCHA blocked)
+8. TruePeopleSearch - Attempted (CAPTCHA blocked)
+9. WhitePages - Attempted (format issues)
+
+KEY FINDINGS:
+-------------
+1. Officer Jeff Scott - American Canyon PD (Fennell case 2021)
+2. Miriam A Scott - Age 49, multiple CA locations, Vacaville connection
+3. Phone 415-799-1189 - Associated with Miriam Scott
+4. Vacaville, CA - ~30 miles from American Canyon (strongest geographic link)
+5. Scott relatives: Karen, Bert, David, Michael, Sean Scott
+6. Aliases: Nathan Scott, Scott Nathan (Miriam A Scott)
+
+WHAT MIGHT BE MISSING:
+======================
+
+1. PROPERTY RECORDS - NOT YET SEARCHED:
+   - Napa County Assessor website (American Canyon)
+   - Solano County Assessor website (Vacaville, Benicia)
+   - Direct property ownership searches for "Scott"
+   - Property tax records
+   - Real estate transaction records
+
+2. BUSINESS RECORDS - NOT YET SEARCHED:
+   - California Secretary of State business search
+   - Business licenses in Napa/Solano counties
+   - LLC/Corporation records
+   - Professional licenses
+
+3. PROFESSIONAL LICENSES - NOT YET SEARCHED:
+   - California POST (Peace Officer Standards and Training)
+   - Police officer certification database
+   - Professional licensing boards
+   - Employment verification
+
+4. VOTER REGISTRATION - NOT YET SEARCHED:
+   - California voter records
+   - Voter registration addresses
+   - Voting history locations
+
+5. DMV RECORDS - NOT YET SEARCHED:
+   - Vehicle registration records
+   - Driver's license addresses
+   - Vehicle ownership
+
+6. UTILITY RECORDS - NOT YET SEARCHED:
+   - Electric/gas utility records
+   - Water utility records
+   - Internet service records
+   - Could link addresses to names
+
+7. PHONE NUMBER DEEP DIVE - INCOMPLETE:
+   - Need to check if 415-799-1189 matches Miriam A Scott's 17 phones
+   - Need to check all Scott relatives' phone numbers
+   - Need to cross-reference with attack investigation phones
+   - Need to check phone 831-295-8951 more thoroughly
+
+8. ADDRESS CROSS-REFERENCE - INCOMPLETE:
+   - Need to check all 24 addresses from Miriam A Scott
+   - Need to verify if any match:
+     * American Canyon addresses
+     * Vacaville addresses
+     * Benicia addresses
+     * San Francisco addresses
+     * San Jose addresses (Fennell's 2304 Warfield Wy C)
+   - Need to check if any Scott addresses match attack IP locations
+
+9. EMAIL INVESTIGATION - NOT YET DONE:
+   - Miriam A Scott has 14 email addresses
+   - Need to cross-reference with:
+     * timbeasley620@gmail.com (Instacart fraud)
+     * Any other origin emails
+     * Email addresses from attack logs
+
+10. COURT RECORDS FILTERING - INCOMPLETE:
+    - "Scott, Miriam" - 20,827 cases (need California filter)
+    - "Nathan Scott" - 95,906 cases (need California filter)
+    - Need to filter to Napa/Solano counties specifically
+    - Need to check for identity fraud cases
+
+11. SCOTT RELATIVES - NOT FULLY SEARCHED:
+    - Karen Scott - Need to search
+    - Bert Scott - Need to search
+    - David Scott - Need to search
+    - Michael Scott - Started but incomplete
+    - Sean Scott - Need to search
+    - Need to check if any match Jeff Scott
+    - Need to check if any have American Canyon/Benicia connections
+
+12. ALIASES INVESTIGATION - INCOMPLETE:
+    - Nathan Scott - Need California-specific search
+    - Scott Nathan - Need California-specific search
+    - Need to check court records for these aliases
+    - Need to check if aliases have American Canyon connections
+
+13. FENNELL CASE DEEP DIVE - INCOMPLETE:
+    - Need to check if any Scott was witness in Fennell case
+    - Need to check if any Scott knows Fennell personally
+    - Need to check if any Scott has same addresses as Fennell
+    - Need to check case file for Scott mentions
+
+14. INSTACART FRAUD CONNECTION - INCOMPLETE:
+    - timbeasley620@gmail.com - Need to check if matches Miriam A Scott's emails
+    - "Timothy Beasley" - Need to check if matches any Scott aliases
+    - IP 174.202.102.205 - Need to check if connects to Scott addresses
+    - Need to check if Scott family has Instacart accounts
+
+15. ATTACK IP GEOGRAPHIC MATCHING - INCOMPLETE:
+    - Need to check if any Scott addresses match:
+      * 73.15.155.38 (SF)
+      * 98.51.0.114 (San Jose)
+      * 12.202.180.221 (Oakland)
+      * 174.202.102.205 (Indianapolis - but user from IN)
+    - Need to check if Scott family has connections to these locations
+
+16. TIMELINE ANALYSIS - NOT DONE:
+    - When did Miriam A Scott move to California?
+    - When did Jeff Scott work in American Canyon?
+    - Timeline of Fennell case (2021)
+    - Timeline of attacks (2025)
+    - Need to identify overlap periods
+
+17. SOCIAL MEDIA - BLOCKED:
+    - Facebook - Login required
+    - Instagram - Not attempted
+    - Twitter/X - Not attempted
+    - TikTok - Not attempted
+    - Need manual searches
+
+18. NEWS ARCHIVES - NOT SEARCHED:
+    - Napa Valley Register archives
+    - American Canyon Eagle archives
+    - Local newspaper archives
+    - Need to search for "Jeff Scott" mentions
+    - Need to search for "American Canyon Police" mentions
+    - Need to search for Fennell case coverage
+
+19. GENEALOGY DATABASES - NOT SEARCHED:
+    - Ancestry.com
+    - FamilySearch.org
+    - Could reveal family connections between Jeff and Miriam Scott
+
+20. OBITUARIES - NOT SEARCHED:
+    - Could reveal family connections
+    - Could reveal shared relatives
+
+21. YEARBOOKS - NOT SEARCHED:
+    - Could reveal if Jeff and Miriam Scott went to same schools
+    - Could reveal family connections
+
+22. PUBLIC EMPLOYEE SALARIES - NOT SEARCHED:
+    - California public employee salary databases
+    - Could verify Jeff Scott's employment
+    - Could reveal other Scott family members in public service
+
+23. POLICE DEPARTMENT ROSTERS - NOT SEARCHED:
+    - American Canyon PD roster
+    - Napa County Sheriff roster
+    - Could verify Jeff Scott's employment
+    - Could reveal other Scott family members
+
+24. CIVIL COURT RECORDS - INCOMPLETE:
+    - Need to check for civil cases involving Scott family
+    - Need to check for lawsuits
+    - Need to check for restraining orders
+
+25. BANKRUPTCY RECORDS - NOT SEARCHED:
+    - Federal bankruptcy court records
+    - Could reveal addresses and connections
+
+26. TAX RECORDS - NOT SEARCHED:
+    - Property tax records (public)
+    - Could reveal property ownership
+
+27. MARRIAGE RECORDS - NOT SEARCHED:
+    - Could reveal if Jeff and Miriam Scott are related through marriage
+    - Could reveal family connections
+
+28. DIVORCE RECORDS - NOT SEARCHED:
+    - Could reveal previous names
+    - Could reveal connections
+
+29. BIRTH RECORDS - NOT SEARCHED:
+    - Could reveal family connections
+    - Could reveal if Jeff and Miriam Scott are siblings
+
+30. DEATH RECORDS - NOT SEARCHED:
+    - Could reveal family connections
+    - Could reveal shared relatives
+
+31. IMMIGRATION RECORDS - NOT SEARCHED:
+    - Could reveal family origins
+    - Could reveal connections
+
+32. MILITARY RECORDS - NOT SEARCHED:
+    - Could reveal service history
+    - Could reveal connections
+
+33. SCHOOL RECORDS - NOT SEARCHED:
+    - Could reveal if Jeff and Miriam Scott attended same schools
+    - Could reveal family connections
+
+34. EMPLOYMENT RECORDS - INCOMPLETE:
+    - Need to verify Jeff Scott's employment
+    - Need to check employment history
+    - Need to check disciplinary actions
+
+35. IP ADDRESS REVERSE LOOKUPS - INCOMPLETE:
+    - Need to check if any Scott addresses match attack IP geolocations
+    - Need to check if any Scott family members have IP addresses in attack ranges
+
+36. PHONE CARRIER RECORDS - NOT ACCESSIBLE:
+    - Would need subpoena
+    - But could reveal connections
+
+37. ISP RECORDS - NOT ACCESSIBLE:
+    - Would need subpoena
+    - But could reveal connections
+
+38. CREDIT BUREAU RECORDS - NOT ACCESSIBLE:
+    - Would need legal process
+    - But could reveal addresses and connections
+
+39. FINANCIAL RECORDS - NOT ACCESSIBLE:
+    - Would need legal process
+    - But could reveal connections
+
+40. CELL TOWER RECORDS - NOT ACCESSIBLE:
+    - Would need subpoena
+    - But could reveal locations
+
+IMMEDIATE PRIORITY - MISSING ITEMS:
+===================================
+
+HIGH PRIORITY (Can do now):
+1. Property records search (county assessor websites)
+2. Business records search (California Secretary of State)
+3. Complete Scott relatives searches
+4. Filter court records to California only
+5. Cross-reference all addresses from Miriam A Scott
+6. Check if phone 415-799-1189 matches Miriam A Scott's phones
+7. Check if any emails match timbeasley620@gmail.com
+
+MEDIUM PRIORITY (Need manual work):
+8. News archives search
+9. Social media manual searches
+10. Professional licenses search
+11. Voter registration search
+
+LOW PRIORITY (Need legal process):
+12. ISP/carrier records (subpoena)
+13. Financial records (legal process)
+14. Cell tower records (subpoena)
+
+The investigation has good coverage but these missing angles could reveal
+the critical connection between Jeff Scott and Miriam Scott!
+

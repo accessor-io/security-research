@@ -1,0 +1,154 @@
+RPC ERROR RESPONSE ANALYSIS - sovryn.app
+==========================================
+Analysis Date: $(date)
+Endpoint: https://testnet.sovryn.app/rpc
+
+OBJECTIVE:
+==========
+Analyze error responses from RPC endpoint to identify information disclosure
+and understand what details are revealed through invalid parameter responses.
+
+TESTING METHODOLOGY:
+===================
+1. Test various RPC methods with invalid parameters
+2. Analyze error message content and structure
+3. Identify information disclosure in error responses
+4. Test if error messages reveal internal structure or validation logic
+
+RESULTS:
+========
+
+1. ERROR MESSAGE INFORMATION DISCLOSURE
+   -------------------------------------
+   
+   Error Response Structure (JSON-RPC 2.0):
+   {
+     "jsonrpc": "2.0",
+     "id": 1,
+     "error": {
+       "code": -32602,
+       "message": "Invalid address: null, empty or invalid hex value."
+     }
+   }
+   
+   Error Codes Identified:
+   - -32602: Invalid params (method parameters invalid)
+   - -32601: Method not found
+   
+   Information Disclosed:
+   a) Address Validation Logic:
+      - Error: "Invalid address: null, empty or invalid hex value"
+      - Reveals: Address validation checks for null, empty, and hex format
+      - Impact: Helps understand validation logic for address parameters
+   
+   b) Method Availability:
+      - Error: "method not found"
+      - Reveals: Which methods are available vs unavailable
+      - Example: debug_traceCall returns "method not found" (debug methods disabled)
+      - Impact: Can enumerate available RPC methods
+   
+   c) Parameter Validation:
+      - Error: "method parameters invalid"
+      - Reveals: Parameters are validated but error is generic
+      - Impact: Less information disclosure than specific validation errors
+
+2. FUNCTIONAL RPC METHODS DISCOVERED
+   ----------------------------------
+   
+   Methods That Work (Return Data):
+   - eth_chainId: Returns chain ID (0x1e = 30 decimal = RSK Testnet)
+   - eth_accounts: Returns empty array (expected)
+   - eth_getBalance: Returns balance for valid addresses
+   - eth_blockNumber: Returns current block number (0x6b2fdc = 6,999,900)
+   - eth_getCode: Returns contract code (0x for EOA, contract bytecode for contracts)
+   - eth_getStorageAt: Returns storage slot values
+   - eth_estimateGas: Returns gas estimates
+   - eth_getTransactionCount: Returns nonce
+   - eth_getTransactionByHash: Returns transaction data (null if not found)
+   - eth_getBlockByNumber: Returns full block data
+   - net_version: Returns network version (31)
+   
+   Methods That Fail:
+   - eth_sendTransaction: Returns "Invalid address" (expected - requires signed tx)
+   - personal_sendTransaction: Returns "method parameters invalid" (may not be supported)
+   - debug_traceCall: Returns "method not found" (debug methods disabled)
+   - Invalid methods: Return "method not found"
+
+3. DATA ACCESSIBLE VIA RPC
+   ------------------------
+   
+   Blockchain Data Exposed:
+   - Current block number: 6,999,900
+   - Block hash: 0x57202fd4877c1c8d19ba1785a9d0af2492bb2fb3beaad3445480c373a19893ac
+   - Block transactions: 5 transactions in latest block
+   - Account balances: Can query any address balance
+   - Contract code: Can retrieve contract bytecode
+   - Storage values: Can read contract storage slots
+   - Gas estimates: Can estimate gas for transactions
+   - Network version: 31 (RSK Testnet)
+   
+   Example Queries:
+   - WBTC Contract Balance: 0x2ea11e330cae100 (2,000,000,000,000,000,000 wei)
+   - Zero Address Balance: 0x0
+   - Contract Code: 0x (EOA) or bytecode (contract)
+   - Storage Slot 0: 0x0000000000000000000000000000000000000000000000000000000000000000
+
+4. SECURITY ASSESSMENT
+   --------------------
+   
+   POSITIVE FINDINGS:
+   - Error messages follow JSON-RPC 2.0 standard
+   - Dangerous methods (debug_traceCall) are disabled
+   - State-changing methods (eth_sendTransaction) require proper authentication/signing
+   - Generic error messages for some methods ("method parameters invalid")
+   
+   INFORMATION DISCLOSURE:
+   - Error messages reveal validation logic ("Invalid address: null, empty or invalid hex value")
+   - Can enumerate available RPC methods
+   - Can query blockchain data (balances, blocks, storage)
+   - Network and chain information exposed
+   
+   RISK ASSESSMENT:
+   - LOW-MEDIUM: Error messages reveal some validation logic
+   - LOW: Read-only blockchain data exposure (expected for public RPC)
+   - LOW: Method enumeration possible but limited impact
+   - LOW: No sensitive data exposed beyond public blockchain data
+
+5. COMPARISON WITH OTHER ENDPOINTS
+   --------------------------------
+   
+   Indexer API Error Messages:
+   - "Unsupported network: invalid" - Reveals network validation
+   - "Pool not found" - Generic, no information disclosure
+   - "Resource not found" - Generic
+   
+   Maintenance API Error Messages:
+   - Full stack traces exposed (HIGH information disclosure)
+   - Internal file paths revealed
+   
+   RPC Error Messages:
+   - Specific validation errors ("Invalid address: null, empty or invalid hex value")
+   - Method availability revealed ("method not found")
+   - Less severe than maintenance API but more detailed than indexer API
+
+CONCLUSION:
+===========
+
+The RPC endpoint error responses reveal:
+1. Validation logic for address parameters
+2. Available vs unavailable RPC methods
+3. Standard JSON-RPC 2.0 error codes
+
+However, this is LOW-MEDIUM risk because:
+- Error messages are somewhat generic for most cases
+- Read-only blockchain data exposure is expected for public RPC endpoints
+- No sensitive internal information exposed (unlike maintenance API stack traces)
+- Dangerous methods are properly disabled
+
+RECOMMENDATIONS:
+================
+1. Consider making error messages more generic for address validation
+2. Use consistent error messages across all methods
+3. Consider rate limiting to prevent enumeration
+4. Monitor for excessive method enumeration attempts
+

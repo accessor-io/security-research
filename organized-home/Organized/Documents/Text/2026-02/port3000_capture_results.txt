@@ -1,0 +1,56 @@
+=== PORT 3000 RESPONSE CAPTURE TESTING ===
+Target: 35.157.26.135:3000
+Note: Based on curl analysis, responses may take ~19 seconds
+
+[*] Test 1: HTTP/1.0 minimal (20s timeout)...
+[*] Testing: HTTP/1.0 (timeout: 20s)
+No response received
+---
+[*] Test 2: HTTP/1.1 with Host header (20s timeout)...
+[*] Testing: HTTP/1.1 Host (timeout: 20s)
+No response received
+---
+[*] Test 3: HTTP/1.1 Connection: keep-alive (20s timeout)...
+[*] Testing: HTTP/1.1 Keep-Alive (timeout: 20s)
+No response received
+---
+[*] Test 4: HTTP/1.1 Connection: close (20s timeout)...
+[*] Testing: HTTP/1.1 Close (timeout: 20s)
+No response received
+---
+[*] Test 5: HTTP POST (20s timeout)...
+[*] Testing: HTTP POST (timeout: 20s)
+No response received
+---
+[*] Test 6: HTTP OPTIONS (20s timeout)...
+[*] Testing: HTTP OPTIONS (timeout: 20s)
+No response received
+---
+[*] Test 7: HTTP HEAD (20s timeout)...
+[*] Testing: HTTP HEAD (timeout: 20s)
+No response received
+---
+[*] Test 8: No Host header (20s timeout)...
+[*] Testing: No Host (timeout: 20s)
+No response received
+---
+[*] Test 9: IP as Host (20s timeout)...
+[*] Testing: IP Host (timeout: 20s)
+No response received
+---
+[*] Test 10: WebSocket upgrade (20s timeout)...
+[*] Testing: WebSocket (timeout: 20s)
+No response received
+---
+[*] Test 11: Custom User-Agent (20s timeout)...
+[*] Testing: Custom UA (timeout: 20s)
+No response received
+---
+[*] Test 12: Authorization header (20s timeout)...
+[*] Testing: Auth Header (timeout: 20s)
+No response received
+---
+[*] Test 13: Long wait test (25s timeout, wait for reset)...
+Sending request and waiting 25 seconds for response or reset...
+
+=== TESTING COMPLETE ===

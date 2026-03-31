@@ -1,0 +1,11 @@
+RHOSTS => 104.26.0.181
+THREADS => 10
+[+] 104.26.0.181:80      : CF-RAY: 99d865662d7dc9e4-OTP
+[+] 104.26.0.181:80      : CACHE-CONTROL: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+[+] 104.26.0.181:80      : CONTENT-TYPE: text/plain; charset=UTF-8
+[+] 104.26.0.181:80      : REFERRER-POLICY: same-origin
+[+] 104.26.0.181:80      : SERVER: cloudflare
+[+] 104.26.0.181:80      : X-FRAME-OPTIONS: SAMEORIGIN
+[+] 104.26.0.181:80      : detected 6 headers
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

@@ -1,0 +1,55 @@
+HIGH PRIORITY INVESTIGATION - PROGRESS UPDATE
+==============================================
+
+COMPLETED:
+==========
+
+1. SCOTT RELATIVES COURT RECORDS - SEARCHES SUBMITTED:
+   - "Karen Scott California" - Search in progress
+   - "Bert Scott California" - Search in progress
+   - "David Scott California" - Search in progress
+   - "Sean Scott California" - Search in progress
+   - (Michael Scott - previously started)
+
+2. PROPERTY RECORDS - ACCESSING:
+   - Napa County Assessor - Found "Assessor Parcel Data" link
+   - Solano County Assessor - Need correct URL (404 on old link)
+   - Will search for "Scott" properties once access confirmed
+
+3. BUSINESS RECORDS - ATTEMPTED:
+   - California Secretary of State BizFile - Timeout (may need manual access)
+
+FINDINGS SO FAR:
+================
+
+1. NAPA COUNTY ASSESSOR:
+   - Website accessible
+   - Has "Assessor Parcel Data" service
+   - Need to navigate to search function
+   - Can search by owner name "Scott"
+
+2. SOLANO COUNTY:
+   - Old URL returned 404
+   - Need to find correct assessor page
+   - Will search via main site
+
+3. COURT RECORDS:
+   - All 4 Scott relatives searches submitted
+   - Waiting for results
+   - Will check for:
+     * American Canyon connections
+     * Vacaville connections
+     * Napa County cases
+     * Any connections to Jeff Scott
+
+NEXT IMMEDIATE ACTIONS:
+========================
+
+1. Access Napa County parcel data search
+2. Find Solano County assessor search
+3. Wait for court record results
+4. Cross-reference any findings
+5. Check for property matches to known addresses
+
+The searches are in progress - results will reveal connections!
+

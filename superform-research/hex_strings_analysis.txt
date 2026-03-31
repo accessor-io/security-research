@@ -1,0 +1,68 @@
+# Analysis of 32-byte hex strings and Ethereum addresses in Superform JavaScript files
+
+## Summary
+Scanned 97 JavaScript files from Superform domains and found:
+
+### 64-character hex strings (32 bytes):
+- Total found: 13 strings across 6 files
+- Most common: Cryptographic hashes and encoded data
+
+### Ethereum addresses:
+- Total found: 527 addresses across 9 files
+- Notable addresses identified
+
+## Detailed Findings
+
+### 64-byte Hex Strings:
+
+1. **layout-effbdae4d9612377.js**:
+   - a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+2. **legacy_superform_xyz_layout-effbdae4d9612377.js**:
+   - a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+3. **legacy_superform_xyz_c45797af-306652af25162cf9.js**:
+   - 0100000000000000000000000000000000000000000000000000000000000000
+   - c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a
+   - 0000000000000000000000000000000000000000000000000000000000000080
+   - [5 more similar strings]
+
+4. **legacy_superform_xyz_9579-466799d9f69ee9ec.js**:
+   - 0000000000000000000000000000000000000000000000000000000000000040
+
+5. **legacy_superform_xyz_3276-bf26c75270e6f945.js**:
+   - a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+### Notable Ethereum Addresses:
+
+#### Well-known Token Contracts:
+- **USDC**: 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48
+- **USDT**: 0xdAC17F958D2ee523a2206206994597C13D831ec7
+
+#### Superform-specific Addresses:
+- 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913 (appears in multiple files)
+- 0xE6Dfba0953616Bacab0c9A8ecb3a9BBa77FC15c0
+- 0x43edB88C4B80fDD2AdFF2412A7BebF9dF42cB40e
+
+#### Special/System Addresses:
+- **Zero Address**: 0x0000000000000000000000000000000000000000 (appears frequently)
+- **Max Address**: 0xffffffffffffffffffffffffffffffffffffffff
+- **ETH Placeholder**: 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+
+#### Other Notable Addresses:
+- 0x000000000022D473030F116dDEE9F6B43aC78BA3
+- 0xca11bde05977b3631167028862be2a173976ca11 (appears frequently)
+
+## Files with Most Addresses:
+- legacy_superform_xyz_9579-466799d9f69ee9ec.js: 482 addresses
+- legacy_superform_xyz_984-1d48c19eeceb2717.js: 30 addresses
+- legacy_superform_xyz_2607-8cd3611e23007339.js: 5 addresses
+
+## Analysis:
+The JavaScript files contain extensive contract address data, suggesting these are frontend bundles that include:
+1. Token contract addresses for supported assets
+2. Protocol contract addresses
+3. Vault and strategy addresses
+4. Configuration data encoded as hex strings
+
+The presence of USDC and USDT addresses confirms Superform supports these major stablecoins.

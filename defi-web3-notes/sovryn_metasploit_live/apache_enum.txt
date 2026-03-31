@@ -1,0 +1,109 @@
+RHOSTS => 104.26.0.181
+THREADS => 10
+[*] http://104.26.0.181/~ - Trying UserDir: ''
+[+] http://104.26.0.181/ - Apache UserDir: '' found 
+[*] http://104.26.0.181/~4Dgifts - Trying UserDir: '4Dgifts'
+[+] http://104.26.0.181/ - Apache UserDir: '4Dgifts' found 
+[*] http://104.26.0.181/~abrt - Trying UserDir: 'abrt'
+[+] http://104.26.0.181/ - Apache UserDir: 'abrt' found 
+[*] http://104.26.0.181/~adm - Trying UserDir: 'adm'
+[+] http://104.26.0.181/ - Apache UserDir: 'adm' found 
+[*] http://104.26.0.181/~admin - Trying UserDir: 'admin'
+[+] http://104.26.0.181/ - Apache UserDir: 'admin' found 
+[*] http://104.26.0.181/~administrator - Trying UserDir: 'administrator'
+[+] http://104.26.0.181/ - Apache UserDir: 'administrator' found 
+[*] http://104.26.0.181/~anon - Trying UserDir: 'anon'
+[+] http://104.26.0.181/ - Apache UserDir: 'anon' found 
+[*] http://104.26.0.181/~_apt - Trying UserDir: '_apt'
+[+] http://104.26.0.181/ - Apache UserDir: '_apt' found 
+[*] http://104.26.0.181/~arpwatch - Trying UserDir: 'arpwatch'
+[+] http://104.26.0.181/ - Apache UserDir: 'arpwatch' found 
+[*] http://104.26.0.181/~auditor - Trying UserDir: 'auditor'
+[+] http://104.26.0.181/ - Apache UserDir: 'auditor' found 
+[*] http://104.26.0.181/~avahi - Trying UserDir: 'avahi'
+[+] http://104.26.0.181/ - Apache UserDir: 'avahi' found 
+[*] http://104.26.0.181/~avahi-autoipd - Trying UserDir: 'avahi-autoipd'
+[+] http://104.26.0.181/ - Apache UserDir: 'avahi-autoipd' found 
+[*] http://104.26.0.181/~backup - Trying UserDir: 'backup'
+[+] http://104.26.0.181/ - Apache UserDir: 'backup' found 
+[*] http://104.26.0.181/~bbs - Trying UserDir: 'bbs'
+[+] http://104.26.0.181/ - Apache UserDir: 'bbs' found 
+[*] http://104.26.0.181/~beef-xss - Trying UserDir: 'beef-xss'
+[+] http://104.26.0.181/ - Apache UserDir: 'beef-xss' found 
+[*] http://104.26.0.181/~bin - Trying UserDir: 'bin'
+[+] http://104.26.0.181/ - Apache UserDir: 'bin' found 
+[*] http://104.26.0.181/~bitnami - Trying UserDir: 'bitnami'
+[+] http://104.26.0.181/ - Apache UserDir: 'bitnami' found 
+[*] http://104.26.0.181/~checkfs - Trying UserDir: 'checkfs'
+[+] http://104.26.0.181/ - Apache UserDir: 'checkfs' found 
+[*] http://104.26.0.181/~checkfsys - Trying UserDir: 'checkfsys'
+[+] http://104.26.0.181/ - Apache UserDir: 'checkfsys' found 
+[*] http://104.26.0.181/~checksys - Trying UserDir: 'checksys'
+[+] http://104.26.0.181/ - Apache UserDir: 'checksys' found 
+[*] http://104.26.0.181/~chronos - Trying UserDir: 'chronos'
+[+] http://104.26.0.181/ - Apache UserDir: 'chronos' found 
+[*] http://104.26.0.181/~chrony - Trying UserDir: 'chrony'
+[+] http://104.26.0.181/ - Apache UserDir: 'chrony' found 
+[*] http://104.26.0.181/~cmwlogin - Trying UserDir: 'cmwlogin'
+[+] http://104.26.0.181/ - Apache UserDir: 'cmwlogin' found 
+[*] http://104.26.0.181/~cockpit-ws - Trying UserDir: 'cockpit-ws'
+[+] http://104.26.0.181/ - Apache UserDir: 'cockpit-ws' found 
+[*] http://104.26.0.181/~colord - Trying UserDir: 'colord'
+[+] http://104.26.0.181/ - Apache UserDir: 'colord' found 
+[*] http://104.26.0.181/~couchdb - Trying UserDir: 'couchdb'
+[+] http://104.26.0.181/ - Apache UserDir: 'couchdb' found 
+[*] http://104.26.0.181/~cups-pk-helper - Trying UserDir: 'cups-pk-helper'
+[+] http://104.26.0.181/ - Apache UserDir: 'cups-pk-helper' found 
+[*] http://104.26.0.181/~daemon - Trying UserDir: 'daemon'
+[+] http://104.26.0.181/ - Apache UserDir: 'daemon' found 
+[*] http://104.26.0.181/~dbadmin - Trying UserDir: 'dbadmin'
+[+] http://104.26.0.181/ - Apache UserDir: 'dbadmin' found 
+[*] http://104.26.0.181/~dbus - Trying UserDir: 'dbus'
+[+] http://104.26.0.181/ - Apache UserDir: 'dbus' found 
+[*] http://104.26.0.181/~debian - Trying UserDir: 'debian'
+[+] http://104.26.0.181/ - Apache UserDir: 'debian' found 
+[*] http://104.26.0.181/~Debian-exim - Trying UserDir: 'Debian-exim'
+[+] http://104.26.0.181/ - Apache UserDir: 'Debian-exim' found 
+[*] http://104.26.0.181/~Debian-snmp - Trying UserDir: 'Debian-snmp'
+[+] http://104.26.0.181/ - Apache UserDir: 'Debian-snmp' found 
+[*] http://104.26.0.181/~demo - Trying UserDir: 'demo'
+[+] http://104.26.0.181/ - Apache UserDir: 'demo' found 
+[*] http://104.26.0.181/~demos - Trying UserDir: 'demos'
+[+] http://104.26.0.181/ - Apache UserDir: 'demos' found 
+[*] http://104.26.0.181/~diag - Trying UserDir: 'diag'
+[+] http://104.26.0.181/ - Apache UserDir: 'diag' found 
+[*] http://104.26.0.181/~distccd - Trying UserDir: 'distccd'
+[+] http://104.26.0.181/ - Apache UserDir: 'distccd' found 
+[*] http://104.26.0.181/~dni - Trying UserDir: 'dni'
+[+] http://104.26.0.181/ - Apache UserDir: 'dni' found 
+[*] http://104.26.0.181/~dnsmasq - Trying UserDir: 'dnsmasq'
+[+] http://104.26.0.181/ - Apache UserDir: 'dnsmasq' found 
+[*] http://104.26.0.181/~dradis - Trying UserDir: 'dradis'
+[+] http://104.26.0.181/ - Apache UserDir: 'dradis' found 
+[*] http://104.26.0.181/~EZsetup - Trying UserDir: 'EZsetup'
+[+] http://104.26.0.181/ - Apache UserDir: 'EZsetup' found 
+[*] http://104.26.0.181/~fal - Trying UserDir: 'fal'
+[+] http://104.26.0.181/ - Apache UserDir: 'fal' found 
+[*] http://104.26.0.181/~fax - Trying UserDir: 'fax'
+[+] http://104.26.0.181/ - Apache UserDir: 'fax' found 
+[*] http://104.26.0.181/~ftp - Trying UserDir: 'ftp'
+[+] http://104.26.0.181/ - Apache UserDir: 'ftp' found 
+[*] http://104.26.0.181/~games - Trying UserDir: 'games'
+[+] http://104.26.0.181/ - Apache UserDir: 'games' found 
+[*] http://104.26.0.181/~gdm - Trying UserDir: 'gdm'
+[+] http://104.26.0.181/ - Apache UserDir: 'gdm' found 
+[*] http://104.26.0.181/~geoclue - Trying UserDir: 'geoclue'
+[+] http://104.26.0.181/ - Apache UserDir: 'geoclue' found 
+[*] http://104.26.0.181/~gnats - Trying UserDir: 'gnats'
+[+] http://104.26.0.181/ - Apache UserDir: 'gnats' found 
+[*] http://104.26.0.181/~gnome-initial-setup - Trying UserDir: 'gnome-initial-setup'
+[+] http://104.26.0.181/ - Apache UserDir: 'gnome-initial-setup' found 
+[*] http://104.26.0.181/~gopher - Trying UserDir: 'gopher'
+[+] http://104.26.0.181/ - Apache UserDir: 'gopher' found 
+[*] http://104.26.0.181/~gropher - Trying UserDir: 'gropher'
+[+] http://104.26.0.181/ - Apache UserDir: 'gropher' found 
+[*] http://104.26.0.181/~guest - Trying UserDir: 'guest'
+[+] http://104.26.0.181/ - Apache UserDir: 'guest' found 
+[*] http://104.26.0.181/~haldaemon - Trying UserDir: 'haldaemon'
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

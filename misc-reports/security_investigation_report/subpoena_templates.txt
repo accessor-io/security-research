@@ -1,0 +1,178 @@
+SUBPOENA TEMPLATES FOR DIRECT EVIDENCE
+======================================
+
+SUBPOENA 1: COMCAST CABLE COMMUNICATIONS
+=========================================
+
+TO: Comcast Cable Communications, LLC
+    1800 Bishops Gate Blvd
+    Mt Laurel, NJ 08054
+    Legal Department
+
+RE: Criminal Investigation - Unauthorized Computer Access
+Case Number: [TO BE ASSIGNED]
+
+Pursuant to [State/Federal Law], you are hereby required to produce the following records:
+
+1. Account holder information for the following IP addresses at the specified dates/times:
+   a. IP Address: 73.15.155.38
+      Date/Time: [SPECIFY ATTACK DATE/TIME]
+      Request: Account holder name, service address, billing address, phone numbers, email addresses
+   
+   b. IP Address: 98.51.0.114
+      Date/Time: [SPECIFY ATTACK DATE/TIME]
+      Request: Account holder name, service address, billing address, phone numbers, email addresses
+   
+   c. IP Address: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (IPv6)
+      Date/Time: [SPECIFY ATTACK DATE/TIME]
+      Request: Account holder name, service address, billing address, phone numbers, email addresses
+
+2. For each IP address, provide:
+   - Full legal name of account holder
+   - Service installation address
+   - Billing address
+   - All phone numbers associated with account
+   - All email addresses associated with account
+   - Payment method (credit card number, bank account)
+   - Account creation date
+   - Account status (active/inactive)
+   - Any account notes or flags
+
+3. Determine if all three IP addresses belong to the same account.
+
+4. Provide all IP address assignments for each account for the period [DATE RANGE].
+
+SUBPOENA 2: VERIZON WIRELESS
+=============================
+
+TO: Verizon Wireless
+    Legal Department
+    [ADDRESS]
+
+RE: Criminal Investigation - Identity Theft and Fraud
+Case Number: [TO BE ASSIGNED]
+
+Pursuant to [State/Federal Law], you are hereby required to produce the following records:
+
+1. Account holder information for IP address 174.202.102.205 on October 11, 2025 at approximately 10:21 PM Eastern Time.
+
+2. For the specified IP address and date/time, provide:
+   - Full legal name of account holder
+   - Cell tower location (GPS coordinates) at time of connection
+   - Device IMEI number
+   - Phone number associated with device
+   - Device type/model
+   - Billing address
+   - Account creation date
+   - All phone numbers on account
+   - All email addresses on account
+   - Payment method
+
+3. Provide cell tower location data for the device for the period October 10-12, 2025.
+
+SUBPOENA 3: INSTACART
+=====================
+
+TO: Instacart, Inc.
+    Legal Department
+    [ADDRESS]
+
+RE: Criminal Investigation - Account Compromise and Fraud
+Case Number: [TO BE ASSIGNED]
+
+Pursuant to [State/Federal Law], you are hereby required to produce the following records:
+
+1. Account information for account [YOUR ACCOUNT EMAIL] for the period [DATE RANGE].
+
+2. For the specified account, provide:
+   - All IP addresses used to access account
+   - All device information (IMEI, device type, OS)
+   - All account activity logs
+   - Payment information used
+   - All email addresses associated with account
+   - All phone numbers associated with account
+   - Account creation date
+   - Any account flags or security alerts
+
+3. Specifically provide information for the "New Shopper Agreement" signed on October 11, 2025 at 10:21:59 PM, including:
+   - IP address used (174.202.102.205)
+   - Device information
+   - All metadata associated with the signature
+
+SUBPOENA 4: DOCUSIGN
+====================
+
+TO: DocuSign, Inc.
+    Legal Department
+    [ADDRESS]
+
+RE: Criminal Investigation - Fraudulent Document Signature
+Case Number: [TO BE ASSIGNED]
+
+Pursuant to [State/Federal Law], you are hereby required to produce the following records:
+
+1. All records for Envelope ID: F57F0175-84C4-44E0-8D78-A27FD3A43308
+
+2. For the specified envelope, provide:
+   - Signature metadata
+   - Device fingerprint
+   - IP address information
+   - All available metadata
+   - Account information for signer
+   - Device information (IMEI, device type, OS)
+   - All IP addresses used
+
+SUBPOENA 5: GOOGLE (GMAIL)
+==========================
+
+TO: Google LLC
+    Legal Department
+    [ADDRESS]
+
+RE: Criminal Investigation - Fraud and Identity Theft
+Case Number: [TO BE ASSIGNED]
+
+Pursuant to [State/Federal Law], you are hereby required to produce the following records:
+
+1. Account information for email address: timbeasley620@gmail.com
+
+2. For the specified email account, provide:
+   - Account creation IP address
+   - Account creation date
+   - Recovery email address
+   - Recovery phone number
+   - All IP addresses used to access account
+   - Account activity logs
+   - All metadata available
+
+SUBPOENA 6: PROPERTY RECORDS
+============================
+
+TO: San Francisco Assessor's Office
+    San Jose Assessor's Office
+
+RE: Criminal Investigation - Address Verification
+Case Number: [TO BE ASSIGNED]
+
+Pursuant to [State/Federal Law], you are hereby required to produce the following records:
+
+1. Property records for:
+   a. 765 Geary Street, San Francisco, CA
+   b. 2304 Warfield Wy C, San Jose CA 95122
+
+2. For each property, provide:
+   - Current owner
+   - Current tenants (if rental)
+   - Historical ownership records
+   - Utility service records (Comcast, electricity, water)
+   - Any records showing "Makayla Allisa Fennell"
+   - Any records showing "Michael Albert Fennell"
+
+NOTES:
+======
+- These are templates - actual subpoenas must be issued by law enforcement or court
+- Dates and case numbers need to be filled in
+- Legal basis (state/federal law) needs to be specified
+- Some information may require court order, not just subpoena
+- Work with law enforcement to execute these properly
+

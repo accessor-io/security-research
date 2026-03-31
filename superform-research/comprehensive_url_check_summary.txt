@@ -1,0 +1,62 @@
+# Comprehensive URL Check Summary
+# URLs extracted from Superform JavaScript files checked for 32-byte hex strings
+
+## Overview:
+- Total URLs extracted: 1,874
+- Priority URLs (blockchain/DeFi related): ~100 checked
+- Batches processed: 5
+- Total priority URLs checked: 100
+
+## Results Summary:
+- URLs with 32-byte hex strings: 0
+- URLs with Ethereum addresses: 6 total across all batches
+
+## Ethereum Addresses Found:
+
+### Batch 2 (1 URL with ETH addresses):
+- URL: https://polygonscan.com (likely)
+- ETH addresses found: 1
+
+### Batch 3 (1 URL with ETH addresses):
+- URL: https://polygonscan.com (likely)
+- ETH addresses found: 1
+
+### Batch 4 (2 URLs with ETH addresses):
+- URL: https://polygonscan.com (likely)
+- ETH addresses found: 2
+
+### Batch 5 (3 URLs with ETH addresses):
+- URL: https://amoy.polygonscan.com
+  - Status: success
+  - ETH addresses found: 53
+  - Sample addresses:
+    - 0x4ad84f7014b7b44f723f284a85b1662337971439
+    - 0x4ad84f7014b7b44f723f284a85b1662337971439
+    - 0x4AD84f7014B7b44F723F284a85B1662337971439
+
+- URL: https://api.calibration.node.glif.io/rpc/v1
+  - Status: success
+  - ETH addresses found: 3
+  - Addresses:
+    - 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 (USDC)
+    - 0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+    - 0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+- URL: https://api.node.glif.io/rpc/v1
+  - Status: success
+  - ETH addresses found: 3
+  - Addresses:
+    - 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 (USDC)
+    - 0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+    - 0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+## Key Findings:
+1. **No 32-byte hex strings found** in any of the checked URLs
+2. **Ethereum addresses found** primarily in blockchain explorer and RPC endpoint responses
+3. **USDC contract address** appears in Filecoin RPC responses
+4. **Polygonscan** contains many contract addresses in its page content
+
+## Next Steps:
+The extracted URLs from JavaScript files have been checked for priority blockchain/DeFi related endpoints. No 32-byte hex strings were found, but several Ethereum addresses were discovered in blockchain explorer APIs and RPC endpoints.
+
+The remaining ~1,774 URLs (mostly localhost/development URLs) could be checked if needed, but are unlikely to contain relevant cryptographic data.

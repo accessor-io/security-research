@@ -1,0 +1,81 @@
+Metasploit Console Commands for IP Investigation
+Target: 151.101.41.91
+==================================================
+
+To use Metasploit console manually, run: msfconsole
+
+Then execute these commands:
+
+1. SET WORKSPACE
+   workspace -a fastly_investigation
+   workspace fastly_investigation
+
+2. PORT SCANNING
+   use auxiliary/scanner/portscan/tcp
+   set RHOSTS 151.101.41.91
+   set PORTS 53,80,443,8080,8443,22,21,25,110,143,993,995
+   set THREADS 10
+   run
+
+3. HTTP VERSION DETECTION
+   use auxiliary/scanner/http/http_version
+   set RHOSTS 151.101.41.91
+   set RPORT 80
+   run
+
+4. HTTP HEADER SCANNING
+   use auxiliary/scanner/http/http_header
+   set RHOSTS 151.101.41.91
+   set RPORT 80
+   run
+
+5. SSL/TLS VERSION SCANNING
+   use auxiliary/scanner/ssl/ssl_version
+   set RHOSTS 151.101.41.91
+   set RPORT 443
+   run
+
+6. SSL CERTIFICATE EXTRACTION
+   use auxiliary/scanner/ssl/ssl_cert
+   set RHOSTS 151.101.41.91
+   set RPORT 443
+   run
+
+7. HTTP METHODS TESTING
+   use auxiliary/scanner/http/http_methods
+   set RHOSTS 151.101.41.91
+   set RPORT 80
+   run
+
+8. HTTP TITLE EXTRACTION
+   use auxiliary/scanner/http/http_title
+   set RHOSTS 151.101.41.91
+   set RPORT 80
+   run
+
+9. DNS INFORMATION GATHERING
+   use auxiliary/gather/dns_info
+   set RHOSTS 151.101.41.91
+   set RPORT 53
+   run
+
+10. ROBOTS.TXT CHECK
+    use auxiliary/scanner/http/robots_txt
+    set RHOSTS 151.101.41.91
+    set RPORT 80
+    run
+
+VIEW RESULTS:
+   hosts          # View discovered hosts
+   services       # View discovered services
+   creds          # View credentials (if any)
+   notes          # View notes
+
+EXPORT RESULTS:
+   db_export -f xml investigation_results.xml
+   db_export -f json investigation_results.json
+
+EXIT:
+   exit
+
+

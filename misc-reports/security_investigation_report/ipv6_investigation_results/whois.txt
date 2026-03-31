@@ -1,0 +1,59 @@
+% IANA WHOIS server
+% for more information on IANA, visit http://www.iana.org
+% This query returned 1 object
+
+inet6num:     2600:0:0:0:0:0:0:0/12
+organisation: ARIN
+status:       ALLOCATED
+
+whois:        whois.arin.net
+
+changed:      2006-10-03
+source:       IANA
+
+# whois.arin.net
+
+NetRange:       2603:3000:: - 2603:30FF:FFFF:FFFF:FFFF:FFFF:FFFF:FFFF
+CIDR:           2603:3000::/24
+NetName:        COMCAST6NET
+NetHandle:      NET6-2603-3000-1
+Parent:         NET6-2600 (NET6-2600-1)
+NetType:        Direct Allocation
+OriginAS:       
+Organization:   Comcast Cable Communications, LLC (CCCS)
+RegDate:        2015-05-13
+Updated:        2021-01-25
+Ref:            https://rdap.arin.net/registry/ip/2603:3000::
+
+
+
+OrgName:        Comcast Cable Communications, LLC
+OrgId:          CCCS
+Address:        1800 Bishops Gate Blvd
+City:           Mt Laurel
+StateProv:      NJ
+PostalCode:     08054
+Country:        US
+RegDate:        2001-09-18
+Updated:        2020-11-18
+Ref:            https://rdap.arin.net/registry/entity/CCCS
+
+
+OrgRoutingHandle: ROUTI25-ARIN
+OrgRoutingName:   Routing
+OrgRoutingPhone:  +1-856-792-2300 
+OrgRoutingEmail:  routing@comcast.com
+OrgRoutingRef:    https://rdap.arin.net/registry/entity/ROUTI25-ARIN
+
+OrgTechHandle: IC161-ARIN
+OrgTechName:   Comcast Cable Communications Inc
+OrgTechPhone:  +1-856-792-2300 
+OrgTechEmail:  CNIPEO-Ip-registration@cable.comcast.com
+OrgTechRef:    https://rdap.arin.net/registry/entity/IC161-ARIN
+
+OrgAbuseHandle: NAPO-ARIN
+OrgAbuseName:   Network Abuse and Policy Observance
+OrgAbusePhone:  +1-888-565-4329 
+OrgAbuseEmail:  abuse@comcast.net
+OrgAbuseRef:    https://rdap.arin.net/registry/entity/NAPO-ARIN
+

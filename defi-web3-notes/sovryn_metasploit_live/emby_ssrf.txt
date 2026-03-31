@@ -1,0 +1,5 @@
+RHOSTS => 104.26.0.181
+THREADS => 10
+[*] Error: 104.26.0.181: Errno::ECONNREFUSED Failed to open TCP connection to :8096 (Connection refused - connect(2) for "" port 8096)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

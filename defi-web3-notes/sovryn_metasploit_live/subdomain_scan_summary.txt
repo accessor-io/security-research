@@ -1,0 +1,70 @@
+Subdomain Security Scan Summary
+Target: sovryn.app and subdomains
+Scan Date: $(date)
+
+SUBDOMAINS SCANNED:
+===================
+
+1. stay.sovryn.app
+   - HTTP Version: Scanned
+   - HTTP Headers: Detected (Cloudflare)
+   - Directory Scan: Completed
+   - Backup Files: Scanned
+   Status: Active subdomain
+
+2. origins.sovryn.app
+   - HTTP Version: Redirects to HTTPS (301)
+   - HTTP Headers: Detected (Cloudflare)
+   - Directory Scan: Completed
+   Status: Active subdomain, HTTPS enforced
+
+3. bos-origins.sovryn.app
+   - HTTP Version: Scanned
+   - HTTP Headers: Detected (Cloudflare)
+   Status: Active subdomain
+
+4. forum.sovryn.app
+   - HTTP Version: Redirects to forum.sovryn.com (301)
+   - HTTP Headers: CDCK-PROXY-ID detected (Cloudflare Enterprise)
+   - Location: https://forum.sovryn.com/
+   Status: Redirects to different domain (forum.sovryn.com)
+   Note: Different infrastructure detected
+
+MAIN DOMAIN:
+============
+- sovryn.app
+  - Directory Scan: Completed
+  - Backup Files: Scanned
+  - Files Directory: Scanned
+  Status: Active, Cloudflare + Netlify Edge
+
+KEY FINDINGS:
+=============
+- All subdomains behind Cloudflare protection
+- forum.sovryn.app redirects to forum.sovryn.com (different domain)
+- Cloudflare Enterprise detected on forum subdomain
+- HTTPS enforced on origins.sovryn.app
+- Multiple IP addresses in use (104.26.0.181, 172.67.68.94, 104.26.1.181, 184.104.178.43)
+
+NEXT STEPS:
+===========
+1. Test forum.sovryn.com separately (different domain)
+2. Perform deeper directory enumeration on accessible subdomains
+3. Test for subdomain takeover vulnerabilities
+4. Check for exposed API endpoints
+5. Test authentication mechanisms
+6. Look for exposed admin panels
+
+
+
+
+
+
+
+
+
+
+
+
+
+

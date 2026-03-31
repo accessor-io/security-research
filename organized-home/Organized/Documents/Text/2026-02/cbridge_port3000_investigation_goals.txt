@@ -1,0 +1,84 @@
+PORT 3000 INVESTIGATION - OBJECTIVES
+=====================================
+
+PRIMARY GOAL
+------------
+Identify what service/application is running on port 3000 at:
+- 35.157.26.135:3000
+- Host: cbridge.celer.network
+
+CURRENT SITUATION
+-----------------
+- Port 3000 is OPEN (TCP connection succeeds)
+- Service accepts connections but doesn't respond
+- All requests timeout or get reset after ~19 seconds
+- WAF/IDS is actively blocking suspicious patterns
+
+WHAT WE'RE TRYING TO DO
+------------------------
+
+1. IDENTIFY THE SERVICE
+   - What application is running?
+   - What framework/technology?
+   - What is its purpose?
+   - What endpoints are available?
+
+2. UNDERSTAND THE BEHAVIOR
+   - Why are connections being reset?
+   - What triggers the blocking?
+   - What requests are allowed?
+   - Is authentication required?
+
+3. FIND A WAY TO ACCESS
+   - What requests get through?
+   - What headers are needed?
+   - What endpoints exist?
+   - What protocol does it use?
+
+4. GATHER INFORMATION
+   - Service version
+   - Available endpoints
+   - Response format
+   - Authentication requirements
+
+WHY IT MATTERS
+--------------
+- Port 3000 is open but not responding
+- Need to understand what's hosted there
+- May be part of Celer Network bridge infrastructure
+- Could be API endpoint, web service, or monitoring tool
+- Understanding helps with security assessment
+
+CURRENT APPROACH
+----------------
+
+1. Test with legitimate requests (avoid WAF triggers)
+2. Test common endpoints (/api, /health, /status, etc.)
+3. Test different HTTP methods
+4. Test different protocols (HTTP, HTTPS, WebSocket)
+5. Test with proper headers
+6. Space out requests to avoid rate limiting
+
+WHAT WE'VE LEARNED
+------------------
+
+1. Service is protected by WAF/IDS
+2. Suspicious patterns trigger connection resets
+3. Legitimate requests may work
+4. Need to test carefully to avoid blocking
+
+NEXT STEPS
+----------
+
+1. Run updated service identification script
+2. Test legitimate endpoints only
+3. Monitor for any responses
+4. Document findings
+5. Adjust approach based on results
+
+SIMPLIFIED GOAL
+---------------
+Find out what's running on port 3000 and how to interact with it,
+without triggering the security protections.
+
+

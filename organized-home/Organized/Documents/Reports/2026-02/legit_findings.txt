@@ -1,0 +1,67 @@
+https://discuss.ens.domains/t/5-17-1-social-funding-request-ens-meta-governance-working-group-term-5-oct-window/19677?/ : 0x0f906ef744da4aace051305dff824fe7b000814f23af36f037f0dd23a1a94f98
+https://discuss.ens.domains/t/5-17-1-social-funding-request-ens-meta-governance-working-group-term-5-oct-window/19677?/ : 0x26a5c8dec547837495707e70446d1e7cd874a91f75753c602998f6e70083a266
+https://docs.ens.domains/dao/governance/process/executable-proposal-template.md/.js : 0x899ead1d9b9b98f63f6a60dc0939bef55dbe365e78c6a550f07be969a47f148b
+https://docs.ens.domains/dao/proposals/1.5/.js : Summary Increases the start price for the temporary premium added when names expire from
+https://docs.ens.domains/dao/proposals/1.9/.config : 0x00000000000000000000000000000000000000000000000000000000000000c8
+https://docs.ens.domains/dao/proposals/2.1/.toml : The list below shows the strategy that kpk will initially deploy after the Endowment has been seeded
+https://docs.ens.domains/dao/proposals/2.1/.toml : carried out through this executable proposal and the second and third installments will
+https://docs.ens.domains/dao/proposals/2.1/.toml : evaluate progress before committing all the funds while minimizing opportunity cost for the Endowment
+https://docs.ens.domains/dao/proposals/2.1/.toml : noted that these figures are approximate and the final numbers will depend
+https://docs.ens.domains/dao/proposals/2.1/.toml : previous post outlining the initial conditions and steps for creating the Endowment
+https://docs.ens.domains/dao/proposals/2.1/package.json : 0x00000000000000000000000000000000000000000000000000000000000000c8
+https://docs.ens.domains/dao/proposals/2.1/package.json : The list below shows the strategy that kpk will initially deploy after the Endowment has been seeded
+https://docs.ens.domains/dao/proposals/2.1/package.json : carried out through this executable proposal and the second and third installments will
+https://docs.ens.domains/dao/proposals/2.1/package.json : evaluate progress before committing all the funds while minimizing opportunity cost for the Endowment
+https://docs.ens.domains/dao/proposals/2.1/package.json : noted that these figures are approximate and the final numbers will depend
+https://docs.ens.domains/dao/proposals/2.1/package.json : previous post outlining the initial conditions and steps for creating the Endowment
+https://docs.ens.domains/dao/proposals/3.1.3/package.json : 0x00000000000000000000000000000000000000000000000000000000000000c8
+https://docs.ens.domains/dao/proposals/4.1/.env : 0x5748982aed143f51333befbc6cc490116648b85a2b0212fdfaf3ab848932c7ae
+https://docs.ens.domains/dao/proposals/4.10/ : 0x8e3c8812bd52d1760eb2bbf8dc603d68860741f80d489dc051017e863151a242
+https://docs.ens.domains/dao/proposals/4.4.3/ : 0x0a7bec3cd182dadbd043e77cf7a610a6e33c5228fabe407cb89c632b578b83a9
+https://docs.ens.domains/dao/proposals/4.4.3/ : this category are reserved for unforeseen grants and unexpected expenses for the term
+https://docs.ens.domains/dao/proposals/5.10/ : 0xa0b1bfadf6853b5b0d59d3c4d73c434fc6389339887d05de805361372eb17c3a
+https://docs.ens.domains/dao/proposals/5.10/ : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.15/ : prevent centralized control and ensure greater delegation and governance distribution over time
+https://docs.ens.domains/dao/proposals/5.17.2/config.json : 0xa9059cbb0000000000000000000000002686a8919df194aa7673244549e68d42
+https://docs.ens.domains/dao/proposals/5.17.2/config.json : 0xa9059cbb00000000000000000000000091c32893216de3ea0a55abb9851f581d
+https://docs.ens.domains/dao/proposals/5.17.3/ : 0x0f906ef744da4aace051305dff824fe7b000814f23af36f037f0dd23a1a94f98
+https://docs.ens.domains/dao/proposals/5.17.3/ : 0x26a5c8dec547837495707e70446d1e7cd874a91f75753c602998f6e70083a266
+https://docs.ens.domains/dao/proposals/5.2/.json : 0x6ba81cd2997288cc49ae1b95921ec8f107e8ffb9733321d53d488e2b30710b86
+https://docs.ens.domains/dao/proposals/5.2/.toml : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.2/config.json : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.20/.json : 0xa9059cbb0000000000000000000000002686a8919df194aa7673244549e68d42
+https://docs.ens.domains/dao/proposals/5.20/.json : 0xa9059cbb00000000000000000000000091c32893216de3ea0a55abb9851f581d
+https://docs.ens.domains/dao/proposals/5.20/.json : 0xa9059cbb000000000000000000000000cd42b4c4d102cc22864e3a1341bb0529
+https://docs.ens.domains/dao/proposals/5.22/.env : 0xa9059cbb0000000000000000000000002686a8919df194aa7673244549e68d42
+https://docs.ens.domains/dao/proposals/5.22/.env : 0xa9059cbb00000000000000000000000091c32893216de3ea0a55abb9851f581d
+https://docs.ens.domains/dao/proposals/5.23/ : 0xa0b1bfadf6853b5b0d59d3c4d73c434fc6389339887d05de805361372eb17c3a
+https://docs.ens.domains/dao/proposals/5.23/ : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.29/ : 0x095ea7b30000000000000000000000001ba8603da702602a8657980e825a6daa
+https://docs.ens.domains/dao/proposals/5.29/ : 0x095ea7b30000000000000000000000003466eb008edd8d5052446293d1a7d212
+https://docs.ens.domains/dao/proposals/5.29/ : 0x395093510000000000000000000000001d65c6d3ad39d454ea8f682c49ae7744
+https://docs.ens.domains/dao/proposals/5.29/ : 0x45977d0300000000000000000000000000000000000000000000000000000017
+https://docs.ens.domains/dao/proposals/5.29/ : 0x57e6aa360000000000000000000000001ba8603da702602a8657980e825a6daa
+https://docs.ens.domains/dao/proposals/5.29/ : 0x94d37b5a0000000000000000000000001bb64af7fe05fc69c740609267d2abe3
+https://docs.ens.domains/dao/proposals/5.4.1/ : 0x4ef4b34d397e6ce1fbe1fbe3e94340dcf02d590fc9d93c7107a76282beb201c6
+https://docs.ens.domains/dao/proposals/5.4.1/ : 0x6a76120200000000000000000000000040a2accbd92bca938b02010e17a5b892
+https://docs.ens.domains/dao/proposals/5.4.1/ : 0xdd631a42ccc3762e285276043926c52b86dedbc70fa34dddd611585a38534a89
+https://docs.ens.domains/dao/proposals/5.4.1/.ts : prevent centralized control and ensure greater delegation and governance distribution over time
+https://docs.ens.domains/dao/proposals/5.5/.json : 0xa0b1bfadf6853b5b0d59d3c4d73c434fc6389339887d05de805361372eb17c3a
+https://docs.ens.domains/dao/proposals/5.5/.json : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.7/ : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.7/.json : 0xa0b1bfadf6853b5b0d59d3c4d73c434fc6389339887d05de805361372eb17c3a
+https://docs.ens.domains/dao/proposals/5.7/.json : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.8/.ts : 0xf3a4673fe04a3ecfed4a2f066f6ced1539a5466d61630428333360b843653c54
+https://docs.ens.domains/dao/proposals/5.9/.config : 0xa9059cbb0000000000000000000000002686a8919df194aa7673244549e68d42
+https://docs.ens.domains/dao/proposals/5.9/.config : 0xa9059cbb00000000000000000000000091c32893216de3ea0a55abb9851f581d
+https://docs.ens.domains/dao/proposals/5.9/.js : prevent centralized control and ensure greater delegation and governance distribution over time
+https://docs.ens.domains/ensip/1/ensip-3-reverse-resolution.md/ : 0x8e3c8812bd52d1760eb2bbf8dc603d68860741f80d489dc051017e863151a242
+https://docs.ens.domains/ensip/1/package.json : 0x8e3c8812bd52d1760eb2bbf8dc603d68860741f80d489dc051017e863151a242
+https://ens.domains/blog/post/supporting-software-dependencies-with-drips/ : 0xa9059cbb0000000000000000000000002686a8919df194aa7673244549e68d42
+https://ens.domains/blog/post/supporting-software-dependencies-with-drips/ : 0xa9059cbb00000000000000000000000091c32893216de3ea0a55abb9851f581d
+https://ens.domains/blog/post/supporting-software-dependencies-with-drips/ : 0xa9059cbb000000000000000000000000cd42b4c4d102cc22864e3a1341bb0529
+https://support.ens.domains/en/articles/12311757-what-happens-when-an-ens-name-expires/.yaml : and other online services over time and with different browsers and devices
+https://support.ens.domains/en/articles/12311757-what-happens-when-an-ens-name-expires/.yaml : know which pages are the most and least popular and see how visitors move around the site
+https://support.ens.domains/en/articles/12311757-what-happens-when-an-ens-name-expires/.yaml : monitor and record personal information about you and your interactions with the site
+https://support.ens.domains/en/articles/12311757-what-happens-when-an-ens-name-expires/.yaml : show you ads online that they think will interest you and measure the ads
+https://support.ens.domains/en/articles/7900615-the-eth-address-record/.env : monitor and record personal information about you and your interactions with the site

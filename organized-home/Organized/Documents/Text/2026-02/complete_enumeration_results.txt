@@ -1,0 +1,264 @@
+================================================================================
+COMPLETE ENUMERATION RESULTS - Files, Ports, and Services
+================================================================================
+Device: 10.1.10.95:25806 (HiMediaServer / ANDROID_5A34B8)
+Date: 2025-11-02
+
+================================================================================
+1. OPEN PORTS DISCOVERED
+================================================================================
+
+TCP PORTS OPEN:
+
+Port 139 (NetBIOS-SSN):
+- Service: Samba smbd 3.X - 4.X
+- Workgroup: WORKGROUP
+- Protocol: SMB/CIFS
+- Risk: HIGH - File sharing service
+
+Port 445 (SMB):
+- Service: Samba smbd 3.X - 4.X  
+- Workgroup: WORKGROUP
+- Protocol: SMB/CIFS (Direct Host)
+- Risk: HIGH - File sharing service
+- Hostname: ANDROID_5A34B8
+- OS: Linux 3.18.24_hi3798mv2x
+
+Port 49152-49155 (UPnP):
+- Service: Portable SDK for UPnP devices 1.6.19
+- Multiple UPnP service endpoints
+- Protocol: HTTP/UPnP
+- Risk: MEDIUM - Additional UPnP services
+
+Port 25806 (Primary UPnP):
+- Service: HiMediaServer (MediaServer)
+- Protocol: HTTP/UPnP
+- Risk: MEDIUM (already discovered)
+
+================================================================================
+2. SMB/SAMBA SHARES (CRITICAL FINDING)
+================================================================================
+
+DISCOVERED:
+- Port 139: NetBIOS file sharing
+- Port 445: Direct SMB file sharing
+- Samba version: 3.X - 4.X
+- Workgroup: WORKGROUP
+- Hostname: ANDROID_5A34B8
+
+SECURITY IMPLICATIONS:
+- CRITICAL: File sharing service exposed
+- Potential for unauthenticated file access
+- Network file system access
+- Possible share enumeration
+- Data exfiltration risk
+
+NEXT STEPS REQUIRED:
+1. Enumerate SMB shares
+2. Test for anonymous access
+3. Attempt share mounting
+4. Check for password-protected shares
+5. Look for sensitive data exposure
+
+================================================================================
+3. ADDITIONAL UPnP PORTS
+================================================================================
+
+Port 49152, 49153, 49154, 49155:
+- All running Portable SDK for UPnP devices 1.6.19
+- Same kernel/OS version
+- Additional UPnP service instances
+- Need to test each for available services
+
+================================================================================
+4. FILES AND FOLDERS ENUMERATED
+================================================================================
+
+ANDROID DATA STRUCTURE:
+
+/android/data (ID: 19)
+├── com.android.vending (ID: 22, Children: 1)
+│   └── Google Play Store data
+├── com.google.android.gms (ID: 31, Children: 1)
+│   └── Google Mobile Services data
+└── com.siptv.mytv (ID: 37, Children: 1)
+    └── SIP TV app data (MyTV application)
+
+PHOTOS/VIDEOS STRUCTURE:
+
+Photos > By Folder:
+└── sdcard (ID: 11, Children: 11)
+    └── Same structure as Music > By Folder > sdcard
+
+Videos > By Folder:
+└── sdcard (ID: 12, Children: 11)
+    └── Same structure as Music > By Folder > sdcard
+
+SDCARD STRUCTURE (Multiple Instances):
+- ID: 10 (Music/By Folder)
+- ID: 11 (Photos/By Folder)
+- ID: 12 (Videos/By Folder)
+- All contain same 11 folders:
+  * Alarms (13)
+  * Android (16) → data (19)
+  * DCIM (46) - Camera photos
+  * Download (49)
+  * Movies (52)
+  * Music (55)
+  * Notifications (58)
+  * Pictures (61)
+  * Podcasts (64)
+  * Ringtones (67)
+  * dlna (70)
+
+APPLICATIONS DISCOVERED:
+1. com.android.vending (Google Play Store)
+2. com.google.android.gms (Google Mobile Services)
+3. com.siptv.mytv (SIP TV / MyTV application)
+
+================================================================================
+5. DEVICE INFORMATION
+================================================================================
+
+Hostname: ANDROID_5A34B8
+OS: Linux 3.18.24_hi3798mv2x
+Chipset: Hisilicon Hi3798mv2x
+Device Type: Android-based media server/TV box
+UPnP SDK: Portable SDK for UPnP devices/1.6.19
+
+Network Services:
+- UPnP MediaServer (multiple ports)
+- Samba/SMB file sharing
+- NetBIOS name service
+
+================================================================================
+6. SECURITY RISK ASSESSMENT (UPDATED)
+================================================================================
+
+CRITICAL RISKS:
+
+1. SMB/Samba File Sharing (NEW - HIGHEST PRIORITY)
+   - Ports 139 and 445 open
+   - File sharing service exposed
+   - Potential unauthenticated access
+   - Workgroup: WORKGROUP (default)
+   - Hostname exposed: ANDROID_5A34B8
+   - Risk Level: CRITICAL
+
+2. Multiple UPnP Services
+   - 5 UPnP endpoints discovered (25806, 49152-49155)
+   - All unauthenticated
+   - Potential service discovery
+   - Risk Level: HIGH
+
+3. Android Application Data Accessible
+   - Google Play Store data accessible
+   - Google Mobile Services data
+   - SIP TV app data
+   - Risk Level: MEDIUM-HIGH
+
+4. No Authentication
+   - All services unauthenticated
+   - Anyone on network can access
+   - Risk Level: CRITICAL
+
+MEDIUM RISKS:
+- Outdated kernel (3.18.24 from 2015)
+- Portable UPnP SDK 1.6.19 (may have CVEs)
+- Samba 3.X-4.X (version needs verification)
+
+================================================================================
+7. IMMEDIATE ACTIONS REQUIRED
+================================================================================
+
+HIGH PRIORITY:
+1. Test SMB share enumeration
+2. Attempt anonymous SMB access
+3. Check for password-protected shares
+4. List available SMB shares
+5. Test file read/write capabilities
+
+MEDIUM PRIORITY:
+1. Test additional UPnP ports (49152-49155)
+2. Enumerate services on each UPnP port
+3. Continue Android app folder enumeration
+4. Search for actual media files
+5. Extract file resource URLs
+
+LOW PRIORITY:
+1. Complete recursive directory enumeration
+2. Test SMB security settings
+3. Check for firmware update mechanisms
+
+================================================================================
+8. FILES AND DIRECTORIES SUMMARY
+================================================================================
+
+TOTAL ENUMERATED:
+- Containers: 25+ containers discovered
+- Folders: All SD card structure mapped
+- Applications: 3 Android apps identified
+- Services: 6 network services (UPnP + SMB)
+
+FILES FOUND:
+- Currently: 0 actual media files discovered
+- All containers appear empty of media items
+- Structure suggests organization but no content yet
+
+ADDITIONAL DISCOVERIES:
+- Multiple SD card instances (same structure, different paths)
+- Android application data folders
+- SMB file sharing service (separate from UPnP)
+
+================================================================================
+9. NETWORK ARCHITECTURE
+================================================================================
+
+Device Profile:
+- Android-based embedded Linux system
+- HiSilicon chipset (Chinese manufacturer)
+- Acts as media server and file server
+- Multiple network protocols (HTTP, UPnP, SMB, NetBIOS)
+
+Services Running:
+1. UPnP MediaServer (port 25806)
+2. UPnP Services (ports 49152-49155)
+3. Samba/SMB File Sharing (ports 139, 445)
+4. NetBIOS Name Service (port 139)
+
+Network Exposure:
+- Local network device (10.1.10.x)
+- Multiple services exposed
+- No visible firewall restrictions
+- All services accessible from local network
+
+================================================================================
+10. NEXT TESTING STEPS
+================================================================================
+
+SMB TESTING:
+- smbclient -L //10.1.10.95
+- smbclient //10.1.10.95/sharename -N
+- smbmap -H 10.1.10.95
+- enum4linux -a 10.1.10.95
+- Test anonymous access
+- Enumerate shares
+- Attempt file access
+
+UPnP PORTS:
+- Test each port (49152-49155) for services
+- Enumerate available actions
+- Check for different services
+
+CONTINUED ENUMERATION:
+- Android app subfolders (22, 31, 37)
+- Deep directory traversal
+- Search for media items
+- Extract resource URLs
+
+================================================================================
+END OF COMPLETE ENUMERATION RESULTS
+================================================================================
+
+
+

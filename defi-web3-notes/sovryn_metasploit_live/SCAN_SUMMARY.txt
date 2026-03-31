@@ -1,0 +1,54 @@
+Metasploit Scan Summary - sovryn.app (104.26.0.181)
+====================================================
+
+SCAN RESULTS:
+-------------
+- Target is behind Cloudflare CDN (104.26.0.181 is Cloudflare IP)
+- Port 80: Returns 403 Forbidden (Cloudflare protection)
+- Port 443: SSL/TLS handshake failures (Metasploit SSL implementation incompatible with modern TLS)
+- Most HTTP modules fail due to SSL/TLS version mismatch
+- Apache UserDir enumeration returns many results but likely false positives (Cloudflare 403 responses)
+
+LIMITATIONS IDENTIFIED:
+-----------------------
+1. Metasploit's SSL/TLS implementation is outdated and cannot negotiate with modern TLS 1.2+/1.3 servers
+2. Cloudflare CDN protection blocks direct IP access
+3. Cloudflare returns 403 Forbidden for most requests
+4. Many modules require SSL which fails immediately
+
+WORKING MODULES:
+----------------
+- Port 80 HTTP version detection: Detected Cloudflare server
+- Apache UserDir enumeration: Returns results (but likely false positives due to Cloudflare)
+- Port 25 SMTP: No response
+- Port 161 SNMP: Timeout
+- Port 21 FTP: No response
+- Port 22 SSH: Timeout
+
+RECOMMENDATIONS:
+----------------
+1. Use actual domain name (sovryn.app) instead of IP to bypass some Cloudflare restrictions
+2. Use external tools like curl, openssl, or nmap for SSL/TLS testing
+3. Focus on application-layer testing rather than infrastructure scanning
+4. Consider using Burp Suite or OWASP ZAP for web application testing
+5. For exploit/post/payload modules: These require active vulnerabilities or sessions, which cannot be established through Cloudflare
+
+NEXT STEPS:
+----------
+- Try scanning with domain name instead of IP
+- Use non-SSL modules on port 80
+- Focus on application-specific vulnerabilities rather than infrastructure
+- Consider manual testing with browser-based tools
+
+
+
+
+
+
+
+
+
+
+
+
+

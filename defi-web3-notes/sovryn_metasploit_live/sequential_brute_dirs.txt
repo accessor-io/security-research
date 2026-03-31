@@ -1,0 +1,5 @@
+RHOSTS => 104.26.0.181
+THREADS => 15
+[*] Using code '403' as not found.
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

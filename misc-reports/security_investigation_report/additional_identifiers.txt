@@ -1,0 +1,195 @@
+ADDITIONAL IDENTIFYING INFORMATION FOR INVESTIGATION
+=====================================================
+
+NETWORK TOPOLOGY ANALYSIS:
+
+Comcast Bay Area Network Blocks:
+1. 73.15.144.0/20 (73.15.144.0 - 73.15.159.255) = 4,096 possible IPs
+   Suspect IP: 73.15.155.38 (within range)
+   
+2. 98.51.0.0/20 (98.51.0.0 - 98.51.15.255) = 4,096 possible IPs
+   Suspect IP: 98.51.0.114 (within range)
+   
+3. 2603:3000::/24 (IPv6) = Massive IPv6 range
+   Suspect IP: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+
+CRITICAL CORRELATION OPPORTUNITY:
+The IPv4 (73.15.155.38) and IPv6 (2603:3024:...) addresses may belong to the 
+same Comcast customer account. Modern dual-stack connections assign both.
+Comcast can correlate these with subpoena.
+
+MOBILE CONNECTION ANALYSIS:
+
+San Jose Mobile IP: 98.51.0.114
+- Flagged as MOBILE connection by ip-api.com
+- Could be: smartphone, tablet, mobile hotspot, or USB modem
+- Comcast mobile customers can be traced through:
+  * IMEI/MEID (device identifier)
+  * SIM card serial number  
+  * Account billing information
+  * Cell tower triangulation logs
+
+China Mobile IP: 112.32.250.170
+- True mobile cellular connection in Guangzhou
+- Could indicate:
+  * Origin traveled to China
+  * Using VPN exit node in China
+  * Compromised device in China
+  * Collaborator in China
+
+DEVICE FINGERPRINTING OPPORTUNITIES:
+
+If you have access to server logs, look for:
+1. User-Agent strings (browser/OS identification)
+2. TLS fingerprints (cipher suites used)
+3. HTTP headers patterns
+4. Screen resolution
+5. Timezone settings
+6. Language preferences
+7. Cookies or session tokens
+
+TIMING ANALYSIS (Need timestamps from victim):
+
+Questions to answer with timestamps:
+- Were multiple IPs used simultaneously? (multiple devices/people)
+- Or sequentially? (single person switching connections)
+- What time of day? (timezone correlation)
+- Day of week patterns? (work vs personal)
+- Duration of each attempt?
+
+LEGAL DOCUMENTATION REQUIREMENTS:
+
+For police report, compile:
+1. Complete timeline of ALL unauthorized access attempts
+2. Screenshots of login notifications
+3. Email notifications from service provider
+4. This technical analysis
+5. Account security logs
+6. Any communication from origin
+7. List of compromised or targeted accounts
+8. Financial impact (if any)
+
+WHICH POLICE AGENCY TO CONTACT:
+
+Given Bay Area concentration:
+- San Francisco Police Department (Computer Crimes)
+- FBI San Francisco Field Office (for federal/international)
+- California Highway Patrol (Computer Crimes Investigation Unit)
+
+If victim is in different jurisdiction:
+- Local police (then refer to FBI)
+- FBI field office nearest to victim
+- FBI Internet Crime Complaint Center (IC3): ic3.gov
+
+SUBPOENA TARGETS (For Law Enforcement):
+
+Priority 1 - Comcast:
+Request for IPs: 73.15.155.38, 98.51.0.114, 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+Information needed:
+- Account holder name, address, phone
+- Billing information
+- Account creation date
+- Payment methods on file
+- Other IPs assigned to same account
+- Connection logs for dates in question
+- Whether IPs are from same account
+
+Priority 2 - AT&T:
+Request for IP: 12.202.180.221
+Small network block (128 addresses) = easier to narrow down
+Same information as Comcast request
+
+Priority 3 - Shadow:
+Request for IP: 66.51.117.186
+Information needed:
+- Customer account details
+- Payment information
+- Account creation date
+- Login history
+- Connection logs
+- Other IPs used by same customer
+
+Priority 4 - China Mobile (International):
+Request for IP: 112.32.250.170
+Requires: Mutual Legal Assistance Treaty (MLAT) request
+Timeline: 6-18 months for response
+Likelihood: Low (Chinese government cooperation limited)
+
+TECHNICAL EVIDENCE PRESERVATION:
+
+Document everything NOW before logs rotate:
+1. Save all email notifications
+2. Export account security logs
+3. Screenshot login history
+4. Save authentication logs
+5. Note: ISP logs typically kept 30-90 days
+
+REQUEST EXTENDED LOG RETENTION:
+Contact your service provider and request they preserve logs
+related to these unauthorized access attempts (legal hold).
+
+ADDITIONAL INVESTIGATIVE LEADS:
+
+1. Passive DNS Analysis:
+   - Check if these IPs have historical DNS queries
+   - May reveal what websites origin visits
+
+2. BGP Routing Analysis:
+   - Already confirmed AS7922 (Comcast) for 3 IPs
+   - Consistent routing pattern supports single origin theory
+
+3. GeoIP Precision vs Accuracy:
+   - Residential IP geolocation typically accurate to city level
+   - 5-10 mile radius typical error margin
+   - Origin likely within greater SF Bay Area metro
+
+4. Cross-Reference with Other Victims:
+   - Check if these IPs appear in breach databases
+   - Search security forums for similar attacks
+   - May be part of larger campaign
+
+BEHAVIORAL ANALYSIS:
+
+Origin Profile (based on TTPs):
+- Moderate technical sophistication
+- Based in SF Bay Area (primary residence)
+- Owns/uses mobile devices (Comcast mobile, possibly travels)
+- Knows to use anonymization sometimes (Shadow, international routes)
+- Makes OPSEC mistakes (direct connections without VPN)
+- Persistent (6 different IPs = multiple attempts)
+- Possibly targeted (not automated botnet)
+
+ADDITIONAL DATA TO COLLECT FROM VICTIM:
+
+1. Complete list of login attempt timestamps
+2. Which account/service was targeted?
+3. Were any attempts successful?
+4. Any 2FA codes received?
+5. Any password reset requests?
+6. Any social engineering attempts?
+7. Any prior contact with origin?
+8. Any idea who might target you?
+9. Recent disputes or conflicts?
+10. Value of targeted account?
+
+EVIDENCE THAT WOULD CONFIRM SINGLE ORIGIN:
+
+- Browser fingerprint matches across IPs
+- Same username/email used across attempts  
+- Same password attempted
+- Sequential timing (one IP stops, another starts)
+- Behavioral patterns (typing speed, common errors)
+
+STRONGEST PATH TO IDENTIFICATION:
+
+1. File police report immediately
+2. Police subpoena Comcast for all 3 Bay Area IPs
+3. If same account: IDENTITY CONFIRMED
+4. If different accounts: Police investigate all three
+5. Cross-reference with AT&T Chicago IP
+6. Build case with multiple data points
+
+TIME-SENSITIVE:
+ISP logs typically retained 30-90 days. Act quickly!
+
+=====================================================

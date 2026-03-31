@@ -1,0 +1,56 @@
+EXPLICIT METASPLOIT COMMANDS FOR 151.101.41.91
+===============================================
+
+Run these commands in your Metasploit console (msf > prompt):
+
+1. workspace -a fastly_investigation
+2. workspace fastly_investigation
+3. setg RHOSTS 151.101.41.91
+
+4. use auxiliary/scanner/portscan/tcp
+5. set PORTS 53,80,443,8080,8443,22,21,25,110,143,993,995
+6. set THREADS 10
+7. run
+8. back
+
+9. use auxiliary/scanner/http/http_version
+10. set RPORT 80
+11. run
+12. back
+
+13. use auxiliary/scanner/http/http_header
+14. set RPORT 80
+15. run
+16. back
+
+17. use auxiliary/scanner/ssl/ssl_version
+18. set RPORT 443
+19. run
+20. back
+
+21. use auxiliary/scanner/http/options
+22. set RPORT 80
+23. run
+24. back
+
+25. use auxiliary/scanner/http/title
+26. set RPORT 80
+27. run
+28. back
+
+29. use auxiliary/scanner/snmp/snmp_enum
+30. run
+31. back
+
+32. use auxiliary/scanner/http/robots_txt
+33. set RPORT 80
+34. run
+35. back
+
+36. hosts
+37. services
+
+OR use the resource script:
+resource /Users/acc/metasploit_run.rc
+
+

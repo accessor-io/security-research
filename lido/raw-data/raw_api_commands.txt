@@ -1,0 +1,35 @@
+export CONTRACT=0x5FbDB2315678afecb367f032d93F642f64180aa3
+export RPC=http://127.0.0.1:8545
+
+# Function to send eth_call with given data
+call() {
+  local DATA=$1
+  curl -s -X POST "$RPC" \
+    -H "Content-Type: application/json" \
+    --data "{\"jsonrpc\":\"2.0\",\"method\":\"eth_call\",\"params\":[{\"to\":\"$CONTRACT\",\"data\":\"$DATA\"},\"latest\"],\"id\":1}"
+}
+
+# List of eth_call data fields
+CALLDATAS=(
+  0x54d7ba3f
+  0x74717c53
+  0x926352e3
+  0xd6ee98bc
+  0xfd3ba9ad
+  0x0965fb19
+)
+
+# Execute each eth_call
+for cdata in "${CALLDATAS[@]}"; do
+  call "$cdata"
+done
+
+# Get contract bytecode
+curl -s -X POST "$RPC" \
+  -H "Content-Type: application/json" \
+  --data "{\"jsonrpc\":\"2.0\",\"method\":\"eth_getCode\",\"params\":[\"$CONTRACT\",\"latest\"],\"id\":1}"
+
+# Get current block number
+curl -s -X POST "$RPC" \
+  -H "Content-Type: application/json" \
+  --data "{\"jsonrpc\":\"2.0\",\"method\":\"eth_blockNumber\",\"params\":[],\"id\":1}"

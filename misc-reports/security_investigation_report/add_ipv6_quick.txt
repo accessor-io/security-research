@@ -1,0 +1,40 @@
+QUICK ADD: IPv6 Address to Maltego Graph
+=========================================
+
+ENTITY TO ADD:
+--------------
+Type: IPv6Address
+Value: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+
+PROPERTIES:
+-----------
+ISP: Comcast
+ASN: AS7922
+Location: San Francisco CA
+Type: IPv6
+Network Prefix: 2603:3024:1f00:bb00::/64
+Notes: Same /64 prefix as victim network - very close proximity
+
+CONNECTIONS TO MAKE:
+-------------------
+1. IPv6 → Location: San Francisco CA
+2. IPv6 → AS: COMCAST-7922
+3. IPv6 → IPv4: 73.15.155.38 (same location/ISP)
+4. IPv6 → Organization: Comcast (if exists)
+
+WHY IT'S IMPORTANT:
+------------------
+- Same /64 prefix as your network = same network segment
+- Proves very close geographic proximity
+- Strongest technical evidence of local origin
+- Critical investigation finding
+
+STEPS:
+------
+1. Right-click graph → Add Entity
+2. Search "IPv6" → Select IPv6Address
+3. Paste: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+4. Add properties above
+5. Connect to existing entities
+
+

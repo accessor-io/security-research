@@ -1,0 +1,160 @@
+CBridge Port 3000 Investigation Summary
+======================================
+
+TARGET INFORMATION
+------------------
+Primary Target: 35.157.26.135:3000
+Secondary Target: 63.176.8.218:3000
+Hostname: cbridge.celer.network
+
+PORT STATUS
+-----------
+Port 3000: OPEN (TCP connection succeeds)
+Port 8000: OPEN (confirmed)
+Port 8080: OPEN (confirmed)
+
+OBSERVED BEHAVIOR
+-----------------
+1. TCP Connection: SUCCESS
+   - TCP handshake completes successfully
+   - Connection established to port 3000
+   - No immediate connection rejection
+
+2. HTTP Requests: ALL TIMEOUT
+   - All HTTP methods (GET, POST, PUT, DELETE, PATCH, OPTIONS, HEAD) timeout
+   - Timeout duration: ~5 seconds
+   - No HTTP response received
+   - No error messages
+   - No RST packets observed
+
+3. Protocol Testing: NO RESPONSES
+   - HTTP/1.0: Timeout
+   - HTTP/1.1: Timeout
+   - HTTPS/TLS: Connection timeout
+   - WebSocket upgrade: Timeout
+   - Raw TCP: No response
+   - Various protocols tested: No responses
+
+4. Header Variations: NO IMPACT
+   - Different Host headers: No change
+   - Various User-Agents: No change
+   - Authentication headers: No change
+   - Custom headers: No change
+
+5. Path Testing: NO RESPONSES
+   - Root path (/): Timeout
+   - Common API paths: Timeout
+   - Health check endpoints: Timeout
+
+TESTING PERFORMED
+-----------------
+1. Basic HTTP requests (all methods)
+2. Raw TCP connections
+3. WebSocket upgrade attempts
+4. Various HTTP headers
+5. Different User-Agents
+6. Authentication headers
+7. Protocol-specific tests (gRPC, Redis, MongoDB, MySQL, etc.)
+8. Extended timeout tests (30 seconds)
+9. TLS/SSL connection attempts
+10. GraphQL endpoint testing
+11. JSON-RPC testing
+
+METASPLOIT TESTING
+------------------
+- Port scan: Port 3000 confirmed OPEN
+- HTTP version detection: No response
+- HTTP header scanning: No response
+- Directory scanning: No response
+- Various exploit checks: No applicable exploits found
+
+POSSIBLE CAUSES
+---------------
+
+1. FIREWALL/WAF BLOCKING (HIGH PROBABILITY)
+   - Deep packet inspection blocking HTTP
+   - Stateful firewall closing connections
+   - WAF silently dropping requests
+   - Network-level filtering
+
+2. RATE LIMITING / DDoS PROTECTION (MEDIUM PROBABILITY)
+   - IP-based rate limiting
+   - Connection throttling
+   - Bot protection
+   - Request frequency limits
+
+3. AUTHENTICATION REQUIREMENT (MEDIUM PROBABILITY)
+   - Service requires pre-authentication
+   - API key/token required
+   - Client certificate required
+   - Specific client identification needed
+
+4. PROTOCOL-SPECIFIC REQUIREMENTS (LOW-MEDIUM PROBABILITY)
+   - Custom protocol implementation
+   - WebSocket-only service
+   - gRPC or binary protocol
+   - Specific handshake required
+
+5. GEO-BLOCKING / IP FILTERING (LOW PROBABILITY)
+   - IP whitelist only
+   - Geographic restrictions
+   - VPN/proxy detection
+
+6. SERVICE CONFIGURATION (LOW PROBABILITY)
+   - Service in maintenance mode
+   - Service overloaded
+   - Virtual host routing issues
+
+KEY FINDINGS
+------------
+- Port is definitively OPEN at TCP level
+- Service accepts TCP connections
+- Service does NOT respond to any HTTP requests
+- All requests timeout after ~5 seconds
+- No error messages or responses received
+- Behavior is consistent across all test methods
+
+COMPARISON WITH OTHER PORTS
+----------------------------
+Port 3000: OPEN but non-responsive
+Port 8000: OPEN (behavior unknown)
+Port 8080: OPEN (behavior unknown)
+
+RECOMMENDATIONS
+---------------
+
+IMMEDIATE NEXT STEPS:
+1. Capture network traffic with tcpdump to analyze TCP handshake and packet flow
+2. Test from different network location/IP address
+3. Test with extended timeouts (60+ seconds)
+4. Test with specialized tools (httpx, nuclei, burp suite)
+5. Check Celer Network documentation for access requirements
+
+ADVANCED TESTING:
+1. Network traffic analysis (tcpdump/Wireshark)
+2. Test from different geographic location
+3. Test with VPN/proxy
+4. Test with different client certificates
+5. Test with Celer Network official client/API
+6. Check for service status/health endpoints
+7. Test alternative ports (8000, 8080) for comparison
+
+ALTERNATIVE APPROACHES:
+1. Review Celer Network bridge documentation
+2. Check for API documentation or developer guides
+3. Contact Celer Network support for access requirements
+4. Look for alternative endpoints or access methods
+5. Test with official Celer Network tools/clients
+
+CONCLUSION
+----------
+The service on port 3000 is accessible at the TCP level but appears to be:
+- Protected by firewall/WAF/rate limiting, OR
+- Requiring specific authentication/headers, OR
+- Using a non-HTTP protocol, OR
+- Configured for specific clients only
+
+The consistent timeout behavior suggests active blocking rather than service unavailability.
+Further investigation requires network traffic analysis and testing from different locations.
+
+

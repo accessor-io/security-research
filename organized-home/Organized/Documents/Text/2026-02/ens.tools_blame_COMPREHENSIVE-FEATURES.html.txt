@@ -1,0 +1,1114 @@
+327c7d83 (acc               2025-11-11 11:57:49 -0800    1) <!DOCTYPE html>
+327c7d83 (acc               2025-11-11 11:57:49 -0800    2) <html lang="en">
+327c7d83 (acc               2025-11-11 11:57:49 -0800    3) <head>
+327c7d83 (acc               2025-11-11 11:57:49 -0800    4)     <meta charset="UTF-8">
+327c7d83 (acc               2025-11-11 11:57:49 -0800    5)     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800    6)     <title>Comprehensive config Features - ENS Tools Documentation</title>
+327c7d83 (acc               2025-11-11 11:57:49 -0800    7)     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+327c7d83 (acc               2025-11-11 11:57:49 -0800    8)     <style>
+327c7d83 (acc               2025-11-11 11:57:49 -0800    9)         * {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   10)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   11)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   12)             box-sizing: border-box;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   13)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   14)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   15)         body {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   16)             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   17)             line-height: 1.7;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   18)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   19)             background-color: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   20)             display: flex;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   21)             min-height: 100vh;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   22)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   23)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   24)         .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   25)             width: 300px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   26)             background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   27)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   28)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   29)             overflow-y: auto;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   30)             position: fixed;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   31)             height: 100vh;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   32)             left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   33)             top: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   34)             box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   35)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   36)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   37)         .sidebar-header {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   38)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   39)             background: rgba(0,0,0,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   40)             border-bottom: 1px solid rgba(255,255,255,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   41)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   42)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   43)         .sidebar h1 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   44)             font-size: 1.4em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   45)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   46)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   47)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   48)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   49)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   50)         .sidebar h2 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   51)             font-size: 0.75em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   52)             margin: 20px 20px 10px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   53)             color: #95a5a6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   54)             text-transform: uppercase;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   55)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   56)             letter-spacing: 1.5px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   57)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   58)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   59)         .sidebar ul {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   60)             list-style: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   61)             margin: 0 0 20px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   62)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   63)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   64)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   65)         .sidebar li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   66)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   67)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   68)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   69)         .sidebar a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   70)             color: #bdc3c7;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   71)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   72)             display: block;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   73)             padding: 10px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   74)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   75)             border-left: 3px solid transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   76)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   77)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   78)         .sidebar a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   79)             background: rgba(52, 152, 219, 0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   80)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   81)             border-left-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   82)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   83)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   84)         .sidebar a.active {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   85)             background: rgba(52, 152, 219, 0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   86)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   87)             border-left-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   88)             font-weight: 500;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   89)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800   90)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800   91)         .search-box {
+327c7d83 (acc               2025-11-11 11:57:49 -0800   92)             width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   93)             padding: 12px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   94)             margin: 15px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   95)             border: 1px solid rgba(255,255,255,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   96)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   97)             background: rgba(0,0,0,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800   98)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800   99)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  100)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  101)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  102)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  103)         .search-box:focus {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  104)             outline: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  105)             border-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  106)             background: rgba(0,0,0,0.3);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  107)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  108)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  109)         .search-box::placeholder {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  110)             color: #95a5a6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  111)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  112)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  113)         .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  114)             flex: 1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  115)             margin-left: 300px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  116)             background: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  117)             padding: 50px 60px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  118)             max-width: 1100px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  119)             box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  120)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  121)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  122)         .main-content h1 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  123)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  124)             font-size: 2.5em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  125)             margin-bottom: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  126)             padding-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  127)             border-bottom: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  128)             font-weight: 700;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  129)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  130)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  131)         .main-content h2 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  132)             color: #34495e;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  133)             font-size: 1.8em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  134)             border-bottom: 2px solid #ecf0f1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  135)             padding-bottom: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  136)             margin-top: 50px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  137)             margin-bottom: 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  138)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  139)             scroll-margin-top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  140)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  141)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  142)         .main-content h3 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  143)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  144)             font-size: 1.4em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  145)             margin-top: 35px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  146)             margin-bottom: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  147)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  148)             scroll-margin-top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  149)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  150)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  151)         .main-content h4 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  152)             color: #666;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  153)             font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  154)             margin-top: 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  155)             margin-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  156)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  157)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  158)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  159)         .main-content code {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  160)             background-color: #f4f4f4;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  161)             padding: 3px 8px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  162)             border-radius: 4px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  163)             font-family: 'Fira Code', 'Courier New', monospace;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  164)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  165)             color: #e74c3c;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  166)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  167)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  168)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  169)         .main-content pre {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  170)             background-color: #2d2d2d;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  171)             color: #f8f8f2;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  172)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  173)             border-radius: 8px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  174)             overflow-x: auto;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  175)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  176)             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  177)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  178)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  179)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  180)         .main-content pre code {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  181)             background-color: transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  182)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  183)             color: inherit;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  184)             border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  185)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  186)             line-height: 1.6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  187)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  188)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  189)         .main-content blockquote {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  190)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  191)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  192)             padding: 15px 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  193)             background: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  194)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  195)             font-style: italic;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  196)             border-radius: 0 4px 4px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  197)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  198)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  199)         .main-content table {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  200)             border-collapse: collapse;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  201)             width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  202)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  203)             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  204)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  205)             overflow: hidden;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  206)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  207)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  208)         .main-content th, .main-content td {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  209)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  210)             padding: 12px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  211)             text-align: left;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  212)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  213)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  214)         .main-content th {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  215)             background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  216)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  217)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  218)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  219)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  220)         .main-content tr:nth-child(even) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  221)             background-color: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  222)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  223)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  224)         .main-content tr:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  225)             background-color: #f0f0f0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  226)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  227)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  228)         .main-content a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  229)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  230)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  231)             border-bottom: 1px solid transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  232)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  233)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  234)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  235)         .main-content a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  236)             color: #2980b9;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  237)             border-bottom-color: #2980b9;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  238)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  239)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  240)         .main-content ul, .main-content ol {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  241)             margin: 20px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  242)             padding-left: 35px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  243)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  244)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  245)         .main-content li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  246)             margin: 10px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  247)             line-height: 1.8;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  248)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  249)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  250)         .main-content li ul, .main-content li ol {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  251)             margin-top: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  252)             margin-bottom: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  253)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  254)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  255)         .main-content hr {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  256)             border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  257)             border-top: 2px solid #ecf0f1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  258)             margin: 40px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  259)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  260)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  261)         .main-content p {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  262)             margin: 15px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  263)             line-height: 1.8;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  264)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  265)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  266)         .table-of-contents {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  267)             background: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  268)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  269)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  270)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  271)             margin: 30px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  272)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  273)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  274)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  275)         .table-of-contents h3 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  276)             margin-top: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  277)             margin-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  278)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  279)             font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  280)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  281)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  282)         .table-of-contents ul {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  283)             list-style: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  284)             padding-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  285)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  286)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  287)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  288)         .table-of-contents li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  289)             margin: 8px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  290)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  291)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  292)         .table-of-contents a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  293)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  294)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  295)             display: block;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  296)             padding: 5px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  297)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  298)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  299)         .table-of-contents a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  300)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  301)             padding-left: 5px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  302)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  303)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  304)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  305)         @media (max-width: 1024px) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  306)             .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  307)                 transform: translateX(-100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  308)                 transition: transform 0.3s ease;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  309)                 z-index: 1000;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  310)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  311)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800  312)             .sidebar.open {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  313)                 transform: translateX(0);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  314)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  315)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800  316)             .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  317)                 margin-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  318)                 padding: 30px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  319)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  320)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800  321)             .menu-toggle {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  322)                 position: fixed;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  323)                 top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  324)                 left: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  325)                 z-index: 1001;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  326)                 background: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  327)                 color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  328)                 border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  329)                 padding: 10px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  330)                 border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  331)                 cursor: pointer;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  332)                 font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  333)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  334)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  335)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  336)         @media print {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  337)             .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  338)                 display: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  339)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  340)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800  341)             .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  342)                 margin-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  343)                 max-width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  344)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  345)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  346)     </style>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  347)     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  348)     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  349) </head>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  350) <body>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  351)     <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display: none;">☰</button>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  352)     <div class="sidebar" id="sidebar">
+327c7d83 (acc               2025-11-11 11:57:49 -0800  353)         <div class="sidebar-header">
+327c7d83 (acc               2025-11-11 11:57:49 -0800  354)             <h1>ENS Tools Docs</h1>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  355)         </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  356)         <input type="text" class="search-box" placeholder="Search documentation..." id="searchBox">
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800  357)         <h2>Getting Started</h2><ul><li><a href="ENSIP19-QUICKSTART.html" class="">ENSIP-19 Quick Start Guide</a></li><li><a href="PROJECT-OVERVIEW.html" class="">Project Overview</a></li></ul><h2>Core Documentation</h2><ul><li><a href="API-REFERENCE.html" class="">API Reference</a></li><li><a href="BUSINESS-LOGIC.html" class="">Business Logic</a></li><li><a href="CODE-USAGE.html" class="">Code Usage</a></li><li><a href="FUNCTIONALITY.html" class="">Functionality Documentation</a></li><li><a href="MISSING-ENS-FUNCTIONALITY.html" class="">Missing ENS Functionality Analysis</a></li><li><a href="MISSING-FUNCTIONALITY-REPORT.html" class="">Missing Functionality Report</a></li><li><a href="TERMINAL-USAGE.html" class="">Terminal Usage</a></li></ul><h2>Implementation</h2><ul><li><a href="AUDIT-LOG-IMPLEMENTATION.html" class="">Audit Log & User Configuration System</a></li><li><a href="BASE-METADATA-IMPLEMENTATION.html" class="">Base Chain Metadata Implementation</a></li><li><a href="ENSIP19-IMPLEMENTATION.html" class="">ENSIP-19 Implementation Summary</a></li><li><a href="GRANULAR-PERMISSIONS-INTEGRATION.html" class="">Granular Permissions Integration</a></li><li><a href="IMPLEMENTATION-COMPLETE.html" class="">Implementation Complete</a></li><li><a href="IMPLEMENTATION-SUMMARY.html" class="">Implementation Summary: Audit Log & User Configuration System</a></li><li><a href="IMPORT-REVIEW-COMPLETE.html" class="">Import Review Complete</a></li><li><a href="INTEGRATION-COMPLETE.html" class="">ENSIP-19 Integration Complete</a></li><li><a href="MARKETPLACE-IMPLEMENTATION.html" class="">Marketplace Implementation - OpenSea Seaport Integration</a></li><li><a href="MARKETPLACE-SUMMARY.html" class="">Marketplace Implementation Summary</a></li><li><a href="PRODUCTION-SEAPORT-IMPLEMENTATION.html" class="">Production-Ready Seaport Implementation</a></li><li><a href="PRODUCTION-UPDATE-SUMMARY.html" class="">Production Update Summary</a></li><li><a href="REFACTORING-COMPLETE.html" class="">ENSConsole Refactoring - Complete Implementation Guide</a></li><li><a href="TOOLING-ORGANIZATION-COMPLETE.html" class="">Tooling Organization Complete</a></li></ul><h2>Features</h2><ul><li><a href="ACCESSOR-ETH-USDC-TRANSACTIONS.html" class="">USDC Transactions to accessor.eth</a></li><li><a href="ACTION-SCHEMA-QUICK-REFERENCE.html" class="">Action Schema System - Quick Reference</a></li><li><a href="BEST-PRACTICES-ACTION-SCHEMA.html" class="">Best Practices: ENS Action Schema System</a></li><li><a href="COMPREHENSIVE-FEATURES.html" class="active">Comprehensive config Features</a></li><li><a href="ENS-ACTION-SCHEMA-GUIDE.html" class="">ENS Action Schema System - Complete Guide</a></li><li><a href="ENS-ENTERPRISE-FEATURES.html" class="">config - Comprehensive Feature Guide</a></li><li><a href="ENS-MARKETPLACE-DOCUMENTATION.html" class="">ENS Marketplace Documentation</a></li><li><a href="SCHEMA-PREVIEW-EDITOR.html" class="">ENSIP-19 Schema Preview & Editor</a></li><li><a href="SRC-COMPREHENSIVE-FEATURES.html" class="">Comprehensive config Features</a></li><li><a href="SRC-ENS-ENTERPRISE-FEATURES.html" class="">config - Comprehensive Feature Guide</a></li><li><a href="USDC-TRANSACTION-CHECK.html" class="">USDC Transaction Check: accessor.eth</a></li></ul><h2>Setup & Deployment</h2><ul><li><a href="DEPLOYMENT-CHECKLIST.html" class="">Deployment Checklist - Required Updates</a></li><li><a href="ENCRYPTION-SETUP.html" class="">Encryption Setup Guide</a></li><li><a href="PRODUCTION-READY.html" class="">Production-Ready ENS Integration</a></li><li><a href="PRODUCTION-SETUP.html" class="">ENS Tools Production Setup Guide</a></li><li><a href="SEAPORT-PRODUCTION-READY.html" class="">Seaport Production-Ready Implementation Summary</a></li><li><a href="SRC-PRODUCTION-READY.html" class="">Production-Ready ENS Integration</a></li><li><a href="TOOLING-ORGANIZATION.html" class="">Tooling Organization</a></li></ul><h2>Security</h2><ul><li><a href="SECURITY-FIXES-APPLIED.html" class="">Security Fixes Applied</a></li><li><a href="SECURITY-VULNERABILITIES-REPORT.html" class="">Security Vulnerabilities Report</a></li></ul><h2>Legal & Compliance</h2><ul><li><a href="FINANCIAL-RISK-DISCLOSURE.html" class="">Financial Risk Disclosure</a></li><li><a href="LEGAL-COMPLIANCE.html" class="">Legal Compliance</a></li><li><a href="PRIVACY-POLICY.html" class="">Privacy Policy</a></li><li><a href="TERMS-OF-AGREEMENT.html" class="">Terms of Agreement</a></li><li><a href="USAGE-POLICY.html" class="">Usage Policy</a></li><li><a href="USER-AGREEMENTS.html" class="">User Agreements</a></li></ul><h2>Other</h2><ul><li><a href="APPLICATION-TREE.html" class="">ENS Tools Application Directory Tree</a></li><li><a href="Attributions.html" class="">Documentation</a></li><li><a href="BEST-PRACTICES.html" class="">Best Practices</a></li><li><a href="CONDITIONS-AND-RESULTS.html" class="">Conditions and Results</a></li><li><a href="CONTRACT-NAMING-IMPROVEMENTS.html" class="">Contract Naming & Metadata Deployment Improvements</a></li><li><a href="CONTRACTS-LIST.html" class="">Contracts List</a></li><li><a href="COST-ESTIMATE-SINCE-SEPT-10-2024.html" class="">Cost Estimate Report: Work Since September 10, 2024</a></li><li><a href="DELEGATION-SYSTEM-DOCUMENTATION.html" class="">ENS Delegation System Documentation</a></li><li><a href="DOCUMENTATION-INDEX.html" class="">Documentation Index</a></li><li><a href="DOCUMENTATION-PACKAGE.html" class="">ENS Tools Documentation Package</a></li><li><a href="FIXES-APPLIED.html" class="">Error Fixes Applied</a></li><li><a href="HELP-AND-SUGGESTIONS.html" class="">Help and Suggestions</a></li><li><a href="IMPROVEMENT-ROADMAP.html" class="">ENS Tools - Improvement Roadmap</a></li><li><a href="IMPROVEMENTS-IMPLEMENTED.html" class="">Improvements Implemented</a></li><li><a href="MODULE-CONSOLIDATION-PLAN.html" class="">Module Consolidation Plan</a></li><li><a href="PRESENTATION-SCRIPT.html" class="">config Presentation Talking Points</a></li><li><a href="PROJECT-HOURS-ESTIMATE-REPORT.html" class="">ENS.Tools Development Hours Estimate Report</a></li><li><a href="REFACTORING-PROGRESS.html" class="">ENSConsole Refactoring Progress</a></li><li><a href="REVENUE-BREAKDOWN.html" class="">Revenue Breakdown Document - config</a></li><li><a href="REVENUE-ESTIMATE.html" class="">Revenue Estimate for config</a></li><li><a href="SRC-Attributions.html" class="">Documentation</a></li><li><a href="SRC-FIXES-APPLIED.html" class="">Error Fixes Applied</a></li><li><a href="SRC-Guidelines.html" class="">General guidelines</a></li><li><a href="WEB3-PROVIDER-DISCLOSURE.html" class="">Web3 Provider Disclosure</a></li></ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  358)     </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  359)     
+327c7d83 (acc               2025-11-11 11:57:49 -0800  360)     <div class="main-content">
+327c7d83 (acc               2025-11-11 11:57:49 -0800  361)         <div class="table-of-contents">
+327c7d83 (acc               2025-11-11 11:57:49 -0800  362) <h3>Table of Contents</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  363) <ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  364) <li><a href="#complete-implementation-guide">Complete Implementation Guide</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  365) <li><a href="#1-contract-registration-system">1. Contract Registration System</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  366)   <li><a href="#overview">Overview</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  367)   <li><a href="#location">Location</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  368)   <li><a href="#features">Features</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  369)   <li><a href="#metadata-fields-contract-schema-example">Metadata Fields (Contract Schema Example)</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  370)   <li><a href="#transaction-flow">Transaction Flow</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  371) <li><a href="#2-domain-profile-management">2. Domain Profile &amp; Management</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  372)   <li><a href="#overview">Overview</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  373)   <li><a href="#location">Location</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  374)   <li><a href="#features">Features</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  375)   <li><a href="#technical-implementation">Technical Implementation</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  376) <li><a href="#3-metadata-schema-system">3. Metadata Schema System</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  377)   <li><a href="#overview">Overview</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  378)   <li><a href="#location">Location</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  379)   <li><a href="#standard-text-record-keys">Standard Text Record Keys</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  380)   <li><a href="#schema-validation">Schema Validation</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  381)   <li><a href="#auto-recommendation">Auto-Recommendation</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  382) <li><a href="#4-ens-write-operations">4. ENS Write Operations</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  383)   <li><a href="#overview">Overview</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  384)   <li><a href="#location">Location</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  385)   <li><a href="#available-operations">Available Operations</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  386)   <li><a href="#fuse-management">Fuse Management</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  387) <li><a href="#5-complete-domain-management">5. Complete Domain Management</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  388)   <li><a href="#enhanced-features">Enhanced Features</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  389) <li><a href="#6-comprehensive-hierarchy-management">6. Comprehensive Hierarchy Management</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  390)   <li><a href="#standard-subdomain-patterns">Standard Subdomain Patterns</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  391) <li><a href="#7-permissions-fuses">7. Permissions &amp; Fuses</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  392)   <li><a href="#namewrapper-fuse-system">NameWrapper Fuse System</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  393)   <li><a href="#use-cases">Use Cases</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  394) <li><a href="#8-template-system">8. Template System</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  395)   <li><a href="#naming-templates">Naming Templates</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  396) <li><a href="#complete-user-workflows">Complete User Workflows</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  397)   <li><a href="#workflow-1-register-new-contract">Workflow 1: Register New Contract</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  398)   <li><a href="#workflow-2-manage-existing-domain">Workflow 2: Manage Existing Domain</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  399)   <li><a href="#workflow-3-create-subdomain">Workflow 3: Create Subdomain</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  400)   <li><a href="#workflow-4-set-metadata-schema">Workflow 4: Set Metadata Schema</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  401) <li><a href="#technical-architecture">Technical Architecture</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  402)   <li><a href="#state-management">State Management</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  403)   <li><a href="#data-flow">Data Flow</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  404)   <li><a href="#error-handling">Error Handling</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  405)   <li><a href="#security">Security</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  406) <li><a href="#production-checklist">Production Checklist</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  407) <li><a href="#standards-compliance">Standards Compliance</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  408)   <li><a href="#ens-protocol">ENS Protocol</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  409)   <li><a href="#naming-conventions">Naming Conventions</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  410)   <li><a href="#metadata-standards">Metadata Standards</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  411) <li><a href="#next-steps-enhancements">Next Steps &amp; Enhancements</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  412)   <li><a href="#planned-features">Planned Features</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  413)   <li><a href="#integration-opportunities">Integration Opportunities</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  414) <li><a href="#user-guide">User Guide</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  415)   <li><a href="#for-developers">For Developers</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  416)   <li><a href="#for-daos">For DAOs</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  417)   <li><a href="#for-protocols">For Protocols</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  418) </ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  419) </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  420) 
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800  421)         <h1>Comprehensive config Features</h1>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  422) <h2 id="complete-implementation-guide">Complete Implementation Guide</h2>
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800  423) <p>This document details all the production-ready features now available in config, following standards from github.com/accessor-io/naming-convention-toolkit and official ENS specifications.</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  424) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  425) <h2 id="1-contract-registration-system">1. Contract Registration System</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  426) <h3 id="overview">Overview</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  427) <p>Full-featured contract registration workflow that creates ENS subdomains and assigns comprehensive metadata following industry standards.</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  428) <h3 id="location">Location</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  429) <li><strong>Component</strong>: <code>/components/ContractRegistration.tsx</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  430) <li><strong>Navigation</strong>: Sidebar → "Register Contract"</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  431) <h3 id="features">Features</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  432) <h4 id="step-1-contract-information"><strong>Step 1: Contract Information</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  433) <li>Enter contract address (proxy or implementation)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  434) <li>Specify contract type (ERC20, ERC721, Governor, Vault, etc.)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  435) <li>Mark as upgradeable/proxy contract</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  436) <li>Add implementation address for proxy contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  437) <h4 id="step-2-ens-naming"><strong>Step 2: ENS Naming</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  438) <li>Select parent domain (must be owned by connected wallet)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  439) <li>Choose from standard naming templates:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  440) <p>- <code>app.*</code> - Main application contracts - <code>dao.*</code> - Governance contracts - <code>vault.*</code> - Treasury/vault contracts - <code>token.*</code> - Token contracts - <code>nft.*</code> - NFT collection contracts - <code>staking.*</code> - Staking contracts - <code>oracle.*</code> - Price oracle contracts - <code>registry.*</code> - Registry contracts - Custom subdomain option</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  441) <li>Preview full ENS name before creation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  442) <h4 id="step-3-metadata-schema"><strong>Step 3: Metadata Schema</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  443) <li>Auto-selects recommended schema based on naming template</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  444) <li>Available schemas:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  445) <p>- <strong>Smart Contract Standard</strong> - General contract metadata - <strong>DAO Governance</strong> - DAO-specific fields - <strong>Infrastructure Services</strong> - API/RPC/Oracle metadata - <strong>Application Contract</strong> - dApp metadata</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  446) <li>Required and optional fields per schema</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  447) <li>Field validation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  448) <h4 id="step-4-review-register"><strong>Step 4: Review & Register</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  449) <li>Review all information</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  450) <li>Confirm transaction</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  451) <li>Creates subdomain with proper fuses</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  452) <li>Sets contract address record</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  453) <li>Applies all metadata records</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  454) <h3 id="metadata-fields-contract-schema-example">Metadata Fields (Contract Schema Example)</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  455) <li><strong>Contract Address</strong> (required)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  456) <li><strong>Description</strong> (required)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  457) <li><strong>Contract Type</strong> (GovernorBravo, ERC20, etc.)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  458) <li><strong>Version</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  459) <li><strong>Implementation Address</strong> (for proxies)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  460) <li><strong>Documentation URL</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  461) <li><strong>GitHub Repository</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  462) <li><strong>Audit Report URL</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  463) <h3 id="transaction-flow">Transaction Flow</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  464) <pre><code class="language-text">1. Create Subdomain (with fuses)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  465)    ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  466) <ol><li>Set Contract Address Record</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  467)    ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  468) <li>Set All Metadata Records</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  469)    ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  470) <li>Set Contract-Specific Metadata</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  471)    ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  472) <li>Success - Name Resolves to Contract</code></pre></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  473) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  474) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  475) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  476) <h2 id="2-domain-profile-management">2. Domain Profile & Management</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  477) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  478) <h3 id="overview">Overview</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  479) Comprehensive domain profile view with complete editing capabilities, subdomain management, security configuration, and transfer options.
+327c7d83 (acc               2025-11-11 11:57:49 -0800  480) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  481) <h3 id="location">Location</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  482) <li><strong>Component</strong>: <code>/components/DomainProfile.tsx</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  483) <li><strong>Access</strong>: Click "View" on any domain in Domain Management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  484) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  485) <h3 id="features">Features</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  486) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  487) <h4 id="overview-tab"><strong>Overview Tab</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  488) <li>Complete domain information display</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  489) <li>Owner address with copy/view on Etherscan</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  490) <li>Resolved address (ETH record)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  491) <li>Domain type (Wrapped/Standard)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  492) <li>Expiration date</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  493) <li>Resolver address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  494) <li>Quick action buttons to all tabs</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  495) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  496) <h4 id="metadata-tab"><strong>Metadata Tab</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  497) <li><strong>Schema Selection</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  498)   - Choose from 4 standard schemas
+327c7d83 (acc               2025-11-11 11:57:49 -0800  499)   - Auto-recommended based on domain pattern
+327c7d83 (acc               2025-11-11 11:57:49 -0800  500)   - Schema-specific field validation
+327c7d83 (acc               2025-11-11 11:57:49 -0800  501) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  502) <li><strong>Metadata Editor</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  503)   - Edit/add text records
+327c7d83 (acc               2025-11-11 11:57:49 -0800  504)   - Structured form based on schema
+327c7d83 (acc               2025-11-11 11:57:49 -0800  505)   - Field descriptions and placeholders
+327c7d83 (acc               2025-11-11 11:57:49 -0800  506)   - Required field validation
+327c7d83 (acc               2025-11-11 11:57:49 -0800  507)   - Save all records with one transaction
+327c7d83 (acc               2025-11-11 11:57:49 -0800  508) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  509) <li><strong>Supported Record Types</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  510)   - Contract addresses
+327c7d83 (acc               2025-11-11 11:57:49 -0800  511)   - Text records (description, docs, etc.)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  512)   - Social media links
+327c7d83 (acc               2025-11-11 11:57:49 -0800  513)   - URLs and API endpoints
+327c7d83 (acc               2025-11-11 11:57:49 -0800  514)   - Custom fields
+327c7d83 (acc               2025-11-11 11:57:49 -0800  515) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  516) <h4 id="subdomains-tab"><strong>Subdomains Tab</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  517) <li><strong>View All Subdomains</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  518)   - List of all subdomains under parent
+327c7d83 (acc               2025-11-11 11:57:49 -0800  519)   - Status and configuration per subdomain
+327c7d83 (acc               2025-11-11 11:57:49 -0800  520)   - Quick management actions
+327c7d83 (acc               2025-11-11 11:57:49 -0800  521) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  522) <li><strong>Create Subdomain</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  523)   - Specify subdomain label
+327c7d83 (acc               2025-11-11 11:57:49 -0800  524)   - Set owner address
+327c7d83 (acc               2025-11-11 11:57:49 -0800  525)   - Configure fuses/permissions
+327c7d83 (acc               2025-11-11 11:57:49 -0800  526)   - Inherit expiration from parent
+327c7d83 (acc               2025-11-11 11:57:49 -0800  527)   - Apply security restrictions
+327c7d83 (acc               2025-11-11 11:57:49 -0800  528) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  529) <li><strong>Recommended Hierarchy</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  530)   - Standard subdomain patterns
+327c7d83 (acc               2025-11-11 11:57:49 -0800  531)   - Best practices for organization
+327c7d83 (acc               2025-11-11 11:57:49 -0800  532)   - Quick-create suggestions
+327c7d83 (acc               2025-11-11 11:57:49 -0800  533) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  534) <h4 id="security-tab"><strong>Security Tab</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  535) <li><strong>Fuse Management</strong> (for wrapped names)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  536)   - View available fuses
+327c7d83 (acc               2025-11-11 11:57:49 -0800  537)   - Configure permissions:
+327c7d83 (acc               2025-11-11 11:57:49 -0800  538)     - CANNOT_UNWRAP - Prevent unwrapping
+327c7d83 (acc               2025-11-11 11:57:49 -0800  539)     - CANNOT_BURN_FUSES - Lock fuses permanently
+327c7d83 (acc               2025-11-11 11:57:49 -0800  540)     - CANNOT_TRANSFER - Prevent transfers
+327c7d83 (acc               2025-11-11 11:57:49 -0800  541)     - CANNOT_SET_RESOLVER - Lock resolver
+327c7d83 (acc               2025-11-11 11:57:49 -0800  542)     - CANNOT_SET_TTL - Lock TTL
+327c7d83 (acc               2025-11-11 11:57:49 -0800  543)     - CANNOT_CREATE_SUBDOMAIN - Prevent subdomain creation
+327c7d83 (acc               2025-11-11 11:57:49 -0800  544)     - PARENT_CANNOT_CONTROL - Emancipate from parent
+327c7d83 (acc               2025-11-11 11:57:49 -0800  545)     - CAN_EXTEND_EXPIRY - Allow expiry extension
+327c7d83 (acc               2025-11-11 11:57:49 -0800  546)   - Apply multiple fuses atomically
+327c7d83 (acc               2025-11-11 11:57:49 -0800  547) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  548) <li><strong>Wrap Status</strong></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  549)   - Indication if name is wrapped
+327c7d83 (acc               2025-11-11 11:57:49 -0800  550)   - Benefits of wrapping
+327c7d83 (acc               2025-11-11 11:57:49 -0800  551)   - Wrap name option (coming soon)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  552) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  553) <h4 id="transfer-tab"><strong>Transfer Tab</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  554) <li>Transfer ownership to new address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  555) <li>Warning alerts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  556) <li>Confirmation dialog</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  557) <li>Irreversible action safeguards</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  558) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  559) <h3 id="technical-implementation">Technical Implementation</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  560) <li>Uses production ENS write operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  561) <li>Integrates with NameWrapper for fuses</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  562) <li>Real-time validation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  563) <li>Gas-efficient batch operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  564) <li>Error handling with user-friendly messages</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  565) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  566) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  567) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  568) <h2 id="3-metadata-schema-system">3. Metadata Schema System</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  569) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  570) <h3 id="overview">Overview</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  571) Industry-standard metadata schemas following accessor-io/naming-convention-toolkit conventions.
+327c7d83 (acc               2025-11-11 11:57:49 -0800  572) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  573) <h3 id="location">Location</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  574) <li><strong>Library</strong>: <code>/lib/metadata-schemas.ts</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  575) <li><strong>Used In</strong>: Contract Registration, Domain Profile, Metadata Editor</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  576) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  577) <h3 id="standard-text-record-keys">Standard Text Record Keys</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  578) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  579) <h4 id="identity">Identity</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  580) <li><code>avatar</code> - Profile picture (IPFS/HTTP URL)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  581) <li><code>description</code> - Description text</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  582) <li><code>display</code> - Display name</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  583) <li><code>email</code> - Contact email</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  584) <li><code>keywords</code> - Search keywords</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  585) <li><code>name</code> - Canonical name</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  586) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  587) <h4 id="contract-specific">Contract-Specific</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  588) <li><code>eth.contract.address</code> - Contract address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  589) <li><code>eth.contract.abi</code> - ABI (JSON)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  590) <li><code>eth.contract.version</code> - Version string</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  591) <li><code>eth.contract.type</code> - Contract type</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  592) <li><code>eth.contract.implementation</code> - Implementation address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  593) <li><code>eth.contract.proxy.type</code> - Proxy pattern type</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  594) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  595) <h4 id="links">Links</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  596) <li><code>url</code> - Website URL</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  597) <li><code>notice</code> - Important notice</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  598) <li><code>docs.url</code> - Documentation URL</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  599) <li><code>api.url</code> - API endpoint</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  600) <li><code>changelog.url</code> - Changelog URL</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  601) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  602) <h4 id="social">Social</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  603) <li><code>com.github</code> - GitHub org/repo</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  604) <li><code>com.twitter</code> - Twitter handle</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  605) <li><code>com.discord</code> - Discord server</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  606) <li><code>org.telegram</code> - Telegram handle</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  607) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  608) <h4 id="daogovernance">DAO/Governance</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  609) <li><code>dao.governance.type</code> - Governance mechanism</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  610) <li><code>dao.voting.power</code> - Voting power formula</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  611) <li><code>dao.proposal.threshold</code> - Proposal threshold</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  612) <li><code>dao.snapshot.space</code> - Snapshot space</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  613) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  614) <h4 id="security">Security</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  615) <li><code>security.audit.url</code> - Audit report URL</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  616) <li><code>security.bounty.url</code> - Bug bounty URL</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  617) <li><code>security.multisig.address</code> - Multisig address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  618) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  619) <h4 id="deployment">Deployment</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  620) <li><code>deployment.timestamp</code> - Deployment timestamp</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  621) <li><code>deployment.deployer</code> - Deployer address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  622) <li><code>deployment.chainId</code> - Chain ID</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  623) <li><code>deployment.network</code> - Network name</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  624) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  625) <h3 id="schema-validation">Schema Validation</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  626) <pre><code class="language-typescript">validateMetadata(metadata, schema)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  627) // Returns: { valid: boolean, errors: string[] }</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  628) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  629) <h3 id="auto-recommendation">Auto-Recommendation</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  630) <pre><code class="language-typescript">getRecommendedSchema(&#039;dao.example.eth&#039;)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  631) // Returns: DAO_SCHEMA
+327c7d83 (acc               2025-11-11 11:57:49 -0800  632) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  633) getRecommendedSchema(&#039;app.example.eth&#039;)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  634) // Returns: APPLICATION_SCHEMA</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  635) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  636) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  637) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  638) <h2 id="4-ens-write-operations">4. ENS Write Operations</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  639) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  640) <h3 id="overview">Overview</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  641) Production-ready write operations for ENS management using viem.
+327c7d83 (acc               2025-11-11 11:57:49 -0800  642) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  643) <h3 id="location">Location</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  644) <li><strong>Library</strong>: <code>/lib/ens-write-operations.ts</code></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  645) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  646) <h3 id="available-operations">Available Operations</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  647) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  648) <h4 id="set-text-record"><strong>Set Text Record</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  649) <pre><code class="language-typescript">setTextRecord(walletClient, publicClient, {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  650)   name: &#039;app.example.eth&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  651)   recordType: &#039;text&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  652)   key: &#039;description&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  653)   value: &#039;Main application contract&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  654) })</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  655) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  656) <h4 id="create-subdomain"><strong>Create Subdomain</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  657) <pre><code class="language-typescript">createSubdomain(walletClient, {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  658)   parentName: &#039;example.eth&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  659)   label: &#039;app&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  660)   owner: &#039;0x...&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  661)   resolver: &#039;0x...&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  662)   fuses: 0,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  663)   expiry: BigInt(...)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  664) })</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  665) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  666) <h4 id="transfer-domain"><strong>Transfer Domain</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  667) <pre><code class="language-typescript">transferDomain(walletClient, {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  668)   name: &#039;app.example.eth&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  669)   newOwner: &#039;0x...&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  670) })</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  671) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  672) <h4 id="set-fuses"><strong>Set Fuses</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  673) <pre><code class="language-typescript">setFuses(walletClient, {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  674)   name: &#039;app.example.eth&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  675)   fuses: combineFuses([&#039;CANNOT_UNWRAP&#039;, &#039;CANNOT_TRANSFER&#039;])
+327c7d83 (acc               2025-11-11 11:57:49 -0800  676) })</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  677) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  678) <h4 id="wrap-name"><strong>Wrap Name</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  679) <pre><code class="language-typescript">wrapName(walletClient, {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  680)   name: &#039;example.eth&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  681)   owner: &#039;0x...&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  682)   fuses: 0,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  683)   expiry: BigInt(...)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  684) })</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  685) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  686) <h3 id="fuse-management">Fuse Management</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  687) <pre><code class="language-typescript">// Combine multiple fuses
+327c7d83 (acc               2025-11-11 11:57:49 -0800  688) const fuses = combineFuses([
+327c7d83 (acc               2025-11-11 11:57:49 -0800  689)   &#039;CANNOT_UNWRAP&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  690)   &#039;CANNOT_TRANSFER&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  691)   &#039;PARENT_CANNOT_CONTROL&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  692) ]);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  693) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  694) // Get active fuses from number
+327c7d83 (acc               2025-11-11 11:57:49 -0800  695) const active = getActiveFuses(fusesNumber);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  696) // Returns: [&#039;CANNOT_UNWRAP&#039;, &#039;CANNOT_TRANSFER&#039;]</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  697) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  698) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  699) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  700) <h2 id="5-complete-domain-management">5. Complete Domain Management</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  701) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  702) <h3 id="enhanced-features">Enhanced Features</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  703) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  704) <h4 id="real-data-loading"><strong>Real Data Loading</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  705) <li>Fetches user's owned domains from The Graph</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  706) <li>Displays all root-level registered/owned names</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  707) <li>Auto-loads when wallet connects</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  708) <li>Refresh functionality</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  709) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  710) <h4 id="search-filter"><strong>Search & Filter</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  711) <li>Search by domain name</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  712) <li>Filter tabs:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  713)   - <strong>All Names</strong> - Complete portfolio
+327c7d83 (acc               2025-11-11 11:57:49 -0800  714)   - <strong>Wrapped</strong> - Names with NameWrapper
+327c7d83 (acc               2025-11-11 11:57:49 -0800  715)   - <strong>Expiring Soon</strong> - Names expiring in <90 days
+327c7d83 (acc               2025-11-11 11:57:49 -0800  716) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  717) <h4 id="detailed-information"><strong>Detailed Information</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  718) <li>Click any domain to view complete profile</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  719) <li>Full editing capabilities</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  720) <li>Subdomain management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  721) <li>Transfer options</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  722) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  723) <h4 id="expiration-monitoring"><strong>Expiration Monitoring</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  724) <li>Real-time expiration status</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  725) <li>Days until expiry calculation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  726) <li>Color-coded status indicators:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  727)   - Active (>90 days)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  728)   - Expiring Soon (<90 days)
+327c7d83 (acc               2025-11-11 11:57:49 -0800  729)   - Expired
+327c7d83 (acc               2025-11-11 11:57:49 -0800  730) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  731) <h4 id="resolver-status"><strong>Resolver Status</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  732) <li>Indicates if resolver is set</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  733) <li>Shows resolver address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  734) <li>Warning if no resolver configured</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  735) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  736) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  737) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  738) <h2 id="6-comprehensive-hierarchy-management">6. Comprehensive Hierarchy Management</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  739) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  740) <h3 id="standard-subdomain-patterns">Standard Subdomain Patterns</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  741) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  742) Following accessor-io/naming-convention-toolkit:
+327c7d83 (acc               2025-11-11 11:57:49 -0800  743) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  744) <h4 id="governance"><strong>Governance</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  745) <li><code>dao.*.eth</code> - DAO governance contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  746) <li><code>gov.*.eth</code> - Governor contracts  </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  747) <li><code>multisig.*.eth</code> - Multisig wallets</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  748) <li><code>timelock.*.eth</code> - Timelock contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  749) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  750) <h4 id="infrastructure"><strong>Infrastructure</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  751) <li><code>api.*.eth</code> - API endpoints</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  752) <li><code>rpc.*.eth</code> - RPC endpoints</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  753) <li><code>oracle.*.eth</code> - Price oracles</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  754) <li><code>registry.*.eth</code> - Registry contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  755) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  756) <h4 id="finance"><strong>Finance</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  757) <li><code>vault.*.eth</code> - Treasury vaults</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  758) <li><code>treasury.*.eth</code> - Treasury contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  759) <li><code>staking.*.eth</code> - Staking contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  760) <li><code>rewards.*.eth</code> - Rewards distributors</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  761) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  762) <h4 id="tokens"><strong>Tokens</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  763) <li><code>token.*.eth</code> - Token contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  764) <li><code>nft.*.eth</code> - NFT collections</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  765) <li><code>dao-token.*.eth</code> - Governance tokens</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  766) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  767) <h4 id="applications"><strong>Applications</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  768) <li><code>app.*.eth</code> - Main application</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  769) <li><code>dapp.*.eth</code> - Decentralized app</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  770) <li><code>swap.*.eth</code> - DEX contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  771) <li><code>lending.*.eth</code> - Lending protocols</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  772) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  773) <h4 id="development"><strong>Development</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  774) <li><code>dev.*.eth</code> - Development deployments</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  775) <li><code>test.*.eth</code> - Test contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  776) <li><code>staging.*.eth</code> - Staging environment</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  777) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  778) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  779) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  780) <h2 id="7-permissions-fuses">7. Permissions & Fuses</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  781) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  782) <h3 id="namewrapper-fuse-system">NameWrapper Fuse System</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  783) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  784) <h4 id="owner-controlled-fuses">Owner-Controlled Fuses</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  785) <li><strong>CANNOT_UNWRAP</strong> (1) - Name cannot be unwrapped</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  786) <li><strong>CANNOT_BURN_FUSES</strong> (2) - Fuses cannot be burned (made permanent)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  787) <li><strong>CANNOT_TRANSFER</strong> (4) - Name cannot be transferred</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  788) <li><strong>CANNOT_SET_RESOLVER</strong> (8) - Resolver cannot be changed</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  789) <li><strong>CANNOT_SET_TTL</strong> (16) - TTL cannot be modified</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  790) <li><strong>CANNOT_CREATE_SUBDOMAIN</strong> (32) - Subdomains cannot be created</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  791) <li><strong>CANNOT_APPROVE</strong> (64) - Approvals cannot be set</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  792) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  793) <h4 id="parent-controlled-fuses">Parent-Controlled Fuses</h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  794) <li><strong>PARENT_CANNOT_CONTROL</strong> (65536) - Parent loses control (emancipation)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  795) <li><strong>CAN_EXTEND_EXPIRY</strong> (131072) - Parent can extend expiry</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  796) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  797) <h3 id="use-cases">Use Cases</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  798) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  799) <h4 id="immutable-contract-names"><strong>Immutable Contract Names</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  800) <pre><code class="language-typescript">fuses: [
+327c7d83 (acc               2025-11-11 11:57:49 -0800  801)   &#039;CANNOT_UNWRAP&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  802)   &#039;CANNOT_TRANSFER&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  803)   &#039;CANNOT_SET_RESOLVER&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  804)   &#039;PARENT_CANNOT_CONTROL&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  805) ]</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  806) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  807) <h4 id="dao-controlled-names"><strong>DAO-Controlled Names</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  808) <pre><code class="language-typescript">fuses: [
+327c7d83 (acc               2025-11-11 11:57:49 -0800  809)   &#039;CANNOT_UNWRAP&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  810)   &#039;CANNOT_BURN_FUSES&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  811)   &#039;PARENT_CANNOT_CONTROL&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  812) ]
+327c7d83 (acc               2025-11-11 11:57:49 -0800  813) // Allows DAO to modify while preventing unwrapping</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  814) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  815) <h4 id="temporary-subdomains"><strong>Temporary Subdomains</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  816) <pre><code class="language-typescript">fuses: [
+327c7d83 (acc               2025-11-11 11:57:49 -0800  817)   &#039;PARENT_CANNOT_CONTROL&#039;,
+327c7d83 (acc               2025-11-11 11:57:49 -0800  818)   &#039;CAN_EXTEND_EXPIRY&#039;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  819) ]
+327c7d83 (acc               2025-11-11 11:57:49 -0800  820) // Owner controls, parent can extend if needed</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  821) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  822) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  823) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  824) <h2 id="8-template-system">8. Template System</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  825) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  826) <h3 id="naming-templates">Naming Templates</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  827) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  828) <h4 id="pre-configured-templates"><strong>Pre-Configured Templates</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  829) <li>Load instantly from template selector</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  830) <li>Auto-populate subdomain label</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  831) <li>Auto-select appropriate metadata schema</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  832) <li>Best practices baked in</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  833) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  834) <h4 id="template-categories"><strong>Template Categories</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  835) <li><strong>Application</strong> - app, dapp</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  836) <li><strong>Governance</strong> - dao, gov</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  837) <li><strong>Finance</strong> - vault, treasury, token</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  838) <li><strong>Infrastructure</strong> - api, rpc, oracle</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  839) <li><strong>Development</strong> - dev, test, staging</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  840) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  841) <h4 id="custom-templates"><strong>Custom Templates</strong></h4>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  842) <li>Create your own naming patterns</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  843) <li>Save for reuse</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  844) <li>Share across organization</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  845) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  846) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  847) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  848) <h2 id="complete-user-workflows">Complete User Workflows</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  849) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  850) <h3 id="workflow-1-register-new-contract">Workflow 1: Register New Contract</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  851) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  852) <li><strong>Navigate</strong> to "Register Contract"</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  853) <li><strong>Enter</strong> contract address and type</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  854) <li><strong>Select</strong> parent domain you own</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  855) <li><strong>Choose</strong> naming template or create custom</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  856) <li><strong>Fill</strong> metadata schema fields</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  857) <li><strong>Review</strong> all information</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  858) <li><strong>Confirm</strong> and sign transaction</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  859) <li><strong>Done</strong> - Name now resolves to contract!</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  860) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  861) <h3 id="workflow-2-manage-existing-domain">Workflow 2: Manage Existing Domain</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  862) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  863) <li><strong>Navigate</strong> to "Domain Management"</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  864) <li><strong>Find</strong> your domain (search or filter)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  865) <li><strong>Click</strong> "View" to open profile</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  866) <li><strong>Tabs Available</strong>:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  867)    - Overview - See all info
+327c7d83 (acc               2025-11-11 11:57:49 -0800  868)    - Metadata - Edit records
+327c7d83 (acc               2025-11-11 11:57:49 -0800  869)    - Subdomains - Create/manage
+327c7d83 (acc               2025-11-11 11:57:49 -0800  870)    - Security - Set fuses
+327c7d83 (acc               2025-11-11 11:57:49 -0800  871)    - Transfer - Change ownership
+327c7d83 (acc               2025-11-11 11:57:49 -0800  872) <li><strong>Make Changes</strong> as needed</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  873) <li><strong>Save</strong> - Transactions signed and confirmed</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  874) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  875) <h3 id="workflow-3-create-subdomain">Workflow 3: Create Subdomain</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  876) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  877) <li><strong>Open</strong> domain profile</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  878) <li><strong>Navigate</strong> to Subdomains tab</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  879) <li><strong>Click</strong> "Create Subdomain"</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  880) <li><strong>Enter</strong> subdomain label</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  881) <li><strong>Set</strong> owner address</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  882) <li><strong>Select</strong> fuses/permissions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  883) <li><strong>Create</strong> - Subdomain is live!</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  884) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  885) <h3 id="workflow-4-set-metadata-schema">Workflow 4: Set Metadata Schema</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  886) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  887) <li><strong>Open</strong> domain profile</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  888) <li><strong>Navigate</strong> to Metadata tab</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  889) <li><strong>Select</strong> appropriate schema</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  890) <li><strong>Fill</strong> required fields</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  891) <li><strong>Add</strong> optional fields</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  892) <li><strong>Save</strong> - All records set at once!</li></ol>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  893) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  894) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  895) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  896) <h2 id="technical-architecture">Technical Architecture</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  897) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  898) <h3 id="state-management">State Management</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  899) <li>React hooks for local state</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  900) <li>Web3Provider context for wallet</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  901) <li>Real-time data from The Graph</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  902) <li>On-chain calls for write operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  903) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  904) <h3 id="data-flow">Data Flow</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  905) <pre><code class="language-text">User Action
+327c7d83 (acc               2025-11-11 11:57:49 -0800  906)     ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  907) Validation
+327c7d83 (acc               2025-11-11 11:57:49 -0800  908)     ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  909) Wallet Sign Transaction
+327c7d83 (acc               2025-11-11 11:57:49 -0800  910)     ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  911) Smart Contract Call
+327c7d83 (acc               2025-11-11 11:57:49 -0800  912)     ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  913) Confirmation
+327c7d83 (acc               2025-11-11 11:57:49 -0800  914)     ↓
+327c7d83 (acc               2025-11-11 11:57:49 -0800  915) UI Update</code></pre>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  916) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  917) <h3 id="error-handling">Error Handling</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  918) <li>User-friendly error messages</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  919) <li>Transaction failure recovery</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  920) <li>Input validation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  921) <li>Network error handling</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  922) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  923) <h3 id="security">Security</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  924) <li>No private key exposure</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  925) <li>User confirms all transactions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  926) <li>Read-only by default</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  927) <li>Explicit user action for writes</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  928) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  929) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  930) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  931) <h2 id="production-checklist">Production Checklist</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  932) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  933) <li>[x] Wallet connection with MetaMask</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  934) <li>[x] Real ENS data loading from The Graph</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  935) <li>[x] Domain profile with full editing</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  936) <li>[x] Contract registration workflow</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  937) <li>[x] Metadata schema system</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  938) <li>[x] Subdomain creation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  939) <li>[x] Fuse management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  940) <li>[x] Transfer functionality</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  941) <li>[x] Template system</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  942) <li>[x] Hierarchy standards</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  943) <li>[x] Validation and error handling</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  944) <li>[x] Responsive design</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  945) <li>[x] Documentation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  946) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  947) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  948) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  949) <h2 id="standards-compliance">Standards Compliance</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  950) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  951) <h3 id="ens-protocol">ENS Protocol</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  952) <li>Compatible with ENS Registry</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  953) <li>Uses NameWrapper for advanced features</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  954) <li>Follows ENS text record standards</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  955) <li>Integrates with Public Resolver</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  956) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  957) <h3 id="naming-conventions">Naming Conventions</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  958) <li>Based on accessor-io/naming-convention-toolkit</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  959) <li>Industry-standard subdomain patterns</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  960) <li>Hierarchical organization</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  961) <li>Semantic naming</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  962) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  963) <h3 id="metadata-standards">Metadata Standards</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  964) <li>Comprehensive schema system</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  965) <li>Standard text record keys</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  966) <li>Contract-specific fields</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  967) <li>Validation and completeness</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  968) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  969) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  970) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  971) <h2 id="next-steps-enhancements">Next Steps & Enhancements</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  972) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  973) <h3 id="planned-features">Planned Features</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  974) <li>[ ] Batch operations (multiple domains at once)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  975) <li>[ ] CSV import/export</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  976) <li>[ ] Advanced filtering and search</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  977) <li>[ ] Multi-chain support (L2s)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  978) <li>[ ] Custom schema builder</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  979) <li>[ ] Automated renewals</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  980) <li>[ ] Notification system</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  981) <li>[ ] Team collaboration features</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  982) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  983) <h3 id="integration-opportunities">Integration Opportunities</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  984) <li>[ ] Snapshot.org integration</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  985) <li>[ ] Safe (Gnosis) multisig integration</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  986) <li>[ ] Governor contract integration</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  987) <li>[ ] IPFS content hash management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  988) <li>[ ] Automated ABI fetching from Etherscan</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  989) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  990) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  991) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  992) <h2 id="user-guide">User Guide</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  993) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800  994) <h3 id="for-developers">For Developers</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  995) Use this system to:
+327c7d83 (acc               2025-11-11 11:57:49 -0800  996) <li>Register all your project's contracts to ENS</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  997) <li>Apply standardized metadata</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  998) <li>Organize contracts hierarchically</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800  999) <li>Document contract purposes</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1000) <li>Make contracts discoverable</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1001) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1002) <h3 id="for-daos">For DAOs</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1003) Use this system to:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1004) <li>Register governance contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1005) <li>Document DAO structure</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1006) <li>Manage treasury addresses</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1007) <li>Create clear hierarchy</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1008) <li>Enable community discovery</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1009) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1010) <h3 id="for-protocols">For Protocols</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1011) Use this system to:
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1012) <li>Register entire protocol suite</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1013) <li>Document all components</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1014) <li>Create intuitive naming</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1015) <li>Enable integrations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1016) <li>Improve UX</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1017) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1018) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1019) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1020) Organization: ENS Tools
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1021) 
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 1022) Domain: https://config
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1023) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1024) Status: PRODUCTION READY
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1025) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1026) Last Updated: 2025-10-22
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1027) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1028) Version: 2.0
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1029) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1030) Compliance: ENS Protocol + accessor-io/naming-convention-toolkit
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1031) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1032) Author: CORY L. THORBECK
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1033) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1034) ENS: ACCESSOR.ETH
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1035) 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1036)     </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1037)     
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1038)     <script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1039)         // Search functionality
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1040)         const searchBox = document.getElementById('searchBox');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1041)         const links = document.querySelectorAll('.sidebar a');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1042)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1043)         searchBox.addEventListener('input', (e) => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1044)             const query = e.target.value.toLowerCase();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1045)             let visibleCount = 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1046)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1047)             links.forEach(link => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1048)                 const text = link.textContent.toLowerCase();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1049)                 const parent = link.closest('li');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1050)                 const category = link.closest('ul').previousElementSibling;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1051)                 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1052)                 if (text.includes(query) || query === '') {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1053)                     link.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1054)                     if (parent) parent.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1055)                     if (category && query !== '') category.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1056)                     visibleCount++;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1057)                 } else {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1058)                     link.style.display = 'none';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1059)                     if (parent) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1060)                         const siblings = Array.from(parent.parentElement.children);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1061)                         const hasVisible = siblings.some(s => s.querySelector('a') && s.querySelector('a').style.display !== 'none');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1062)                         if (!hasVisible && category) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1063)                             category.style.display = 'none';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1064)                         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1065)                     }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1066)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1067)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1068)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1069)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1070)         // Mobile menu toggle
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1071)         if (window.innerWidth <= 1024) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1072)             document.querySelector('.menu-toggle').style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1073)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1074)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1075)         // Smooth scroll for anchor links
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1076)         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1077)             anchor.addEventListener('click', function (e) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1078)                 e.preventDefault();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1079)                 const target = document.querySelector(this.getAttribute('href'));
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1080)                 if (target) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1081)                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1082)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1083)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1084)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1085)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1086)         // Highlight current section in TOC
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1087)         const observerOptions = {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1088)             root: null,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1089)             rootMargin: '-20% 0px -70% 0px',
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1090)             threshold: 0
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1091)         };
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1092)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1093)         const observer = new IntersectionObserver((entries) => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1094)             entries.forEach(entry => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1095)                 if (entry.isIntersecting) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1096)                     const id = entry.target.getAttribute('id');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1097)                     if (id) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1098)                         document.querySelectorAll('.table-of-contents a').forEach(link => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1099)                             link.classList.remove('active');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1100)                             if (link.getAttribute('href') === '#' + id) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1101)                                 link.classList.add('active');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1102)                             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1103)                         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1104)                     }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1105)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1106)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1107)         }, observerOptions);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1108)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1109)         document.querySelectorAll('h2, h3').forEach(heading => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1110)             observer.observe(heading);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1111)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1112)     </script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1113) </body>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 1114) </html>

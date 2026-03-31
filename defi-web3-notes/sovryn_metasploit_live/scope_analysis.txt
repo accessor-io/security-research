@@ -1,0 +1,290 @@
+SCOPE ANALYSIS - sovryn.app Bug Bounty Program
+===============================================
+Analysis Date: $(date)
+Objective: Filter findings against program's out-of-scope criteria
+
+OUT-OF-SCOPE CRITERIA REVIEW:
+==============================
+
+1. CSRF with no state modifying security impact
+2. Missing HTTP Security Headers without demonstration of impact
+3. Server-side non-confidential information disclosure (IPs, server names, most stack traces)
+4. Leakage of non sensitive API keys (e.g. Etherscan, Infura, Alchemy, etc.)
+5. Impacts that only require DDoS
+6. Impacts on test files and configuration files
+7. Automated scanner reports without demonstrated impact
+
+FINDINGS ANALYSIS:
+==================
+
+1. CORS MISCONFIGURATION (Wildcard Allow-Origin)
+   ----------------------------------------------
+   Status: POTENTIALLY OUT-OF-SCOPE
+   Reason: CSRF with no demonstrated state modifying impact
+   
+   Evidence:
+   - CORS allows all methods (GET, HEAD, PUT, PATCH, POST, DELETE) from any origin
+   - Tested POST/PUT/DELETE requests to financial endpoints
+   - Result: Endpoints returned 404 or require authentication
+   - No actual state modification achieved
+   
+   Qualification: OUT-OF-SCOPE - "CSRF with no state modifying security impact"
+   
+   Note: Would need to demonstrate actual state modification (e.g., deposit/withdrawal) 
+   to qualify. Requires authenticated testing.
+
+2. AUTHENTICATION ERROR DISCLOSURE (Stack Traces)
+   ------------------------------------------------
+   Status: OUT-OF-SCOPE
+   Reason: "Server-side non-confidential information disclosure, such as IPs, server names, 
+           and most stack traces"
+   
+   Evidence:
+   - Stack traces exposed in error responses
+   - Internal file paths revealed (/app/dist/utils/genToken.js)
+   - Framework details exposed
+   
+   Qualification: OUT-OF-SCOPE - Stack traces are explicitly excluded
+
+3. REDASH API KEY EXPOSURE
+   ------------------------
+   Status: NEEDS VERIFICATION
+   Reason: Need to determine if Redash API key is "non sensitive"
+   
+   Evidence:
+   - REACT_APP_REDASH_API_KEY exposed in JavaScript bundle
+   - Key: SSlE3jXGWFC4Bk3MeWcRIJiduSdeJ8ThQoaqltk9
+   - Tested and confirmed functional - allows access to query results
+   - Query results contain financial data (TVL, volume, etc.)
+   
+   Qualification: IN-SCOPE IF:
+   - Key allows access to sensitive/confidential data (financial data qualifies)
+   - Key is in-use in production (confirmed - functional)
+   - Not listed as exception (Redash not mentioned in exceptions)
+   
+   Qualification: OUT-OF-SCOPE IF:
+   - Considered "non sensitive API keys" like Etherscan/Infura/Alchemy
+   - However, Redash provides access to internal analytics/financial data
+   
+   Recommendation: IN-SCOPE - Provides access to confidential financial data
+
+4. DATADOG CLIENT TOKEN EXPOSURE
+   ------------------------------
+   Status: OUT-OF-SCOPE
+   Reason: Likely "non sensitive API keys"
+   
+   Evidence:
+   - REACT_APP_DATADOG_CLIENT_TOKEN exposed
+   - Token: pub820957a87b480ca3c518405dcb1a8585
+   - Tested and confirmed non-functional (rejected by API)
+   - Appears to be public/client-side token
+   
+   Qualification: OUT-OF-SCOPE - Non-sensitive, public token
+
+5. INFORMATION DISCLOSURE (Feature Flags)
+   ---------------------------------------
+   Status: NEEDS VERIFICATION
+   Reason: Need to determine if this is "non-confidential information disclosure"
+   
+   Evidence:
+   - Complete feature flag configuration exposed
+   - Includes feature names, IDs, maintenance status
+   - Application structure revealed
+   
+   Qualification: IN-SCOPE IF:
+   - Reveals confidential business logic or security controls
+   - Enables further attacks
+   
+   Qualification: OUT-OF-SCOPE IF:
+   - Considered "non-confidential information disclosure"
+   - However, feature flags reveal application architecture and security controls
+   
+   Recommendation: BORDERLINE - May qualify if it enables privilege escalation
+
+6. INFORMATION DISCLOSURE (Financial Data)
+   ----------------------------------------
+   Status: IN-SCOPE
+   Reason: Confidential financial information
+   
+   Evidence:
+   - Pool liquidity, volume, APR data exposed via Indexer API
+   - TVL data accessible
+   - Financial metrics publicly accessible without authentication
+   
+   Qualification: IN-SCOPE - Confidential financial information disclosure
+   
+   Note: However, this might be intentional public data. Need to verify if this
+   is expected behavior or a vulnerability.
+
+7. NO RATE LIMITING
+   ----------------
+   Status: OUT-OF-SCOPE
+   Reason: "Impacts that only require DDoS"
+   
+   Evidence:
+   - No rate limiting on API endpoints
+   - Can send unlimited requests
+   
+   Qualification: OUT-OF-SCOPE - DDoS-related impacts excluded
+
+8. STAGING/TEST ENVIRONMENTS PUBLICLY ACCESSIBLE
+   ----------------------------------------------
+   Status: OUT-OF-SCOPE
+   Reason: "Impacts on test files and configuration files"
+   
+   Evidence:
+   - Staging/test environments accessible
+   - Different code versions exposed
+   - Git commit hashes visible
+   
+   Qualification: OUT-OF-SCOPE - Test environments explicitly excluded
+
+9. RPC ERROR INFORMATION DISCLOSURE
+   ---------------------------------
+   Status: OUT-OF-SCOPE
+   Reason: "Server-side non-confidential information disclosure"
+   
+   Evidence:
+   - Error messages reveal validation logic
+   - Method enumeration possible
+   
+   Qualification: OUT-OF-SCOPE - Non-confidential information disclosure
+
+IN-SCOPE FINDINGS SUMMARY:
+==========================
+
+CONFIRMED IN-SCOPE:
+-------------------
+1. REDASH API KEY EXPOSURE (CONFIDENTIAL DATA ACCESS)
+   - Severity: MEDIUM
+   - Impact: Unauthorized access to confidential financial analytics data
+   - Proof: API key functional, provides access to query results with financial data
+   - Classification: "Third-Party API keys leakage that demonstrates loss of funds 
+                      or modification on the website" - MEDIUM
+
+POTENTIALLY IN-SCOPE (REQUIRES VERIFICATION):
+----------------------------------------------
+1. INFORMATION DISCLOSURE (Financial Data via Indexer API)
+   - Need to verify if this is intentional public data or vulnerability
+   - If vulnerability: "Users Confidential information disclosure" - MEDIUM
+
+2. FEATURE FLAG EXPOSURE
+   - Need to verify if this enables privilege escalation or other attacks
+   - If it enables attacks: Could qualify as information disclosure
+
+OUT-OF-SCOPE FINDINGS:
+======================
+
+1. CORS Misconfiguration - No demonstrated state modifying impact
+2. Stack Trace Disclosure - Explicitly out-of-scope
+3. Datadog Token - Non-sensitive public token
+4. No Rate Limiting - DDoS-related, out-of-scope
+5. Staging/Test Environments - Test files, out-of-scope
+6. RPC Error Disclosure - Non-confidential information
+7. Missing Security Headers - No demonstrated impact
+
+RECOMMENDATIONS:
+================
+
+1. FOCUS ON REDASH API KEY:
+   - This is the strongest in-scope finding
+   - Provides access to confidential financial data
+   - Key is functional and in-use in production
+   - Document the actual data accessible via the key
+   - VERIFY: Is Redash considered "non sensitive" like Etherscan/Infura/Alchemy?
+     * Redash provides internal analytics, not public blockchain data
+     * Access to financial metrics and query results
+     * Likely IN-SCOPE if it provides confidential data
+
+2. VERIFY FINANCIAL DATA DISCLOSURE:
+   - Determine if Indexer API data is intentionally public
+   - If not intentional, document as confidential information disclosure
+   - Check if this data should require authentication
+   - NOTE: Public blockchain data (contract addresses, etc.) may be expected
+   - Focus on non-public financial metrics if any
+
+3. TEST FEATURE FLAG IMPACT:
+   - Determine if feature flag exposure enables privilege escalation
+   - Test if exposed flags can be manipulated
+   - Verify if this enables unauthorized access
+   - NOTE: Information disclosure alone may not qualify without demonstrated impact
+
+4. AUTHENTICATED TESTING NEEDED:
+   - To qualify CORS misconfiguration, need to demonstrate actual state modification
+   - Test with authenticated sessions
+   - Attempt CSRF on actual financial operations (deposits, withdrawals)
+   - CRITICAL: Without state modification proof, CSRF is OUT-OF-SCOPE
+
+5. CLIENT-SIDE TESTING:
+   - Test for XSS vulnerabilities (in-scope if persistent or with JavaScript)
+   - Test for DOM-based vulnerabilities
+   - Test for client-side injection vulnerabilities
+   - NOTE: Reflected plain text injection is OUT-OF-SCOPE
+   - Focus on persistent XSS or reflected HTML/JavaScript injection
+
+FINAL IN-SCOPE ASSESSMENT:
+==========================
+
+CONFIRMED IN-SCOPE:
+-------------------
+1. REDASH API KEY EXPOSURE
+   - Status: LIKELY IN-SCOPE
+   - Reason: Provides access to confidential financial analytics data
+   - Not listed as exception (Etherscan/Infura/Alchemy are exceptions)
+   - Key is functional and in-use in production
+   - Provides access to query results with financial data
+   - Classification: "Third-Party API keys leakage that demonstrates loss of funds 
+                      or modification on the website" - MEDIUM
+   - Action: Document actual data accessible, verify it's confidential
+
+POTENTIALLY IN-SCOPE (REQUIRES VERIFICATION):
+----------------------------------------------
+1. FINANCIAL DATA DISCLOSURE VIA INDEXER API
+   - Need to verify if this is intentional public data
+   - If vulnerability: "Users Confidential information disclosure" - MEDIUM
+   - Action: Verify if data should require authentication
+
+2. FEATURE FLAG EXPOSURE ENABLING PRIVILEGE ESCALATION
+   - Need to demonstrate actual privilege escalation enabled
+   - Information disclosure alone may not qualify
+   - Action: Test if flags can be manipulated or if disclosure enables attacks
+
+CONFIRMED OUT-OF-SCOPE:
+-----------------------
+1. CORS Misconfiguration - No demonstrated state modifying impact
+2. Stack Trace Disclosure - Explicitly out-of-scope
+3. Datadog Token - Non-sensitive public token
+4. No Rate Limiting - DDoS-related, out-of-scope
+5. Staging/Test Environments - Test files, out-of-scope
+6. RPC Error Disclosure - Non-confidential information
+7. Missing Security Headers - No demonstrated impact
+
+NEXT STEPS:
+===========
+
+1. VERIFY REDASH API KEY SCOPE:
+   - Test what data is accessible via the key
+   - Determine if it's confidential/internal data
+   - Compare to exceptions (Etherscan/Infura/Alchemy are public blockchain APIs)
+   - Document actual impact
+
+2. VERIFY FINANCIAL DATA DISCLOSURE:
+   - Check if Indexer API data is intentionally public
+   - If not, document as confidential information disclosure
+   - Focus on non-public financial metrics
+
+3. TEST FOR STATE-MODIFYING CSRF:
+   - Identify authenticated endpoints that modify state
+   - Test CSRF on actual financial operations
+   - Without state modification, CSRF is out-of-scope
+
+4. TEST CLIENT-SIDE VULNERABILITIES:
+   - Focus on persistent XSS (not reflected plain text)
+   - Test reflected HTML/JavaScript injection
+   - Test DOM-based vulnerabilities
+
+5. TEST FEATURE FLAG MANIPULATION:
+   - Determine if flags can be modified
+   - Test if disclosure enables privilege escalation
+   - Verify actual impact beyond information disclosure
+

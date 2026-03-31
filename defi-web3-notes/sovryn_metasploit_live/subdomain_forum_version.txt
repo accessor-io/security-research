@@ -1,0 +1,11 @@
+RHOSTS => forum.sovryn.app
+VHOST => forum.sovryn.app
+THREADS => 10
+[+] 184.104.178.43:80  ( 301-https://forum.sovryn.com/ )
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 2 of 2 hosts (100% complete)
+[*] Auxiliary module execution completed

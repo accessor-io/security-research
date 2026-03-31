@@ -1,0 +1,5 @@
+RHOSTS => 104.26.0.181
+THREADS => 10
+[-] [104.26.0.181] /robots.txt - No response
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

@@ -1,0 +1,79 @@
+SIMPLE STEP-BY-STEP MALTEGO IMPORT
+===================================
+
+If nothing else works, follow these exact steps:
+
+STEP 1: CREATE FIRST ENTITY
+----------------------------
+1. In Maltego, look for a button that says "Add Entity" or "+" or right-click in empty space
+2. A dialog box will appear
+3. In the search box, type: Person
+4. Select "Person" from the list
+5. In the value field, type: Makayla Allisa Fennell
+6. Click OK or Add
+
+STEP 2: ADD MORE PEOPLE (repeat for each)
+------------------------------------------
+Right-click on the graph → Add Entity → Person → Enter value → OK
+
+Add these people:
+- Michael Albert Fennell
+- Miriam A Scott
+- Jeff Scott
+
+STEP 3: ADD IP ADDRESSES
+-------------------------
+Right-click → Add Entity → Search for "IPv4" → Select "IPv4Address" → Enter value → OK
+
+Add these IPs:
+- 73.15.155.38
+- 98.51.0.114
+
+STEP 4: ADD PHONE NUMBER
+-------------------------
+Right-click → Add Entity → Search for "Phone" → Select "PhoneNumber" → Enter: 415-799-1189 → OK
+
+STEP 5: ADD LOCATION
+---------------------
+Right-click → Add Entity → Search for "Location" → Select "Location" → Enter: 2304 Warfield Wy C, San Jose CA 95122 → OK
+
+STEP 6: ADD ORGANIZATION
+------------------------
+Right-click → Add Entity → Search for "Organization" → Select "Organization" → Enter: American Canyon Police Department → OK
+
+STEP 7: ADD DOCUMENT (Court Case)
+----------------------------------
+Right-click → Add Entity → Search for "Document" → Select "Document" → Enter: Case 21CR000362 → OK
+
+STEP 8: CONNECT ENTITIES
+-------------------------
+1. Click on "Makayla Allisa Fennell" entity
+2. Hold down mouse button
+3. Drag to "Michael Albert Fennell"
+4. Release mouse button
+5. A line will appear - double-click it to add label: "Name Change"
+
+Repeat for:
+- Makayla → 2304 Warfield Wy (label: "Address")
+- Makayla → Case 21CR000362 (label: "Defendant")
+- Jeff Scott → Case 21CR000362 (label: "Officer")
+- Jeff Scott → American Canyon Police Department (label: "Employee")
+- Miriam A Scott → 415-799-1189 (label: "Phone")
+- 73.15.155.38 → Create "San Francisco CA" location → Connect (label: "Location")
+- Jeff Scott → Miriam A Scott (label: "Possible Family")
+
+THAT'S IT! You now have the core investigation graph.
+
+If you can't find "Add Entity":
+- Try right-clicking in empty space
+- Look for a "+" button in the toolbar
+- Check if there's an "Insert" menu
+- Try double-clicking in empty space
+
+If entity types don't match:
+- Try typing just "Person" instead of "maltego.Person"
+- Try "IP Address" instead of "IPv4Address"
+- Try "Phone" instead of "PhoneNumber"
+- Maltego will suggest similar types as you type
+
+

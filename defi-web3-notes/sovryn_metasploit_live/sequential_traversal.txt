@@ -1,0 +1,7 @@
+[*] Setting default action CHECK - view all 4 actions with the show actions command
+RHOSTS => 104.26.0.181
+THREADS => 10
+[*] Running action: CHECK...
+[-] No trigger found
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

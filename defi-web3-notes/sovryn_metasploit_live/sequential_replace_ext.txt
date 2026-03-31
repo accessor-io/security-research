@@ -1,0 +1,19 @@
+RHOSTS => 104.26.0.181
+THREADS => 10
+[*] Using code '403' as not found for .bak files.
+[*] Using code '403' as not found for .txt files.
+[*] Using code '403' as not found for .tmp files.
+[*] Using code '403' as not found for .old files.
+[*] Using code '403' as not found for .htm files.
+[*] Using code '403' as not found for .ini files.
+[*] Using code '403' as not found for .cfg files.
+[*] Using code '403' as not found for .html files.
+[*] Using code '403' as not found for .php files.
+[*] Using code '403' as not found for .temp files.
+[*] Using code '403' as not found for .tmp files.
+[*] Using code '403' as not found for .java files.
+[*] Using code '403' as not found for .doc files.
+[*] Using code '403' as not found for .log files.
+[*] Using code '403' as not found for .xml files.
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

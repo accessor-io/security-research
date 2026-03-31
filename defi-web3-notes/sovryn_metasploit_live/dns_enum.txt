@@ -1,0 +1,4 @@
+[-] No results from search
+[-] Failed to load module: auxiliary/gather/dns_enum
+DOMAIN => sovryn.app
+[-] Unknown command: run. Run the help command for more details.

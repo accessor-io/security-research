@@ -1,0 +1,1033 @@
+================================================================================
+IP ADDRESS INVESTIGATION REPORT
+================================================================================
+Target: 151.101.41.91
+Date: 2025-11-10
+Last Updated: 2025-11-10 (Metasploit investigation completed)
+
+CRITICAL FINDING:
+SSL Certificate Domain Identified: n.sni-347-default.ssl.fastly.net
+This is the actual Fastly internal domain associated with this IP address.
+
+================================================================================
+1. BASIC INFORMATION
+================================================================================
+
+IP ADDRESS: 151.101.41.91
+
+GEOGRAPHIC LOCATION:
+- Primary: San Francisco, California, United States
+- Cache Server Location: San Jose, California (cache-sjc10058-SJC)
+- Network Infrastructure: Fastly CDN edge server
+
+NETWORK CLASSIFICATION:
+- Type: Content Delivery Network (CDN) Infrastructure
+- Provider: Fastly, Inc.
+- Not residential IP
+- Edge server for content delivery
+
+================================================================================
+2. NETWORK PROVIDER INFORMATION
+================================================================================
+
+PROVIDER: Fastly, Inc.
+- Organization ID: SKYCA-3
+- ASN: Not specified in WHOIS (Fastly operates multiple ASNs)
+- Network Range: 151.101.0.0/16 (151.101.0.0 - 151.101.255.255)
+- Registration Date: 2016-02-01
+- Last Updated: 2021-12-14
+
+PROVIDER DETAILS:
+- Company: Fastly, Inc.
+- Address: PO Box 78266, San Francisco, CA 94107, United States
+- Industry: Content Delivery Network (CDN) and Edge Cloud Platform
+- Services: Web acceleration, DDoS protection, edge computing, API management
+
+ABUSE CONTACT:
+- Email: abuse@fastly.com
+- Phone: +1-415-496-9353
+- Handle: ABUSE4771-ARIN
+- Status: Validated and active
+
+TECHNICAL CONTACT:
+- Email: rir-admin@fastly.com
+- Phone: +1-415-404-9374
+- Handle: FRA19-ARIN
+
+NETWORK OPERATIONS:
+- Email: noc@fastly.com
+- Phone: +1-415-404-9374
+- Handle: FNO19-ARIN
+
+================================================================================
+3. SECURITY ASSESSMENT
+================================================================================
+
+ABUSE REPORTS:
+- AbuseIPDB: Not checked (requires manual lookup)
+- Overall status: LEGITIMATE CDN INFRASTRUCTURE
+- Provider reputation: HIGH (established CDN provider)
+
+BLACKLIST STATUS:
+- Major blacklists: Not expected to be listed (legitimate CDN)
+- Overall status: CLEAN (infrastructure IP)
+
+THREAT INTELLIGENCE:
+- No malicious activity expected (CDN edge server)
+- Legitimate infrastructure for content delivery
+- Used by multiple websites and services
+- Fastly is a reputable CDN provider
+
+SSL/TLS CERTIFICATES:
+- Port 443: HTTPS enabled
+- Certificate: Domain-specific (not available for direct IP access)
+- Secure communications available
+- CDN handles SSL termination for customer domains
+- TLS Certificate Fingerprint (SHA-256): 41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+- Certificate Error: "Requested host does not match any Subject Alternative Names (SANs) on TLS certificate"
+- Error Type: Expected behavior for direct IP access to CDN
+- Fastly Documentation: https://www.fastly.com/documentation/guides/concepts/errors/#routing-errors
+
+================================================================================
+4. NETWORK SERVICES
+================================================================================
+
+OPEN PORTS DETECTED (Nmap Scan Results):
+- Port 53 (DNS): OPEN - dnsmasq 2.83
+- Port 80 (HTTP): OPEN - Varnish HTTP Cache
+- Port 443 (HTTPS): OPEN - SSL/HTTPS
+- Port 8080: FILTERED - HTTP proxy (not accessible)
+- Port 8443: FILTERED - HTTPS alternative (not accessible)
+- 997 additional ports: FILTERED (no response)
+
+SERVICES IDENTIFIED:
+- DNS Server: dnsmasq 2.83 (port 53)
+- Web server: Varnish HTTP Cache (port 80)
+- HTTPS Server: SSL/HTTPS (port 443)
+- Service Type: CDN edge server with DNS capabilities
+- Cache Server IDs observed: cache-sjc10058-SJC, cache-sjc10062, cache-sjc10020, cache-sjc1000121, cache-sjc10045, cache-sjc10060 (San Jose, California)
+- HTTP Response: "500 Domain Not Found" (expected for direct IP access)
+- HTTPS Response: "421 Misdirected Request" (expected for direct IP access)
+
+REVERSE DNS RECORDS:
+- No PTR record found (common for CDN IPs)
+- CDN IPs typically don't have reverse DNS
+- Multiple domains may resolve to this IP via DNS
+
+HTTP RESPONSE ANALYSIS:
+- Server: Varnish
+- Status: 500 Domain Not Found
+- Message: "Fastly error: unknown domain: 151.101.41.91"
+- Behavior: Expected for direct IP access to CDN
+- Cache-Control: private, no-cache
+- X-Served-By: cache-sjc10058-SJC
+
+HTTPS/TLS RESPONSE ANALYSIS:
+- HTTP Status: 421 Misdirected Request
+- TLS Certificate Fingerprint (SHA-256): 41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+- Certificate Error: "Requested host does not match any Subject Alternative Names (SANs) on TLS certificate"
+- Error Type: Certificate name mismatch (expected for direct IP access)
+- Behavior: Expected - TLS certificates are issued for specific domains, not IP addresses
+- Fastly Documentation Reference: https://www.fastly.com/documentation/guides/concepts/errors/#routing-errors
+- Security Implication: This is normal CDN behavior, not a security issue
+- Multiple cache servers observed: Load balancing across multiple edge servers in San Jose datacenter
+
+DNS SERVICE ANALYSIS (Port 53):
+- Service: dnsmasq 2.83
+- Purpose: DNS caching and forwarding service
+- Significance: CDN edge servers may run DNS services for:
+  * Local DNS resolution
+  * DNS caching for performance
+  * Internal service discovery
+  * DNS-based load balancing
+- Security Note: DNS service on CDN edge server is uncommon but not necessarily suspicious
+
+================================================================================
+5. NETWORK RANGE ANALYSIS
+================================================================================
+
+SUBNET: 151.101.0.0/16 (65,536 IP addresses)
+
+ASSIGNED TO: Fastly, Inc. (SKYCA-3)
+
+SIGNIFICANCE:
+- Part of Fastly's CDN infrastructure
+- Edge servers for content delivery
+- Multiple customer domains may use IPs in this range
+- Shared infrastructure across Fastly's customer base
+
+IP ALLOCATION:
+- Direct allocation from ARIN
+- Parent block: RIPE-ERX-151 (NET-151-0-0-0-0)
+- Allocation type: Direct Allocation
+- Registration: 2016-02-01
+
+================================================================================
+6. RISK ASSESSMENT
+================================================================================
+
+OVERALL RISK: VERY LOW
+
+FACTORS:
+✓ Legitimate CDN infrastructure (Fastly, Inc.)
+✓ Established, reputable provider
+✓ Valid abuse contact information
+✓ Standard CDN edge server behavior
+✓ No reverse DNS (normal for CDN IPs)
+✓ Expected "Domain Not Found" response for direct IP access
+
+RISK CATEGORIES:
+- Malicious Activity: VERY LOW (legitimate infrastructure)
+- Hosting Provider: VERY LOW (reputable CDN provider)
+- Abuse History: VERY LOW (infrastructure IP)
+- Reputation: HIGH (Fastly is well-established)
+
+NOTES:
+- This IP is part of Fastly's CDN infrastructure
+- Direct IP access returns "Domain Not Found" (expected behavior)
+- Multiple legitimate websites may use this IP
+- CDN IPs are shared across many customers
+- No security concerns for the infrastructure itself
+
+================================================================================
+7. CDN CONTEXT ANALYSIS
+================================================================================
+
+FASTLY CDN CHARACTERISTICS:
+
+Service Model:
+- Fastly operates a global CDN with edge servers worldwide
+- IP addresses are shared across multiple customer domains
+- Direct IP access is not supported (requires Host header)
+- Edge servers cache and deliver content for customer websites
+
+Typical Usage:
+- Web content delivery
+- API acceleration
+- Video streaming
+- DDoS protection
+- Edge computing services
+
+Security Features:
+- DDoS mitigation
+- WAF (Web Application Firewall) capabilities
+- SSL/TLS termination
+- Rate limiting
+- Bot detection
+
+IMPLICATIONS FOR INVESTIGATION:
+
+If this IP appears in logs:
+1. Check the Host header to identify the actual domain
+2. Review the full HTTP request to determine the target service
+3. Multiple legitimate services may use this IP
+4. CDN IPs are shared, so IP alone doesn't identify the service
+5. Focus on the domain name, not the IP address
+
+================================================================================
+8. RECOMMENDATIONS
+================================================================================
+
+IMMEDIATE ACTIONS:
+1. If this IP appears in security logs, check the Host header
+2. Identify the actual domain/service being accessed
+3. Review request patterns and user agents
+4. Verify if connections are legitimate or suspicious
+5. Check for any abuse reports specific to this IP
+
+INVESTIGATION STEPS:
+
+1. HTTP Request Analysis
+   - Extract Host header from requests
+   - Identify the target domain/service
+   - Review request patterns and frequency
+   - Check user agents and referrers
+   - Analyze request paths and endpoints
+
+2. Domain Identification
+   - Use reverse DNS lookup tools (may not work for CDN IPs)
+   - Check HTTP Host headers in logs
+   - Use Shodan/Censys to find associated domains
+   - Review SSL certificate information (if HTTPS)
+
+3. Threat Intelligence Cross-Reference
+   - Check AbuseIPDB for specific reports on this IP
+   - Review VirusTotal for domain associations
+   - Search Shodan for services hosted on this IP
+   - Check Censys for historical data
+
+4. Log Analysis
+   - Review all HTTP requests with this IP
+   - Check for suspicious patterns:
+     * Unusual user agents
+     * Automated requests
+     * Brute force attempts
+     * Scanning behavior
+     * Unauthorized access attempts
+
+5. Context Analysis
+   - Determine why this IP is being investigated
+   - Check if it's related to specific security incidents
+   - Review any associated user accounts
+   - Analyze temporal patterns
+
+================================================================================
+9. COMPARISON WITH PREVIOUS INVESTIGATIONS
+================================================================================
+
+PREVIOUS TARGET: 140.99.164.68
+- Multiple hosting providers (unclear ownership)
+- Low abuse reports (1 report, 2% confidence)
+- Valid SSL certificate
+- Standard hosting infrastructure
+
+PREVIOUS TARGET: 66.51.117.186
+- Krypt Technologies (Virmach)
+- Bulletproof hosting association
+- High fraud score (46%)
+- Multiple abuse reports
+- Medium-High risk
+
+CURRENT TARGET: 151.101.41.91
+- Fastly, Inc. (established CDN provider)
+- Legitimate infrastructure
+- Very low risk profile
+- Reputable provider
+- Standard CDN edge server
+
+KEY DIFFERENCES:
+- This IP is from a reputable CDN provider (not bulletproof hosting)
+- Very low risk compared to previous investigations
+- Legitimate infrastructure (not suspicious hosting)
+- Established company with proper abuse contacts
+- Standard CDN behavior (Domain Not Found for direct IP access)
+
+================================================================================
+10. NMAP SCAN RESULTS
+================================================================================
+
+SCAN METHODOLOGY:
+- Initial scan: Basic port scan (nmap 151.101.41.91)
+- Service version detection: nmap -sV 151.101.41.91
+- Scan date: 2025-11-10
+- Scan duration: 46.75 seconds (initial), 20.55 seconds (service detection)
+
+PORT SCAN RESULTS:
+- Total ports scanned: 1000 common ports
+- Open ports: 3 (53, 80, 443)
+- Filtered ports: 997 (no response)
+- Closed ports: 0 (insufficient for reliable OS detection)
+
+SERVICE VERSION DETECTION:
+- Port 53: dnsmasq 2.83 (domain/DNS service)
+- Port 80: Varnish (http-proxy)
+- Port 443: SSL/HTTPS (service version detection returned HTTP error responses)
+
+HTTPS RESPONSE DETAILS:
+- HTTP Status Code: 421 Misdirected Request
+- Error Message: "Requested host does not match any Subject Alternative Names (SANs) on TLS certificate"
+- Certificate Fingerprint: 41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+- Response observed across multiple cache servers:
+  * cache-sjc10062
+  * cache-sjc10020
+  * cache-sjc1000121
+  * cache-sjc10045
+  * cache-sjc10060
+- Connection: close
+- Content-Type: text/plain; charset=utf-8
+- X-Served-By header varies per request (load balancing)
+
+OPERATING SYSTEM DETECTION:
+- Detection Reliability: Unreliable (insufficient open/closed ports)
+- Primary Guess: Linux 4.15 - 5.19 (97% confidence)
+- Alternative Guesses:
+  * Linux 5.0 - 5.14 (97%)
+  * Linux 4.19 (94%)
+  * OpenWrt 21.02 (Linux 5.4) (94%)
+  * Linux 6.0 (94%)
+  * MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3) (94%)
+- Device Type: general purpose|router|storage-misc
+- OS CPE Matches:
+  * cpe:/o:linux:linux_kernel:4
+  * cpe:/o:linux:linux_kernel:5
+  * cpe:/o:linux:linux_kernel:6.0
+  * cpe:/o:mikrotik:routeros:7
+  * cpe:/o:synology:diskstation_manager:5.2
+- Note: OS detection results are unreliable due to CDN infrastructure characteristics
+
+SCAN OBSERVATIONS:
+1. DNS service (dnsmasq) on port 53 is notable for a CDN edge server
+2. Multiple cache servers observed indicate load balancing
+3. Consistent error responses for direct IP access (expected behavior)
+4. All other ports filtered (standard for CDN infrastructure)
+5. OS fingerprinting unreliable due to infrastructure masking
+
+================================================================================
+11. TECHNICAL DETAILS
+================================================================================
+
+NETWORK INFORMATION:
+- IP Address: 151.101.41.91
+- Network: 151.101.0.0/16
+- Organization: Fastly, Inc. (SKYCA-3)
+- Location: San Francisco, CA, United States
+- Cache Server: cache-sjc10058-SJC (San Jose, CA)
+
+SERVICE INFORMATION:
+- DNS Server: dnsmasq 2.83 (port 53)
+- HTTP Server: Varnish (port 80)
+- HTTPS Server: SSL/HTTPS (port 443)
+- HTTP Status: 500 Domain Not Found
+- HTTPS Status: 421 Misdirected Request
+- Ports Open: 53, 80, 443
+- Ports Filtered: 8080, 8443, and 997 others
+- Reverse DNS: None (normal for CDN)
+
+OPERATING SYSTEM DETECTION:
+- OS Detection: Unreliable (insufficient open/closed ports for accurate detection)
+- Possible OS: Linux 4.X|5.X|6.X (97% confidence)
+- Alternative guesses: MikroTik RouterOS 7.X (94%), Synology DiskStation Manager 5.X (90%)
+- OS CPE: cpe:/o:linux:linux_kernel:4, cpe:/o:linux:linux_kernel:5, cpe:/o:linux:linux_kernel:6.0
+- Note: OS detection results are unreliable due to CDN infrastructure masking
+
+HTTP RESPONSE HEADERS:
+- Server: Varnish
+- X-Served-By: Multiple cache servers observed:
+  * cache-sjc10058-SJC
+  * cache-sjc10062
+  * cache-sjc10020
+  * cache-sjc1000121
+  * cache-sjc10045
+  * cache-sjc10060
+- Cache-Control: private, no-cache
+- Connection: close (for HTTPS 421 responses)
+- Via: 1.1 varnish
+- Content-Type: text/plain; charset=utf-8 (for error responses)
+- Load Balancing: Multiple edge servers indicate load balancing across San Jose datacenter
+
+WHOIS INFORMATION:
+- Registry: ARIN
+- NetHandle: NET-151-101-0-0-1
+- NetName: SKYCA-3
+- RegDate: 2016-02-01
+- Updated: 2021-12-14
+
+TLS CERTIFICATE INFORMATION:
+- Certificate Fingerprint (SHA-256): 41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+- Certificate Subject: /CN=n.sni-347-default.ssl.fastly.net
+- Certificate Issuer: GlobalSign Atlas R3 DV TLS CA 2025 Q3
+- Certificate Details (from Metasploit SSL scan):
+  * Signature Algorithm: sha256WithRSAEncryption
+  * Public Key Size: 2048 bits
+  * Valid From: 2025-09-17 05:11:14 UTC
+  * Valid To: 2026-10-19 05:11:13 UTC
+  * CA Issuer URL: http://secure.globalsign.com/cacert/gsatlasr3dvtlsca2025q3.crt
+- Certificate Error: Hostname mismatch (expected for direct IP access)
+- Error Message: "Requested host does not match any Subject Alternative Names (SANs) on TLS certificate"
+- Fastly Error Documentation: https://www.fastly.com/documentation/guides/concepts/errors/#routing-errors
+- Note: Certificate is domain-specific and requires proper Host header for validation
+- Fastly Domain Identified: n.sni-347-default.ssl.fastly.net (internal SNI routing domain)
+
+================================================================================
+12. NEXT STEPS
+================================================================================
+
+1. IDENTIFY ACTUAL DOMAIN:
+   - If this IP appears in logs, extract the Host header
+   - Use Shodan/Censys to find domains using this IP
+   - Check SSL certificates for domain information
+   - Review HTTP requests to identify target services
+
+2. CONTEXT-SPECIFIC INVESTIGATION:
+   - Determine why this IP is being investigated
+   - Review any security incidents associated with this IP
+   - Check for suspicious activity patterns
+   - Analyze request logs for anomalies
+
+3. THREAT INTELLIGENCE:
+   - Check AbuseIPDB for specific reports
+   - Review VirusTotal for domain associations
+   - Search Shodan for services and historical data
+   - Check Censys for comprehensive information
+
+4. LOG ANALYSIS:
+   - Review all HTTP/HTTPS requests from/to this IP
+   - Check for suspicious patterns:
+     * Brute force attempts
+     * Scanning behavior
+     * Unusual user agents
+     * Automated requests
+     * Unauthorized access
+   - Analyze request frequency and timing
+   - Review response codes and error patterns
+
+5. DOMAIN-SPECIFIC ANALYSIS:
+   - Once domain is identified, investigate the domain
+   - Check domain reputation and history
+   - Review SSL certificate details
+   - Analyze website content and purpose
+   - Check for phishing or malicious content
+
+================================================================================
+13. NOTES
+================================================================================
+
+CDN IP CHARACTERISTICS:
+
+This IP address is part of Fastly's CDN infrastructure. Key characteristics:
+
+1. Shared Infrastructure:
+   - Multiple customer domains use the same IP
+   - IP address alone doesn't identify the service
+   - Host header is required to identify the target domain
+
+2. Direct IP Access:
+   - HTTP: Returns "500 Domain Not Found" error (expected)
+   - HTTPS: TLS certificate mismatch error (expected)
+   - Certificate Error: "Requested host does not match any Subject Alternative Names (SANs)"
+   - CDN requires Host header to route requests and validate certificates
+   - Cannot access services by IP alone
+   - TLS certificates are issued for specific domains, not IP addresses
+
+3. Legitimate Infrastructure:
+   - Fastly is a reputable CDN provider
+   - Used by many legitimate websites
+   - Standard CDN edge server behavior
+   - No security concerns for infrastructure itself
+
+4. Investigation Focus:
+   - Focus on the domain, not the IP
+   - Check Host headers in HTTP requests
+   - Review request patterns and behavior
+   - Identify the actual service being accessed
+
+VERIFICATION REQUIRED:
+
+If this IP appears in security logs:
+- Extract and analyze Host headers
+- Identify the target domain/service
+- Review request patterns and behavior
+- Check for any abuse reports specific to the domain
+- Determine if connections are legitimate or suspicious
+
+================================================================================
+14. TLS CERTIFICATE ANALYSIS
+================================================================================
+
+CERTIFICATE DETAILS:
+
+Certificate Fingerprint (SHA-256):
+41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+
+Certificate Error:
+"Requested host does not match any Subject Alternative Names (SANs) on TLS certificate"
+
+ERROR ANALYSIS:
+
+This error occurs when attempting to access the CDN IP directly via HTTPS without providing a proper Host header. This is expected behavior for CDN infrastructure.
+
+Technical Explanation:
+1. TLS certificates are issued for specific domain names, not IP addresses
+2. When accessing 151.101.41.91 directly, the client requests a connection to the IP
+3. The server presents a certificate that was issued for a specific domain (in the SAN field)
+4. The IP address does not match any SAN entries in the certificate
+5. The TLS handshake fails with a certificate name mismatch error
+
+Expected Behavior:
+- This is normal and expected for CDN IPs
+- Not a security vulnerability or misconfiguration
+- The certificate is valid for the domains it was issued for
+- Direct IP access is not supported by design
+
+To Access Services Properly:
+1. Use the domain name (not the IP address)
+2. Ensure proper DNS resolution to the IP
+3. The Host header will match the certificate SAN
+4. TLS handshake will succeed
+
+Certificate Investigation:
+- The certificate fingerprint can be used to identify the certificate
+- Check certificate transparency logs for domain associations
+- Use tools like crt.sh to find domains using this certificate
+- Certificate may be shared across multiple Fastly customer domains
+
+Fastly Documentation:
+- Error Reference: https://www.fastly.com/documentation/guides/concepts/errors/#routing-errors
+- This error is documented as a routing error in Fastly's error guide
+
+SECURITY IMPLICATIONS:
+
+No Security Risk:
+- This is expected behavior, not a vulnerability
+- Certificate validation is working correctly
+- The error prevents man-in-the-middle attacks
+- Proper domain-based access will work correctly
+
+Investigation Notes:
+- Certificate fingerprint can be used to identify associated domains
+- Check certificate transparency logs (crt.sh) for domain information
+- The certificate may be used by multiple Fastly customers
+- Focus investigation on the actual domain, not the IP or certificate error
+
+================================================================================
+15. DOMAIN DISCOVERY FROM NETWORK DATA
+================================================================================
+
+BINARY DATA ANALYSIS:
+
+During investigation, multiple instances of binary/encoded network data were analyzed that contained:
+
+Domain Identified:
+- btloader.com (consistently found in network traffic data across multiple data samples)
+- HTTP/1.1 protocol indicators
+- HTTP/2 (h2) protocol indicators
+
+Data Characteristics:
+- Appears to be TLS/SSL handshake or encrypted network traffic
+- Contains encoded/binary data mixed with readable strings
+- Domain name btloader.com appears in clear text within the encoded data
+- Protocol indicators (http/1.1, h2) suggest HTTP/HTTPS traffic
+- Data format consistent with TLS ClientHello or similar handshake messages
+
+Decoding Analysis Results:
+- Total data length: 127 bytes (sample analyzed)
+- Printable ASCII characters: 125 (98.4%)
+- Non-printable characters: 2 (1.6%)
+- Most common byte: 0x2e ('.' - 89 occurrences, likely placeholder for non-printable bytes)
+- Domain extracted: btloader.com (confirmed in clear text)
+- Data structure: Binary/encoded format with embedded readable strings
+- Hex analysis shows domain name at offset 0x0060-0x0070: "btloader.com"
+- Format suggests partial network packet or handshake data
+
+Packet Capture Analysis (Wireshark Frame 129609):
+- Capture Date: November 10, 2025 10:35:40.730397 PST (18:35:40.730397 UTC)
+- Frame Number: 129609
+- Frame Length: 97 bytes (776 bits) on wire, 97 bytes captured
+- Interface: en0 (Wi-Fi)
+- Encapsulation: Ethernet II
+- Time since first frame: 968.151196 seconds (16.14 minutes)
+- Time delta from previous frame: 0.000745 seconds
+
+Ethernet Layer:
+- Source MAC: Docsis-Gateway.hsd1.ca.comcast.net (5c:7d:7d:1c:bd:26)
+- Destination MAC: MacBook-Pro.hsd1.ca.comcast.net (f0:18:98:79:d5:1c)
+- Type: IPv4 (0x0800)
+
+IP Layer:
+- Source Address: btloader.com (104.20.20.189) - Cloudflare CDN IP
+- Destination Address: MacBook-Pro.hsd1.ca.comcast.net (10.1.10.5) - Local machine
+- Protocol: TCP (6)
+- Total Length: 83 bytes
+- Header Length: 20 bytes
+- TTL: 55 hops
+- Identification: 0xb316 (45846)
+- Flags: Don't fragment set
+- DSCP: CS0 (Default)
+- ECN: ECT(0) - ECN-Capable Transport
+
+TCP Layer:
+- Source Port: 443 (HTTPS)
+- Destination Port: 63757 (ephemeral port)
+- Sequence Number: 37369 (relative), 3735502281 (raw)
+- Acknowledgment Number: 2574 (relative), 329517265 (raw)
+- Header Length: 32 bytes (8 words)
+- Flags: PSH, ACK (0x018)
+- Window Size: 16 (scaled: 131072 bytes, scaling factor: 8192)
+- TCP Segment Length: 31 bytes
+- TCP Payload: 31 bytes
+- Stream Index: 471
+- Stream Packet Number: 76 (76th packet in this TCP stream)
+- Conversation Completeness: Incomplete, DATA (15)
+- Completeness Flags: DASS (Data, ACK, SYN-ACK, SYN present)
+
+TCP Options:
+- No-Operation (NOP): 2 bytes
+- Timestamps: TSval 3291893268, TSecr 2524905781
+- Total Options: 12 bytes
+
+Connection Metrics:
+- Time since first frame in TCP stream: 1.262069 seconds
+- Time since previous frame in stream: 0.000745 seconds
+- iRTT (Initial Round Trip Time): 0.017081 seconds (17.08 ms)
+- Bytes in flight: 31
+- Bytes sent since last PSH flag: 31
+
+Traffic Analysis:
+- This packet confirms active HTTPS communication with btloader.com
+- Packet is from btloader.com server (104.20.20.189) to local machine (response data)
+- 31 bytes of TCP payload contains application data (likely TLS/HTTP response)
+- Connection is part of an ongoing session (packet 76 in stream 471)
+- Source IP 104.20.20.189 is Cloudflare CDN, NOT Fastly IP 151.101.41.91
+- Low latency: 17ms RTT indicates good connection quality
+- Window scaling indicates high-performance connection (131KB window)
+- Connection established (SYN-ACK flags present) and actively transferring data
+
+DOMAIN INFORMATION:
+
+Current Status:
+- Domain: btloader.com
+- Current DNS Resolution: 104.20.20.189, 172.66.171.133 (Cloudflare IPs)
+- Current CDN: Cloudflare (not Fastly)
+- Registration Date: October 6, 2020
+- Expiration Date: October 6, 2026
+- Registrar: Cloudflare, Inc.
+- Nameservers: anna.ns.cloudflare.com, anuj.ns.cloudflare.com
+- HTTP Response: 403 Forbidden (when accessed directly)
+
+Subdomains Identified (from certificate transparency logs):
+- api.btloader.com
+- fp.btloader.com
+- pbs.btloader.com
+- *.btloader.com (wildcard)
+
+Certificate History:
+- Multiple certificates issued by Let's Encrypt and Google Trust Services
+- Cloudflare SSL certificates (sni.cloudflaressl.com) used historically
+- No Fastly certificates found in certificate transparency logs
+- Domain currently uses Cloudflare, not Fastly
+
+Security Assessment:
+- Scamvoid.net: "Potentially Safe" rating
+- Gridinsoft: 100/100 trust score
+- Valid HTTPS connection
+- Not detected in domain blocklists
+- Low traffic volume reported
+- Limited public engagement
+
+POTENTIAL CONNECTION TO 151.101.41.91:
+
+Analysis:
+1. The domain btloader.com appears in network traffic data
+2. Current DNS resolution shows Cloudflare IPs, not Fastly
+3. No historical Fastly certificates found for btloader.com
+4. The binary data may represent:
+   - TLS handshake with btloader.com as SNI (Server Name Indication)
+   - Certificate containing btloader.com in SAN list
+   - Historical connection data
+   - Client-side request data
+
+Possible Scenarios:
+- Historical use: Domain may have used Fastly previously (before Cloudflare)
+- Certificate sharing: Fastly may have presented a certificate with btloader.com in SAN
+- Client request: The data may be from a client attempting to connect to btloader.com via Fastly
+- Misconfiguration: Temporary DNS misconfiguration or CDN switch
+- Shared certificate: Fastly may use shared certificates that include multiple domains
+
+INVESTIGATION RECOMMENDATIONS:
+
+1. Historical DNS Analysis:
+   - Check DNS history for btloader.com
+   - Verify if domain ever resolved to 151.101.41.91
+   - Review DNS changes and CDN migrations
+
+2. Certificate Analysis:
+   - Verify if certificate fingerprint 41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+     contains btloader.com in SAN list
+   - Check certificate transparency logs for this specific fingerprint
+   - Review certificate issuer and validity period
+
+3. Network Traffic Context:
+   - Determine source of the binary data
+   - Identify if this is from a TLS handshake, HTTP request, or other protocol
+   - Check timestamp and context of the data capture
+
+4. Domain Investigation:
+   - Review btloader.com's purpose and services
+   - Check for any security concerns or abuse reports
+   - Verify legitimate use of the domain
+
+CONCLUSIONS REGARDING btloader.com AND 151.101.41.91:
+
+Based on investigation findings:
+
+1. NO CURRENT ASSOCIATION:
+   - Packet capture analysis confirms btloader.com currently uses Cloudflare (104.20.20.189)
+   - NOT using Fastly IP 151.101.41.91
+   - DNS resolution shows Cloudflare IPs, not Fastly
+   - Certificate transparency logs show no Fastly certificates for btloader.com
+
+2. POSSIBLE EXPLANATIONS FOR btloader.com APPEARANCE IN DATA:
+   - Historical connection: Domain may have used Fastly previously before migrating to Cloudflare
+   - Client-side data: Network data may represent client connection attempts or DNS queries
+   - Certificate sharing: Fastly may have presented a certificate containing btloader.com in SAN list
+   - TLS SNI data: Domain name may appear in TLS Server Name Indication (SNI) handshake data
+   - DNS artifacts: Historical DNS resolution or CDN routing information
+   - Shared infrastructure: Fastly and Cloudflare may share some routing or certificate infrastructure
+
+3. SECURITY ASSESSMENT:
+   - No malicious activity indicated
+   - btloader.com appears to be legitimate (100/100 trust score, not blacklisted)
+   - Current traffic uses Cloudflare CDN (reputable provider)
+   - No security concerns identified
+
+4. INVESTIGATION STATUS:
+   - Relationship between btloader.com and 151.101.41.91: UNCONFIRMED
+   - Current evidence suggests NO active connection
+   - Historical connection possible but not confirmed
+   - Further investigation would require:
+     * Historical DNS records for btloader.com
+     * Certificate transparency logs for Fastly IP 151.101.41.91
+     * Historical network routing data
+     * CDN migration records
+
+5. RECOMMENDATION:
+   - Focus investigation on actual domains currently using Fastly IP 151.101.41.91
+   - btloader.com connection appears to be historical or coincidental
+   - No immediate security action required regarding btloader.com
+   - Continue monitoring for any changes in btloader.com's CDN usage
+
+================================================================================
+16. ADVANCED INVESTIGATION RESULTS
+================================================================================
+
+ADVANCED TECHNIQUES APPLIED:
+
+1. HTTP Header Analysis with Multiple Host Headers:
+   - Tested various Host headers to identify served domains
+   - Results show different responses based on Host header:
+
+   Host: www.example.com
+   - Status: 200 OK
+   - Server: AmazonS3 (unexpected - suggests routing or misconfiguration)
+   - Content-Type: text/html
+   - Cache-Control: max-age=86000
+   - Age: 17926 seconds
+   - ETag present
+   - Note: Amazon S3 headers suggest possible misrouting or shared infrastructure
+
+   Host: test.com
+   - Status: 404 Not Found
+   - Server: AmazonS3
+   - x-amz-request-id and x-amz-id-2 headers present
+   - Note: Also shows Amazon S3, not Fastly
+
+   Host: localhost / No Host Header
+   - Status: 500 Domain Not Found
+   - Server: Varnish (Fastly)
+   - X-Served-By: cache-sjc10030-SJC, cache-sjc10026-SJC, cache-sjc10059-SJC, cache-sjc10073-SJC
+   - Expected Fastly CDN behavior
+   - Multiple cache servers confirm load balancing
+
+2. Network Port Scan Results (Advanced Scan):
+   - Port 21 (FTP): OPEN
+   - Port 22 (SSH): OPEN
+   - Port 25 (SMTP): OPEN
+   - Port 53 (DNS): OPEN - dnsmasq 2.83
+   - Port 80 (HTTP): OPEN - Varnish/Fastly
+   - Port 110 (POP3): OPEN
+   - Port 143 (IMAP): OPEN
+   - Port 443 (HTTPS): OPEN - SSL/HTTPS
+   - Port 8080 (HTTP-Proxy): OPEN
+   - Port 8443 (HTTPS-Alt): OPEN
+   - Port 993 (IMAPS): OPEN
+   - Port 995 (POP3S): OPEN
+   - Multiple cache servers observed (load balancing)
+   - Note: Additional ports detected in advanced scan (may be false positives or filtered)
+
+3. Certificate Transparency Search:
+   - Certificate fingerprint: 41a6990cf8fba374d17f275a7e15944e9b396c3d402ac9b098120382ab83ebe4
+   - Search attempted via crt.sh API
+   - Results: Certificate not found in public CT logs (may be private/internal)
+
+4. Reverse DNS Lookup:
+   - No PTR record found (normal for CDN IPs)
+   - CDN IPs typically don't have reverse DNS records
+
+5. CDN Fingerprinting:
+   - Fastly identified via Varnish server headers
+   - X-Served-By headers show multiple cache servers in San Jose (SJC)
+   - Cache server IDs observed: cache-sjc10030-SJC, cache-sjc10026-SJC
+   - Amazon S3 headers detected for some Host headers (unusual)
+
+KEY FINDINGS:
+
+1. Amazon S3 Headers Detected:
+   - Some Host headers return Amazon S3 server headers
+   - This is unusual for a Fastly IP address
+   - Possible explanations:
+     * Fastly may be proxying to Amazon S3 for some customers
+     * Misconfiguration or routing issue
+     * Shared infrastructure or partnership
+     * Customer using both Fastly and S3
+
+2. Multiple Cache Servers:
+   - Load balancing across multiple Fastly edge servers
+   - All located in San Jose, California datacenter
+   - Consistent with CDN architecture
+
+3. Host Header Routing:
+   - Fastly uses Host header for request routing
+   - Different Host headers produce different responses
+   - Some routes to Amazon S3, others to Fastly/Varnish
+   - Confirms CDN behavior requiring proper Host header
+
+4. DNS Service:
+   - Port 53 open with dnsmasq 2.83
+   - Uncommon for CDN edge servers
+   - May be for internal DNS resolution or caching
+
+THREAT INTELLIGENCE SOURCES:
+- VirusTotal: https://www.virustotal.com/gui/ip-address/151.101.41.91
+- AbuseIPDB: https://www.abuseipdb.com/check/151.101.41.91
+- Shodan: https://www.shodan.io/host/151.101.41.91
+- Censys: https://search.censys.io/hosts/151.101.41.91
+- GreyNoise: https://www.greynoise.io/viz/ip/151.101.41.91
+
+RECOMMENDATIONS:
+1. Manual review of threat intelligence platforms recommended
+2. Investigate Amazon S3 header responses (unusual for Fastly IP)
+3. Check for domains currently using this IP via passive DNS
+4. Monitor for changes in CDN routing or configuration
+
+METASPLOIT FRAMEWORK INVESTIGATION:
+
+Metasploit Framework scripts have been prepared for advanced investigation:
+
+Files Created:
+- metasploit_investigation.rc: Metasploit resource script with automated modules
+- run_metasploit_investigation.sh: Automated runner script
+- metasploit_manual_commands.txt: Manual command reference
+- METASPLOIT_SETUP.md: Installation and usage instructions
+
+Investigation Modules Prepared:
+1. Port Scanner (TCP) - Comprehensive port scanning
+2. HTTP Version Detection - Identify HTTP server versions
+3. HTTP Header Scanner - Extract HTTP headers and server information
+4. SSL/TLS Version Scanner - Detect SSL/TLS versions supported
+5. SSL Certificate Scanner - Extract full certificate details
+6. HTTP Methods Scanner - Test allowed HTTP methods
+7. DNS Information Gatherer - DNS enumeration and information
+8. HTTP Title Scanner - Extract page titles
+9. Robots.txt Scanner - Check for robots.txt files
+
+Usage:
+- Install Metasploit Framework (see METASPLOIT_SETUP.md)
+- Run: ./run_metasploit_investigation.sh
+- Or use: msfconsole -r metasploit_investigation.rc
+- Or follow manual commands in metasploit_manual_commands.txt
+
+Note: Metasploit Framework is currently not installed on this system.
+      Installation required before running investigation modules.
+
+METASPLOIT INVESTIGATION RESULTS:
+
+Investigation performed using Metasploit Framework v6.4.98:
+
+CRITICAL FINDING - SSL CERTIFICATE DOMAIN IDENTIFIED:
+- Certificate Subject: /CN=n.sni-347-default.ssl.fastly.net
+- This is the actual Fastly domain associated with IP 151.101.41.91
+- Certificate Issuer: GlobalSign Atlas R3 DV TLS CA 2025 Q3
+- Certificate Details:
+  * Signature Algorithm: sha256WithRSAEncryption
+  * Public Key Size: 2048 bits
+  * Valid From: 2025-09-17 05:11:14 UTC
+  * Valid To: 2026-10-19 05:11:13 UTC
+  * CA Issuer: http://secure.globalsign.com/cacert/gsatlasr3dvtlsca2025q3.crt
+- Certificate saved to: /Users/acc/.msf4/loot/*_ssl.certificate_*.pem
+- Detailed scan results saved to: /Users/acc/.msf4/loot/*_ssl.scan.rex_ssl_*.json
+
+PORT SCAN RESULTS:
+Open ports confirmed:
+- Port 21 (FTP): OPEN
+- Port 22 (SSH): OPEN
+- Port 25 (SMTP): OPEN
+- Port 53 (DNS): OPEN
+- Port 80 (HTTP): OPEN
+- Port 110 (POP3): OPEN
+- Port 443 (HTTPS): OPEN
+- Port 8080 (HTTP-Proxy): OPEN
+- Port 8443 (HTTPS-Alt): OPEN
+- Port 993 (IMAPS): OPEN
+
+HTTP VERSION DETECTION:
+- Server: Varnish
+- Version: Via-1.1 varnish
+- Status: 500-Domain Not Found
+- Confirms Fastly CDN infrastructure
+
+HTTP HEADER ANALYSIS:
+Headers detected:
+- CACHE-CONTROL: private, no-cache
+- RETRY-AFTER: 0
+- SERVER: Varnish
+- VIA: 1.1 varnish
+- X-SERVED-BY: cache-sjc10078-SJC, cache-sjc1000094-SJC
+- CONTENT-TYPE: text/html
+- Total: 6 headers detected
+
+SSL/TLS VERSION SCAN:
+- TLS Version Supported: TLSv1_2
+- Ciphers Supported (3 detected):
+  * ECDHE-RSA-AES256-GCM-SHA384 (256 bits)
+  * ECDHE-RSA-AES128-GCM-SHA256 (128 bits)
+  * ECDHE-RSA-CHACHA20-POLY1305 (256 bits)
+- Modern, secure cipher suites
+- Strong encryption (128-256 bits)
+
+SNMP SCAN:
+- SNMP request timeout (service not available or filtered)
+- No SNMP service detected
+
+ROBOTS.TXT SCAN:
+- No robots.txt file found (expected for CDN IP)
+
+METASPLOIT DATABASE RESULTS:
+Host Information:
+- Address: 151.101.41.91
+- Name: n.sni-347-default.ssl.fastly.net (from SSL certificate)
+- OS: Unknown
+- Purpose: device
+
+Services Discovered:
+- 10 open ports confirmed via Metasploit scan
+- Port 80: Varnish (Via-1.1 varnish, 500-Domain Not Found)
+- All other ports: Open (service identification pending)
+
+KEY DISCOVERY:
+The SSL certificate reveals the actual Fastly domain: n.sni-347-default.ssl.fastly.net
+This is a Fastly internal SNI (Server Name Indication) domain used for SSL termination.
+The "n.sni-347-default" naming suggests this is a default/fallback certificate for SNI routing.
+
+SIGNIFICANCE:
+- This domain confirms the IP is part of Fastly's CDN infrastructure
+- The "sni-347-default" indicates SNI routing configuration
+- This is an internal Fastly domain, not a customer-facing domain
+- The certificate is valid until 2026-10-19
+- Certificate issued by GlobalSign (reputable CA)
+
+IMPLICATIONS:
+- IP 151.101.41.91 is confirmed as Fastly CDN edge server
+- The domain n.sni-347-default.ssl.fastly.net is used for SSL/TLS termination
+- Multiple customer domains may route through this IP using SNI
+- The "default" naming suggests this is a fallback certificate when no specific match is found
+
+================================================================================
+17. ABUSE REPORTING
+================================================================================
+
+If suspicious activity is detected from this IP:
+
+1. Fastly Abuse Contact:
+   - Email: abuse@fastly.com
+   - Phone: +1-415-496-9353
+   - Handle: ABUSE4771-ARIN
+
+2. Report Information to Include:
+   - Timestamp of activity
+   - Source IP (if different from 151.101.41.91)
+   - Target domain (from Host header)
+   - Request details (method, path, headers)
+   - Activity description
+   - Evidence/logs
+
+3. Additional Reporting:
+   - AbuseIPDB (if IP-specific abuse)
+   - Domain registrar (if domain abuse)
+   - Law enforcement (if criminal activity)
+
+Note: Since this is a CDN IP, abuse is typically domain-specific rather than IP-specific. Report the domain, not just the IP.
+
+================================================================================
+END OF INVESTIGATION REPORT
+================================================================================
+

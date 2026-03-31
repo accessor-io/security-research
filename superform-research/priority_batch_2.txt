@@ -1,0 +1,15 @@
+=== URL HEX CHECK RESULTS ===
+
+Total URLs checked: 40
+URLs with hex strings: 0
+URLs with ETH addresses: 1
+
+=== URLs with Ethereum addresses ===
+
+URL: https://amoy.polygonscan.com
+Status: success
+ETH addresses found: 53
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4AD84f7014B7b44F723F284a85B1662337971439
+

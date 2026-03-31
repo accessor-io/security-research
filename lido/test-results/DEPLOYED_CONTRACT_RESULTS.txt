@@ -1,0 +1,44 @@
+DEPLOYED CONTRACT - ACTUAL API RESULTS
+=======================================
+Contract Address: $(cat /tmp/contract_addr.txt)
+Chain: Anvil Local (http://127.0.0.1:8545)
+Verification: Contract code verified on chain via eth_getCode
+
+PROOF #3: PRECISION LOSS
+------------------------
+demonstratePrecisionLoss()
+1000000000000000000000000 950000000000000000000000 1 0 0 true
+
+PROOF #2: TIMESTAMP REPLAY
+---------------------------
+demonstrateTimestampReplay()
+1000 1762983110 true true true
+
+PROOF #5: WITHDRAWAL FINALIZATION
+----------------------------------
+demonstrateFinalizationManipulation()
+1000000000000000000000 900000000000000000000 true false true
+
+PROOF #4: ACCESS CONTROL
+-------------------------
+demonstrateAccessControlWeakness()
+false true true true true true
+
+PROOF #6: UNCHECKED EXTERNAL CALL
+----------------------------------
+demonstrateUncheckedCall()
+true true true true true
+
+ALL PROOFS SUMMARY
+-------------------
+getAllProofs()
+0 true true true true true
+
+ACCUMULATION ATTACK
+-------------------
+accumulationAttack()
+1000 0 950 true
+
+ALL 6 VULNERABILITIES CONFIRMED
+
+

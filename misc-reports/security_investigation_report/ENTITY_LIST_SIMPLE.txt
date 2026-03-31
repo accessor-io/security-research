@@ -1,0 +1,74 @@
+COPY-PASTE ENTITY LIST FOR MALTEGO
+===================================
+
+Just create these entities one by one. Copy the value and paste into Maltego.
+
+PEOPLE (Type: Person)
+---------------------
+Makayla Allisa Fennell
+Michael Albert Fennell
+Miriam A Scott
+Jeff Scott
+Thomas Albert Fennell
+Karen Scott
+Bert Scott
+David Scott
+Michael Scott
+Sean Scott
+
+IP ADDRESSES (Type: IPv4Address or IP Address)
+-----------------------------------------------
+73.15.155.38
+98.51.0.114
+12.202.180.221
+174.202.102.205
+66.51.117.186
+45.85.129.205
+
+PHONE NUMBERS (Type: PhoneNumber or Phone)
+-------------------------------------------
+415-799-1189
+831-295-8951
+
+LOCATIONS (Type: Location)
+--------------------------
+2304 Warfield Wy C, San Jose CA 95122
+765 Geary Street, San Francisco CA
+American Canyon CA
+San Francisco CA
+San Jose CA
+
+ORGANIZATIONS (Type: Organization)
+-----------------------------------
+American Canyon Police Department
+Comcast
+Shadow Gaming
+Servers.com
+Bandwidth.com
+Verizon
+
+COURT CASES (Type: Document)
+-----------------------------
+Case 21CR000362
+Case CIVDS1827287
+Case CRL003916
+
+EMAIL (Type: EmailAddress or Email)
+------------------------------------
+timbeasley620@gmail.com
+
+KEY RELATIONSHIPS TO CONNECT:
+-----------------------------
+Makayla Allisa Fennell → Name Change → Michael Albert Fennell
+Makayla Allisa Fennell → Address → 2304 Warfield Wy C, San Jose CA 95122
+Makayla Allisa Fennell → Defendant → Case 21CR000362
+Jeff Scott → Officer → Case 21CR000362
+Jeff Scott → Employee → American Canyon Police Department
+Miriam A Scott → Phone → 415-799-1189
+73.15.155.38 → Location → San Francisco CA
+98.51.0.114 → Location → San Jose CA
+73.15.155.38 → ISP → Comcast
+98.51.0.114 → ISP → Comcast
+Jeff Scott → Possible Family → Miriam A Scott (INVESTIGATION TARGET)
+
+

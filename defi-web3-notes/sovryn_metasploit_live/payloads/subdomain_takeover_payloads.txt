@@ -1,0 +1,178 @@
+Subdomain Takeover Payloads
+============================
+
+DISCOVERED SUBDOMAINS:
+----------------------
+stay.sovryn.app
+origins.sovryn.app
+bos-origins.sovryn.app
+forum.sovryn.app
+*.sovryn.app (wildcard)
+
+TESTING FOR SUBDOMAIN TAKEOVER:
+--------------------------------
+
+CNAME RECORDS TO CHECK:
+------------------------
+stay.sovryn.app -> CNAME target
+origins.sovryn.app -> CNAME target
+bos-origins.sovryn.app -> CNAME target
+forum.sovryn.app -> CNAME target
+
+COMMON TAKEOVER TARGETS:
+------------------------
+
+GITHUB PAGES:
+-------------
+CNAME: username.github.io
+Takeover: Create GitHub repo with matching username
+Verify: Check if CNAME file exists in repo
+
+HEROKU:
+-------
+CNAME: *.herokuapp.com
+Takeover: Create Heroku app with matching subdomain
+Verify: Check Heroku dashboard for available subdomains
+
+AWS S3:
+-------
+CNAME: *.s3.amazonaws.com
+CNAME: *.s3-website-us-east-1.amazonaws.com
+Takeover: Create S3 bucket with matching name
+Verify: Check if bucket exists and is publicly accessible
+
+CLOUDFRONT:
+-----------
+CNAME: *.cloudfront.net
+Takeover: Create CloudFront distribution
+Verify: Check CloudFront console for available distributions
+
+FIREBASE:
+---------
+CNAME: *.firebaseapp.com
+CNAME: *.web.app
+Takeover: Create Firebase project
+Verify: Check Firebase console
+
+NETLIFY:
+--------
+CNAME: *.netlify.app
+CNAME: *.netlify.com
+Takeover: Create Netlify site
+Verify: Check Netlify dashboard
+
+VERCEL:
+-------
+CNAME: *.vercel.app
+CNAME: *.now.sh
+Takeover: Create Vercel project
+Verify: Check Vercel dashboard
+
+SHOPIFY:
+--------
+CNAME: *.myshopify.com
+Takeover: Create Shopify store
+Verify: Check Shopify admin
+
+SURGE.SH:
+---------
+CNAME: *.surge.sh
+Takeover: Create Surge deployment
+Verify: Check Surge dashboard
+
+READTHEDOCS:
+------------
+CNAME: *.readthedocs.io
+Takeover: Create ReadTheDocs project
+Verify: Check ReadTheDocs dashboard
+
+BITBUCKET:
+----------
+CNAME: *.bitbucket.io
+Takeover: Create Bitbucket repo
+Verify: Check Bitbucket dashboard
+
+AZURE:
+------
+CNAME: *.azurewebsites.net
+CNAME: *.azurestaticapps.net
+Takeover: Create Azure app service
+Verify: Check Azure portal
+
+GOOGLE CLOUD:
+-------------
+CNAME: *.appspot.com
+CNAME: *.cloudfunctions.net
+Takeover: Create GCP project
+Verify: Check GCP console
+
+DIGITALOCEAN:
+-------------
+CNAME: *.ondigitalocean.app
+Takeover: Create DigitalOcean app
+Verify: Check DigitalOcean dashboard
+
+FASTLY:
+-------
+CNAME: *.fastly.net
+Takeover: Create Fastly service
+Verify: Check Fastly dashboard
+
+CLOUDFLARE PAGES:
+-----------------
+CNAME: *.pages.dev
+Takeover: Create Cloudflare Pages project
+Verify: Check Cloudflare dashboard
+
+TESTING COMMANDS:
+-----------------
+dig stay.sovryn.app CNAME
+dig origins.sovryn.app CNAME
+dig bos-origins.sovryn.app CNAME
+dig forum.sovryn.app CNAME
+
+nslookup -type=CNAME stay.sovryn.app
+nslookup -type=CNAME origins.sovryn.app
+nslookup -type=CNAME bos-origins.sovryn.app
+nslookup -type=CNAME forum.sovryn.app
+
+host -t CNAME stay.sovryn.app
+host -t CNAME origins.sovryn.app
+host -t CNAME bos-origins.sovryn.app
+host -t CNAME forum.sovryn.app
+
+PAYLOAD VERIFICATION:
+---------------------
+Check HTTP response codes:
+- 404 Not Found = Potential takeover
+- NXDOMAIN = DNS misconfiguration
+- CNAME to non-existent service = Takeover possible
+
+Check for error pages:
+- GitHub 404 page
+- Heroku "No such app" page
+- AWS S3 "NoSuchBucket" error
+- CloudFront "ERROR: The request could not be satisfied"
+- Firebase "Site not found" page
+- Netlify "Site not found" page
+- Vercel "404: Not Found" page
+
+METASPLOIT MODULES:
+-------------------
+auxiliary/gather/dns_subdomain_takeover
+- Set DOMAIN to sovryn.app
+- Set SUBDOMAINS to discovered subdomains
+
+
+
+
+
+
+
+
+
+
+
+
+
+

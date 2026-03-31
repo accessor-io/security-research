@@ -1,0 +1,49 @@
+LIDO FINANCE MAINNET CONTRACT ADDRESSES
+========================================
+Source: core/deployed-mainnet.json
+
+CORE CONTRACTS:
+---------------
+Lido Proxy:                   0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+Lido Implementation:          0x17144556fd3424EDC8Fc8A4C940B2D04936d17eb
+StETH Token:                  0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84 (same as Lido proxy)
+
+ORACLE CONTRACTS:
+-----------------
+AccountingOracle Proxy:       0x852deD011285fe67063a08005c71a85690503Cee
+AccountingOracle Implementation: 0xE9906E543274cebcd335d2C560094089e9547e8d
+HashConsensus (Accounting):   0x442af784A788A5bd6F42A01Ebe9F287a871243fb
+LegacyOracle Proxy:           0x442af784A788A5bd6F42A01Ebe9F287a871243fb
+OracleDaemonConfig:           0xbf05A929c3D7885a6aeAd833a992dA6E5ac23b09
+
+REGISTRY CONTRACTS:
+-------------------
+NodeOperatorsRegistry Proxy:  0x55032650b14df07b85bF18A3a3eC8E0Af2e028d5
+NodeOperatorsRegistry Impl:   0x6828b023e737f96B168aCd0b5c6351971a4F81aE
+
+WITHDRAWAL CONTRACTS:
+---------------------
+WithdrawalQueue Proxy:        0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1
+WithdrawalVault Proxy:        0xb9D7934878B5FB9610B3fE8A5e441e8fad7E293f
+
+OTHER CONTRACTS:
+----------------
+LidoLocator Proxy:            0xC1d0b3DE6792Bf6b4b37EccdcC24e45978Cfd2Eb
+LidoLocator Implementation:  0x2C298963FB763f74765829722a1ebe0784f4F5Cf
+StakingRouter Proxy:          0x388C818CA8B9251b393131C08a736A67ccB19297
+ValidatorsExitBusOracle:      0xfFA96D84dEF2EA035c7AB153D8B991128e3d72fD
+
+ARAGON DAO:
+-----------
+Aragon Agent:                 0x3e40D73EB977Dc6a537aF587D48316feE66E9C8c
+Aragon Finance:               0xB9E5CBB9CA5b0d659238807E84D0176930753d86
+Aragon Voting:                 0x2e59A20f205bB85a89C53f1936454680651E618e
+Aragon TokenManager:           0xf73a1260d222f447210581DDf212D915c09a3249
+
+ETHERSCAN LINKS:
+----------------
+Lido: https://etherscan.io/address/0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+AccountingOracle: https://etherscan.io/address/0x852deD011285fe67063a08005c71a85690503Cee
+WithdrawalQueue: https://etherscan.io/address/0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1
+
+

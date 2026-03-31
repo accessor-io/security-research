@@ -1,0 +1,107 @@
+ALTERNATIVE DATABASE SEARCH STRATEGY
+====================================
+
+USER REQUEST:
+=============
+"TRY OTHER DATABASES. MAYBE SEARCH FACEBOOK"
+
+DATABASES TO SEARCH:
+====================
+
+1. FACEBOOK:
+   - Search "Miriam Scott"
+   - Search "Jeff Scott"
+   - Search "Scott" + "American Canyon"
+   - Search "Scott" + "Vacaville"
+   - Check for connections, photos, locations
+   - Check mutual friends
+   - Check employment history
+   - Check location tags
+
+2. WHITEPAGES:
+   - Search "Miriam Scott" in California
+   - Search "Jeff Scott" in California
+   - Check addresses, phone numbers
+   - Cross-reference with known information
+
+3. FASTPEOPLESEARCH:
+   - Search "Miriam Scott" in California
+   - Search "Jeff Scott" in California
+   - Check for additional addresses/phones
+
+4. TRUEPEOPLESEARCH:
+   - Search "Miriam Scott"
+   - Search "Jeff Scott"
+   - Check for connections
+
+5. LINKEDIN:
+   - Search "Jeff Scott" + "Police" or "American Canyon"
+   - Search "Miriam Scott"
+   - Check employment history
+   - Check connections
+
+6. INSTAGRAM:
+   - Search "Miriam Scott"
+   - Search location tags for American Canyon/Vacaville
+   - Check for photos in those areas
+
+7. TWITTER/X:
+   - Search "Miriam Scott"
+   - Search "Jeff Scott"
+   - Check for mentions of American Canyon/Vacaville
+
+8. GOOGLE SEARCH:
+   - "Miriam Scott" + "American Canyon"
+   - "Miriam Scott" + "Vacaville"
+   - "Jeff Scott" + "American Canyon Police"
+   - "Scott family" + "American Canyon"
+
+WHAT TO LOOK FOR:
+=================
+
+1. CONNECTIONS:
+   - Do Miriam Scott and Jeff Scott know each other?
+   - Are they friends/family on social media?
+   - Do they have mutual connections?
+
+2. LOCATIONS:
+   - Do they check in at same locations?
+   - Do they have photos in American Canyon/Vacaville?
+   - Do they mention these locations?
+
+3. EMPLOYMENT:
+   - Does Jeff Scott list American Canyon PD?
+   - Does Miriam Scott list any employment?
+   - Do they have employment connections?
+
+4. FAMILY:
+   - Do Scott relatives appear?
+   - Do they mention each other?
+   - Family photos together?
+
+5. TIMELINE:
+   - When did they move to California?
+   - When did they post about American Canyon/Vacaville?
+   - Timeline of posts/activity
+
+6. PHOTOS:
+   - Photos in American Canyon/Vacaville area
+   - Photos together
+   - Location tags
+
+7. MUTUAL FRIENDS:
+   - Who do they both know?
+   - Are there connections to Fennell?
+   - Are there connections to attack investigation?
+
+IMMEDIATE ACTIONS:
+==================
+
+1. Search Facebook for all Scott family members
+2. Search WhitePages for California addresses
+3. Search FastPeopleSearch for additional info
+4. Search LinkedIn for employment connections
+5. Google search for public mentions
+
+This could reveal connections that databases don't show!
+

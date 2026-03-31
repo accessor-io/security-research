@@ -1,0 +1,83 @@
+CRITICAL SCOTT CONNECTION - INVESTIGATION SUMMARY
+==================================================
+
+DISCOVERED CONNECTION:
+======================
+
+1. OFFICER JEFF SCOTT:
+   - American Canyon Police Department
+   - Handled Makayla Fennell case (2021)
+   - Location: American Canyon, CA 94503
+
+2. MIRIAM SCOTT:
+   - Phone: 415-799-1189
+   - Location: San Francisco area
+   - Same geographic region
+
+3. SAME LAST NAME: "SCOTT"
+
+INVESTIGATION FINDINGS:
+=======================
+
+JUDYRECORDS:
+------------
+- "Miriam Scott Napa": 27 cases found
+- Most show "Scott" as FIRST name (Scott Holliday, Scott Kays)
+- No clear "Miriam Scott" as full name in Napa cases
+- But shows Napa Police Department connections
+
+THAT'STHEM:
+-----------
+- "Jeff Scott": 93 results found
+- None in California (mostly WA, VA, etc.)
+- Need to search specifically for California/American Canyon
+
+- "Miriam Scott": Multiple results
+- Phone 415-799-1189 shows: Miriam Scott
+- Address: 817 Magnolia Rd. Marysville, CA 95901
+
+GEOGRAPHIC CONNECTIONS:
+=======================
+
+American Canyon (Jeff Scott):
+- 911 Donaldson Way East, American Canyon CA 94503
+- Where Fennell case occurred (2021)
+
+Benicia:
+- ~5 miles from American Canyon
+- User mentioned Benicia IP address
+- Could be connection point
+
+San Francisco:
+- Phone 415-799-1189 shows SF location
+- ~40 miles from American Canyon
+- Same Bay Area region
+
+San Jose:
+- Fennell address: 2304 Warfield Wy C (from court case)
+- Attack IP: 98.51.0.114 (San Jose)
+- ~60 miles from American Canyon
+
+ALL WITHIN ~60 MILE RADIUS!
+
+CRITICAL QUESTIONS:
+===================
+
+1. Are Jeff Scott and Miriam Scott related?
+2. Do they share addresses or phone numbers?
+3. Is there a Benicia IP address that connects them?
+4. Could this explain how origin knows about Fennell?
+5. Could this explain the geographic connections?
+
+NEXT INVESTIGATION STEPS:
+=========================
+
+1. Search "Jeff Scott" specifically in California
+2. Search "Jeff Scott American Canyon" 
+3. Check property records for both names
+4. Verify Jeff Scott's employment with American Canyon PD
+5. Cross-reference addresses and phone numbers
+6. Check for any shared connections
+
+This connection could be the KEY to the entire investigation!
+

@@ -1,0 +1,30 @@
+RHOSTS => origins.sovryn.app
+VHOST => origins.sovryn.app
+THREADS => 10
+[+] 104.26.0.181:80      : CF-RAY: 99d8853c3f19faf8-SJC
+[+] 104.26.1.181:80      : CF-RAY: 99d8853c4ddccf51-SJC
+[+] 172.67.68.94:80      : CF-RAY: 99d8853c5b112289-SJC
+[+] 172.67.68.94:80      : LOCATION: https://origins.sovryn.app/
+[+] 104.26.0.181:80      : LOCATION: https://origins.sovryn.app/
+[+] 104.26.1.181:80      : LOCATION: https://origins.sovryn.app/
+[+] 172.67.68.94:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.0.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.1.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 172.67.68.94:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wg6APy1QrRKZ%2F3PdRR6ziMD1%2FdnG6oCFmBUfJX2rZhvyv1KaCK1vX5vjRNHWzq2syvr1W3A01oSoiAJEPZ0acxBlDcPAHJpNZ4ribbbBDlq9"}]}
+[+] 104.26.0.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=PC7fICqzIgnN3WqexIL4nyZvXq2mrz0ISTcYx8ym0nJSQCpNk8Che9Fz6Xx0pxwKmmmVFnTB1120o9VU16XrdYANUg3nLbCKUetgn4rKh9MA"}]}
+[+] 104.26.1.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=VQBzRo%2BDr2%2FxE3cQNSYgBIAClaqwqnzv%2FkL3spkQo3TsWDBHTZ0R7YCOhmlg9OuVQnNgqovIt4fPthAdjYGjbk8ZtExvxBYQ1r9kMJdZhmym"}]}
+[+] 172.67.68.94:80      : SERVER: cloudflare
+[+] 104.26.0.181:80      : SERVER: cloudflare
+[+] 104.26.1.181:80      : SERVER: cloudflare
+[+] 172.67.68.94:80      : detected 5 headers
+[+] 104.26.0.181:80      : detected 5 headers
+[*] Scanned 2 of 6 hosts (33% complete)
+[+] 104.26.1.181:80      : detected 5 headers
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 4 of 6 hosts (66% complete)
+[*] Scanned 5 of 6 hosts (83% complete)
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

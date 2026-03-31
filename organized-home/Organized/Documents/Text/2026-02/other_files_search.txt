@@ -1,0 +1,193 @@
+================================================================================
+OTHER FILES SEARCH RESULTS
+================================================================================
+Device: 10.1.10.95 (ANDROID_5A34B8)
+Date: 2025-11-02
+
+================================================================================
+1. FILE TYPES SEARCHED
+================================================================================
+
+VIDEO FILES:
+- .mp4, .avi, .mkv, .mov, .m4v, .flv, .wmv, .3gp, .webm, .ts, .mts, .vob
+Result: 0 files found
+
+IMAGE FILES:
+- .jpg, .jpeg, .png, .gif, .bmp, .tiff, .webp
+Result: 0 files found
+
+AUDIO FILES:
+- .mp3, .wav, .flac, .aac, .ogg, .m4a, .wma
+Result: 0 files found
+
+DOCUMENTS:
+- .pdf, .doc, .docx, .txt, .rtf, .odt, .xls, .xlsx
+Result: 0 files found
+
+ARCHIVES:
+- .zip, .rar, .7z, .tar, .gz, .bz2
+Result: 0 files found
+
+CONFIG FILES:
+- .conf, .cfg, .ini, .xml, .json, .yaml, .properties
+Result: 0 files found
+
+LOG FILES:
+- .log, .txt
+Result: 0 files found
+
+DATABASES:
+- .db, .sqlite, .sql
+Result: 0 files found
+
+================================================================================
+2. SEARCH LOCATIONS
+================================================================================
+
+UPnP MediaServer:
+- 40+ containers enumerated
+- All <item> elements checked
+- Result: 0 files of any type
+
+SMB Share (\\10.1.10.95\share):
+- Successfully mounted
+- Directories visible: sdcard, media_rw, user, nfsShare, smb, etc.
+- File search: 0 files found
+- Possible permission/access issues
+
+HTTP Access:
+- Port 25806 (UPnP MediaServer)
+- No direct file serving endpoints found
+
+================================================================================
+3. DISCOVERED INFORMATION
+================================================================================
+
+DEVICE STRUCTURE (from SMB mount):
+- sdcard/ - SD card storage
+- media_rw/ - Media read/write area
+- user/ - User data
+- nfsShare/ - Network file sharing
+- smb/ - Samba share data
+- appfuse/ - Application files
+- asec/ - Android secure containers
+- expand/ - Expansion files
+- net/ - Network files
+- obb/ - OBB files
+- picon/ - Picture/icon storage
+- plugin/ - Plugin files
+- ramdisk/ - RAM disk
+- runtime/ - Runtime files
+- secure/ - Secure storage
+
+DEVICE CAPABILITIES:
+- Supports 40+ video formats
+- Supports 20+ audio formats
+- Supports 10+ image formats
+- File upload capability (CreateObject)
+- MediaServer for serving content
+
+================================================================================
+4. POSSIBLE EXPLANATIONS
+================================================================================
+
+1. EMPTY DEVICE
+   - Fresh/clean installation
+   - No user content added
+   - Factory reset performed
+
+2. FILES NOT INDEXED
+   - MediaServer not scanning
+   - Files exist but not in UPnP database
+   - Need to trigger media scan
+
+3. PERMISSION ISSUES
+   - SMB share shows directories but files hidden
+   - Different permissions needed
+   - Files in restricted areas
+
+4. STREAMING ONLY
+   - Device streams content, doesn't save
+   - IPTV/VOD content not stored locally
+   - Cache cleared regularly
+
+5. ENCRYPTED/SECURE STORAGE
+   - Files in secure containers (asec)
+   - Encrypted file system
+   - Not accessible without credentials
+
+================================================================================
+5. WHAT WE KNOW EXISTS
+================================================================================
+
+CONFIGURATION FILES (from device info):
+- Device configuration XML (UPnP descriptions)
+- Service definitions (SCPD files)
+- System configuration
+- Network settings
+
+SYSTEM FILES:
+- Linux kernel 3.18.24
+- Android system files
+- UPnP SDK files
+- Samba configuration
+- Application data (Android apps)
+
+POTENTIAL FILE LOCATIONS:
+- /system/ (Android system files)
+- /data/ (Android data)
+- /sdcard/ (may contain files but not accessible)
+- Application-specific storage
+- Secure containers
+
+================================================================================
+6. ALTERNATIVE ACCESS METHODS
+================================================================================
+
+TO FIND FILES:
+
+1. SMB Client Tools
+   - Use smbclient for better access
+   - smbmap for share enumeration
+   - May reveal hidden files
+
+2. Android Debug Bridge (ADB)
+   - If ADB enabled
+   - Direct file system access
+   - Browse all directories
+
+3. Exploitation
+   - Use discovered vulnerabilities
+   - Gain shell access
+   - Direct file system exploration
+
+4. Network Monitoring
+   - Monitor file access patterns
+   - Capture file URLs when accessed
+   - Identify file locations from traffic
+
+================================================================================
+7. CONCLUSION
+================================================================================
+
+SEARCH RESULTS:
+- No files found via UPnP MediaServer
+- No files found via SMB share (despite directory structure)
+- All media folders empty
+- No configuration files accessible
+
+DEVICE STATUS:
+- Appears to be clean/empty
+- OR files in inaccessible locations
+- OR device streams-only (no local storage)
+
+NEXT STEPS:
+1. Try smbclient for better SMB access
+2. Check for ADB access
+3. Monitor for active file access
+4. Complete protocol reverse engineering for live viewing
+5. Check if files appear during active streaming
+
+================================================================================
+END OF OTHER FILES SEARCH
+================================================================================

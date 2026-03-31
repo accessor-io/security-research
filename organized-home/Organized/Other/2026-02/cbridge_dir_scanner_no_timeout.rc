@@ -1,0 +1,118 @@
+workspace cbridge_dev_ports
+setg RHOSTS 35.157.26.135 63.176.8.218
+
+use auxiliary/scanner/http/dir_scanner
+set RPORT 3000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/dir_scanner
+set RPORT 8000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/dir_scanner
+set RPORT 8080
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+set RPORT 3000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+set RPORT 8000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+set RPORT 8080
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/backup_file
+set RPORT 3000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/backup_file
+set RPORT 8000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/backup_file
+set RPORT 8080
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/http_login
+set RPORT 3000
+set VHOST cbridge.celer.network
+set HttpUsername admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+run
+back
+
+use auxiliary/scanner/http/http_login
+set RPORT 8000
+set VHOST cbridge.celer.network
+set HttpUsername admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+run
+back
+
+use auxiliary/scanner/http/http_login
+set RPORT 8080
+set VHOST cbridge.celer.network
+set HttpUsername admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+set RPORT 3000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+set RPORT 8000
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+set RPORT 8080
+set VHOST cbridge.celer.network
+run
+back
+
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 3000
+run
+back
+
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 8000
+run
+back
+
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 8080
+run
+back
+
+hosts
+services
+loot
+

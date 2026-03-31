@@ -1,0 +1,134 @@
+THAT'STHEM.COM SEARCH RESULTS
+==============================
+
+SEARCHES TO PERFORM:
+====================
+
+1. REVERSE PHONE LOOKUP:
+   - 415-799-1189
+   - 831-295-8951
+   
+   Will show:
+   - Name associated with phone
+   - Address associated with phone
+   - Email addresses
+   - Comments from other users
+   - Location
+
+2. REVERSE ADDRESS LOOKUP:
+   - 2304 Warfield Wy C, San Jose CA 95122
+   - 765 Geary Street, San Francisco CA
+   
+   Will show:
+   - Current residents
+   - Previous residents
+   - Phone numbers
+   - Email addresses
+   - Relatives/associates
+
+3. PEOPLE SEARCH:
+   - Makayla Allisa Fennell
+   - Michael Albert Fennell
+   
+   Will show:
+   - Addresses
+   - Phone numbers
+   - Email addresses
+   - Relatives
+   - Associates
+
+4. REVERSE EMAIL LOOKUP:
+   - timbeasley620@gmail.com (fake email from attack)
+   
+   Will show:
+   - Name (if linked)
+   - Address
+   - Phone numbers
+   - Other accounts
+
+WHAT TO LOOK FOR:
+=================
+
+CRITICAL CONNECTIONS:
+- Phone 415-799-1189 = Makayla Allisa Fennell
+- Phone 831-295-8951 = Makayla Allisa Fennell
+- Address 2304 Warfield Wy C shows Makayla Allisa Fennell
+- Address 765 Geary Street shows Makayla Allisa Fennell
+- Email timbeasley620@gmail.com links to real identity
+
+If any of these match = DIRECT EVIDENCE
+
+
+SPOKEO RESULTS FOR 415-799-1189:
+================================
+(Redirected from That'sThem)
+
+Location: San Francisco, CA
+Phone Type: Landline
+Phone Carrier: Bandwidth.com
+
+This confirms:
+- Phone is VoIP (Bandwidth.com)
+- Location: San Francisco area
+- Matches our earlier research
+
+To see full name and address, need to "Unlock Profile" (paid service)
+
+THAT'STHEM DIRECT SEARCHES:
+============================
+
+1. Phone: 415-799-1189
+   URL: https://thatsthem.com/phone/415-799-1189
+   (Try direct URL)
+
+2. Phone: 831-295-8951
+   URL: https://thatsthem.com/phone/831-295-8951
+   (Try direct URL)
+
+3. Address: 2304 Warfield Wy C, San Jose CA 95122
+   URL: https://thatsthem.com/reverse-address-lookup
+   Search: 2304 Warfield Wy C, San Jose CA 95122
+
+4. Address: 765 Geary Street, San Francisco CA
+   URL: https://thatsthem.com/reverse-address-lookup
+   Search: 765 Geary Street, San Francisco CA
+
+5. Name: Makayla Allisa Fennell
+   URL: https://thatsthem.com/people-search
+   Search: Makayla Allisa Fennell, San Jose CA
+
+6. Name: Michael Albert Fennell
+   URL: https://thatsthem.com/people-search
+   Search: Michael Albert Fennell, California
+
+ALTERNATIVE FREE DATABASES:
+===========================
+
+1. FastPeopleSearch.com
+   - Free, no signup
+   - Search name, phone, address
+
+2. TruePeopleSearch.com
+   - Free, no signup
+   - Search name, phone, address
+
+3. FreePhoneTracer.com
+   - Free reverse phone lookup
+
+4. WhitePages.com
+   - Free basic search
+   - Paid for detailed reports
+
+5. TrueCaller.com
+   - Free reverse phone lookup
+   - Community-based data
+
+NEXT STEPS:
+==========
+1. Try direct URLs for phone numbers on That'sThem
+2. Search address lookup on That'sThem
+3. Search name on That'sThem
+4. Try FastPeopleSearch (free alternative)
+5. Try TruePeopleSearch (free alternative)
+6. Check property records (most direct evidence)
+

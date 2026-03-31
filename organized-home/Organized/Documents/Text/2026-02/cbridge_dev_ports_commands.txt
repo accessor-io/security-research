@@ -1,0 +1,236 @@
+METASPLOIT COMMANDS FOR DEVELOPMENT PORTS INVESTIGATION
+========================================================
+Target: cbridge.celer.network development ports (3000, 8000, 8080)
+Hosts: 35.157.26.135, 63.176.8.218, 2a05:d014:58f:6200::258, 2a05:d014:58f:6200::259
+
+QUICK START:
+------------
+msfconsole -r /Users/acc/cbridge_dev_ports_investigation.rc
+
+OR run commands manually:
+
+1. workspace -a cbridge_dev_ports
+2. workspace cbridge_dev_ports
+3. setg RHOSTS 35.157.26.135,63.176.8.218,2a05:d014:58f:6200::258,2a05:d014:58f:6200::259
+
+PORT SCANNING:
+--------------
+4. use auxiliary/scanner/portscan/tcp
+5. set PORTS 3000,8000,8080
+6. set THREADS 10
+7. run
+
+HTTP VERSION DETECTION (Port 3000):
+-----------------------------------
+8. use auxiliary/scanner/http/http_version
+9. set RPORT 3000
+10. run
+
+HTTP VERSION DETECTION (Port 8000):
+-----------------------------------
+11. use auxiliary/scanner/http/http_version
+12. set RPORT 8000
+13. run
+
+HTTP VERSION DETECTION (Port 8080):
+-----------------------------------
+14. use auxiliary/scanner/http/http_version
+15. set RPORT 8080
+16. run
+
+HTTP HEADER ANALYSIS (Port 3000):
+---------------------------------
+17. use auxiliary/scanner/http/http_header
+18. set RPORT 3000
+19. run
+
+HTTP HEADER ANALYSIS (Port 8000):
+---------------------------------
+20. use auxiliary/scanner/http/http_header
+21. set RPORT 8000
+22. run
+
+HTTP HEADER ANALYSIS (Port 8080):
+---------------------------------
+23. use auxiliary/scanner/http/http_header
+24. set RPORT 8080
+25. run
+
+PAGE TITLE EXTRACTION (Port 3000):
+-----------------------------------
+26. use auxiliary/scanner/http/title
+27. set RPORT 3000
+28. run
+
+PAGE TITLE EXTRACTION (Port 8000):
+-----------------------------------
+29. use auxiliary/scanner/http/title
+30. set RPORT 8000
+31. run
+
+PAGE TITLE EXTRACTION (Port 8080):
+-----------------------------------
+32. use auxiliary/scanner/http/title
+33. set RPORT 8080
+34. run
+
+HTTP METHODS ENUMERATION (Port 3000):
+-------------------------------------
+35. use auxiliary/scanner/http/options
+36. set RPORT 3000
+37. run
+
+HTTP METHODS ENUMERATION (Port 8000):
+-------------------------------------
+38. use auxiliary/scanner/http/options
+39. set RPORT 8000
+40. run
+
+HTTP METHODS ENUMERATION (Port 8080):
+-------------------------------------
+41. use auxiliary/scanner/http/options
+42. set RPORT 8080
+43. run
+
+DIRECTORY SCANNING (Port 3000):
+-------------------------------
+44. use auxiliary/scanner/http/dir_scanner
+45. set RPORT 3000
+46. set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+47. run
+
+DIRECTORY SCANNING (Port 8000):
+-------------------------------
+48. use auxiliary/scanner/http/dir_scanner
+49. set RPORT 8000
+50. set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+51. run
+
+DIRECTORY SCANNING (Port 8080):
+-------------------------------
+52. use auxiliary/scanner/http/dir_scanner
+53. set RPORT 8080
+54. set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+55. run
+
+HTTP LOGIN BRUTE FORCE (Port 3000):
+------------------------------------
+56. use auxiliary/scanner/http/http_login
+57. set RPORT 3000
+58. set USERNAME admin
+59. set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+60. run
+
+HTTP LOGIN BRUTE FORCE (Port 8000):
+------------------------------------
+61. use auxiliary/scanner/http/http_login
+62. set RPORT 8000
+63. set USERNAME admin
+64. set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+65. run
+
+HTTP LOGIN BRUTE FORCE (Port 8080):
+------------------------------------
+66. use auxiliary/scanner/http/http_login
+67. set RPORT 8080
+68. set USERNAME admin
+69. set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+70. run
+
+ROBOTS.TXT DISCOVERY (Port 3000):
+----------------------------------
+71. use auxiliary/scanner/http/robots_txt
+72. set RPORT 3000
+73. run
+
+ROBOTS.TXT DISCOVERY (Port 8000):
+----------------------------------
+74. use auxiliary/scanner/http/robots_txt
+75. set RPORT 8000
+76. run
+
+ROBOTS.TXT DISCOVERY (Port 8080):
+----------------------------------
+77. use auxiliary/scanner/http/robots_txt
+78. set RPORT 8080
+79. run
+
+BACKUP FILE DISCOVERY (Port 3000):
+-----------------------------------
+80. use auxiliary/scanner/http/backup_file
+81. set RPORT 3000
+82. run
+
+BACKUP FILE DISCOVERY (Port 8000):
+-----------------------------------
+83. use auxiliary/scanner/http/backup_file
+84. set RPORT 8000
+85. run
+
+BACKUP FILE DISCOVERY (Port 8080):
+-----------------------------------
+86. use auxiliary/scanner/http/backup_file
+87. set RPORT 8080
+88. run
+
+HTTP PUT METHOD TESTING (Port 3000):
+------------------------------------
+89. use auxiliary/scanner/http/http_put
+90. set RPORT 3000
+91. run
+
+HTTP PUT METHOD TESTING (Port 8000):
+------------------------------------
+92. use auxiliary/scanner/http/http_put
+93. set RPORT 8000
+94. run
+
+HTTP PUT METHOD TESTING (Port 8080):
+------------------------------------
+95. use auxiliary/scanner/http/http_put
+96. set RPORT 8080
+97. run
+
+HTTP TRACE METHOD TESTING (Port 3000):
+--------------------------------------
+98. use auxiliary/scanner/http/trace_axd
+99. set RPORT 3000
+100. run
+
+HTTP TRACE METHOD TESTING (Port 8000):
+--------------------------------------
+101. use auxiliary/scanner/http/trace_axd
+102. set RPORT 8000
+103. run
+
+HTTP TRACE METHOD TESTING (Port 8080):
+--------------------------------------
+104. use auxiliary/scanner/http/trace_axd
+105. set RPORT 8080
+106. run
+
+HTTP METHODS ENUMERATION (Port 3000):
+-------------------------------------
+107. use auxiliary/scanner/http/http_methods
+108. set RPORT 3000
+109. run
+
+HTTP METHODS ENUMERATION (Port 8000):
+-------------------------------------
+110. use auxiliary/scanner/http/http_methods
+111. set RPORT 8000
+112. run
+
+HTTP METHODS ENUMERATION (Port 8080):
+-------------------------------------
+113. use auxiliary/scanner/http/http_methods
+114. set RPORT 8080
+115. run
+
+VIEW RESULTS:
+-------------
+116. hosts
+117. services
+118. loot
+
+

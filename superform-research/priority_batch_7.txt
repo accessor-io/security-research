@@ -1,0 +1,46 @@
+=== URL HEX CHECK RESULTS ===
+
+Total URLs checked: 140
+URLs with hex strings: 1
+URLs with ETH addresses: 4
+
+=== URLs with 32-byte hex strings ===
+
+URL: https://app.superform.xyz?ref=
+Status: success
+Hex strings found: 1
+  a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+=== URLs with Ethereum addresses ===
+
+URL: https://amoy.polygonscan.com
+Status: success
+ETH addresses found: 53
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4AD84f7014B7b44F723F284a85B1662337971439
+
+
+URL: https://api.calibration.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://api.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://app.superform.xyz?ref=
+Status: success
+ETH addresses found: 6619
+  0x9396dcbf78fc526bb003665337c5e73b699571ef
+  0x04068da6c83afcfa0e13ba15a6696662335d5b75
+  0xb9c1344105faa4681bc7ffd68c5c526da61f2ae8
+

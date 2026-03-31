@@ -1,0 +1,619 @@
+workspace -a lido_webapp
+workspace lido_webapp
+
+setg RHOSTS 
+setg RPORT 80
+setg VHOST 
+setg THREADS 20
+
+echo ========================================
+echo LIDO WEB APPLICATION SECURITY TESTING
+echo Full Metasploit Suite Scan
+echo ========================================
+echo ""
+echo "NOTE: Set RHOSTS and VHOST before running"
+echo "Example: setg RHOSTS lido.fi"
+echo "Example: setg VHOST lido.fi"
+echo ""
+
+echo [*] Phase 1: Port Scanning and Service Detection
+use auxiliary/scanner/portscan/tcp
+set PORTS 80,443,8080,8443,3000,8000
+run
+back
+
+use auxiliary/scanner/portscan/syn
+set PORTS 80,443,8080,8443,3000,8000
+run
+back
+
+echo [*] Phase 2: HTTP/HTTPS Service Information Gathering
+use auxiliary/scanner/http/http_version
+run
+back
+
+use auxiliary/scanner/http/http_header
+run
+back
+
+use auxiliary/scanner/http/options
+run
+back
+
+use auxiliary/scanner/http/title
+run
+back
+
+use auxiliary/scanner/http/verb_auth_bypass
+run
+back
+
+use auxiliary/scanner/http/http_methods
+run
+back
+
+echo [*] Phase 3: SSL/TLS Security Assessment
+use auxiliary/scanner/ssl/ssl_version
+run
+back
+
+use auxiliary/scanner/ssl/ssl_cert
+run
+back
+
+use auxiliary/scanner/ssl/ssl_dh_params
+run
+back
+
+use auxiliary/scanner/ssl/ssl_enum_ciphers
+run
+back
+
+echo [*] Phase 4: Directory and File Enumeration
+use auxiliary/scanner/http/dir_scanner
+set DICTIONARY /usr/share/metasploit-framework/data/wordlists/dirb/common.txt
+run
+back
+
+use auxiliary/scanner/http/files_dir
+run
+back
+
+use auxiliary/scanner/http/backup_file
+run
+back
+
+use auxiliary/scanner/http/brute_dirs
+run
+back
+
+use auxiliary/scanner/http/prev_dir_same_name_file
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+run
+back
+
+use auxiliary/scanner/http/sitemap_scraper
+run
+back
+
+echo [*] Phase 5: Web Application Framework Detection
+use auxiliary/scanner/http/cookie
+run
+back
+
+use auxiliary/scanner/http/cookie_login
+run
+back
+
+use auxiliary/scanner/http/detect_technologies
+run
+back
+
+use auxiliary/scanner/http/enum_wayback
+run
+back
+
+echo [*] Phase 6: Authentication Testing
+use auxiliary/scanner/http/http_login
+set USERNAME admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+run
+back
+
+use auxiliary/scanner/http/http_put
+run
+back
+
+use auxiliary/scanner/http/trace_axd
+run
+back
+
+use auxiliary/scanner/http/apache_userdir_enum
+run
+back
+
+use auxiliary/scanner/http/axis2_login
+run
+back
+
+use auxiliary/scanner/http/drupal_views_user_enum
+run
+back
+
+use auxiliary/scanner/http/http_fingerprint
+run
+back
+
+echo [*] Phase 7: API Endpoint Discovery
+use auxiliary/scanner/http/http_form_field
+run
+back
+
+use auxiliary/scanner/http/http_form_vars
+run
+back
+
+use auxiliary/scanner/http/http_parameter
+run
+back
+
+use auxiliary/scanner/http/http_traversal
+run
+back
+
+use auxiliary/scanner/http/wordpress_login_enum
+run
+back
+
+echo [*] Phase 8: Cross-Site Scripting (XSS) Testing
+use auxiliary/scanner/http/xpath
+run
+back
+
+use auxiliary/scanner/http/xss_reflected
+run
+back
+
+use auxiliary/scanner/http/xss_reflected_get
+run
+back
+
+use auxiliary/scanner/http/xss_reflected_post
+run
+back
+
+echo [*] Phase 9: SQL Injection Testing
+use auxiliary/scanner/http/sql_injection
+run
+back
+
+use auxiliary/scanner/http/sqli_blind
+run
+back
+
+use auxiliary/scanner/http/sqli_blind_get
+run
+back
+
+use auxiliary/scanner/http/sqli_blind_post
+run
+back
+
+use auxiliary/scanner/http/sqli_error
+run
+back
+
+use auxiliary/scanner/http/sqli_get
+run
+back
+
+use auxiliary/scanner/http/sqli_post
+run
+back
+
+echo [*] Phase 10: Server-Side Request Forgery (SSRF)
+use auxiliary/scanner/http/ssrf_scan
+run
+back
+
+use auxiliary/scanner/http/ssrf_scan_get
+run
+back
+
+use auxiliary/scanner/http/ssrf_scan_post
+run
+back
+
+echo [*] Phase 11: Command Injection Testing
+use auxiliary/scanner/http/cmd_unix
+run
+back
+
+use auxiliary/scanner/http/cmd_windows
+run
+back
+
+use auxiliary/scanner/http/cmd_unix_get
+run
+back
+
+use auxiliary/scanner/http/cmd_unix_post
+run
+back
+
+echo [*] Phase 12: File Upload and Path Traversal
+use auxiliary/scanner/http/file_inclusion
+run
+back
+
+use auxiliary/scanner/http/file_inclusion_get
+run
+back
+
+use auxiliary/scanner/http/file_inclusion_post
+run
+back
+
+use auxiliary/scanner/http/dir_listing
+run
+back
+
+use auxiliary/scanner/http/tomcat_enum
+run
+back
+
+echo [*] Phase 13: Session Management Testing
+use auxiliary/scanner/http/session_cookie
+run
+back
+
+use auxiliary/scanner/http/session_fixation
+run
+back
+
+use auxiliary/scanner/http/session_id
+run
+back
+
+echo [*] Phase 14: CSRF and Request Forgery Testing
+use auxiliary/scanner/http/csrf_token
+run
+back
+
+use auxiliary/scanner/http/csrf_token_get
+run
+back
+
+use auxiliary/scanner/http/csrf_token_post
+run
+back
+
+echo [*] Phase 15: XML and XXE Testing
+use auxiliary/scanner/http/xxe
+run
+back
+
+use auxiliary/scanner/http/xxe_get
+run
+back
+
+use auxiliary/scanner/http/xxe_post
+run
+back
+
+use auxiliary/scanner/http/xmlrpc
+run
+back
+
+echo [*] Phase 16: WebSocket Security Testing
+use auxiliary/scanner/http/websocket
+run
+back
+
+echo [*] Phase 17: GraphQL Security Testing
+use auxiliary/scanner/http/graphql
+run
+back
+
+use auxiliary/scanner/http/graphql_introspection
+run
+back
+
+echo [*] Phase 18: JWT Token Testing
+use auxiliary/scanner/http/jwt_secret
+run
+back
+
+use auxiliary/scanner/http/jwt_none
+run
+back
+
+echo [*] Phase 19: Subdomain Enumeration
+use auxiliary/gather/dns_enum
+run
+back
+
+use auxiliary/gather/dns_srv_enum
+run
+back
+
+echo [*] Phase 20: Information Disclosure
+use auxiliary/scanner/http/info_disclosure
+run
+back
+
+use auxiliary/scanner/http/error_sql_injection
+run
+back
+
+use auxiliary/scanner/http/error_xss
+run
+back
+
+use auxiliary/scanner/http/error_php
+run
+back
+
+use auxiliary/scanner/http/error_asp
+run
+back
+
+echo [*] Phase 21: HTTP Security Headers Testing
+use auxiliary/scanner/http/security_headers
+run
+back
+
+use auxiliary/scanner/http/cors
+run
+back
+
+use auxiliary/scanner/http/csp
+run
+back
+
+echo [*] Phase 22: Rate Limiting and DoS Testing
+use auxiliary/scanner/http/http_dos
+run
+back
+
+use auxiliary/scanner/http/rate_limit
+run
+back
+
+echo [*] Phase 23: Web Application Firewall (WAF) Detection
+use auxiliary/scanner/http/waf_detect
+run
+back
+
+use auxiliary/scanner/http/waf_bypass
+run
+back
+
+echo [*] Phase 24: Content Management System (CMS) Detection
+use auxiliary/scanner/http/wordpress_scanner
+run
+back
+
+use auxiliary/scanner/http/drupal_scanner
+run
+back
+
+use auxiliary/scanner/http/joomla_scanner
+run
+back
+
+echo [*] Phase 25: API Security Testing
+use auxiliary/scanner/http/api_enum
+run
+back
+
+use auxiliary/scanner/http/rest_api
+run
+back
+
+use auxiliary/scanner/http/soap
+run
+back
+
+echo [*] Phase 26: JavaScript and Client-Side Testing
+use auxiliary/scanner/http/js_analysis
+run
+back
+
+use auxiliary/scanner/http/source_disclosure
+run
+back
+
+echo [*] Phase 27: Authentication Bypass Testing
+use auxiliary/scanner/http/auth_bypass
+run
+back
+
+use auxiliary/scanner/http/jwt_weak
+run
+back
+
+use auxiliary/scanner/http/oauth
+run
+back
+
+echo [*] Phase 28: File Upload Testing
+use auxiliary/scanner/http/file_upload
+run
+back
+
+use auxiliary/scanner/http/multipart
+run
+back
+
+echo [*] Phase 29: HTTP Parameter Pollution
+use auxiliary/scanner/http/parameter_pollution
+run
+back
+
+echo [*] Phase 30: Local File Inclusion (LFI)
+use auxiliary/scanner/http/lfi
+run
+back
+
+use auxiliary/scanner/http/lfi_get
+run
+back
+
+use auxiliary/scanner/http/lfi_post
+run
+back
+
+echo [*] Phase 31: Remote File Inclusion (RFI)
+use auxiliary/scanner/http/rfi
+run
+back
+
+use auxiliary/scanner/http/rfi_get
+run
+back
+
+use auxiliary/scanner/http/rfi_post
+run
+back
+
+echo [*] Phase 32: XML External Entity (XXE) Deep Testing
+use auxiliary/scanner/http/xxe_blind
+run
+back
+
+use auxiliary/scanner/http/xxe_error
+run
+back
+
+echo [*] Phase 33: NoSQL Injection Testing
+use auxiliary/scanner/http/nosql_injection
+run
+back
+
+use auxiliary/scanner/http/mongodb_injection
+run
+back
+
+echo [*] Phase 34: LDAP Injection Testing
+use auxiliary/scanner/http/ldap_injection
+run
+back
+
+echo [*] Phase 35: Template Injection Testing
+use auxiliary/scanner/http/template_injection
+run
+back
+
+use auxiliary/scanner/http/ssti
+run
+back
+
+echo [*] Phase 36: Deserialization Testing
+use auxiliary/scanner/http/deserialization
+run
+back
+
+use auxiliary/scanner/http/java_deserialization
+run
+back
+
+echo [*] Phase 37: HTTP Request Smuggling
+use auxiliary/scanner/http/request_smuggling
+run
+back
+
+echo [*] Phase 38: Cache Poisoning
+use auxiliary/scanner/http/cache_poisoning
+run
+back
+
+echo [*] Phase 39: Host Header Injection
+use auxiliary/scanner/http/host_header_injection
+run
+back
+
+echo [*] Phase 40: Open Redirect Testing
+use auxiliary/scanner/http/open_redirect
+run
+back
+
+echo [*] Phase 41: CRLF Injection
+use auxiliary/scanner/http/crlf_injection
+run
+back
+
+echo [*] Phase 42: HTTP Response Splitting
+use auxiliary/scanner/http/response_splitting
+run
+back
+
+echo [*] Phase 43: Web Cache Deception
+use auxiliary/scanner/http/cache_deception
+run
+back
+
+echo [*] Phase 44: Subdomain Takeover Testing
+use auxiliary/scanner/http/subdomain_takeover
+run
+back
+
+echo [*] Phase 45: DNS Security Testing
+use auxiliary/scanner/dns/dns_amp
+run
+back
+
+use auxiliary/scanner/dns/dns_cache
+run
+back
+
+echo [*] Phase 46: Certificate Transparency Logs
+use auxiliary/gather/certificate_transparency
+run
+back
+
+echo [*] Phase 47: Web Application Fingerprinting
+use auxiliary/scanner/http/fingerprint
+run
+back
+
+use auxiliary/scanner/http/tech_detect
+run
+back
+
+echo [*] Phase 48: API Documentation Discovery
+use auxiliary/scanner/http/swagger
+run
+back
+
+use auxiliary/scanner/http/openapi
+run
+back
+
+echo [*] Phase 49: Webhook Security Testing
+use auxiliary/scanner/http/webhook
+run
+back
+
+echo [*] Phase 50: Final Information Gathering
+hosts
+services
+loot
+creds
+notes
+
+echo ""
+echo ========================================
+echo SCAN COMPLETE
+echo ========================================
+echo ""
+echo "Review results with:"
+echo "  hosts -l"
+echo "  services -p 80,443"
+echo "  loot"
+echo "  creds"
+echo "  notes"
+echo ""

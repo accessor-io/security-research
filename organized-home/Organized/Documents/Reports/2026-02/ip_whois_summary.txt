@@ -1,0 +1,40 @@
+WHOIS INFORMATION SUMMARY
+==========================
+
+IP: 128.140.76.106 (nlnetlabs.nl)
+---------------------------------
+Reverse DNS: static.106.76.140.128.clients.your-server.de
+Network: 128.140.64.0 - 128.140.79.255
+Netname: CLOUD-NBG1
+Country: DE (Germany)
+Organization: Hetzner Online GmbH
+ASN: AS24940 (HETZNER-DC)
+Org Type: LIR (Local Internet Registry)
+Location: Gunzenhausen, Germany
+Abuse Contact: abuse@hetzner.com
+Notes: Hosted on Hetzner cloud infrastructure in Germany
+
+IP: 20.189.173.1 (onedscolprdwus00.westus.cloudapp.azure.com)
+-------------------------------------------------------------
+Network: 20.180.0.0 - 20.191.255.255
+Netname: MSFT
+Organization: Microsoft Corporation
+Location: Redmond, WA, USA
+Abuse Contact: abuse@microsoft.com
+Security Issues: https://cert.microsoft.com
+Notes: Microsoft Azure cloud service (West US region)
+       OneDrive/Office 365 related service endpoint
+
+TRAFFIC ANALYSIS CONTEXT
+------------------------
+Source IP: 10.1.10.49 (dotnet.hsd1.ca.comcast.net)
+- These destinations are NOT in the excluded list
+- Traffic from dotnet to:
+  1. nlnetlabs.nl (128.140.76.106) - NLnet Labs (DNS/Internet infrastructure)
+  2. Microsoft Azure (20.189.173.1) - OneDrive/Office 365 service
+
+Both are legitimate external destinations for:
+- DNS queries (NLnet Labs)
+- Cloud storage/sync services (Microsoft OneDrive)
+
+

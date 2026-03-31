@@ -1,0 +1,12 @@
+NETWORK PREFIX ANALYSIS
+============================================================
+Origin IPv6: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+Your IPv6:     2603:3024:1f00:bb00:5d37:6197:2c8a:793f
+
+Origin /64:  2603:3024:1f00:bb00::/64
+Your /64:      2603:3024:1f00:bb00::/64
+
+Same /64:      True
+
+Network block size: 18,446,744,073,709,551,616 addresses
+Typical coverage: Small neighborhood or building (1-5 miles)

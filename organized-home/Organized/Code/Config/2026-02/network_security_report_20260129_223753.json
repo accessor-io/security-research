@@ -1,0 +1,33 @@
+{
+  "scan_time": "2026-01-29T22:37:24.052875",
+  "devices": [
+    {
+      "ip": "172.20.0.1",
+      "mac": "00:50:e8:04:50:19",
+      "vendor": "Nomadix, Inc",
+      "hostname": null,
+      "open_ports": [],
+      "services": [],
+      "vulnerabilities": []
+    },
+    {
+      "ip": "172.20.0.10",
+      "mac": "ac:1f:6b:72:88:2d",
+      "vendor": "Super Micro Computer, Inc.",
+      "hostname": null,
+      "open_ports": [],
+      "services": [],
+      "vulnerabilities": []
+    }
+  ],
+  "vulnerabilities": [],
+  "summary": {
+    "total_devices": 2,
+    "devices_with_issues": 0,
+    "total_vulnerabilities": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  }
+}

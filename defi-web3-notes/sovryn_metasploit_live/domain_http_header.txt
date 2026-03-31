@@ -1,0 +1,29 @@
+RHOSTS => sovryn.app
+VHOST => sovryn.app
+THREADS => 10
+[+] 104.26.1.181:80      : CF-RAY: 99d87abdcafdeb35-SJC
+[+] 104.26.0.181:80      : CF-RAY: 99d87abddbbdf497-SJC
+[+] 172.67.68.94:80      : CF-RAY: 99d87abdf8d14809-SJC
+[+] 104.26.0.181:80      : LOCATION: https://sovryn.app/
+[+] 104.26.1.181:80      : LOCATION: https://sovryn.app/
+[+] 172.67.68.94:80      : LOCATION: https://sovryn.app/
+[+] 104.26.0.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.1.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 172.67.68.94:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.0.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=a0V9ev%2FXbj%2F2OyrPyCb%2FxupNqSetuUnMJvhQKGFhI39sEyFHuWS0bPuwcOMjUSJCGhXhDgM0VDO7jPHP3QHbX0vrqGzrDn8%3D"}]}
+[+] 104.26.1.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=iTxaKGK34MdT4iOXn9ND%2FGgY4VO9ankiuxr8h%2FEvG6DP8XhW9myXxi4RqiD%2F%2BRfyu6l6FhHWjk9udZBADGsZeN0GDnfLoz063w%3D%3D"}]}
+[+] 172.67.68.94:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=pbOC3h6ek06DZil7CxxlEkaeVvC1vdK5DFdnpOzOouGIfiI2%2BUp%2FizjBurTek3redoNBI4oGtnsuqIQKILCgcbhb1Wn9YOLkUw%3D%3D"}]}
+[+] 104.26.0.181:80      : SERVER: cloudflare
+[+] 104.26.1.181:80      : SERVER: cloudflare
+[+] 172.67.68.94:80      : SERVER: cloudflare
+[+] 104.26.0.181:80      : detected 5 headers
+[*] Scanned 1 of 6 hosts (16% complete)
+[+] 104.26.1.181:80      : detected 5 headers
+[*] Scanned 2 of 6 hosts (33% complete)
+[+] 172.67.68.94:80      : detected 5 headers
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 4 of 6 hosts (66% complete)
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

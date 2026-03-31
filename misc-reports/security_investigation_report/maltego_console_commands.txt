@@ -1,0 +1,87 @@
+MALTEGO PYTHON CONSOLE COMMANDS
+================================
+
+Copy and paste these commands into Maltego's Python Console (View → Python Console)
+
+STEP 1: Import required module
+-------------------------------
+from MaltegoTransform import *
+
+STEP 2: Create transform object
+-------------------------------
+mt = MaltegoTransform()
+
+STEP 3: Create all entities (copy all at once)
+-----------------------------------------------
+
+# PEOPLE
+makayla = mt.addEntity("maltego.Person", "Makayla Allisa Fennell")
+michael = mt.addEntity("maltego.Person", "Michael Albert Fennell")
+miriam = mt.addEntity("maltego.Person", "Miriam A Scott")
+jeff = mt.addEntity("maltego.Person", "Jeff Scott")
+thomas = mt.addEntity("maltego.Person", "Thomas Albert Fennell")
+karen = mt.addEntity("maltego.Person", "Karen Scott")
+bert = mt.addEntity("maltego.Person", "Bert Scott")
+david = mt.addEntity("maltego.Person", "David Scott")
+michael_scott = mt.addEntity("maltego.Person", "Michael Scott")
+sean = mt.addEntity("maltego.Person", "Sean Scott")
+
+# IP ADDRESSES
+ip1 = mt.addEntity("maltego.IPv4Address", "73.15.155.38")
+ip2 = mt.addEntity("maltego.IPv4Address", "98.51.0.114")
+ip3 = mt.addEntity("maltego.IPv4Address", "12.202.180.221")
+ip4 = mt.addEntity("maltego.IPv4Address", "174.202.102.205")
+ip5 = mt.addEntity("maltego.IPv4Address", "66.51.117.186")
+ip6 = mt.addEntity("maltego.IPv4Address", "45.85.129.205")
+
+# PHONE NUMBERS
+phone1 = mt.addEntity("maltego.PhoneNumber", "415-799-1189")
+phone2 = mt.addEntity("maltego.PhoneNumber", "831-295-8951")
+
+# LOCATIONS
+loc1 = mt.addEntity("maltego.Location", "2304 Warfield Wy C, San Jose CA 95122")
+loc2 = mt.addEntity("maltego.Location", "765 Geary Street, San Francisco CA")
+loc3 = mt.addEntity("maltego.Location", "American Canyon CA")
+loc4 = mt.addEntity("maltego.Location", "San Francisco CA")
+loc5 = mt.addEntity("maltego.Location", "San Jose CA")
+
+# ORGANIZATIONS
+org1 = mt.addEntity("maltego.Organization", "American Canyon Police Department")
+org2 = mt.addEntity("maltego.Organization", "Comcast")
+org3 = mt.addEntity("maltego.Organization", "Shadow Gaming")
+org4 = mt.addEntity("maltego.Organization", "Servers.com")
+org5 = mt.addEntity("maltego.Organization", "Bandwidth.com")
+org6 = mt.addEntity("maltego.Organization", "Verizon")
+
+# COURT CASES
+case1 = mt.addEntity("maltego.Document", "Case 21CR000362")
+case2 = mt.addEntity("maltego.Document", "Case CIVDS1827287")
+case3 = mt.addEntity("maltego.Document", "Case CRL003916")
+
+# EMAIL
+email1 = mt.addEntity("maltego.EmailAddress", "timbeasley620@gmail.com")
+
+STEP 4: Output entities
+-----------------------
+mt.returnOutput()
+
+NOTE: Relationships will need to be added manually in the graph view by:
+1. Selecting source entity
+2. Right-click → Add Relationship
+3. Select target entity
+
+KEY RELATIONSHIPS TO ADD:
+- makayla → michael (Name Change)
+- makayla → loc1 (Address)
+- makayla → case1 (Defendant)
+- jeff → case1 (Officer)
+- jeff → org1 (Employee)
+- miriam → phone1 (Associated Phone)
+- phone1 → loc4 (Location)
+- ip1 → loc4 (Location)
+- ip2 → loc5 (Location)
+- ip1 → org2 (ISP)
+- ip2 → org2 (ISP)
+- jeff → miriam (Possible Family - INVESTIGATION TARGET)
+
+

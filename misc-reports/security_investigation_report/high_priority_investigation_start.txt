@@ -1,0 +1,43 @@
+HIGH PRIORITY INVESTIGATION - STARTED
+======================================
+
+INITIATED SEARCHES:
+===================
+
+1. PROPERTY RECORDS:
+   - Napa County Assessor website - Accessing
+   - Solano County Assessor website - Accessing
+   - Will search for "Scott" properties in:
+     * American Canyon (Napa County)
+     * Vacaville (Solano County)
+     * Benicia (Solano County)
+
+2. BUSINESS RECORDS:
+   - California Secretary of State BizFile - Accessing
+   - Will search for businesses registered to:
+     * Jeff Scott
+     * Miriam Scott
+     * Scott family members
+
+3. SCOTT RELATIVES - COURT RECORDS:
+   - "Karen Scott California" - Search submitted
+   - "Bert Scott California" - Search submitted
+   - "David Scott California" - Search submitted
+   - "Sean Scott California" - Search submitted
+   - (Michael Scott already started)
+
+NEXT STEPS:
+===========
+
+1. Wait for property records search results
+2. Wait for business records search results
+3. Wait for Scott relatives court record results
+4. Cross-reference findings with known information
+5. Check for matches to:
+   - American Canyon addresses
+   - Vacaville addresses
+   - Attack IP locations
+   - Fennell addresses
+
+This will help identify the connection between Jeff Scott and Miriam Scott!
+

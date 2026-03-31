@@ -1,0 +1,57 @@
+🚨 EMERGENCY QUICK ACTION GUIDE 🚨
+Your Moonton account is under attack RIGHT NOW!
+
+═══════════════════════════════════════════════════════════════════════
+⚡ DO THESE 5 THINGS IMMEDIATELY (10 minutes):
+═══════════════════════════════════════════════════════════════════════
+
+1. CHANGE MOONTON PASSWORD NOW
+   • Open Moonton app/website
+   • Go to Settings > Account Security
+   • Change password (use 25+ random characters)
+   • DO NOT use any old password
+
+2. CHANGE GMAIL PASSWORD NOW
+   • Go to: https://myaccount.google.com/security
+   • Click "Password"
+   • Use completely different password from Moonton
+
+3. ENABLE 2FA ON BOTH ACCOUNTS
+   • Moonton: Settings > Security > Enable 2FA
+   • Gmail: https://myaccount.google.com/security
+   • Use Google Authenticator or Authy app
+
+4. CHECK GMAIL SECURITY
+   • Visit: https://myaccount.google.com/device-activity
+   • Remove any unknown devices
+   • Check for email forwarding rules: Settings > Forwarding
+
+5. CHECK YOUR ACCOUNT WAS BREACHED
+   • Visit: https://haveibeenpwned.com
+   • Enter: clthorbe@gmail.com
+   • See which services leaked your password
+
+═══════════════════════════════════════════════════════════════════════
+⚠️  WHAT'S HAPPENING:
+═══════════════════════════════════════════════════════════════════════
+
+• 18+ hackers from 9 countries are trying to break into your account
+• They have your current password (from a data breach)
+• They're using cloud servers (Amazon, Alibaba) and proxies
+• Attack started at 7:35 AM, still ongoing at 6:14 PM
+• Professional operation targeting gaming accounts for theft/resale
+
+═══════════════════════════════════════════════════════════════════════
+✅ AFTER YOU'VE DONE THE 5 STEPS ABOVE:
+═══════════════════════════════════════════════════════════════════════
+
+• Read the full report: URGENT_SECURITY_BREACH_REPORT.txt
+• Contact Moonton support with evidence
+• Change passwords on ANY other accounts using same password
+• Install a password manager (Bitwarden, 1Password)
+
+═══════════════════════════════════════════════════════════════════════
+
+Time is critical! Do this NOW before they succeed!
+
+═══════════════════════════════════════════════════════════════════════

@@ -1,0 +1,52 @@
+ATTACKER IP ADDRESSES - MOONTON ACCOUNT BREACH
+Date: 2026-01-30
+Target: clthorbe@gmail.com
+================================================
+
+45.43.186.47        2026-01-30 07:34:56     trafficforce UAB, Spain/Lithuania
+154.6.48.38         2026-01-30 07:42:10     Cogent/Mauritius
+84.247.42.70        2026-01-30 07:55:40     Hydra Communications, UK
+45.84.102.8         2026-01-30 07:58:37     RIPE Europe
+114.32.129.18       2026-01-30 08:09:39     HINET Taiwan
+82.23.220.91        2026-01-30 08:19:33     Private Customer, Lithuania
+184.174.58.68       2026-01-30 08:22:19     Colocation America, US
+162.209.151.139     2026-01-30 17:07:32     CloudRadium, US
+102.68.86.112       2026-01-30 17:20:58     Host Africa, South Africa
+34.228.70.126       2026-01-30 17:24:54     Amazon AWS, US
+60.251.238.228      2026-01-30 17:28:20     Asia
+8.208.98.161        2026-01-30 17:38:53     Alibaba Cloud, GB/CN
+36.228.78.238       2026-01-30 17:41:26     Asia
+150.107.202.79      2026-01-30 17:45:45     Unknown
+65.86.166.103       2026-01-30 17:53:24     GTT Americas, US
+114.34.210.107      2026-01-30 17:58:58     Asia
+104.239.106.23      2026-01-30 18:04:40     RIPE Europe
+154.6.50.22         2026-01-30 18:14:33     Cogent/Mauritius
+
+BLOCK LIST FORMAT (for firewall):
+================================================
+45.43.186.47
+154.6.48.38
+84.247.42.70
+45.84.102.8
+114.32.129.18
+82.23.220.91
+184.174.58.68
+162.209.151.139
+102.68.86.112
+34.228.70.126
+60.251.238.228
+8.208.98.161
+36.228.78.238
+150.107.202.79
+65.86.166.103
+114.34.210.107
+104.239.106.23
+154.6.50.22
+
+THREAT INTELLIGENCE LOOKUP URLS:
+================================================
+AbuseIPDB: https://www.abuseipdb.com/check/[IP]
+VirusTotal: https://www.virustotal.com/gui/ip-address/[IP]
+GreyNoise: https://www.greynoise.io/viz/ip/[IP]
+Shodan: https://www.shodan.io/host/[IP]
+

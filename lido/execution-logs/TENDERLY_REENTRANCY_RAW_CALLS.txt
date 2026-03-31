@@ -1,0 +1,19 @@
+==========================================
+Reentrancy Test: Raw Calls on Tenderly
+==========================================
+
+Tenderly RPC: https://virtual.mainnet.eu.rpc.tenderly.co/3a3d7f10-6d08-4844-a626-da94dcf54087
+Lido stETH: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+
+=== Step 1: Get Current State (Raw JSON-RPC) ===
+
+Calling getTotalPooledEther()...
+Response: {"id":1,"jsonrpc":"2.0","error":{"code":3,"message":"execution reverted","data":"0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000e4e4f4e5f454d5054595f44415441000000000000000000000000000000000000"}}
+Total Pooled Ether: 
+
+Calling getTotalShares()...
+Response: {"id":1,"jsonrpc":"2.0","result":"0x00000000000000000000000000000000000000000005db795304bfb0bf5f23ce"}
+Total Shares: 0x00000000000000000000000000000000000000000005db795304bfb0bf5f23ce
+
+=== Step 2: Deploy Malicious Contract ===
+Deploying MaliciousPostTokenRebaseReceiver...

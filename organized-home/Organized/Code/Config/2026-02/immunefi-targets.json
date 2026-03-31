@@ -1,0 +1,159 @@
+{
+  "targets": [
+    {
+      "name": "Pinto",
+      "program_url": "https://immunefi.com/bug-bounty/pinto/",
+      "scope_url": "https://immunefi.com/bug-bounty/pinto/scope/",
+      "domains": [
+        "pinto.money",
+        "pinto.exchange"
+      ],
+      "endpoints": [],
+      "web_apps": [
+        "Pinto website",
+        "Pinto Exchange"
+      ],
+      "scope_info": {
+        "in_scope": [
+          "Websites and Applications"
+        ],
+        "technology": ["JavaScript", "Python"],
+        "max_bounty": "$1,200,000"
+      },
+      "tested": false
+    },
+    {
+      "name": "ENS",
+      "program_url": "https://immunefi.com/bug-bounty/ens/",
+      "scope_url": "https://immunefi.com/bug-bounty/ens/scope/",
+      "domains": [
+        "app.ens.domains",
+        "ens.domains",
+        "metadata.ens.domains"
+      ],
+      "endpoints": [],
+      "web_apps": [
+        "ENS app",
+        "ENS landing page",
+        "ENS Metadata service"
+      ],
+      "scope_info": {
+        "in_scope": [
+          "Websites and Applications - ENS app",
+          "Websites and Applications - ENS landing page",
+          "Websites and Applications - ENS Metadata service"
+        ],
+        "technology": ["NextJS"],
+        "max_bounty": "$250,000"
+      },
+      "tested": false
+    },
+    {
+      "name": "XION",
+      "program_url": "https://immunefi.com/bug-bounty/xion/",
+      "scope_url": "https://immunefi.com/bug-bounty/xion/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$250,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Inverse Finance",
+      "program_url": "https://immunefi.com/bug-bounty/inversefinance/",
+      "scope_url": "https://immunefi.com/bug-bounty/inversefinance/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$100,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Lombard Finance",
+      "program_url": "https://immunefi.com/bug-bounty/lombard-finance/",
+      "scope_url": "https://immunefi.com/bug-bounty/lombard-finance/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$250,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Zano",
+      "program_url": "https://immunefi.com/bug-bounty/zano/",
+      "scope_url": "https://immunefi.com/bug-bounty/zano/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$20,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Ethena",
+      "program_url": "https://immunefi.com/bug-bounty/ethena/",
+      "scope_url": "https://immunefi.com/bug-bounty/ethena/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$3,000,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Zest Protocol",
+      "program_url": "https://immunefi.com/bug-bounty/zestprotocol/",
+      "scope_url": "https://immunefi.com/bug-bounty/zestprotocol/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$100,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Ref Finance",
+      "program_url": "https://immunefi.com/bug-bounty/reffinance/",
+      "scope_url": "https://immunefi.com/bug-bounty/reffinance/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$250,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    },
+    {
+      "name": "Immunefi",
+      "program_url": "https://immunefi.com/bug-bounty/immunefi/",
+      "scope_url": "https://immunefi.com/bug-bounty/immunefi/scope/",
+      "domains": [],
+      "endpoints": [],
+      "web_apps": [],
+      "scope_info": {
+        "max_bounty": "$50,000"
+      },
+      "tested": false,
+      "notes": "Visit scope page to extract domains"
+    }
+  ],
+  "total_programs": 125,
+  "last_updated": "2025-11-01",
+  "extraction_instructions": "Use extract-immunefi-endpoints.js in browser console on each scope page, or manually visit scope_url and extract domains/endpoints"
+}

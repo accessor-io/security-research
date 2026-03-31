@@ -1,0 +1,170 @@
+{
+  "contract_selectors": {
+    "0x000000000022d473030f116ddee9f6b43ac78ba3": [],
+    "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a": [],
+    "0xa195608c2306a26f727d5199d5a382a4508308da": [],
+    "0xd85ec15a9f814d6173bf1a89273bfb3964aadaec": [],
+    "0xbb51273d6c746910c7c06fe718f30c936170fed0": []
+  },
+  "known_selectors": {
+    "0x2c1c0ba4": {
+      "name": "singleDirectMultiVaultWithdraw",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a",
+      "calls": [
+        "0x41e6"
+      ],
+      "external_calls": [
+        "0x4232"
+      ],
+      "state_writes": [
+        "0x226f"
+      ],
+      "permission_checks": [
+        "0x1cbf",
+        "0x210d",
+        "0x2065"
+      ]
+    },
+    "0x407c7b1d": {
+      "name": "singleDirectSingleVaultWithdraw",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a",
+      "calls": [],
+      "external_calls": [
+        "0x14de"
+      ],
+      "state_reads": [
+        "0x1392",
+        "0x1558"
+      ],
+      "permission_checks": [
+        "0x1352"
+      ]
+    },
+    "0x3452c8ed": {
+      "name": "unknown",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a",
+      "calls": [
+        "0xd14b23b4"
+      ],
+      "external_calls": [
+        "0xef5"
+      ],
+      "state_reads": [
+        "0xc25"
+      ]
+    },
+    "0xd14b23b4": {
+      "name": "unknown (called by 0x3452c8ed)",
+      "contract": "external"
+    },
+    "0x21f8a721": {
+      "name": "getAddress(bytes32)",
+      "contract": "0x17a332dc7b40ae701485023b219e9d6f493a2514",
+      "writes": [
+        "slot1"
+      ]
+    },
+    "0x48e4a649": {
+      "name": "permission check",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a"
+    },
+    "0xb7ba28cd": {
+      "name": "unknown permission check",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a"
+    },
+    "0xb60262ca": {
+      "name": "unknown permission check",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a"
+    },
+    "0xc7b9d530": {
+      "name": "unknown",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a",
+      "state_writes": [
+        "0x1231"
+      ],
+      "permission_checks": [
+        "0x1203"
+      ]
+    },
+    "0x8a4adf24": {
+      "name": "unknown",
+      "contract": "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a",
+      "state_writes": [
+        "0xb48"
+      ],
+      "permission_checks": [
+        "0xb56"
+      ]
+    }
+  },
+  "traversal_paths": {
+    "0x2c1c0ba4": {
+      "function": "singleDirectMultiVaultWithdraw",
+      "paths": [
+        [
+          "0x2c1c0ba4"
+        ],
+        [
+          "0x2c1c0ba4",
+          "0x41e6"
+        ],
+        [
+          "0x2c1c0ba4",
+          "EXTERNAL_CALL_0x4232"
+        ]
+      ]
+    },
+    "0x407c7b1d": {
+      "function": "singleDirectSingleVaultWithdraw",
+      "paths": [
+        [
+          "0x407c7b1d"
+        ],
+        [
+          "0x407c7b1d",
+          "EXTERNAL_CALL_0x14de"
+        ]
+      ]
+    },
+    "0x3452c8ed": {
+      "function": "unknown",
+      "paths": [
+        [
+          "0x3452c8ed"
+        ],
+        [
+          "0x3452c8ed",
+          "0xd14b23b4"
+        ],
+        [
+          "0x3452c8ed",
+          "EXTERNAL_CALL_0xef5"
+        ]
+      ]
+    },
+    "0xc7b9d530": {
+      "function": "unknown",
+      "paths": [
+        [
+          "0xc7b9d530"
+        ]
+      ]
+    },
+    "0x8a4adf24": {
+      "function": "unknown",
+      "paths": [
+        [
+          "0x8a4adf24"
+        ]
+      ]
+    }
+  },
+  "contracts": {
+    "0xf7de3c70f2db39a188a81052d2f3c8e3e217822a": "Permission Contract 2",
+    "0xbb51273d6c746910c7c06fe718f30c936170fed0": "Implementation",
+    "0x17a332dc7b40ae701485023b219e9d6f493a2514": "Permission Contract (SuperRegistry)",
+    "0x000000000022d473030f116ddee9f6b43ac78ba3": "External Permission",
+    "0xd85ec15a9f814d6173bf1a89273bfb3964aadaec": "SuperformFactory",
+    "0xa195608c2306a26f727d5199d5a382a4508308da": "Unknown (hardcoded address)"
+  }
+}

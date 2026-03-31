@@ -1,0 +1,46 @@
+0f12545 (origin/feature/advanced-services, feature/advanced-services) fix: resolve TypeScript errors in backend controllers and config
+6495427 feat: implement real blockchain integration and remove mock code
+c39755a update standardized scripting
+1e632ab feat: expand advanced ens tooling
+93ddd6a feat: enhance core components and infrastructure
+fd7657b feat: add SDK, extension, web components, and data assets
+11019f9 (origin/develop, develop) docs: comprehensive project documentation suite
+7fb9c2f feat: add comprehensive advanced services suite
+df123cb (origin/feature/fix-wallet-connection-and-ui, feature/fix-wallet-connection-and-ui) feat: enhance wallet connection system and UI components
+adcdeee refactor: remove all emojis from codebase
+988911e feat(utilities): add additional utility components and services
+c7dc900 refactor(config): enhance development tools and project configuration
+c0e5a3c refactor(frontend): enhance UI components and user experience
+3caa0a0 refactor(services): improve ENS service implementations and API routes
+e00540b refactor(types): enhance TypeScript type definitions and interfaces
+4bc2c68 refactor(backend): enhance core ENS services and API controllers
+1641a58 build: enhance build configuration and dependency management
+2ae0459 docs: add comprehensive documentation and usage examples
+f901257 test: add comprehensive test suite for ENS management features
+e8efcc1 feat(scripts): add demonstration and utility scripts
+e2a50d1 feat(tasks): add command-line tools for ENS batch operations
+c32a318 feat(routes): implement advanced API endpoints for ENS operations
+9ed90bc feat(services-js): add JavaScript-based ENS utility services
+eb6caac feat(services): implement advanced ENS backend services
+ec154a6 feat(advanced-ui): implement advanced ENS management utilities
+031f8ac feat(components): add core UI components for enhanced ENS management
+6c9ecc5 fix(navigation): prevent HTML UI rendering in API response results
+546cc6a feat(html): integrate wallet selector and fix UI display issues
+7756d26 feat(wallet-selector): implement comprehensive wallet connection component
+c9b675b fix(app): temporarily disable problematic route import for server startup
+bf8db85 fix(middleware): resolve TypeScript errors in error and logging middleware
+fda63ff fix(tsconfig): configure TypeScript for JavaScript interoperability
+77fb77d (origin/main, origin/feature/typescript-migration, main, feature/typescript-migration) test: add comprehensive testing infrastructure
+1bda41f (origin/feature/wallet-integration, feature/wallet-integration) feat: enhance frontend with Web3 components and ENS management
+5fd684f feat: update dependencies and enhance application features
+dca40ab docs: update documentation and project configuration
+8590ec5 feat: add deployment configurations and automation scripts
+9aef691 feat: enhance API routes and service layer for advanced ENS operations
+c330759 feat: enhance frontend with Web3 components and ENS management
+14febd3 feat: implement TypeScript backend architecture
+7869310 build: add webpack, jest, eslint, and typescript configurations
+a32e40c refactor: extract inline JavaScript from HTML to organized modules
+d4aac3b cleanup: remove debug logging after resolving demo API key issue
+68ff38e debug: add logging to identify demo API key issue
+25fc0c2 fix: resolve Infura API key configuration issues
+1c008cb (origin/feature/security-hardening, feature/security-hardening) Initial commit: ENS Tools project setup

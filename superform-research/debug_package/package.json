@@ -1,0 +1,16 @@
+{
+  "name": "debug-package",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "locked": "node locked/debug_mint_locked.js",
+    "unlocked": "node unlocked/debug_mint_unlocked.js"
+  },
+  "dependencies": {
+    "ethers": "^6.11.1"
+  }
+}
+
+
+
+

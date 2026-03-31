@@ -1,0 +1,72 @@
+Running the 'init' command for the database:
+Existing database found, attempting to start it
+Starting database at /Users/acc/.msf4/db...pg_ctl: another server might be running; trying to start server anyway
+waiting for server to start.... stopped waiting
+pg_ctl: could not start server
+Examine the log output.
+success
+[*] Processing sovryn_metasploit_live/quick_scan.rc for ERB directives.
+resource (sovryn_metasploit_live/quick_scan.rc)> use auxiliary/scanner/http/http_version
+resource (sovryn_metasploit_live/quick_scan.rc)> set RHOSTS 104.26.0.181
+RHOSTS => 104.26.0.181
+resource (sovryn_metasploit_live/quick_scan.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_live/quick_scan.rc)> run
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_live/quick_scan.rc)> exit
+resource (sovryn_metasploit_live/quick_scan.rc)> use auxiliary/scanner/http/http_header
+resource (sovryn_metasploit_live/quick_scan.rc)> set RHOSTS 104.26.0.181
+RHOSTS => 104.26.0.181
+resource (sovryn_metasploit_live/quick_scan.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_live/quick_scan.rc)> run
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_live/quick_scan.rc)> exit
+resource (sovryn_metasploit_live/quick_scan.rc)> use auxiliary/scanner/http/http_methods
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_methods
+resource (sovryn_metasploit_live/quick_scan.rc)> set RHOSTS 104.26.0.181
+RHOSTS => 104.26.0.181
+resource (sovryn_metasploit_live/quick_scan.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_live/quick_scan.rc)> run
+[+] 104.26.0.181:80      : CF-RAY: 99d861862bc2e4b0-OTP
+[+] 104.26.0.181:80      : CACHE-CONTROL: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+[+] 104.26.0.181:80      : CONTENT-TYPE: text/plain; charset=UTF-8
+[+] 104.26.0.181:80      : REFERRER-POLICY: same-origin
+[+] 104.26.0.181:80      : SERVER: cloudflare
+[+] 104.26.0.181:80      : X-FRAME-OPTIONS: SAMEORIGIN
+[+] 104.26.0.181:80      : detected 6 headers
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_live/quick_scan.rc)> exit
+resource (sovryn_metasploit_live/quick_scan.rc)> use auxiliary/scanner/ssl/ssl_version
+resource (sovryn_metasploit_live/quick_scan.rc)> set RHOSTS 104.26.0.181
+RHOSTS => 104.26.0.181
+resource (sovryn_metasploit_live/quick_scan.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_live/quick_scan.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_live/quick_scan.rc)> run
+[*] 104.26.0.181:443      - Starting enhanced SSL/TLS scan of 104.26.0.181:443
+[-] 104.26.0.181:443      - 104.26.0.181:443 - Server does not appear to support SSL/TLS
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_live/quick_scan.rc)> exit
+resource (sovryn_metasploit_live/quick_scan.rc)> use auxiliary/scanner/ssl/ssl_cert
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/ssl/ssl_cert
+resource (sovryn_metasploit_live/quick_scan.rc)> set RHOSTS 104.26.0.181
+RHOSTS => 104.26.0.181
+resource (sovryn_metasploit_live/quick_scan.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_live/quick_scan.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_live/quick_scan.rc)> run
+[*] 104.26.0.181:443      - Starting enhanced SSL/TLS scan of 104.26.0.181:443
+[-] 104.26.0.181:443      - 104.26.0.181:443 - Server does not appear to support SSL/TLS
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_live/quick_scan.rc)> exit

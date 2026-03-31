@@ -1,0 +1,92 @@
+DATABASE SEARCH LIMITATIONS AND FINDINGS
+========================================
+
+SEARCHES ATTEMPTED:
+===================
+
+1. FACEBOOK:
+   - Status: Requires login
+   - Cannot access without account
+   - Would need manual login to search
+
+2. GOOGLE SEARCH:
+   - Status: Blocked by CAPTCHA
+   - Detected automated traffic
+   - IP: 50.240.218.90
+   - Would need manual CAPTCHA solving
+
+3. LINKEDIN:
+   - Status: Requires login
+   - Cannot search without account
+   - Would need manual login
+
+4. FASTPEOPLESEARCH:
+   - Status: CAPTCHA required
+   - Detected automated activity
+   - Cannot proceed without solving CAPTCHA
+
+5. TRUEPEOPLESEARCH:
+   - Status: Accessible
+   - Free database
+   - Search in progress
+
+6. WHITEPAGES:
+   - Status: Accessible but requires specific search format
+   - May need manual navigation
+
+FINDINGS SO FAR:
+================
+
+FROM PREVIOUS SEARCHES:
+-----------------------
+
+1. SPOKEO - "Scott Miriam":
+   - Found: Miriam A Scott, Age 49
+   - Current: Westminster, CA
+   - Previous: Redding, Cypress, Anderson, Vacaville, CA
+   - Aliases: Nathan Scott, Scott Nathan, Miriam A Lamont
+   - Relatives: Karen, Bert, David, Michael, Sean Scott
+   - 24 addresses, 17 phones, 14 emails
+
+2. THAT'STHEM - Phone 415-799-1189:
+   - Associated with: Miriam Scott
+   - Address: 817 Magnolia Rd. Marysville, CA 95901
+
+3. JUDYRECORDS:
+   - Officer Jeff Scott: American Canyon PD (2021 Fennell case)
+   - Miriam Scott: Multiple cases (mostly Scott as first name)
+
+KEY CONNECTION:
+===============
+
+OFFICER JEFF SCOTT + MIRIAM SCOTT:
+- Same last name "SCOTT"
+- Geographic proximity (American Canyon / SF area)
+- Connected to same case (Fennell 2021)
+- Could be family connection
+
+RECOMMENDATIONS:
+================
+
+1. MANUAL SEARCHES NEEDED:
+   - Facebook: Manual login and search
+   - Google: Manual CAPTCHA solving
+   - LinkedIn: Manual login and search
+   - Property records: Direct county website access
+
+2. ALTERNATIVE APPROACHES:
+   - Use TruePeopleSearch (accessible)
+   - Check property records directly
+   - Search local news archives
+   - Check public business records
+   - Contact American Canyon PD directly
+
+3. NEXT STEPS:
+   - Complete TruePeopleSearch for Miriam Scott
+   - Search property records for "Scott" in Napa/Solano counties
+   - Check California Secretary of State for business records
+   - Search local newspaper archives for "Jeff Scott" or "American Canyon Police"
+
+The automated searches are hitting security measures, but manual searches
+or alternative databases may reveal the connections we need!
+

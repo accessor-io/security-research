@@ -1,0 +1,94 @@
+=== URL HEX CHECK RESULTS ===
+
+Total URLs checked: 320
+URLs with hex strings: 3
+URLs with ETH addresses: 8
+
+=== URLs with 32-byte hex strings ===
+
+URL: https://app.superform.xyz?ref=
+Status: success
+Hex strings found: 1
+  a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+
+URL: https://github.com/hapijs/joi
+Status: success
+Hex strings found: 17
+  f3abb0cc802f3d7b95fc8762b94bdcb13bf39634c40c357301c4aa1d67a256fb
+  455e95acd5ce8724beaa5f9d225af696c43343e2e3a96c7f51c0529a5f9cc7d8
+  9f4394f496f3f7f194d4dfae8ab4279a2a5c62dd5facb84be80a39ddda033d24
+
+
+URL: https://github.com/hapijs/joi/issues
+Status: success
+Hex strings found: 15
+  81bb79d38c15960b92d99bca9288a9108c7a47b18f2423d0f6438c5b7bcd2114
+  ec711f2fabbda40b00c811ec1d7ca5fa92a716d6c2de7d6e7cb47db1716adfa1
+  c00fe971b2bbdba86ef8d74671d23e86cc80cf78d164fdf8a8b0157a88df3625
+
+=== URLs with Ethereum addresses ===
+
+URL: https://amoy.polygonscan.com
+Status: success
+ETH addresses found: 53
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4AD84f7014B7b44F723F284a85B1662337971439
+
+
+URL: https://api.calibration.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://api.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://app.superform.xyz?ref=
+Status: success
+ETH addresses found: 6619
+  0x9396dcbf78fc526bb003665337c5e73b699571ef
+  0x04068da6c83afcfa0e13ba15a6696662335d5b75
+  0xb9c1344105faa4681bc7ffd68c5c526da61f2ae8
+
+
+URL: https://basescan.org
+Status: success
+ETH addresses found: 32
+  0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca
+  0x4200000000000000000000000000000000000011
+  0x4200000000000000000000000000000000000011
+
+
+URL: https://basescan.org/
+Status: success
+ETH addresses found: 32
+  0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca
+  0x4200000000000000000000000000000000000011
+  0x4200000000000000000000000000000000000011
+
+
+URL: https://docs.base.org/smart-wallet/quickstart#cross-origin-opener-policy
+Status: success
+ETH addresses found: 3
+  0x2211d1D0020DAEA8039E46Cf1367962070d77DA9
+  0x2211d1D0020DAEA8039E46Cf1367962070d77DA9
+  0x2211d1D0020DAEA8039E46Cf1367962070d77DA9
+
+
+URL: https://docs.cloud.coinbase.com/wallet-sdk/docs/errors
+Status: success
+ETH addresses found: 6
+  0xcd1f9777571493aeacb7eae45cd30a226d3e612d
+  0xbac4a9428ea707c51f171ed9890c3c2fa810305d
+  0x45c6e6a47a711b14d8357d5243f46704904578e3
+

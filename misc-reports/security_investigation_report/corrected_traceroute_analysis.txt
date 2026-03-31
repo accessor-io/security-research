@@ -1,0 +1,134 @@
+CORRECTED TRACEROUTE ANALYSIS (Proxy Disabled)
+===============================================
+
+All traceroutes now show YOUR real network path (Bay Area Comcast) without proxy interference.
+
+TRACEROUTE PATTERNS:
+====================
+
+1. 73.15.155.38 (SF, Comcast):
+   1. 10.1.10.1 [AS0] - Your gateway
+   2. 96.120.89.201 [AS7922] - Comcast (your ISP)
+   3. 96.108.161.73 [AS7922] - Comcast
+   4. 68.87.226.130 [AS33651] - Level 3/CenturyLink
+   5. 162.151.79.89 [AS7922] - Comcast
+   6. 68.86.143.89 [AS33651] - Level 3
+   → Routing through Comcast network to Comcast destination
+   → Low latency (2-56ms) = local/regional routing
+
+2. 98.51.0.114 (San Jose, Comcast mobile):
+   1. 10.1.10.1 [AS0] - Your gateway
+   2. 96.120.89.201 [AS7922] - Comcast
+   3. 96.108.161.73 [AS7922] - Comcast
+   4. 68.87.226.130 [AS33651] - Level 3
+   5. 162.151.79.89 [AS7922] - Comcast
+   6. 68.86.143.89 [AS33651] - Level 3
+   → IDENTICAL routing pattern as 73.15.155.38
+   → Both are Comcast IPs, routing through same network
+
+3. 12.202.180.221 (Chicago, AT&T):
+   1. 10.1.10.1 [AS0] - Your gateway
+   2. 96.120.89.201 [AS7922] - Comcast
+   3. 96.108.161.73 [AS7922] - Comcast
+   4. 68.87.193.133 [AS33651] - Level 3
+   5. 96.110.41.125 [AS7922] - Comcast
+   6. 96.110.40.210 [AS7922] - Comcast
+   7. 192.205.32.41 [AS0] - Transit
+   8. 32.130.91.80 [AS7018] - AT&T
+   → Routing from Bay Area (Comcast) to Chicago (AT&T)
+   → Cross-country routing, moderate latency (20-83ms)
+
+4. 66.51.117.186 (Portland, Shadow Gaming):
+   1. 10.1.10.1 [AS0] - Your gateway
+   2. 96.120.89.201 [AS7922] - Comcast
+   3. 96.108.161.73 [AS7922] - Comcast
+   4. 68.87.193.133 [AS33651] - Level 3
+   5. 96.110.41.113 [AS7922] - Comcast
+   6. 96.110.33.82 [AS7922] - Comcast
+   7. 142.44.208.141 [AS16276] - OVH (Shadow's infrastructure)
+   → Routing to Shadow Gaming datacenter
+   → Regional routing (Bay Area to Portland)
+
+5. 45.85.129.205 (Amsterdam, Servers.com):
+   1. 10.1.10.1 [AS0] - Your gateway
+   2. 96.120.89.201 [AS7922] - Comcast
+   3. 96.108.161.73 [AS7922] - Comcast
+   4. 68.87.193.133 [AS33651] - Level 3
+   5. 68.86.143.93 [AS33651] - Level 3
+   6. 4.68.72.105 [AS3356] - Level 3
+   7. 213.19.200.142 [AS3356] - Level 3 (European)
+   → Transatlantic routing (Bay Area → Europe)
+   → High latency (178ms) confirms long distance
+
+6. 194.5.3.63 (Amsterdam, Servers.com):
+   1. 10.1.10.1 [AS0] - Your gateway
+   2. 96.120.89.201 [AS7922] - Comcast
+   3. 96.108.161.73 [AS7922] - Comcast
+   4. 68.87.193.133 [AS33651] - Level 3
+   5. 68.86.143.93 [AS33651] - Level 3
+   6. 213.19.200.206 [AS3356] - Level 3 (European)
+   → Similar to 45.85.129.205
+   → Transatlantic routing, high latency (160ms)
+
+
+KEY FINDINGS FROM CORRECTED TRACEROUTES:
+========================================
+
+1. YOUR NETWORK CONFIRMED:
+   - You are on Comcast (AS7922) in Bay Area
+   - Gateway: 10.1.10.1
+   - First hop: 96.120.89.201 (Comcast)
+   - All routes start from your Comcast network
+
+2. COMCAST ATTACK IPs (73.15.155.38 & 98.51.0.114):
+   - IDENTICAL routing patterns
+   - Both route through Comcast network (AS7922)
+   - Low latency (2-56ms) = local/regional
+   - Both are Comcast IPs, routing through same ISP
+   → STRONGEST EVIDENCE: Same ISP, same region, same routing
+
+3. PROXY SERVICES CONFIRMED:
+   - 45.85.129.205 & 194.5.3.63 (Servers.com):
+     * Transatlantic routing (Bay Area → Europe)
+     * High latency (160-178ms) confirms Amsterdam location
+     * Routing through Level 3 (AS3356) to Europe
+   - 66.51.117.186 (Shadow Gaming):
+     * Regional routing (Bay Area → Portland)
+     * Moderate latency (11-17ms)
+     * Routing to OVH infrastructure (AS16276)
+
+4. CHICAGO AT&T IP (12.202.180.221):
+   - Cross-country routing (Bay Area → Chicago)
+   - Moderate latency (20-83ms)
+   - Routing through Comcast → Level 3 → AT&T
+
+REVISED INVESTIGATION FOCUS:
+=============================
+
+PRIMARY TARGET: Bay Area Comcast IPs
+- 73.15.155.38 (SF, residential)
+- 98.51.0.114 (San Jose, mobile)
+- Both show identical routing through Comcast network
+- Low latency confirms local/regional proximity
+- Can be traced via subpoena to Comcast
+
+SECONDARY: Shadow Gaming
+- Regional routing confirms Portland datacenter
+- Can be traced via subpoena
+
+TERTIARY: Servers.com (Amsterdam)
+- Confirmed European proxy service
+- Transatlantic routing
+- Requires international cooperation
+
+CONCLUSION:
+===========
+The corrected traceroutes confirm:
+1. You are on Comcast in Bay Area
+2. The Comcast attack IPs are routing through same network (local/regional)
+3. The proxy services are confirmed (Amsterdam, Portland)
+4. The Bay Area Comcast IPs remain the STRONGEST evidence
+
+The Eastern European routing was from YOUR proxy, not the origin's.
+The real origin location is likely Bay Area (Comcast IPs).
+

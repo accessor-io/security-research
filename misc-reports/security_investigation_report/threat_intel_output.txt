@@ -1,0 +1,369 @@
+======================================================================
+COMPREHENSIVE THREAT INTELLIGENCE ANALYSIS
+======================================================================
+Analyzing 18 IP addresses
+Analysis started: 2026-01-30 21:36:26
+
+Note: Rate limiting applied to avoid API restrictions
+======================================================================
+
+[PRIORITY ANALYSIS] 4 IPs with working protocols
+
+======================================================================
+Analyzing: 102.68.86.112 (ZA) - Hosting
+ASN: AS327813 | Honeypot Score: 30/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [-] No direct APT correlations found
+
+[SUMMARY]
+  Reputation Score: 15.0/100
+  Classification: MINIMAL THREAT
+  Threat Indicators: 0
+  APT Correlations: 0
+
+======================================================================
+Analyzing: 34.228.70.126 (US) - AWS-cloud
+ASN: AS14618 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [+] PTR: ec2-34-228-70-126.compute-1.amazonaws.com
+  [*] DNS enumeration...
+    [+] A: 1 records
+  [*] Subdomain enumeration...
+    [-] No common subdomains found
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [!] ASN AS14618: Amazon AWS - Common bulletproof hosting
+
+[SUMMARY]
+  Reputation Score: 15.0/100
+  Classification: MINIMAL THREAT
+  Threat Indicators: 0
+  APT Correlations: 1
+
+======================================================================
+Analyzing: 8.208.98.161 (SG) - Alibaba-cloud
+ASN: AS45102 | Honeypot Score: 30/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [!] ASN AS45102: Alibaba Cloud - Frequent APT infrastructure
+
+[SUMMARY]
+  Reputation Score: 30.0/100
+  Classification: LOW THREAT
+  Threat Indicators: 0
+  APT Correlations: 1
+
+======================================================================
+Analyzing: 65.86.166.103 (US) - Hosting
+ASN: AS7029 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [-] No direct APT correlations found
+
+[SUMMARY]
+  Reputation Score: 0.0/100
+  Classification: MINIMAL THREAT
+  Threat Indicators: 0
+  APT Correlations: 0
+
+[STANDARD ANALYSIS] 14 remaining IPs
+
+======================================================================
+Analyzing: 45.43.186.47 (ES) - LT-owned
+ASN: AS202496 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [-] No direct APT correlations found
+
+[SUMMARY]
+  Reputation Score: 0.0/100
+  Classification: MINIMAL THREAT
+  Threat Indicators: 0
+  APT Correlations: 0
+
+======================================================================
+Analyzing: 154.6.48.38 (US) - Mauritius-proxy
+ASN: AS21743 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [!] ASN AS21743: Zenlayer - Used in various threat campaigns
+    [!] Proxy infrastructure detected
+
+[SUMMARY]
+  Reputation Score: 30.0/100
+  Classification: LOW THREAT
+  Threat Indicators: 0
+  APT Correlations: 2
+
+======================================================================
+Analyzing: 84.247.42.70 (GB) - Hosting-proxy
+ASN: AS25369 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [!] Proxy infrastructure detected
+
+[SUMMARY]
+  Reputation Score: 15.0/100
+  Classification: MINIMAL THREAT
+  Threat Indicators: 0
+  APT Correlations: 1
+
+======================================================================
+Analyzing: 45.84.102.8 (UY) - Proxy
+ASN: AS137409 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+  [*] DNS enumeration...
+  [*] Reverse DNS lookup...
+    [-] No PTR record
+    [-] No hostname to enumerate
+  [*] Subdomain enumeration...
+    [-] No hostname to enumerate subdomains
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [!] Proxy infrastructure detected
+    [!] High-risk country: UY
+
+[SUMMARY]
+  Reputation Score: 30.0/100
+  Classification: LOW THREAT
+  Threat Indicators: 0
+  APT Correlations: 2
+
+======================================================================
+Analyzing: 114.32.129.18 (TW) - Residential
+ASN: AS3462 | Honeypot Score: 0/100
+======================================================================
+
+[PHASE 1] Threat Database Checks
+  [*] Checking GreyNoise...
+    [-] Not found in GreyNoise
+  [*] Checking AbuseIPDB...
+    [!] Error: HTTP Error 403: Forbidden
+  [*] Checking Shodan...
+    [~] Not found in Shodan or CLI not configured
+  [*] Checking VirusTotal (passive)...
+    [~] API key required for VirusTotal
+
+[PHASE 2] DNS Analysis
+  [*] Reverse DNS lookup...
+    [+] PTR: 114-32-129-18.hinet-ip.hinet.net
+  [*] DNS enumeration...
+    [+] A: 1 records
+  [*] Subdomain enumeration...
+    [-] No common subdomains found
+
+[PHASE 3] SSL/TLS Certificate Analysis
+  [*] SSL/TLS certificate analysis...
+
+[PHASE 4] APT Campaign Correlation
+  [*] APT campaign correlation...
+    [!] ASN AS3462: HiNet Taiwan - Multiple reports in APT campaigns
+    [!] High-risk country: TW
+
+[SUMMARY]
+  Reputation Score: 30.0/100
+  Classification: LOW THREAT
+  Threat Indicators: 0
+  APT Correlations: 2
+
+======================================================================
+GENERATING IOC (INDICATORS OF COMPROMISE) LIST
+======================================================================
+
+======================================================================
+ANALYSIS COMPLETE
+======================================================================
+  Total IPs Analyzed: 9
+  High Threat: 0
+  Medium Threat: 0
+  Low Threat: 4
+
+[+] Results saved to: threat_intelligence_results_20260130_213901.json
+[+] IOC list saved to: ioc_list_20260130_213901.json
+======================================================================

@@ -1,0 +1,665 @@
+[*] Processing sovryn_metasploit_advanced.rc for ERB directives.
+resource (sovryn_metasploit_advanced.rc)> setg RHOSTS 104.26.0.181
+RHOSTS => 104.26.0.181
+resource (sovryn_metasploit_advanced.rc)> setg RHOST 104.26.0.181
+RHOST => 104.26.0.181
+resource (sovryn_metasploit_advanced.rc)> setg DOMAIN sovryn.app
+DOMAIN => sovryn.app
+resource (sovryn_metasploit_advanced.rc)> setg VERBOSE true
+VERBOSE => true
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_version
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_header
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443     : requesting / via HEAD
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/options
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/dir_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+DICTIONARY => /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+resource (sovryn_metasploit_advanced.rc)> run
+[-] Msf::OptionValidateError One or more options failed to validate: DICTIONARY.
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/files_dir
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/backup_file
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/robots_txt
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ssl/ssl_version
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443      - Starting enhanced SSL/TLS scan of 104.26.0.181:443
+[-] 104.26.0.181:443      - 104.26.0.181:443 - Server does not appear to support SSL/TLS
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ssl/ssl_cert
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/ssl/ssl_cert
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443      - Starting enhanced SSL/TLS scan of 104.26.0.181:443
+[-] 104.26.0.181:443      - 104.26.0.181:443 - Server does not appear to support SSL/TLS
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ssl/openssl_heartbleed
+[*] Setting default action SCAN - view all 3 actions with the show actions command
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443      - Leaking heartbeat response #1
+[*] 104.26.0.181:443      - Sending Client Hello...
+[*] 104.26.0.181:443      - SSL record #1:
+[*] 104.26.0.181:443      - 	Type:    21
+[*] 104.26.0.181:443      - 	Version: 0x0301
+[*] 104.26.0.181:443      - 	Length:  2
+[*] 104.26.0.181:443      - 	Wrong Record Type! (21)
+[-] 104.26.0.181:443      - No SSL record contents received after 10 seconds...
+[-] 104.26.0.181:443      - Server Hello Not Found
+[-] 104.26.0.181:443      - Looks like there isn't leaked information...
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ssl/ssl_enum_ciphers
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/ssl/ssl_enum_ciphers
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443      - Leaking heartbeat response #1
+[*] 104.26.0.181:443      - Sending Client Hello...
+[*] 104.26.0.181:443      - SSL record #1:
+[*] 104.26.0.181:443      - 	Type:    21
+[*] 104.26.0.181:443      - 	Version: 0x0301
+[*] 104.26.0.181:443      - 	Length:  2
+[*] 104.26.0.181:443      - 	Wrong Record Type! (21)
+[-] 104.26.0.181:443      - No SSL record contents received after 10 seconds...
+[-] 104.26.0.181:443      - Server Hello Not Found
+[-] 104.26.0.181:443      - Looks like there isn't leaked information...
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_security_header_scanner
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_security_header_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443      - Leaking heartbeat response #1
+[*] 104.26.0.181:443      - Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/apache_userdir_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] https://104.26.0.181/~ - Trying UserDir: ''
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/apache_mod_cgi_bash_env
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] Msf::OptionValidateError One or more options failed to validate: TARGETURI.
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/nginx_source_ip_disclosure
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/nginx_source_ip_disclosure
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] Msf::OptionValidateError One or more options failed to validate: TARGETURI.
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/iis_shortname_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Running module against 104.26.0.181
+[-] Auxiliary failed: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[-] Call stack:
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:154:in 'OpenSSL::SSL::SSLSocket#connect'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:154:in 'block in Rex::Socket::SslTcp#initsock_with_ssl_version'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:185:in 'block in Timeout.timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:38:in 'Timeout::Error.handle_timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:194:in 'Timeout.timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:152:in 'Rex::Socket::SslTcp#initsock_with_ssl_version'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:77:in 'Rex::Socket::SslTcp#initsock'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/comm/local.rb:329:in 'Rex::Socket::Comm::Local.create_by_type'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/comm/local.rb:37:in 'Rex::Socket::Comm::Local.create'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket.rb:52:in 'Rex::Socket.create_param'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/tcp.rb:37:in 'Rex::Socket::Tcp.create_param'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/tcp.rb:28:in 'Rex::Socket::Tcp.create'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:177:in 'Rex::Proto::Http::Client#connect'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:262:in 'Rex::Proto::Http::Client#send_request'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:240:in 'Rex::Proto::Http::Client#_send_recv'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:214:in 'Rex::Proto::Http::Client#send_recv'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/exploit/remote/http_client.rb:426:in 'Msf::Exploit::Remote::HttpClient#send_request_raw'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/exploit/remote/http_client.rb:468:in 'Msf::Exploit::Remote::HttpClient#send_request_cgi'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/iis_shortname_scanner.rb:71:in 'block in Msf::Modules::Auxiliary__Scanner__Http__Iis_shortname_scanner::MetasploitModule#is_vul'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/iis_shortname_scanner.rb:69:in 'Array#each'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/iis_shortname_scanner.rb:69:in 'Msf::Modules::Auxiliary__Scanner__Http__Iis_shortname_scanner::MetasploitModule#is_vul'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/iis_shortname_scanner.rb:229:in 'Msf::Modules::Auxiliary__Scanner__Http__Iis_shortname_scanner::MetasploitModule#run'
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/iis_internal_ip
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:443      - Requesting /
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/wordpress_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Trying 104.26.0.181
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/wordpress_login_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set USERNAME admin
+USERNAME => admin
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/drupal_views_user_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/joomla_pages
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Checking for interesting pages
+[-] SSL error
+[-] SSL error
+[-] SSL error
+[-] SSL error
+[-] SSL error
+[-] SSL error
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/git_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] https://104.26.0.181/.git/ - scanning git disclosure
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/svn_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_put
+[*] Setting default action PUT - view all 2 actions with the show actions command
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] 104.26.0.181: Error: SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[-] 104.26.0.181: File doesn't seem to exist. The upload probably failed
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_trace
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_trace
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] 104.26.0.181: Error: SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[-] 104.26.0.181: File doesn't seem to exist. The upload probably failed
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_delete
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_delete
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] 104.26.0.181: Error: SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[-] 104.26.0.181: File doesn't seem to exist. The upload probably failed
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/webdav_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/webdav_internal_ip
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/tomcat_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] https://104.26.0.181/admin/j_security_check - Checking j_security_check...
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/tomcat_mgr_login
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/jenkins_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/jira_login
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/jira_login
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/docker/docker_version
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/docker/docker_version
+resource (sovryn_metasploit_advanced.rc)> set RPORT 2375
+RPORT => 2375
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] The connection with (104.26.0.181:2375) timed out.
+[-] No response received
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/kubernetes/kubernetes_scan
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/kubernetes/kubernetes_scan
+resource (sovryn_metasploit_advanced.rc)> set RPORT 6443
+RPORT => 6443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] The connection with (104.26.0.181:6443) timed out.
+[-] No response received
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/gather/dns_enum
+[-] No results from search
+[-] Failed to load module: auxiliary/gather/dns_enum
+resource (sovryn_metasploit_advanced.rc)> set DOMAIN sovryn.app
+DOMAIN => sovryn.app
+resource (sovryn_metasploit_advanced.rc)> run
+[-] The connection with (104.26.0.181:6443) timed out.
+[-] No response received
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/smtp/smtp_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 25
+RPORT => 25
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:25       - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/smtp/smtp_version
+resource (sovryn_metasploit_advanced.rc)> set RPORT 25
+RPORT => 25
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:25       - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/snmp/snmp_enum
+resource (sovryn_metasploit_advanced.rc)> set RPORT 161
+RPORT => 161
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] 104.26.0.181 SNMP request timeout.
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/snmp/snmp_login
+resource (sovryn_metasploit_advanced.rc)> set RPORT 161
+RPORT => 161
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Error: 104.26.0.181: Errno::EISCONN Socket is already connected - sendto(2)
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ftp/ftp_version
+resource (sovryn_metasploit_advanced.rc)> set RPORT 21
+RPORT => 21
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:21       - Connecting to FTP server 104.26.0.181:21...
+[*] 104.26.0.181:21       - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ftp/ftp_login
+resource (sovryn_metasploit_advanced.rc)> set RPORT 21
+RPORT => 21
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] 104.26.0.181:21       - 104.26.0.181:21 - Starting FTP login sweep
+[*] 104.26.0.181:21       - Error: 104.26.0.181: Metasploit::Framework::LoginScanner::Invalid Cred details can't be blank, Cred details can't be blank (Metasploit::Framework::LoginScanner::FTP)
+[*] 104.26.0.181:21       - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ssh/ssh_version
+resource (sovryn_metasploit_advanced.rc)> set RPORT 22
+RPORT => 22
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[!] 104.26.0.181 - Timed out after 30 seconds. Skipping.
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/ssh/ssh_enumusers
+[*] Setting default action Malformed Packet - view all 2 actions with the show actions command
+resource (sovryn_metasploit_advanced.rc)> set RPORT 22
+RPORT => 22
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] Auxiliary aborted due to failure: bad-config: Please populate DB_ALL_USERS, USER_FILE, USERNAME
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_sql_injection
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_sql_injection
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Unknown datastore option: SSL.
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] Auxiliary aborted due to failure: bad-config: Please populate DB_ALL_USERS, USER_FILE, USERNAME
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_xss
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_xss
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[-] Auxiliary aborted due to failure: bad-config: Please populate DB_ALL_USERS, USER_FILE, USERNAME
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/graphql
+
+Matching Modules
+================
+
+   #  Name                                                  Disclosure Date  Rank    Check  Description
+   -  ----                                                  ---------------  ----    -----  -----------
+   0  auxiliary/scanner/http/graphql_introspection_scanner  .                normal  Yes    GraphQL Introspection Scanner
+
+
+Interact with a module by name or index. For example info 0, use 0 or use auxiliary/scanner/http/graphql_introspection_scanner
+
+[*] Using auxiliary/scanner/http/graphql_introspection_scanner
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+[!] Changing the SSL option's value may require changing RPORT!
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+[!] Unknown datastore option: THREADS.
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Running module against 104.26.0.181
+[-] Auxiliary failed: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[-] Call stack:
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:154:in 'OpenSSL::SSL::SSLSocket#connect'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:154:in 'block in Rex::Socket::SslTcp#initsock_with_ssl_version'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:185:in 'block in Timeout.timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:38:in 'Timeout::Error.handle_timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:194:in 'Timeout.timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:152:in 'Rex::Socket::SslTcp#initsock_with_ssl_version'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:77:in 'Rex::Socket::SslTcp#initsock'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/comm/local.rb:329:in 'Rex::Socket::Comm::Local.create_by_type'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/comm/local.rb:37:in 'Rex::Socket::Comm::Local.create'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket.rb:52:in 'Rex::Socket.create_param'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/tcp.rb:37:in 'Rex::Socket::Tcp.create_param'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/tcp.rb:28:in 'Rex::Socket::Tcp.create'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:177:in 'Rex::Proto::Http::Client#connect'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:262:in 'Rex::Proto::Http::Client#send_request'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:240:in 'Rex::Proto::Http::Client#_send_recv'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:214:in 'Rex::Proto::Http::Client#send_recv'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/exploit/remote/http_client.rb:426:in 'Msf::Exploit::Remote::HttpClient#send_request_raw'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/exploit/remote/http_client.rb:468:in 'Msf::Exploit::Remote::HttpClient#send_request_cgi'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/graphql_introspection_scanner.rb:226:in 'Msf::Modules::Auxiliary__Scanner__Http__Graphql_introspection_scanner::MetasploitModule#send_graphql_request'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/graphql_introspection_scanner.rb:290:in 'Msf::Modules::Auxiliary__Scanner__Http__Graphql_introspection_scanner::MetasploitModule#run'
+[*] Auxiliary module execution completed
+resource (sovryn_metasploit_advanced.rc)> use auxiliary/scanner/http/http_json
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_json
+resource (sovryn_metasploit_advanced.rc)> set RPORT 443
+RPORT => 443
+resource (sovryn_metasploit_advanced.rc)> set SSL true
+SSL => true
+resource (sovryn_metasploit_advanced.rc)> set THREADS 10
+THREADS => 10
+resource (sovryn_metasploit_advanced.rc)> run
+[*] Running module against 104.26.0.181
+[-] Auxiliary failed: OpenSSL::SSL::SSLError SSL_connect returned=1 errno=0 peeraddr=104.26.0.181:443 state=error: sslv3 alert handshake failure (SSL alert number 40)
+[-] Call stack:
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:154:in 'OpenSSL::SSL::SSLSocket#connect'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:154:in 'block in Rex::Socket::SslTcp#initsock_with_ssl_version'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:185:in 'block in Timeout.timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:38:in 'Timeout::Error.handle_timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/timeout-0.4.3/lib/timeout.rb:194:in 'Timeout.timeout'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:152:in 'Rex::Socket::SslTcp#initsock_with_ssl_version'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/ssl_tcp.rb:77:in 'Rex::Socket::SslTcp#initsock'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/comm/local.rb:329:in 'Rex::Socket::Comm::Local.create_by_type'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/comm/local.rb:37:in 'Rex::Socket::Comm::Local.create'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket.rb:52:in 'Rex::Socket.create_param'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/tcp.rb:37:in 'Rex::Socket::Tcp.create_param'
+[-]   /opt/metasploit-framework/embedded/lib/ruby/gems/3.4.0/gems/rex-socket-0.1.62/lib/rex/socket/tcp.rb:28:in 'Rex::Socket::Tcp.create'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:177:in 'Rex::Proto::Http::Client#connect'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:262:in 'Rex::Proto::Http::Client#send_request'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:240:in 'Rex::Proto::Http::Client#_send_recv'
+[-]   /opt/metasploit-framework/embedded/framework/lib/rex/proto/http/client.rb:214:in 'Rex::Proto::Http::Client#send_recv'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/exploit/remote/http_client.rb:426:in 'Msf::Exploit::Remote::HttpClient#send_request_raw'
+[-]   /opt/metasploit-framework/embedded/framework/lib/msf/core/exploit/remote/http_client.rb:468:in 'Msf::Exploit::Remote::HttpClient#send_request_cgi'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/graphql_introspection_scanner.rb:226:in 'Msf::Modules::Auxiliary__Scanner__Http__Graphql_introspection_scanner::MetasploitModule#send_graphql_request'
+[-]   /opt/metasploit-framework/embedded/framework/modules/auxiliary/scanner/http/graphql_introspection_scanner.rb:290:in 'Msf::Modules::Auxiliary__Scanner__Http__Graphql_introspection_scanner::MetasploitModule#run'
+[*] Auxiliary module execution completed
+stty: stdin isn't a terminal
+[4mmsf[0m auxiliary([1m[31mscanner/http/graphql_introspection_scanner[0m) 

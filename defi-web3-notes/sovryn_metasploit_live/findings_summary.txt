@@ -1,0 +1,151 @@
+https://dashboard.threshold.network/
+Security Testing Findings Summary - sovryn.app
+===============================================
+
+WHAT WE FOUND:
+=============
+
+1. INFRASTRUCTURE DISCOVERY:
+   - Main domain: sovryn.app (Next.js on Netlify Edge)
+   - Subdomains: stay.sovryn.app, origins.sovryn.app, bos-origins.sovryn.app, forum.sovryn.app
+   - Cloudflare CDN protection (blocks direct IP scanning)
+   - Multiple IP addresses in rotation
+
+2. API ENDPOINTS DISCOVERED:
+   - /api/auth/login
+   - /api/auth/login?screen_hint=signup
+   - /_next/static/ (Next.js static assets)
+   - Application uses Next.js framework
+
+3. INFORMATION DISCLOSURE:
+   - robots.txt allows all crawlers (User-agent: * Disallow:)
+   - Token sale data exposed in page source (prices, amounts, stages)
+   - Network configurations visible (Bitcoin, Arbitrum, Polygon, Solana, etc.)
+   - Asset addresses and contract details in HTML
+   - Sale phase information publicly accessible
+
+4. CONFIGURATION DATA EXPOSED:
+   - Network configurations embedded in page source:
+     * Bitcoin network settings
+     * Arbitrum network configuration
+     * Polygon network configuration
+     * Solana network configuration
+     * Additional blockchain network parameters
+   - Smart contract addresses exposed in HTML:
+     * Asset contract addresses
+     * Token contract addresses
+     * Protocol contract addresses
+     * Bridge contract addresses
+   - Application configuration visible:
+     * API endpoint configurations
+     * Network RPC endpoints
+     * Chain ID mappings
+     * Token metadata (symbols, decimals, names)
+   - Token sale configuration data:
+     * Sale phase details
+     * Pricing information
+     * Allocation amounts
+     * Stage timestamps
+   - Security implications:
+     * Configuration data can aid in targeted attacks
+     * Contract addresses can be used for blockchain analysis
+     * Network configurations reveal attack surface
+     * Exposed RPC endpoints may be vulnerable to abuse
+
+5. SECURITY HEADERS:
+   - X-Frame-Options: DENY
+   - Content-Security-Policy: frame-ancestors 'self'
+   - Strict-Transport-Security present
+   - X-Content-Type-Options: nosniff
+
+6. APPLICATION DETAILS:
+   - Next.js application with server-side rendering
+   - Google Analytics: G-JBTNXPNWY2
+   - Cloudflare email protection enabled
+   - Netlify Edge caching
+
+WHY AUTOMATED SCANS SHOWED "NOTHING":
+======================================
+- Cloudflare WAF blocks most automated vulnerability scanners
+- Direct IP access returns 403 Forbidden
+- Security headers properly configured
+- No obvious low-hanging vulnerabilities
+
+WHAT TO TEST NEXT:
+==================
+1. API ENDPOINT TESTING:
+   - Test /api/auth/login for authentication bypass
+   - Test for rate limiting weaknesses
+   - Test for account enumeration
+   - Test for SQL injection in API parameters
+   - Test for SSRF vulnerabilities
+
+2. APPLICATION-SPECIFIC TESTING:
+   - Test token sale functionality for business logic flaws
+   - Test deposit/withdrawal mechanisms
+   - Test referral system for manipulation
+   - Test staking bonus calculations
+
+3. INFORMATION GATHERING:
+   - Enumerate all API endpoints
+   - Check for exposed admin panels
+   - Look for backup files or source code leaks
+   - Test for subdomain takeover on forum.sovryn.app
+   
+   CONFIGURATION DATA EXTRACTION:
+   - Extract network configurations from page source:
+     * Parse HTML/JavaScript for network configuration objects
+     * Extract RPC endpoint URLs and parameters
+     * Document Chain ID mappings for each network
+     * Identify network-specific configuration parameters
+   - Extract smart contract addresses:
+     * Parse contract addresses from HTML source
+     * Extract from JavaScript bundles and API responses
+     * Document contract addresses by type (asset, token, protocol, bridge)
+     * Verify addresses on blockchain explorers
+   - Extract token metadata:
+     * Collect token symbols, names, and decimals
+     * Extract token contract addresses per network
+     * Document token pricing and allocation data
+     * Identify token sale configuration parameters
+   - Extract API and endpoint configurations:
+     * Parse API endpoint URLs from JavaScript
+     * Extract authentication configuration
+     * Document API versioning and parameters
+     * Identify internal service endpoints
+   - Extract application configuration:
+     * Parse Next.js configuration files if accessible
+     * Extract environment variable references
+     * Document feature flags and toggles
+     * Identify third-party service integrations
+   - Tools and methods:
+     * Browser DevTools: Inspect page source and network requests
+     * JavaScript beautification: Parse minified JS for config objects
+     * API response analysis: Extract config from API responses
+     * Source map analysis: If available, extract from source maps
+     * Wayback Machine: Check historical versions for config changes
+
+4. MANUAL TESTING REQUIRED:
+   - Create test accounts
+   - Test authentication flows
+   - Test authorization checks
+   - Test input validation on forms
+   - Test file upload functionality if present
+
+5. CRYPTO-SPECIFIC TESTING:
+   - Test blockchain address validation
+   - Test transaction signing mechanisms
+   - Test wallet connection security
+   - Test smart contract interaction security
+
+RECOMMENDATION:
+===============
+Automated scans are limited by Cloudflare protection. Focus on:
+- Manual API testing
+- Application logic testing
+- Authentication/authorization testing
+- Business logic vulnerability testing
+
+The application handles cryptocurrency transactions, so vulnerabilities could have
+significant financial impact. Thorough manual testing is essential.
+

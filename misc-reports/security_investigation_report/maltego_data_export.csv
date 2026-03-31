@@ -1,0 +1,76 @@
+Entity Type,Value,Properties,Notes
+Person,Makayla Allisa Fennell,"Aliases: Michael Albert Fennell; DOB: Unknown; Location: San Jose CA",Primary suspect - name changed 2018
+Person,Michael Albert Fennell,"Aliases: Makayla Allisa Fennell; DOB: Unknown; Location: California",Original name - changed to Makayla in 2018
+Person,Miriam A Scott,"Age: 49; Location: Westminster CA; Previous: Redding CA, Cypress CA, Anderson CA",Found via phone 415-799-1189
+Person,Jeff Scott,"Location: American Canyon CA; Occupation: Police Officer; Department: American Canyon PD",Officer in Fennell case 2021
+Person,Thomas Albert Fennell,"Location: Terre Haute IN; Relation: Possible relative",Indiana cases - same middle name
+Person,Karen Scott,Relation: Relative of Miriam A Scott,Scott family member
+Person,Bert Scott,Relation: Relative of Miriam A Scott,Scott family member
+Person,David Scott,Relation: Relative of Miriam A Scott,Scott family member
+Person,Michael Scott,Relation: Relative of Miriam A Scott,Scott family member
+Person,Sean Scott,Relation: Relative of Miriam A Scott,Scott family member
+PhoneNumber,415-799-1189,"Type: VoIP; Carrier: Bandwidth.com; Location: San Francisco CA; Associated: Miriam Scott",Found in investigation
+PhoneNumber,831-295-8951,"Type: VoIP; Carrier: Bandwidth.com; Location: Salinas CA",Found in investigation
+IPAddress,73.15.155.38,"ISP: Comcast; ASN: AS7922; Location: San Francisco CA 94102; Type: Residential",Attack IP - Bay Area
+IPAddress,  ,"ISP: Comcast; ASN: AS7922; Location: San Jose CA 95126; Type: Mobile",Attack IP - Bay Area
+IPAddress,2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9,"ISP: Comcast; ASN: AS7922; Location: San Francisco CA; Type: IPv6",Attack IP - IPv6
+IPAddress,12.202.180.221,"ISP: AT&T; ASN: AS7018; Location: Chicago IL; Type: Residential",Attack IP
+IPAddress,174.202.102.205,"ISP: Verizon; ASN: AS701; Location: Indianapolis IN; Type: Mobile",Attack IP - Instacart fraud
+IPAddress,112.32.250.170,"ISP: China Mobile; ASN: AS9808; Location: Guangzhou China; Type: Mobile",Attack IP
+IPAddress,66.51.117.186,"ISP: Shadow Gaming; ASN: AS396919; Location: Portland OR; Type: Cloud/Proxy",Proxy IP
+IPAddress,45.85.129.205,"ISP: Servers.com; ASN: AS7979; Location: Amsterdam Netherlands; Type: Proxy",Proxy IP
+IPAddress,194.5.3.63,"ISP: Servers.com; ASN: AS7979; Location: Amsterdam Netherlands; Type: Proxy",Proxy IP
+Location,2304 Warfield Wy C San Jose CA 95122,"County: Santa Clara; Source: Napa court case 2021",Fennell address from court records
+Location,765 Geary Street San Francisco CA,"County: San Francisco; Source: Suspected",Suspected address
+Location,911 Donaldson Way East American Canyon CA 94503,"County: Napa; Type: Police Department",American Canyon PD
+Location,817 Magnolia Rd Marysville CA 95901,"County: Yuba; Associated: Miriam Scott",Miriam Scott address
+Location,2027 ASH Terre Haute IN 47802,"County: Vigo; Associated: Thomas Albert Fennell",Indiana address
+Location,American Canyon CA,"County: Napa; Significance: Fennell case location",Case location
+Location,San Jose CA,"County: Santa Clara; Significance: Fennell address",Case location
+Location,San Francisco CA,"County: San Francisco; Significance: Attack IPs",Attack location
+Location,Vacaville CA,"County: Solano; Significance: Miriam Scott connection",Scott connection
+Location,Benicia CA,"County: Solano; Significance: Geographic proximity",Near American Canyon
+EmailAddress,timbeasley620@gmail.com,"Type: Gmail; Usage: Instacart fraud; Identity: Fake (Timothy Beasley)",Fake identity email
+CourtCase,21CR000362,"Court: Napa County Superior; Type: Criminal; Date: 2021-02-11; Defendant: Makayla Allisa Fennell",Napa drug case
+CourtCase,CIVDS1827287,"Court: San Bernardino Superior; Type: Name Change; Date: 2018-10-18; Petitioner: Michael Albert Fennell",Name change case
+CourtCase,CRL003916,"Court: Merced County; Type: Criminal; Date: 2010-09-28; Defendant: Michael Albert Fennell",False ID case
+CourtCase,84D05-1908-F6-002943,"Court: Vigo Superior Court 5; Type: Criminal; Date: 2019-08-02; Defendant: Thomas Albert Fennell",Indiana case
+ASNumber,AS7922,"ISP: Comcast; IPs: 3 attack IPs",Comcast ASN
+ASNumber,AS7979,"ISP: Servers.com; IPs: 2 proxy IPs",Servers.com ASN
+ASNumber,AS396919,"ISP: Shadow Gaming; Location: Portland OR; HQ: San Francisco CA",Shadow Gaming ASN
+Organization,American Canyon Police Department,"Location: American Canyon CA; Officer: Jeff Scott",Fennell case department
+Organization,Comcast,"Type: ISP; ASN: AS7922; Location: Multiple",Primary ISP for attacks
+Organization,Shadow Gaming,"Type: Cloud Gaming/Proxy; HQ: 600 California St San Francisco CA",Proxy service
+Organization,Servers.com,"Type: Hosting/Proxy; Location: Amsterdam Netherlands",Proxy service
+Organization,Bandwidth.com,"Type: VoIP Provider; Phones: 415-799-1189, 831-295-8951",VoIP carrier
+Organization,Verizon,"Type: Mobile Carrier; IP: 174.202.102.205",Mobile carrier
+Document,Name Change Decree 2018,"Type: Court Decree; From: Michael Albert Fennell; To: Makayla Allisa Fennell",Official name change
+Document,Criminal Case 21CR000362,"Type: Court Case; Charges: Drug possession; Address: 2304 Warfield Wy C",Napa case
+Document,Criminal Case CRL003916,"Type: Court Case; Charges: False ID to peace officer",Merced case
+Relationship,Makayla Allisa Fennell -> Michael Albert Fennell,Type: Name Change; Date: 2018-11-29,Name change relationship
+Relationship,Makayla Allisa Fennell -> 2304 Warfield Wy C,Type: Address; Source: Court Case 21CR000362,Address relationship
+Relationship,Michael Albert Fennell -> CIVDS1827287,Type: Petitioner; Date: 2018,Name change case
+Relationship,Makayla Allisa Fennell -> 21CR000362,Type: Defendant; Date: 2021,Criminal case
+Relationship,Jeff Scott -> 21CR000362,Type: Officer; Date: 2021,Case officer
+Relationship,Jeff Scott -> American Canyon Police Department,Type: Employee,Employment
+Relationship,Miriam A Scott -> 415-799-1189,Type: Associated Phone,Phone relationship
+Relationship,415-799-1189 -> San Francisco CA,Type: Location,Phone location
+Relationship,73.15.155.38 -> San Francisco CA,Type: Location,IP location
+Relationship,98.51.0.114 -> San Jose CA,Type: Location,IP location
+Relationship,73.15.155.38 -> AS7922,Type: ASN,IP to ASN
+Relationship,98.51.0.114 -> AS7922,Type: ASN,IP to ASN
+Relationship,Jeff Scott -> Miriam A Scott,Type: Possible Family; Evidence: Same last name,Potential family connection
+Relationship,Miriam A Scott -> Karen Scott,Type: Relative,Family relationship
+Relationship,Miriam A Scott -> Bert Scott,Type: Relative,Family relationship
+Relationship,Miriam A Scott -> David Scott,Type: Relative,Family relationship
+Relationship,Miriam A Scott -> Michael Scott,Type: Relative,Family relationship
+Relationship,Miriam A Scott -> Sean Scott,Type: Relative,Family relationship
+Relationship,73.15.155.38 -> Comcast,Type: ISP,IP to ISP
+Relationship,98.51.0.114 -> Comcast,Type: ISP,IP to ISP
+Relationship,66.51.117.186 -> Shadow Gaming,Type: Service Provider,Proxy relationship
+Relationship,45.85.129.205 -> Servers.com,Type: Service Provider,Proxy relationship
+Relationship,174.202.102.205 -> timbeasley620@gmail.com,Type: Used In Attack; Date: 2025-10-11,Instacart fraud
+Relationship,Michael Albert Fennell -> CRL003916,Type: Defendant; Date: 2010,False ID case
+Relationship,Thomas Albert Fennell -> 84D05-1908-F6-002943,Type: Defendant; Date: 2019,Indiana case
+Relationship,Thomas Albert Fennell -> Michael Albert Fennell,Type: Possible Relative; Evidence: Same middle name,Potential family
+

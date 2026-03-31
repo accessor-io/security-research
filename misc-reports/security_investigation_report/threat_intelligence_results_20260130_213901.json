@@ -1,0 +1,234 @@
+[
+  {
+    "ip": "102.68.86.112",
+    "country": "ZA",
+    "type": "Hosting",
+    "asn": "AS327813",
+    "honeypot_score": 30,
+    "timestamp": "2026-01-30T21:36:26.817232",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [],
+    "final_reputation_score": 15.0,
+    "threat_classification": "MINIMAL THREAT"
+  },
+  {
+    "ip": "34.228.70.126",
+    "country": "US",
+    "type": "AWS-cloud",
+    "asn": "AS14618",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:36:36.277250",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {
+      "ptr": "ec2-34-228-70-126.compute-1.amazonaws.com",
+      "A": [
+        "34.228.70.126"
+      ]
+    },
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [
+      {
+        "type": "ASN",
+        "description": "Amazon AWS - Common bulletproof hosting"
+      }
+    ],
+    "final_reputation_score": 15.0,
+    "threat_classification": "MINIMAL THREAT"
+  },
+  {
+    "ip": "8.208.98.161",
+    "country": "SG",
+    "type": "Alibaba-cloud",
+    "asn": "AS45102",
+    "honeypot_score": 30,
+    "timestamp": "2026-01-30T21:36:48.666544",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [
+      {
+        "type": "ASN",
+        "description": "Alibaba Cloud - Frequent APT infrastructure"
+      }
+    ],
+    "final_reputation_score": 30.0,
+    "threat_classification": "LOW THREAT"
+  },
+  {
+    "ip": "65.86.166.103",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS7029",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:37:05.920270",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [],
+    "final_reputation_score": 0.0,
+    "threat_classification": "MINIMAL THREAT"
+  },
+  {
+    "ip": "45.43.186.47",
+    "country": "ES",
+    "type": "LT-owned",
+    "asn": "AS202496",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:37:44.521132",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [],
+    "final_reputation_score": 0.0,
+    "threat_classification": "MINIMAL THREAT"
+  },
+  {
+    "ip": "154.6.48.38",
+    "country": "US",
+    "type": "Mauritius-proxy",
+    "asn": "AS21743",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:37:52.088453",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [
+      {
+        "type": "ASN",
+        "description": "Zenlayer - Used in various threat campaigns"
+      },
+      {
+        "type": "Infrastructure",
+        "description": "Proxy infrastructure - common in C2 and data exfiltration"
+      }
+    ],
+    "final_reputation_score": 30.0,
+    "threat_classification": "LOW THREAT"
+  },
+  {
+    "ip": "84.247.42.70",
+    "country": "GB",
+    "type": "Hosting-proxy",
+    "asn": "AS25369",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:38:09.215020",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [
+      {
+        "type": "Infrastructure",
+        "description": "Proxy infrastructure - common in C2 and data exfiltration"
+      }
+    ],
+    "final_reputation_score": 15.0,
+    "threat_classification": "MINIMAL THREAT"
+  },
+  {
+    "ip": "45.84.102.8",
+    "country": "UY",
+    "type": "Proxy",
+    "asn": "AS137409",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:38:21.842553",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {},
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [
+      {
+        "type": "Infrastructure",
+        "description": "Proxy infrastructure - common in C2 and data exfiltration"
+      },
+      {
+        "type": "Geographic",
+        "description": "High-risk country: UY"
+      }
+    ],
+    "final_reputation_score": 30.0,
+    "threat_classification": "LOW THREAT"
+  },
+  {
+    "ip": "114.32.129.18",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "honeypot_score": 0,
+    "timestamp": "2026-01-30T21:38:29.763922",
+    "threat_databases": {
+      "shodan": "Not found or unavailable",
+      "virustotal": "API key required"
+    },
+    "dns_records": {
+      "ptr": "114-32-129-18.hinet-ip.hinet.net",
+      "A": [
+        "114.32.129.18"
+      ]
+    },
+    "ssl_certificates": [],
+    "subdomains": [],
+    "reputation_score": 0,
+    "threat_indicators": [],
+    "apt_correlation": [
+      {
+        "type": "ASN",
+        "description": "HiNet Taiwan - Multiple reports in APT campaigns"
+      },
+      {
+        "type": "Geographic",
+        "description": "High-risk country: TW"
+      }
+    ],
+    "final_reputation_score": 30.0,
+    "threat_classification": "LOW THREAT"
+  }
+]

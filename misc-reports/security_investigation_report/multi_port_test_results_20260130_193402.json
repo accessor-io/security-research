@@ -1,0 +1,1566 @@
+[
+  {
+    "ip": "184.174.58.68",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS21769",
+    "timestamp": "2026-01-30T19:24:20.671258",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "ssl_info": null,
+        "error": "<urlopen error [Errno 54] Connection reset by peer>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 70,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "162.209.151.139",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS40065",
+    "timestamp": "2026-01-30T19:24:49.827038",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "ssl_info": null,
+        "error": "<urlopen error [Errno 54] Connection reset by peer>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 70,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "102.68.86.112",
+    "country": "ZA",
+    "type": "Hosting",
+    "asn": "AS327813",
+    "timestamp": "2026-01-30T19:25:19.059732",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": true,
+        "banner": "SSH-2.0-OpenSSH_9.2p1 Debian-2+deb12u6",
+        "protocol_works": true,
+        "timeout": false
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": true,
+        "banner": null,
+        "protocol_works": true,
+        "timeout": false,
+        "http_response": {
+          "status": 200,
+          "headers": {
+            "Server": "nginx/1.22.1",
+            "Date": "Sat, 31 Jan 2026 03:25:38 GMT",
+            "Content-Type": "text/html",
+            "Content-Length": "615",
+            "Last-Modified": "Mon, 16 Jun 2025 19:03:51 GMT",
+            "Connection": "close",
+            "ETag": "\"68506a97-267\"",
+            "Accept-Ranges": "bytes"
+          },
+          "server": "nginx/1.22.1"
+        },
+        "content_preview": "<!DOCTYPE html>\n<html>\n<head>\n<title>Welcome to nginx!</title>\n<style>\nhtml { color-scheme: light dark; }\nbody { width: 35em; margin: 0 auto;\nfont-family: Tahoma, Verdana, Arial, sans-serif; }\n</style"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": true,
+        "protocol_works": true,
+        "timeout": false,
+        "ssl_info": null,
+        "http_response": {
+          "status": 200,
+          "server": "nginx/1.22.1"
+        }
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 30,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "34.228.70.126",
+    "country": "US",
+    "type": "AWS-cloud",
+    "asn": "AS14618",
+    "timestamp": "2026-01-30T19:26:18.143803",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": true,
+        "banner": "SSH-2.0-OpenSSH_10.0p2 Debian-7",
+        "protocol_works": true,
+        "timeout": false
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "ssl_info": null,
+        "error": "<urlopen error [Errno 54] Connection reset by peer>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 0,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "60.251.238.228",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "timestamp": "2026-01-30T19:26:47.047312",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true,
+        "ssl_info": null,
+        "error": "<urlopen error _ssl.c:1108: The handshake operation timed out>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 100,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "8.208.98.161",
+    "country": "SG",
+    "type": "Alibaba-cloud",
+    "asn": "AS45102",
+    "timestamp": "2026-01-30T19:27:58.671855",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": true,
+        "banner": "SSH-2.0-OpenSSH_8.0",
+        "protocol_works": true,
+        "timeout": false
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true,
+        "ssl_info": null,
+        "error": "<urlopen error _ssl.c:1108: The handshake operation timed out>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 30,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "36.228.78.238",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "timestamp": "2026-01-30T19:29:00.709730",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true,
+        "ssl_info": null,
+        "error": "<urlopen error _ssl.c:1108: The handshake operation timed out>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 100,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "150.107.202.79",
+    "country": "IN",
+    "type": "Hosting",
+    "asn": "AS43513",
+    "timestamp": "2026-01-30T19:30:12.351959",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "ssl_info": null,
+        "error": "<urlopen error [Errno 54] Connection reset by peer>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 70,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "65.86.166.103",
+    "country": "US",
+    "type": "Hosting",
+    "asn": "AS7029",
+    "timestamp": "2026-01-30T19:30:40.834892",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": true,
+        "banner": "SSH-2.0-OpenSSH_8.2p1 Ubuntu-4ubuntu0.13",
+        "protocol_works": true,
+        "timeout": false
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "ssl_info": null,
+        "error": "<urlopen error [Errno 54] Connection reset by peer>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 0,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "114.34.210.107",
+    "country": "TW",
+    "type": "Residential",
+    "asn": "AS3462",
+    "timestamp": "2026-01-30T19:31:10.288743",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true,
+        "ssl_info": null,
+        "error": "<urlopen error _ssl.c:1108: The handshake operation timed out>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 100,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "104.239.106.23",
+    "country": "GB",
+    "type": "LT-owned",
+    "asn": "AS205659",
+    "timestamp": "2026-01-30T19:32:21.792607",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "ssl_info": null,
+        "error": "<urlopen error [Errno 54] Connection reset by peer>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": false,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": false,
+        "http_response": null,
+        "error": "[Errno 54] Connection reset by peer"
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 70,
+    "behavior_pattern": null
+  },
+  {
+    "ip": "154.6.50.22",
+    "country": "US",
+    "type": "Mauritius-proxy",
+    "asn": "AS21743",
+    "timestamp": "2026-01-30T19:32:50.842814",
+    "ports_tested": {
+      "21": {
+        "port": 21,
+        "protocol": "FTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "22": {
+        "port": 22,
+        "protocol": "SSH",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "23": {
+        "port": 23,
+        "protocol": "Telnet",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "25": {
+        "port": 25,
+        "protocol": "SMTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "80": {
+        "port": 80,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "443": {
+        "port": 443,
+        "protocol": "HTTPS",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true,
+        "ssl_info": null,
+        "error": "<urlopen error _ssl.c:1108: The handshake operation timed out>"
+      },
+      "3306": {
+        "port": 3306,
+        "protocol": "MySQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "3389": {
+        "port": 3389,
+        "protocol": "RDP",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "5432": {
+        "port": 5432,
+        "protocol": "PostgreSQL",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "6379": {
+        "port": 6379,
+        "protocol": "Redis",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "8080": {
+        "port": 8080,
+        "protocol": "HTTP",
+        "tcp_open": true,
+        "banner_received": false,
+        "banner": null,
+        "protocol_works": false,
+        "timeout": true,
+        "http_response": null
+      },
+      "9200": {
+        "port": 9200,
+        "protocol": "Elasticsearch",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      },
+      "27017": {
+        "port": 27017,
+        "protocol": "MongoDB",
+        "tcp_open": true,
+        "banner_received": false,
+        "protocol_works": false,
+        "timeout": true
+      }
+    },
+    "honeypot_score": 100,
+    "behavior_pattern": null
+  }
+]

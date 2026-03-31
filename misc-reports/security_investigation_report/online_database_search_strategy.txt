@@ -1,0 +1,150 @@
+ONLINE DATABASE SEARCH STRATEGY FOR DIRECT EVIDENCE
+====================================================
+
+DATABASES TO SEARCH:
+====================
+
+1. PEOPLE SEARCH DATABASES:
+   - WhitePages
+   - Spokeo
+   - BeenVerified
+   - TruthFinder
+   - Intelius
+   - PeopleFinder
+   - FastPeopleSearch
+   - TruePeopleSearch
+
+2. PROPERTY RECORDS DATABASES:
+   - County Assessor websites
+   - PropertyRadar
+   - Zillow (owner info)
+   - Realtor.com
+   - Public records sites
+
+3. REVERSE IP LOOKUP:
+   - ARIN WHOIS
+   - IP2Location
+   - MaxMind
+   - IPInfo.io (already checked)
+   - AbuseIPDB
+   - Shodan
+
+4. SOCIAL MEDIA:
+   - Facebook
+   - LinkedIn
+   - Instagram
+   - Twitter/X
+   - TikTok
+
+5. DATA BROKER SITES:
+   - BeenVerified
+   - Spokeo
+   - TruthFinder
+   - PeopleLooker
+   - Instant Checkmate
+
+6. UTILITY RECORDS (if public):
+   - Some counties have public utility records
+   - Property records may show utilities
+
+7. VOTER REGISTRATION:
+   - Some states have public voter records
+   - California may have limited public access
+
+8. BUSINESS RECORDS:
+   - California Secretary of State
+   - Business entity searches
+
+9. COURT RECORDS (already checked):
+   - JudyRecords (done)
+   - CourtListener
+   - PACER (federal)
+
+10. PHONE NUMBER DATABASES:
+    - Reverse phone lookup
+    - TrueCaller
+    - WhitePages reverse lookup
+
+SEARCH TERMS TO USE:
+====================
+
+Name variations:
+- Makayla Allisa Fennell
+- Makayla A Fennell
+- Makayla Fennell
+- Michael Albert Fennell
+- Michael A Fennell
+- Michael Fennell
+
+Addresses:
+- 2304 Warfield Wy C, San Jose CA 95122
+- 2304 Warfield Way, San Jose CA
+- 765 Geary Street, San Francisco CA
+
+Phone numbers:
+- 415-799-1189
+- 831-295-8951
+
+Email:
+- timbeasley620@gmail.com (fake, but may link)
+
+IP addresses:
+- 73.15.155.38
+- 98.51.0.114
+- 174.202.102.205
+
+
+DATABASES TO SEARCH IMMEDIATELY:
+================================
+
+1. TruePeopleSearch.com (FREE - currently searching)
+   - Search: Makayla Allisa Fennell
+   - Search: 2304 Warfield Wy C, San Jose CA
+   - Search: 415-799-1189
+   - Search: 831-295-8951
+
+2. Spokeo.com (PAID - but has property records)
+   - Search by name
+   - Search by address
+   - Search by phone
+   - Has 130 million property records
+
+3. WhitePages.com
+   - Search by name
+   - Search by address
+   - Search by phone
+
+4. FastPeopleSearch.com (FREE)
+   - Search by name
+   - Search by phone
+   - Search by address
+
+5. BeenVerified.com (PAID)
+   - Comprehensive reports
+   - Property records
+   - Phone records
+
+6. Property Records:
+   - San Jose Assessor: https://www.sccassessor.org/
+   - San Francisco Assessor: https://sfassessor.org/
+   - Zillow.com (owner info)
+   - PropertyRadar.com
+
+7. Social Media:
+   - Facebook search
+   - LinkedIn search
+   - Instagram search
+
+8. Reverse Phone Lookup:
+   - TrueCaller
+   - WhitePages reverse
+   - Spokeo reverse
+
+9. County Records:
+   - Santa Clara County Recorder
+   - San Francisco County Recorder
+
+10. California Secretary of State:
+    - Business entity search
+    - May show registered businesses
+

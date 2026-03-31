@@ -1,0 +1,260 @@
+INVESTIGATION TOOLS - COMPREHENSIVE LIST
+========================================
+
+NETWORK ANALYSIS TOOLS:
+========================
+
+1. Nmap (Network Mapper)
+   - Port scanning: nmap -sS -O [IP]
+   - Service detection: nmap -sV [IP]
+   - OS detection: nmap -O [IP] (requires root)
+   - Script scanning: nmap --script [IP]
+   - Usage: Identify open ports, services, OS on attack IPs
+
+2. Masscan
+   - Fast port scanner
+   - Usage: masscan -p1-65535 [IP] --rate=1000
+
+3. Zmap
+   - Internet-wide scanner
+   - Usage: zmap -p 80 [IP_RANGE]
+
+4. Tcpdump/Wireshark
+   - Packet capture and analysis
+   - Usage: tcpdump -i any -w capture.pcap
+   - Already used for local network analysis
+
+5. Netcat (nc)
+   - Network connection testing
+   - Usage: nc -zv [IP] [PORT]
+
+6. Dig/NSLookup
+   - DNS queries and reverse DNS
+   - Usage: dig -x [IP] (reverse DNS)
+   - Usage: dig [DOMAIN] (forward DNS)
+
+7. Whois
+   - IP and domain registration info
+   - Usage: whois [IP] or whois [DOMAIN]
+
+8. Traceroute/MTR
+   - Path analysis (already used)
+   - MTR provides continuous monitoring
+   - Usage: mtr [IP]
+
+IP GEOLOCATION & OSINT:
+=======================
+
+1. Online Services:
+   - ipinfo.io (already used)
+   - ip-api.com (already used)
+   - maxmind.com/geoip2
+   - abuseipdb.com (reputation checking)
+   - virustotal.com (malware/abuse checking)
+   - shodan.io (device/banner search)
+   - censys.io (internet-wide search)
+
+2. AbuseIPDB
+   - Check if IPs are reported for abuse
+   - Usage: Check 73.15.155.38, 98.51.0.114 for abuse reports
+
+3. VirusTotal
+   - Check IPs for malware associations
+   - Usage: Search IPs for threat intelligence
+
+4. Shodan
+   - Search for devices/services on IPs
+   - Usage: shodan host [IP]
+   - Can reveal open services, banners, vulnerabilities
+
+5. Censys
+   - Internet-wide device search
+   - Similar to Shodan
+   - Usage: Search IPs for exposed services
+
+DOMAIN & DNS TOOLS:
+===================
+
+1. DNSRecon
+   - DNS enumeration
+   - Usage: dnsrecon -d [DOMAIN]
+
+2. DNSenum
+   - DNS information gathering
+   - Usage: dnsenum [DOMAIN]
+
+3. Fierce
+   - DNS scanner
+   - Usage: fierce -dns [DOMAIN]
+
+4. Subfinder
+   - Subdomain discovery
+   - Usage: subfinder -d [DOMAIN]
+
+SOCIAL ENGINEERING & OSINT:
+===========================
+
+1. TheHarvester
+   - Email/domain/subdomain search
+   - Usage: theHarvester -d [DOMAIN] -b all
+
+2. Maltego
+   - Link analysis and visualization
+   - Usage: Create transforms for IP/domain investigation
+
+3. Recon-ng
+   - Web reconnaissance framework
+   - Usage: recon-ng modules for OSINT
+
+4. OSINT Framework
+   - Collection of OSINT tools
+   - Website: osintframework.com
+
+5. PhoneInfoga
+   - Phone number OSINT
+   - Usage: phoneinfoga scan -n [PHONE_NUMBER]
+
+LOG ANALYSIS:
+=============
+
+1. Log Analysis Tools:
+   - grep (already used)
+   - awk/sed for parsing
+   - ELK Stack (Elasticsearch, Logstash, Kibana)
+   - Splunk
+   - Graylog
+
+2. System Logs:
+   - macOS: log show (already used)
+   - install.log (already used)
+   - /var/log/system.log
+   - /var/log/auth.log (if available)
+
+TIMELINE ANALYSIS:
+==================
+
+1. Plaso (log2timeline)
+   - Create timelines from logs
+   - Usage: log2timeline.py [OUTPUT] [SOURCE]
+
+2. Timesketch
+   - Timeline analysis and collaboration
+   - Usage: Import timeline data
+
+NETWORK MONITORING:
+===================
+
+1. Suricata/Snort
+   - Intrusion detection
+   - Usage: Monitor network for suspicious activity
+
+2. Zeek (Bro)
+   - Network analysis framework
+   - Usage: Analyze network traffic
+
+3. tcpflow
+   - TCP stream reconstruction
+   - Usage: tcpflow -r [PCAP_FILE]
+
+CLOUD/VPN INVESTIGATION:
+========================
+
+1. Check VPN/Proxy Services:
+   - Check if IPs are VPN exit nodes
+   - Services: ipinfo.io, ip-api.com (already checking)
+   - vpnapi.io
+   - ip2location.com
+
+2. Check Tor Exit Nodes:
+   - torproject.org/projects/tor-exit-nodes.html
+   - Check if IPs are Tor exits
+
+LEGAL/REPORTING TOOLS:
+======================
+
+1. Evidence Collection:
+   - Screenshots of all findings
+   - Timestamp all evidence
+   - Chain of custody documentation
+
+2. Report Generation:
+   - Create comprehensive reports (already doing)
+   - Include all IPs, timestamps, evidence
+
+
+IMMEDIATE ACTION ITEMS - TOOLS TO USE NOW:
+===========================================
+
+1. CHECK ABUSE REPORTS:
+   --------------------
+   - abuseipdb.com - Check if attack IPs are reported
+   - virustotal.com - Check for malware associations
+   - These can show if IPs are known bad actors
+
+2. SHODAN/CENSYS SEARCH:
+   ---------------------
+   - Search attack IPs for exposed services
+   - Can reveal what's running on those IPs
+   - May show device information
+
+3. REVERSE DNS LOOKUP:
+   --------------------
+   - dig -x 73.15.155.38
+   - dig -x 98.51.0.114
+   - Can reveal hostnames associated with IPs
+
+4. PORT SCANNING (if legal/authorized):
+   -------------------------------------
+   - nmap -sS -O 73.15.155.38
+   - nmap -sS -O 98.51.0.114
+   - Identify open ports and services
+   - WARNING: Only if you have legal authority
+
+5. VPN/PROXY DETECTION:
+   ---------------------
+   - Check if IPs are VPN exit nodes
+   - vpnapi.io
+   - ip2location.com
+   - Can confirm if IPs are residential or VPN
+
+6. PHONE NUMBER OSINT:
+   --------------------
+   - PhoneInfoga for 415-799-1189, 831-295-8951
+   - Reverse phone lookup services
+   - Social media searches
+
+7. TIMELINE ANALYSIS:
+   -------------------
+   - Correlate all login attempts with timestamps
+   - Create timeline of attacks
+   - Identify patterns in timing
+
+8. NETWORK TRAFFIC ANALYSIS:
+   --------------------------
+   - Continue analyzing pcap files
+   - Look for suspicious connections
+   - Monitor for new attack attempts
+
+
+TOOLS TO INSTALL (if needed):
+============================
+
+macOS Package Manager (Homebrew):
+- brew install nmap
+- brew install masscan
+- brew install mtr
+- brew install theharvester
+- brew install recon-ng
+
+Python Tools (pip):
+- pip install phoneinfoga
+- pip install shodan
+- pip install censys
+
+Online Services (no installation):
+- abuseipdb.com
+- virustotal.com
+- shodan.io
+- censys.io
+- vpnapi.io
+

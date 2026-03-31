@@ -1,0 +1,128 @@
+DIRECT DATABASE LINKS FOR EVIDENCE SEARCH
+==========================================
+
+PROPERTY RECORDS (PUBLIC - FREE):
+==================================
+
+1. SANTA CLARA COUNTY ASSESSOR:
+   URL: https://www.sccassessor.org/index.php?page=property-search
+   Search: 2304 Warfield Wy C, San Jose CA 95122
+   Will show: Owner name, property details, tax records
+
+2. SAN FRANCISCO ASSESSOR:
+   URL: https://sfassessor.org/
+   Search: 765 Geary Street, San Francisco
+   Will show: Owner name, property details, tax records
+
+3. ZILLOW:
+   URL: https://www.zillow.com/
+   Search: 2304 Warfield Wy C, San Jose CA 95122
+   Search: 765 Geary Street, San Francisco CA
+   Will show: Owner info (if available), property history
+
+FREE PEOPLE SEARCH:
+===================
+
+1. TruePeopleSearch.com
+   URL: https://www.truepeoplesearch.com/
+   FREE - No signup required
+   Search: Makayla Allisa Fennell
+   Search: 415-799-1189
+   Search: 831-295-8951
+   Search: 2304 Warfield Wy C, San Jose CA
+
+2. FastPeopleSearch.com
+   URL: https://www.fastpeoplesearch.com/
+   FREE - No signup required
+
+3. That'sThem.com
+   URL: https://thatsthem.com/
+   FREE reverse phone/address lookup
+
+REVERSE PHONE LOOKUP (FREE):
+============================
+
+1. TrueCaller
+   URL: https://www.truecaller.com/
+   Search: 415-799-1189
+   Search: 831-295-8951
+
+2. WhitePages Reverse
+   URL: https://www.whitepages.com/reverse-phone
+   Search: 415-799-1189
+   Search: 831-295-8951
+
+3. Spokeo Reverse Phone
+   URL: https://www.spokeo.com/reverse-phone-lookup
+   Search: 415-799-1189
+   Search: 831-295-8951
+
+PAID DATABASES (MORE COMPREHENSIVE):
+====================================
+
+1. Spokeo.com
+   - 130 million property records
+   - 6 billion consumer records
+   - 600 million court records
+   - Location history
+   - Social media accounts
+
+2. BeenVerified.com
+   - Comprehensive reports
+   - Property records
+   - Phone records
+   - Email addresses
+   - Social media
+
+3. TruthFinder.com
+   - Deep web search
+   - Criminal records
+   - Property records
+   - Contact information
+
+SOCIAL MEDIA SEARCH:
+====================
+
+1. Facebook
+   Search: "Makayla Allisa Fennell"
+   Search: "Michael Albert Fennell"
+   Check location tags, check-ins
+
+2. LinkedIn
+   Search: "Makayla Allisa Fennell"
+   Search: "Michael Albert Fennell"
+
+3. Instagram
+   Search: @makaylafennell
+   Search: @makaylaallisa
+   Check location tags
+
+CALIFORNIA PUBLIC RECORDS:
+==========================
+
+1. California Secretary of State - Business Search
+   URL: https://bizfileonline.sos.ca.gov/
+   Search: Fennell (may show registered businesses)
+
+2. California Voter Registration (limited)
+   Some counties have public voter records
+
+3. California DMV (not public, but can be subpoenaed)
+
+IMMEDIATE ACTIONS:
+==================
+
+1. Search property records for both addresses
+2. Search TruePeopleSearch for name and phone numbers
+3. Search reverse phone lookup for both numbers
+4. Check Zillow for property owner info
+5. Search social media platforms
+6. Check California business records
+
+These databases can provide DIRECT EVIDENCE linking:
+- Name to address
+- Address to phone number
+- Phone number to name
+- Property owner to address
+- All of which can then be linked to IP addresses via ISP subpoena
+

@@ -1,0 +1,137 @@
+ONLINE DATABASE SEARCH INSTRUCTIONS
+====================================
+
+IMMEDIATE DATABASES TO SEARCH (MANUALLY):
+==========================================
+
+PROPERTY RECORDS (MOST DIRECT EVIDENCE):
+=========================================
+
+1. SANTA CLARA COUNTY ASSESSOR:
+   URL: https://www.sccassessor.org/index.php?page=property-search
+   Search: "2304 Warfield Wy" or "2304 Warfield Way"
+   City: San Jose
+   ZIP: 95122
+   
+   This will show:
+   - Property owner name
+   - Property details
+   - Tax records
+   - If "Makayla Allisa Fennell" or "Michael Albert Fennell" is owner = DIRECT EVIDENCE
+
+2. SAN FRANCISCO ASSESSOR:
+   URL: https://sfassessor.org/
+   Search: "765 Geary Street"
+   City: San Francisco
+   
+   This will show:
+   - Property owner name
+   - Property details
+   - Tax records
+   - If Fennell is owner/tenant = DIRECT EVIDENCE
+
+3. ZILLOW (QUICK CHECK):
+   URL: https://www.zillow.com/
+   Search: "2304 Warfield Wy C, San Jose CA 95122"
+   Search: "765 Geary Street, San Francisco CA"
+   
+   Sometimes shows owner information
+
+FREE PEOPLE SEARCH (TRY THESE):
+================================
+
+1. FastPeopleSearch.com
+   URL: https://www.fastpeoplesearch.com/
+   - Search: "Makayla Allisa Fennell"
+   - Search: "Michael Albert Fennell"
+   - Search: "415-799-1189"
+   - Search: "831-295-8951"
+   - Search: "2304 Warfield Wy C, San Jose CA"
+
+2. That'sThem.com
+   URL: https://thatsthem.com/
+   - Reverse phone: 415-799-1189
+   - Reverse phone: 831-295-8951
+   - Address lookup: 2304 Warfield Wy C, San Jose CA
+
+3. FreePhoneTracer.com
+   URL: https://www.freephonetracer.com/
+   - Search: 415-799-1189
+   - Search: 831-295-8951
+
+REVERSE PHONE LOOKUP:
+=====================
+
+1. TrueCaller
+   URL: https://www.truecaller.com/
+   Search: 415-799-1189
+   Search: 831-295-8951
+
+2. WhitePages Reverse
+   URL: https://www.whitepages.com/reverse-phone
+   Search: 415-799-1189
+   Search: 831-295-8951
+
+WHAT TO LOOK FOR:
+=================
+
+1. PROPERTY RECORDS:
+   - Owner name = Makayla Allisa Fennell
+   - Owner name = Michael Albert Fennell
+   - Tenant records showing Fennell
+   - Utility records (Comcast) at address
+
+2. PEOPLE SEARCH:
+   - Name matches
+   - Address matches (2304 Warfield Wy C, San Jose)
+   - Phone number matches
+   - Associated addresses
+   - Relatives/associates
+
+3. PHONE LOOKUP:
+   - Name associated with phone
+   - Address associated with phone
+   - If phone = Makayla Allisa Fennell = DIRECT EVIDENCE
+
+4. SOCIAL MEDIA:
+   - Facebook profile with name
+   - Location tags showing San Jose/San Francisco
+   - Check-ins at addresses
+   - Profile pictures
+
+CRITICAL CONNECTION POINTS:
+===========================
+
+If property records show:
+- Owner: Makayla Allisa Fennell at 2304 Warfield Wy C
+- AND Comcast service at that address
+- AND IP 98.51.0.114 from Comcast account at that address
+= DIRECT EVIDENCE
+
+If phone lookup shows:
+- 415-799-1189 = Makayla Allisa Fennell
+- AND phone on Comcast account
+- AND IP from that Comcast account
+= DIRECT EVIDENCE
+
+If people search shows:
+- Makayla Allisa Fennell at 2304 Warfield Wy C
+- AND phone 415-799-1189
+- AND address matches court records
+= DIRECT EVIDENCE
+
+NEXT STEPS:
+===========
+
+1. Search property records FIRST (most direct)
+2. Search people search databases
+3. Search reverse phone lookup
+4. Cross-reference all findings
+5. Use findings to strengthen subpoena requests
+
+These databases can provide the missing link between:
+- Name (from court records)
+- Address (from court records)
+- Phone (from investigation)
+- IP addresses (from attacks)
+

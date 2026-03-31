@@ -1,0 +1,6 @@
+[-] No results from search
+[-] Failed to load module: auxiliary/scanner/http/http_methods
+RHOSTS => sovryn.app
+VHOST => sovryn.app
+THREADS => 10
+[-] Unknown command: run. Run the help command for more details.

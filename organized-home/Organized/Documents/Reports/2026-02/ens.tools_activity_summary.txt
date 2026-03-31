@@ -1,0 +1,28 @@
+Repo: zua
+Path: /Users/acc/.cursor/worktrees/ens.tools/zua
+
+Commit span (first and last):
+2025-10-22 01:12:44 -0700 8019c0c Initial commit: ENS Enterprise Management System with unified contract registration workflow
+2025-11-12 05:52:33 -0800 a2c7c2d Add Kamiko-inspired marketplace component with modern UI
+
+Total commits:
+62
+
+Commits per week (YYYY-MM):
+  26 2025-10
+  36 2025-11
+
+Commits per day (YYYY-MM-DD):
+  15 2025-10-22
+  11 2025-10-23
+  13 2025-11-01
+   5 2025-11-05
+   2 2025-11-06
+  12 2025-11-07
+   3 2025-11-11
+   1 2025-11-12
+
+Author breakdown:
+
+Total change stats (no merges): files_changed insertions deletions
+1121 279735 22154

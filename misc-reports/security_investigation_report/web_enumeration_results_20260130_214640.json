@@ -1,0 +1,48 @@
+[
+  {
+    "ip": "102.68.86.112",
+    "protocol": "http",
+    "timestamp": "2026-01-30T21:43:12.874223",
+    "accessible_paths": [
+      {
+        "path": "/",
+        "url": "http://102.68.86.112/",
+        "status": 200,
+        "content_length": "615",
+        "content_type": "text/html",
+        "server": "nginx/1.22.1"
+      }
+    ],
+    "interesting_findings": []
+  },
+  {
+    "ip": "102.68.86.112",
+    "protocol": "https",
+    "timestamp": "2026-01-30T21:43:58.933452",
+    "accessible_paths": [
+      {
+        "path": "/",
+        "url": "https://102.68.86.112/",
+        "status": 200,
+        "content_length": "Unknown",
+        "content_type": "text/html; charset=UTF-8",
+        "server": "nginx/1.22.1"
+      },
+      {
+        "path": "/assets",
+        "url": "https://102.68.86.112/assets",
+        "status": 403,
+        "note": "Exists but forbidden"
+      },
+      {
+        "path": "/robots.txt",
+        "url": "https://102.68.86.112/robots.txt",
+        "status": 200,
+        "content_length": "23",
+        "content_type": "text/plain",
+        "server": "nginx/1.22.1"
+      }
+    ],
+    "interesting_findings": []
+  }
+]

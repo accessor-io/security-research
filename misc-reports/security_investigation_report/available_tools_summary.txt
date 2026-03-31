@@ -1,0 +1,82 @@
+AVAILABLE INVESTIGATION TOOLS - SUMMARY
+========================================
+
+INSTALLED & READY TO USE:
+=========================
+✓ nmap - Port scanning, service detection
+✓ dig - DNS queries and reverse DNS
+✓ whois - IP/domain registration info
+✓ curl - API calls and web requests
+✓ traceroute - Network path analysis (already used)
+
+IMMEDIATE ACTIONS WE CAN TAKE:
+==============================
+
+1. REVERSE DNS (Already tried - no results for residential IPs)
+   - dig -x [IP] - Usually empty for residential IPs
+   - This is normal - residential IPs rarely have reverse DNS
+
+2. ONLINE SERVICES (Require browser or API keys):
+   - abuseipdb.com - Check IP reputation (needs browser)
+   - virustotal.com - Threat intelligence (needs browser/API)
+   - shodan.io - Device/service search (needs account)
+   - censys.io - Internet device search (needs account)
+   - vpnapi.io - VPN/proxy detection (needs API key)
+
+3. PORT SCANNING (LEGAL WARNING):
+   ⚠️  WARNING: Port scanning may be illegal without authorization
+   - nmap -sS -Pn [IP] - Stealth scan
+   - Only use if you have legal authority
+   - May violate computer fraud laws
+
+4. NETWORK ANALYSIS (Already doing):
+   - pcap file analysis
+   - System log analysis
+   - Timeline creation
+
+TOOLS TO INSTALL (Optional):
+=============================
+
+Homebrew:
+- brew install mtr (continuous traceroute)
+- brew install masscan (fast port scanner)
+- brew install theharvester (OSINT)
+
+Python:
+- pip install shodan (Shodan CLI)
+- pip install phoneinfoga (Phone OSINT)
+
+RECOMMENDED IMMEDIATE ACTIONS:
+==============================
+
+1. MANUAL BROWSER CHECKS:
+   - Visit abuseipdb.com - Search each attack IP
+   - Visit virustotal.com - Search each attack IP
+   - Visit shodan.io - Search each attack IP (if you have account)
+   - These will show if IPs are known bad actors
+
+2. CONTINUE EVIDENCE COLLECTION:
+   - Document all login attempts with timestamps
+   - Save all IP addresses and locations
+   - Continue system log analysis
+   - Monitor for new attacks
+
+3. LEGAL PREPARATION:
+   - Compile all evidence into reports (already doing)
+   - Prepare for police report
+   - Document chain of custody
+
+MOST USEFUL TOOLS FOR THIS CASE:
+=================================
+
+1. WHOIS (already using) - IP registration info
+2. Geolocation APIs (already using) - Location data
+3. AbuseIPDB (manual check) - Reputation checking
+4. VirusTotal (manual check) - Threat intelligence
+5. System logs (already using) - Local evidence
+6. Network analysis (already using) - Traffic patterns
+
+The tools we're already using (whois, geolocation, logs) are the most
+relevant for this investigation. Additional tools would be helpful
+but require manual browser checks or API keys.
+

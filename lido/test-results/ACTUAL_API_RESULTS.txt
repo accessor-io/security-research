@@ -1,0 +1,95 @@
+ACTUAL API EXECUTION RESULTS
+=============================
+Contract: 0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9
+Chain: Anvil Local (http://127.0.0.1:8545)
+Deployment TX: 0x2750ff4ca6e98b6e351839e24a0181aa7bb5bb38b2ed629c8b16ba20eef2e38a
+
+PROOF #3: PRECISION LOSS
+------------------------
+Function: demonstratePrecisionLoss()
+Result: 1000000000000000000000000 950000000000000000000000 1 0 0 true
+
+Decoded:
+  totalPooledEther: 1,000,000,000,000,000,000,000,000 wei (1M ETH)
+  totalShares: 950,000,000,000,000,000,000,000 wei (950K ETH)
+  smallDeposit: 1 wei
+  sharesReceived: 0 wei
+  expectedShares: 0 wei
+  precisionLost: true
+
+PROOF #2: TIMESTAMP REPLAY
+---------------------------
+Function: demonstrateTimestampReplay()
+Result: 1000 1762983110 true true true
+
+Decoded:
+  oldTimestamp: 1000
+  currentTimestamp: 1,762,983,110
+  weakValidationPasses: true
+  isReplay: true
+  canReplay: true
+
+PROOF #5: WITHDRAWAL FINALIZATION
+----------------------------------
+Function: demonstrateFinalizationManipulation()
+Result: 1000000000000000000000 900000000000000000000 true false true
+
+Decoded:
+  requiredETH: 1,000,000,000,000,000,000,000 wei (1000 ETH)
+  providedETH: 900,000,000,000,000,000,000 wei (900 ETH)
+  upperBoundOK: true
+  lowerBoundOK: false
+  attackPossible: true
+
+PROOF #4: ACCESS CONTROL
+-------------------------
+Function: demonstrateAccessControlWeakness()
+Result: false true true true true true
+
+Decoded:
+  hasRole: false
+  isConsensusMember: true
+  weakCheckPasses: true
+  missingRateLimit: true
+  missingMultiSig: true
+  missingBoundsCheck: true
+
+PROOF #6: UNCHECKED EXTERNAL CALL
+----------------------------------
+Function: demonstrateUncheckedCall()
+Result: true true true true true
+
+Decoded:
+  checksSuccess: true
+  checksLength: true
+  missingLengthCheck: true
+  missingZeroCheck: true
+  missingFormatCheck: true
+
+ALL PROOFS SUMMARY
+-------------------
+Function: getAllProofs()
+Result: 0 true true true true true
+
+Decoded:
+  precisionShares: 0
+  precisionLost: true
+  timestampReplay: true
+  finalizationAttack: true
+  accessControlWeak: true
+  uncheckedCall: true
+
+ACCUMULATION ATTACK
+-------------------
+Function: accumulationAttack()
+Result: 1000 0 950 true
+
+Decoded:
+  totalDeposited: 1000 wei
+  sharesPerDeposit: 0 wei
+  totalSharesExpected: 950 wei
+  attackPossible: true
+
+ALL 6 VULNERABILITIES CONFIRMED
+
+

@@ -1,0 +1,156 @@
+=== URL HEX CHECK RESULTS ===
+
+Total URLs checked: 480
+URLs with hex strings: 8
+URLs with ETH addresses: 11
+
+=== URLs with 32-byte hex strings ===
+
+URL: https://app.superform.xyz?ref=
+Status: success
+Hex strings found: 1
+  a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+
+URL: https://github.com/hapijs/joi
+Status: success
+Hex strings found: 17
+  f3abb0cc802f3d7b95fc8762b94bdcb13bf39634c40c357301c4aa1d67a256fb
+  455e95acd5ce8724beaa5f9d225af696c43343e2e3a96c7f51c0529a5f9cc7d8
+  9f4394f496f3f7f194d4dfae8ab4279a2a5c62dd5facb84be80a39ddda033d24
+
+
+URL: https://github.com/hapijs/joi/issues
+Status: success
+Hex strings found: 15
+  81bb79d38c15960b92d99bca9288a9108c7a47b18f2423d0f6438c5b7bcd2114
+  ec711f2fabbda40b00c811ec1d7ca5fa92a716d6c2de7d6e7cb47db1716adfa1
+  c00fe971b2bbdba86ef8d74671d23e86cc80cf78d164fdf8a8b0157a88df3625
+
+
+URL: https://help.superform.xyz/en/articles/10224069-what-is-the-refund-address
+Status: success
+Hex strings found: 3
+  3040dedd5df82afcc6e65c74dd09f6453bc55c3f50454c30b7eaab0f9a330c75
+  3040dedd5df82afcc6e65c74dd09f6453bc55c3f50454c30b7eaab0f9a330c75
+  3040dedd5df82afcc6e65c74dd09f6453bc55c3f50454c30b7eaab0f9a330c75
+
+
+URL: https://help.superform.xyz/en/articles/10224080-what-is-a-multi-step-vault
+Status: success
+Hex strings found: 6
+  11e49e4b4e50cf677d6166988e6c29657b7bd6e36ad67edbc7d034c9f6194b0d
+  11e49e4b4e50cf677d6166988e6c29657b7bd6e36ad67edbc7d034c9f6194b0d
+  035d77d76ecf4a08892929afb3a603ad1ee44d7e322bcf160c2c047981266bac
+
+
+URL: https://help.superform.xyz/en/articles/9519441-registering-erc20-superpositions
+Status: success
+Hex strings found: 15
+  eccc186658f682a321fbc4a4203c30f917d931a775daa932aaccb2f81455e068
+  eccc186658f682a321fbc4a4203c30f917d931a775daa932aaccb2f81455e068
+  5a6676d5e4978a14fc9f4b97705d2d8b58da9c9ab46d65c178839f9eaf5f270a
+
+
+URL: https://help.superform.xyz/en/articles/9519396-superpools
+Status: success
+Hex strings found: 9
+  58276d8f4b7d5a4a65d4a9a9bbaa6a5b2cddcc165a556fc5d8a532dcd23fb8aa
+  58276d8f4b7d5a4a65d4a9a9bbaa6a5b2cddcc165a556fc5d8a532dcd23fb8aa
+  be3acabf30ee26151841e7843c900f39be9d35ac7a1bd06ecabc2a774a889683
+
+
+URL: https://legacy.superform.xyz
+Status: success
+Hex strings found: 1
+  a59eed1238ae9a386dd08b89f180cba55814cbac3a8e4a3f583cc74142e626df
+
+=== URLs with Ethereum addresses ===
+
+URL: https://amoy.polygonscan.com
+Status: success
+ETH addresses found: 53
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4ad84f7014b7b44f723f284a85b1662337971439
+  0x4AD84f7014B7b44F723F284a85B1662337971439
+
+
+URL: https://api.calibration.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://api.node.glif.io/rpc/v1
+Status: success
+ETH addresses found: 3
+  0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  0xA6c0Bcd8adF028Feb836AD9D25Cc5Fd642512288
+  0x907dc95cEB401310f3F9FeD3646143fDd6F1ab51
+
+
+URL: https://app.superform.xyz?ref=
+Status: success
+ETH addresses found: 6619
+  0x9396dcbf78fc526bb003665337c5e73b699571ef
+  0x04068da6c83afcfa0e13ba15a6696662335d5b75
+  0xb9c1344105faa4681bc7ffd68c5c526da61f2ae8
+
+
+URL: https://basescan.org
+Status: success
+ETH addresses found: 32
+  0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca
+  0x4200000000000000000000000000000000000011
+  0x4200000000000000000000000000000000000011
+
+
+URL: https://basescan.org/
+Status: success
+ETH addresses found: 32
+  0xd9aaec86b65d86f6a7b5b1b0c42ffa531710b6ca
+  0x4200000000000000000000000000000000000011
+  0x4200000000000000000000000000000000000011
+
+
+URL: https://docs.base.org/smart-wallet/quickstart#cross-origin-opener-policy
+Status: success
+ETH addresses found: 3
+  0x2211d1D0020DAEA8039E46Cf1367962070d77DA9
+  0x2211d1D0020DAEA8039E46Cf1367962070d77DA9
+  0x2211d1D0020DAEA8039E46Cf1367962070d77DA9
+
+
+URL: https://docs.cloud.coinbase.com/wallet-sdk/docs/errors
+Status: success
+ETH addresses found: 6
+  0xcd1f9777571493aeacb7eae45cd30a226d3e612d
+  0xbac4a9428ea707c51f171ed9890c3c2fa810305d
+  0x45c6e6a47a711b14d8357d5243f46704904578e3
+
+
+URL: https://moonbase.moonscan.io
+Status: success
+ETH addresses found: 55
+  0xa027d6ef605aac23e2a0e7afb6e7c9d22d455ec3
+  0xa027d6ef605aac23e2a0e7afb6e7c9d22d455ec3
+  0xa027d6EF605Aac23E2A0e7afb6E7c9D22d455ec3
+
+
+URL: https://polygonscan.com
+Status: success
+ETH addresses found: 56
+  0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359
+  0x0e94b9b3fabd95338b8b23c36caae1d640e1339f
+  0x0e94b9b3fabd95338b8b23c36caae1d640e1339f
+
+
+URL: https://polygonscan.com/
+Status: success
+ETH addresses found: 56
+  0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359
+  0x0e94b9b3fabd95338b8b23c36caae1d640e1339f
+  0x0e94b9b3fabd95338b8b23c36caae1d640e1339f
+

@@ -1,0 +1,16 @@
+{
+    "status": "success",
+    "country": "United States",
+    "countryCode": "US",
+    "region": "CA",
+    "regionName": "California",
+    "city": "San Francisco",
+    "zip": "94109",
+    "lat": 37.7958,
+    "lon": -122.4203,
+    "timezone": "America/Los_Angeles",
+    "isp": "Comcast Cable Communications, LLC",
+    "org": "Comcast Cable Communications, LLC",
+    "as": "AS7922 Comcast Cable Communications, LLC",
+    "query": "2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9"
+}

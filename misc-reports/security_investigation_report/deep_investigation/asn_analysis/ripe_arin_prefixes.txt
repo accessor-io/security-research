@@ -1,0 +1,128 @@
+===================================================================
+PHASE 1: Complete ASN Prefix Enumeration via RIPE/ARIN
+===================================================================
+
+─────────────────────────────────────────────────────────────────
+AS202496 (trafficforce UAB) - RIPE Database Query
+─────────────────────────────────────────────────────────────────
+route:          104.143.235.0/24
+origin:         AS202496
+route:          104.233.20.0/24
+origin:         AS202496
+route:          104.238.4.0/23
+origin:         AS202496
+route:          104.239.13.0/24
+origin:         AS202496
+route:          104.239.92.0/23
+origin:         AS202496
+route:          104.249.30.0/23
+origin:         AS202496
+route:          104.249.60.0/23
+origin:         AS202496
+route:          216.173.78.0/23
+origin:         AS202496
+route:          216.173.80.0/23
+origin:         AS202496
+route:          216.173.88.0/23
+origin:         AS202496
+route:          45.43.176.0/20
+origin:         AS202496
+route:          45.43.176.0/23
+origin:         AS202496
+route:          45.43.178.0/23
+origin:         AS202496
+route:          45.43.180.0/23
+origin:         AS202496
+route:          45.43.182.0/23
+origin:         AS202496
+
+─────────────────────────────────────────────────────────────────
+AS205659 (CODE200) - RIPE Database Query
+─────────────────────────────────────────────────────────────────
+route:          109.234.79.0/24
+origin:         AS205659
+route:          185.218.232.0/23
+origin:         AS205659
+route:          185.218.234.0/24
+origin:         AS205659
+route:          185.229.242.0/24
+origin:         AS205659
+route:          185.235.12.0/23
+origin:         AS205659
+route:          193.46.221.0/24
+descr:          Code200
+origin:         AS205659
+route:          31.24.85.0/24
+descr:          Code200
+origin:         AS205659
+route:          37.16.89.0/24
+descr:          Code200
+origin:         AS205659
+route:          45.14.74.0/23
+origin:         AS205659
+route:          5.253.227.0/24
+descr:          Code200
+origin:         AS205659
+origin:         AS205659
+origin:         AS205659
+descr:
+origin:         AS205659
+
+─────────────────────────────────────────────────────────────────
+AS21743 (Atlas Networks) - ARIN Database Query
+─────────────────────────────────────────────────────────────────
+OrgName:        Atlas Networks Corporation
+
+─────────────────────────────────────────────────────────────────
+Get all RIPE objects maintained by trafficforce
+─────────────────────────────────────────────────────────────────
+inetnum:        103.243.204.0 - 103.243.205.255
+netname:        NZ-cloud
+inetnum:        103.243.204.0 - 103.243.207.255
+netname:        LT-TRAFFICFORCE-20131017
+inetnum:        103.243.206.0 - 103.243.207.255
+netname:        NZ-cloud
+inetnum:        103.47.52.0 - 103.47.55.254
+netname:        Angeles3
+inetnum:        103.47.52.0 - 103.47.55.255
+netname:        LT-TRAFFICFORCE-20141224
+inetnum:        103.49.84.0 - 103.49.85.255
+netname:        ES-broadband
+inetnum:        103.49.84.0 - 103.49.87.255
+netname:        LT-TRAFFICFORCE-20150203
+inetnum:        103.49.86.0 - 103.49.87.255
+netname:        JP-broadband
+inetnum:        115.124.32.0 - 115.124.33.255
+netname:        AU-fiber
+inetnum:        115.124.32.0 - 115.124.35.255
+netname:        LT-TRAFFICFORCE-20080804
+inetnum:        115.124.34.0 - 115.124.35.255
+netname:        AU-fiber
+inetnum:        147.185.217.0 - 147.185.217.254
+netname:        Magnolia-Community-Fiber
+inetnum:        147.185.217.0 - 147.185.217.255
+netname:        LT-TRAFFICFORCE-19910705
+inetnum:        147.185.226.0 - 147.185.226.254
+netname:        JP-TRAFFICFORCE
+inetnum:        147.185.226.0 - 147.185.226.255
+netname:        LT-TRAFFICFORCE-19910705
+inetnum:        147.185.250.0 - 147.185.250.254
+netname:        International-Fiber-Cusstomers
+inetnum:        147.185.250.0 - 147.185.250.255
+netname:        LT-TRAFFICFORCE-19910705
+inetnum:        162.218.157.0 - 162.218.158.254
+netname:        Quantum-Park-Internet
+inetnum:        162.218.157.0 - 162.218.158.255
+netname:        LT-TRAFFICFORCE-20130806
+inetnum:        176.223.67.0 - 176.223.67.254
+netname:        ES-Madrid-Bandwidth
+inetnum:        176.223.67.0 - 176.223.67.255
+netname:        LT-TRAFFICFORCE-20111129
+inetnum:        185.133.48.0 - 185.133.49.255
+netname:        TF-L11
+descr:          TF
+inetnum:        185.133.50.0 - 185.133.51.255
+netname:        TF-L11
+descr:          TF Ltd
+inetnum:        185.170.108.0 - 185.170.109.255
+netname:        GB_home1

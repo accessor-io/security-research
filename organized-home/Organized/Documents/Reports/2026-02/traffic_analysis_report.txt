@@ -1,0 +1,71 @@
+TRAFFIC ANALYSIS REPORT
+========================
+
+Filter Applied:
+---------------
+Source IP: 10.1.10.49
+Excluded Destination IPs:
+  - 98.87.129.38
+  - 15.204.109.61
+  - 18.214.202.27
+  - 34.225.145.156
+  - 54.235.205.77
+  - 34.200.101.180
+  - 34.233.52.69
+  - 15.204.107.96
+
+Results:
+--------
+Total packets in capture: 82,717
+Matching packets: 52 (0.06% of total)
+
+All 52 matching packets are destined to: 224.0.0.251
+
+Traffic Breakdown:
+-----------------
+Destination: 224.0.0.251 (mDNS multicast address)
+  - UDP packets (port 5353): 40 packets
+  - IGMP packets: 12 packets
+
+Protocol Details:
+-----------------
+- UDP port 5353: mDNS (multicast DNS) service discovery
+- IGMP: Internet Group Management Protocol for multicast group membership
+- 224.0.0.251: Standard mDNS multicast address (link-local scope)
+
+Timing Information:
+------------------
+- First packet: Timestamp 1761335207.034479
+- Last packet: Timestamp 1761336933.046471
+- Duration: 1,726.01 seconds (~28.7 minutes)
+- Average rate: 0.03 packets per second
+
+Analysis:
+---------
+This traffic represents normal local network service discovery activity:
+
+1. mDNS (multicast DNS) is used for zero-configuration networking
+   - Allows devices to discover services on the local network without a DNS server
+   - Commonly used by Apple devices (Bonjour), printers, IoT devices, etc.
+
+2. IGMP packets manage multicast group membership
+   - Required for the host to join/leave multicast groups
+   - TTL of 1 indicates link-local scope (won't leave the local network)
+
+3. The low packet rate (0.03 pps) indicates periodic service announcements
+   - Typical mDNS behavior for advertising available services
+
+Security Assessment:
+-------------------
+This traffic is BENIGN and expected behavior:
+- All traffic is link-local multicast (224.0.0.251)
+- No external destinations
+- Standard service discovery protocol
+- Low volume and periodic nature
+- No suspicious patterns detected
+
+The filter successfully excluded the specified destination IPs, and the remaining
+traffic from 10.1.10.49 consists entirely of normal local network service
+discovery traffic.
+
+

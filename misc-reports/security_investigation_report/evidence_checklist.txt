@@ -1,0 +1,181 @@
+EVIDENCE COLLECTION CHECKLIST
+======================================================
+
+USE THIS CHECKLIST TO GATHER ALL EVIDENCE BEFORE FILING POLICE REPORT
+
+CRITICAL EVIDENCE (Must Have):
+☐ Complete list of all unauthorized access attempt dates/times
+☐ IP addresses for each attempt (you have 6 already documented)
+☐ Screenshots of login attempt notifications
+☐ Email notifications from your service provider
+☐ List of all affected accounts/services
+
+PRIMARY DOCUMENTATION (Should Have):
+☐ Account security logs exported
+☐ Login history from targeted services
+☐ 2FA codes received (if any)
+☐ Password reset requests (if any)
+☐ Geographic location data from service provider
+☐ Device information from login attempts (browser, OS, etc.)
+
+SUPPORTING EVIDENCE (Nice to Have):
+☐ Any communication from origin
+☐ Social engineering attempts (emails, calls, texts)
+☐ Related suspicious activity timeline
+☐ Financial impact documentation
+☐ Prior incidents or warnings
+
+TECHNICAL DOCUMENTATION (Provided):
+☐ IP address analysis report (technical_analysis.txt)
+☐ Identification procedures (identification_guide.txt)
+☐ Executive summary (EXECUTIVE_SUMMARY.txt)
+☐ This evidence checklist
+
+ACCOUNT SECURITY ACTIONS (Do These Now):
+☐ Change all passwords to unique, strong passwords
+☐ Enable 2FA on ALL accounts
+☐ Review authorized devices and remove unknown ones
+☐ Check for unauthorized email forwarding rules
+☐ Review account recovery options
+☐ Check for unauthorized API access or app permissions
+☐ Enable login alerts/notifications
+
+EVIDENCE PRESERVATION:
+☐ Contact service provider to preserve logs (legal hold request)
+☐ Export all available logs before they expire
+☐ Save emails as PDFs (don't just rely on email access)
+☐ Take screenshots of everything
+☐ Create timeline document with all dates/times
+☐ Back up all evidence to multiple locations
+
+INFORMATION TO COMPILE:
+
+For Each Unauthorized Access Attempt, Document:
+1. Date and time (include timezone)
+2. IP address
+3. Location (if provided by service)
+4. Device type (if provided)
+5. Browser/OS (if provided)
+6. Success or failure
+7. What account/service
+8. Any actions taken by origin
+9. Your response
+
+IP Addresses Already Identified:
+✓ 73.15.155.38 - San Francisco, CA (Comcast)
+✓ 98.51.0.114 - San Jose, CA (Comcast mobile)
+✓ 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 - San Francisco (Comcast IPv6)
+✓ 12.202.180.221 - Chicago, IL (AT&T)
+✓ 112.32.250.170 - Guangzhou, China (China Mobile)
+✓ 66.51.117.186 - Portland, OR (Shadow)
+
+Questions to Answer:
+☐ Which account(s) were targeted?
+☐ When did the first attempt occur?
+☐ When was the most recent attempt?
+☐ Were any attempts successful?
+☐ What access did origin gain (if any)?
+☐ Was any data accessed, modified, or stolen?
+☐ Was any financial loss incurred?
+☐ Do you know or suspect who might be doing this?
+☐ Any recent conflicts or disputes?
+☐ Why might someone target you specifically?
+☐ Have you reported this to the service provider?
+☐ Have you contacted the ISPs about abuse?
+
+CONTACTS FOR FILING REPORTS:
+
+Law Enforcement:
+☐ Local police cybercrime unit
+☐ FBI San Francisco Field Office: +1-415-553-7400
+☐ FBI IC3 online: https://ic3.gov
+☐ California Highway Patrol Computer Crimes: +1-916-843-3026
+
+ISP Abuse Contacts (for reporting):
+☐ Comcast: abuse@comcast.net / +1-888-565-4329
+☐ AT&T: abuse@att.net / +1-919-319-8167
+☐ Shadow: network@shadow.tech / +1-650-597-2177
+☐ China Mobile: abuse@chinamobile.com
+
+Your Service Provider:
+☐ Contact security/abuse team of targeted service
+☐ Request log preservation
+☐ Request incident investigation
+☐ Ask about additional security measures
+
+PREPARING FOR POLICE REPORT:
+
+Bring to Police Station:
+☐ Photo ID
+☐ Proof of residence
+☐ All printed evidence and screenshots
+☐ Technical analysis reports (from this folder)
+☐ Timeline of incidents
+☐ List of financial losses (if any)
+☐ Contact information for service providers
+☐ USB drive with digital copies of everything
+
+Information Police Will Need:
+☐ Your full name, address, phone, email
+☐ Description of what happened
+☐ Timeline of events
+☐ List of targeted accounts
+☐ IP addresses of origins
+☐ Any suspects you may have
+☐ Value of compromised accounts/data
+☐ Financial impact
+☐ Why you believe it's targeted
+
+What to Ask Police:
+☐ Will they investigate?
+☐ What is the case number?
+☐ Who is the assigned investigator?
+☐ What is the timeline for investigation?
+☐ Will they subpoena the ISPs?
+☐ Should you contact FBI?
+☐ Can they provide letter for ISP abuse reports?
+☐ How to follow up on case status?
+
+FOLLOW-UP ACTIONS:
+
+After Filing Police Report:
+☐ Get case/report number
+☐ Get officer/investigator name and badge number
+☐ Get contact information for follow-up
+☐ Ask for copy of police report
+☐ Ask about expected timeline
+☐ Ask if you should contact FBI directly
+☐ Request updates every 1-2 weeks
+
+Send to ISPs (with police report number):
+☐ Email Comcast abuse with report # and 3 IPs
+☐ Email AT&T abuse with report # and Chicago IP
+☐ Email Shadow with report # and their IP
+☐ Request investigation and account actions
+☐ Ask for written response
+
+Monitor Your Accounts:
+☐ Check login activity daily
+☐ Review financial accounts
+☐ Monitor credit reports
+☐ Watch for new unauthorized attempts
+☐ Document any new incidents
+☐ Report new attempts immediately
+
+TIMELINE TEMPLATE:
+
+Date/Time | IP Address | Location | Account | Success? | Notes
+__________|____________|__________|_________|__________|_______
+[Fill in] | [Fill in]  | [Fill in]| [Fill in]| [Y/N]   | [Any details]
+
+Example:
+11/11/25 8:32 PM PST | 112.32.250.170 | China | Email | No | Windows/Edge
+
+Fill this out for ALL attempts before filing police report.
+
+URGENCY REMINDER:
+ISP logs are typically kept for only 30-90 days.
+If the attacks happened more than 30 days ago, you are at risk of losing evidence.
+File police report IMMEDIATELY so subpoenas can be issued before logs are deleted.
+
+======================================================

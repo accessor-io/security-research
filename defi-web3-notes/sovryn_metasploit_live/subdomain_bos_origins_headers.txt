@@ -1,0 +1,33 @@
+RHOSTS => bos-origins.sovryn.app
+VHOST => bos-origins.sovryn.app
+THREADS => 10
+[+] 104.26.0.181:80      : CF-RAY: 99d88abffcd27abb-SJC
+[+] 104.26.1.181:80      : CF-RAY: 99d88ac01a04fb40-SJC
+[+] 172.67.68.94:80      : CF-RAY: 99d88ac05b0af9d4-SJC
+[+] 104.26.0.181:80      : LOCATION: https://bos-origins.sovryn.app/
+[+] 104.26.1.181:80      : LOCATION: https://bos-origins.sovryn.app/
+[+] 172.67.68.94:80      : LOCATION: https://bos-origins.sovryn.app/
+[+] 104.26.0.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.1.181:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 172.67.68.94:80      : NEL: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+[+] 104.26.0.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=xnFTVLElrbCsJPUSl6GegozWJ%2FHCbPRmuNXRAyP%2B50SgcU%2Bgy3h2pcqoDpeQc2aYXUD7%2Bu56g31pd29eSgz2XYHKwdh%2BkVccDoYPn%2BXFxKXvRI%2BInA%3D%3D"}]}
+[+] 104.26.1.181:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=nVfdMgfoV9O3lzZUL7R%2BuRSE6DpRSE0tCc172ZLsY8H1lpC%2Bqzr%2F5weQMj8t0bTt5QUeDxhKLpxt4etstpDWj%2Fuy4ezQyY3IGaYyGijGru8YFmZIlQ%3D%3D"}]}
+[+] 172.67.68.94:80      : REPORT-TO: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0zWdPv5DkvJjyGafy5Us%2FuVWzDXBa3wkHihvAjyrwfhQAlmN3Zx2xj4h4EGsCcThWl9n1D2XLZAWZkZe3%2F07jmItAC5ULorQ9%2FPbaUIqSud8LY8T0g%3D%3D"}]}
+[+] 104.26.0.181:80      : SERVER: cloudflare
+[+] 104.26.1.181:80      : SERVER: cloudflare
+[+] 172.67.68.94:80      : SERVER: cloudflare
+[+] 104.26.0.181:80      : ALT-SVC: h2=":443"; ma=60
+[+] 104.26.1.181:80      : ALT-SVC: h2=":443"; ma=60
+[+] 172.67.68.94:80      : ALT-SVC: h2=":443"; ma=60
+[+] 104.26.0.181:80      : detected 6 headers
+[*] Scanned 1 of 6 hosts (16% complete)
+[+] 104.26.1.181:80      : detected 6 headers
+[*] Scanned 2 of 6 hosts (33% complete)
+[+] 172.67.68.94:80      : detected 6 headers
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 4 of 6 hosts (66% complete)
+[*] Scanned 5 of 6 hosts (83% complete)
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

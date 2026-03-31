@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENS DAO Governance & Operations Infographic</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Font Awesome for Icons (No SVG) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9', // Sky blue
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            500: '#6366f1', // Indigo
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+
+        /* Chart Container Utilities */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Card Hover Effects */
+        .hover-card {
+            transition: all 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+    <!-- Palette: Brilliant Blues (Professional, Trustworthy, Tech-focused) -->
+    <!-- Palette Name: ENS Blue Horizon -->
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-brand-800">ENS<span class="text-brand-500">DAO</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#governance" class="text-gray-600 hover:text-brand-600 font-medium transition">Structure</a>
+                    <a href="#constitution" class="text-gray-600 hover:text-brand-600 font-medium transition">Constitution</a>
+                    <a href="#voting" class="text-gray-600 hover:text-brand-600 font-medium transition">Voting</a>
+                    <a href="#finance" class="text-gray-600 hover:text-brand-600 font-medium transition">Finance</a>
+                    <a href="#roadmap" class="text-gray-600 hover:text-brand-600 font-medium transition">Roadmap</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-br from-brand-900 via-brand-800 to-accent-500 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">
+                Governance & Operations
+            </h1>
+            <p class="text-xl text-brand-100 max-w-3xl mx-auto">
+                A comprehensive visual guide to the Ethereum Name Service DAO: Managing the public good of the Web3 namespace through decentralized stewardship.
+            </p>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">100M</div>
+                    <div class="text-sm text-brand-100 uppercase tracking-wide">$ENS Total Supply</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">1%</div>
+                    <div class="text-sm text-brand-100 uppercase tracking-wide">Quorum Requirement</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+                    <div class="text-3xl font-bold">2 Days</div>
+                    <div class="text-sm text-brand-100 uppercase tracking-wide">Timelock Delay</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- Section 1: Governance Structure -->
+        <section id="governance">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Governance Ecosystem</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+                    The DAO operates through a hierarchy of documents and human roles, balancing decentralized authority with operational efficiency via Working Groups.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Working Groups Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover-card border-t-4 border-brand-500">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                        <i class="fa-solid fa-people-group mr-3 text-brand-500"></i> Operational Working Groups
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-brand-50 rounded-lg border border-brand-100">
+                            <h4 class="font-bold text-brand-800">1. Meta-Governance</h4>
+                            <p class="text-sm text-gray-600 mt-1">Responsible for DAO administration, governance oversight, treasury management, and election integrity.</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-lg border border-purple-100">
+                            <h4 class="font-bold text-purple-800">2. ENS Ecosystem</h4>
+                            <p class="text-sm text-gray-600 mt-1">Focuses on technical developments, developer tooling, and integrations that expand the protocol.</p>
+                        </div>
+                        <div class="p-4 bg-green-50 rounded-lg border border-green-100">
+                            <h4 class="font-bold text-green-800">3. Public Goods</h4>
+                            <p class="text-sm text-gray-600 mt-1">Funds open-source projects and initiatives that benefit the broader Web3 ecosystem, beyond just ENS.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roles & Hierarchy -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover-card border-t-4 border-accent-500">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                        <i class="fa-solid fa-sitemap mr-3 text-accent-500"></i> Roles & Responsibilities
+                    </h3>
+                    <ul class="space-y-6">
+                        <li class="flex">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-accent-100 flex items-center justify-center text-accent-600">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Stewards</h4>
+                                <p class="text-gray-600 text-sm">3 elected members per Working Group. Manage budgets and operations for a 1-year term.</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-accent-100 flex items-center justify-center text-accent-600">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">Lead Steward</h4>
+                                <p class="text-gray-600 text-sm">Appointed for admin duties and reporting. Receives higher compensation for increased responsibility.</p>
+                            </div>
+                        </li>
+                        <li class="flex">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-accent-100 flex items-center justify-center text-accent-600">
+                                <i class="fa-solid fa-file-pen"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">DAO Secretary</h4>
+                                <p class="text-gray-600 text-sm">Coordinates across groups, manages the calendar, and acts as a multisig signer.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Constitution -->
+        <section id="constitution" class="bg-brand-900 rounded-3xl p-8 md:p-12 text-white">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold">The ENS Constitution</h2>
+                <p class="mt-2 text-brand-200">The supreme rules that cannot be broken by simple governance proposals.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Article 1 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4 opacity-50 font-serif">I</div>
+                    <h3 class="font-bold text-lg mb-2">Name Ownership</h3>
+                    <p class="text-sm text-brand-100 mb-4">Governance cannot infringe on users' rights to retain names they own.</p>
+                    <div class="text-xs bg-red-500/20 text-red-200 p-2 rounded">
+                        <i class="fa-solid fa-ban mr-1"></i> No targeted price hikes for specific names.
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4 opacity-50 font-serif">II</div>
+                    <h3 class="font-bold text-lg mb-2">Fees as Incentives</h3>
+                    <p class="text-sm text-brand-100 mb-4">Fees exist primarily to prevent namespace speculation, not for profit.</p>
+                    <div class="text-xs bg-green-500/20 text-green-200 p-2 rounded">
+                        <i class="fa-solid fa-check mr-1"></i> Price hikes allowed only to fund operations.
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4 opacity-50 font-serif">III</div>
+                    <h3 class="font-bold text-lg mb-2">Income Allocation</h3>
+                    <p class="text-sm text-brand-100 mb-4">Funds must first secure ENS viability, then support Public Goods.</p>
+                    <div class="text-xs bg-red-500/20 text-red-200 p-2 rounded">
+                        <i class="fa-solid fa-ban mr-1"></i> No funding projects conflicting with ENS goals.
+                    </div>
+                </div>
+
+                <!-- Article 4 -->
+                <div class="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20">
+                    <div class="text-4xl mb-4 opacity-50 font-serif">IV</div>
+                    <h3 class="font-bold text-lg mb-2">Global Integration</h3>
+                    <p class="text-sm text-brand-100 mb-4">Integrate with legacy DNS without sacrificing decentralization.</p>
+                    <div class="text-xs bg-green-500/20 text-green-200 p-2 rounded">
+                        <i class="fa-solid fa-check mr-1"></i> Grant TLD control to DNS owners.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Voting Mechanisms -->
+        <section id="voting">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-1 space-y-6">
+                    <h2 class="text-3xl font-bold text-gray-900">Voting Mechanics</h2>
+                    <p class="text-gray-600">
+                        ENS employs advanced voting strategies to ensure fairness and prevent "whale" dominance in specific scenarios.
+                    </p>
+                    
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-brand-500">
+                        <h4 class="font-bold text-gray-900">Token Weighted</h4>
+                        <p class="text-sm text-gray-600">1 Token = 1 Vote. Used for most governance decisions.</p>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-purple-500">
+                        <h4 class="font-bold text-gray-900">Approval Voting</h4>
+                        <p class="text-sm text-gray-600">Select multiple options. Used for elections to find broad consensus.</p>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-accent-500">
+                        <h4 class="font-bold text-gray-900">Quadratic Voting</h4>
+                        <p class="text-sm text-gray-600">Cost = Votes². Used for grants to balance influence.</p>
+                    </div>
+                </div>
+
+                <!-- Quadratic Chart -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                    <div class="mb-4">
+                        <h3 class="text-lg font-bold text-gray-800">The Cost of Influence (Quadratic Voting)</h3>
+                        <p class="text-sm text-gray-500">Visualizing how the cost to vote increases exponentially, protecting the DAO from plutocracy.</p>
+                    </div>
+                    <div id="quadraticChart" class="chart-container w-full h-80"></div>
+                </div>
+            </div>
+
+            <!-- Proposal Timeline -->
+            <div class="mt-16">
+                <h3 class="text-xl font-bold text-center mb-8">The Proposal Lifecycle</h3>
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                        <div class="w-full border-t border-gray-200"></div>
+                    </div>
+                    <div class="relative flex justify-between">
+                        
+                        <div class="bg-white px-2 text-center group cursor-pointer">
+                            <div class="h-12 w-12 rounded-full bg-gray-200 group-hover:bg-brand-500 transition flex items-center justify-center mx-auto text-gray-500 group-hover:text-white">
+                                <i class="fa-regular fa-comments"></i>
+                            </div>
+                            <span class="mt-2 block text-sm font-medium text-gray-900">Temp Check</span>
+                            <span class="block text-xs text-gray-500">Discourse Poll</span>
+                        </div>
+
+                        <div class="bg-white px-2 text-center group cursor-pointer">
+                            <div class="h-12 w-12 rounded-full bg-gray-200 group-hover:bg-brand-500 transition flex items-center justify-center mx-auto text-gray-500 group-hover:text-white">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+                            <span class="mt-2 block text-sm font-medium text-gray-900">Social Proposal</span>
+                            <span class="block text-xs text-gray-500">Snapshot (Off-chain)</span>
+                        </div>
+
+                        <div class="bg-white px-2 text-center group cursor-pointer">
+                            <div class="h-12 w-12 rounded-full bg-gray-200 group-hover:bg-brand-500 transition flex items-center justify-center mx-auto text-gray-500 group-hover:text-white">
+                                <i class="fa-solid fa-gavel"></i>
+                            </div>
+                            <span class="mt-2 block text-sm font-medium text-gray-900">Executable</span>
+                            <span class="block text-xs text-gray-500">Tally (On-chain)</span>
+                        </div>
+
+                        <div class="bg-white px-2 text-center group cursor-pointer">
+                            <div class="h-12 w-12 rounded-full bg-gray-200 group-hover:bg-brand-500 transition flex items-center justify-center mx-auto text-gray-500 group-hover:text-white">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <span class="mt-2 block text-sm font-medium text-gray-900">Timelock</span>
+                            <span class="block text-xs text-gray-500">2 Day Delay</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Finance & Compensation -->
+        <section id="finance" class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Financial Commitments</h2>
+                <p class="mt-2 text-gray-600">Standardized compensation ensures professional stewardship. Figures are annualized based on monthly rates.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="chart-container">
+                    <canvas id="compensationChart"></canvas>
+                </div>
+                
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold text-brand-800">Compensation Breakdown</h3>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 h-6 w-6 rounded-full bg-blue-500 mt-1"></div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-gray-900">Lead Steward</h4>
+                            <p class="text-gray-500">$5,500/month ($66k/yr). Higher rate reflects administrative burden and reporting duties.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 h-6 w-6 rounded-full bg-sky-400 mt-1"></div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-gray-900">Regular Steward</h4>
+                            <p class="text-gray-500">$4,000/month ($48k/yr). Focused on operational decision making.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 h-6 w-6 rounded-full bg-gray-300 mt-1"></div>
+                        <div class="ml-4">
+                            <h4 class="text-lg font-medium text-gray-900">Foundation Ops</h4>
+                            <p class="text-gray-500">~$41,200/yr. Covers registered office, secretary services, and Cayman Islands compliance fees.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 bg-yellow-50 border border-yellow-100 rounded-lg text-sm text-yellow-800">
+                        <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                        <strong>Double-Dipping Rule:</strong> Stewards cannot be salaried employees of ENS Labs while receiving DAO compensation.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Technical Roadmap -->
+        <section id="roadmap" class="mb-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-900">Technical Roadmap</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-brand-600 hover-card">
+                    <div class="text-brand-600 text-3xl mb-4"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Multi-Record Support</h3>
+                    <p class="text-gray-600 text-sm">Enhancing the resolution engine to natively support email, social handles, and verification hashes in a single lookup.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-brand-600 hover-card">
+                    <div class="text-brand-600 text-3xl mb-4"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="text-xl font-bold mb-2">CCIP-Read & L2</h3>
+                    <p class="text-gray-600 text-sm">A standard allowing ENS names to resolve data stored on Layer 2s or off-chain databases to drastically reduce gas costs.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-brand-600 hover-card">
+                    <div class="text-brand-600 text-3xl mb-4"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Mobile Integration</h3>
+                    <p class="text-gray-600 text-sm">Prioritizing native support in mobile wallets so users can register and manage names directly from their phones.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400 mb-4">Ethereum Name Service DAO</p>
+            <p class="text-sm text-gray-500">&copy; 2025 Generated Analysis. Data based on provided governance documentation.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts for Charts -->
+    <script>
+        // --- 1. Plotly: Quadratic Voting Cost Curve ---
+        const votes = Array.from({length: 11}, (_, i) => i); // 0 to 10
+        const costs = votes.map(v => v * v); // Quadratic cost
+
+        const trace1 = {
+            x: votes,
+            y: costs,
+            mode: 'lines+markers',
+            type: 'scatter',
+            name: 'Cost (Tokens)',
+            line: {color: '#6366f1', width: 3}, // Indigo-500
+            marker: {size: 8, color: '#4338ca'}
+        };
+
+        const layout = {
+            title: { text: '', font: {size: 16} },
+            xaxis: { title: 'Number of Votes Desired', gridcolor: '#f3f4f6' },
+            yaxis: { title: 'Token Cost', gridcolor: '#f3f4f6' },
+            margin: { t: 20, r: 20, b: 40, l: 50 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { family: 'Inter, sans-serif', color: '#374151' }
+        };
+
+        const config = { responsive: true, displayModeBar: false };
+        Plotly.newPlot('quadraticChart', [trace1], layout, config);
+
+
+        // --- 2. Chart.js: Annual Compensation Comparison ---
+        // Data derived from source: Lead ($66k), Regular ($48k), Foundation ($41.2k)
+        
+        // Helper to split long labels (Requirements 2. Mandatory Use)
+        function splitLabel(label) {
+            if (label.length > 16) {
+                return label.split(' '); // Simple split by space
+            }
+            return label;
+        }
+
+        const ctx = document.getElementById('compensationChart').getContext('2d');
+        const compChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    splitLabel('Lead Steward (Annual)'), 
+                    splitLabel('Regular Steward (Annual)'), 
+                    splitLabel('Foundation Ops (Annual)')
+                ],
+                datasets: [{
+                    label: 'Annual Cost (USDC/USD)',
+                    data: [66000, 48000, 41200],
+                    backgroundColor: [
+                        '#3b82f6', // Brand Blue
+                        '#38bdf8', // Sky Blue
+                        '#cbd5e1'  // Slate Gray
+                    ],
+                    borderRadius: 6,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            // REQUIRED Tooltip Config
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            },
+                            label: function(context) {
+                                return '$' + context.raw.toLocaleString();
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f3f4f6' },
+                        title: { display: true, text: 'USD Equivalent' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

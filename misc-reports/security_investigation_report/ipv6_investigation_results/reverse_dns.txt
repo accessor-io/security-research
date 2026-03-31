@@ -1,0 +1,20 @@
+
+; <<>> DiG 9.10.6 <<>> -x 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 45575
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;9.f.b.c.3.2.a.7.d.4.3.7.8.a.5.a.0.0.b.b.0.0.f.1.4.2.0.3.3.0.6.2.ip6.arpa. IN PTR
+
+;; AUTHORITY SECTION:
+4.2.0.3.3.0.6.2.ip6.arpa. 900	IN	SOA	dns101.comcast.net. hostmaster.comcast.com. 28 7200 300 604800 900
+
+;; Query time: 29 msec
+;; SERVER: 75.75.75.75#53(75.75.75.75)
+;; WHEN: Sat Nov 22 07:25:01 PST 2025
+;; MSG SIZE  rcvd: 177
+

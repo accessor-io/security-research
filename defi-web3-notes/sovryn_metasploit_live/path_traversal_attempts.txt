@@ -1,0 +1,209 @@
+PATH TRAVERSAL ATTACK ATTEMPTS - sovryn.app
+============================================
+Analysis Date: $(date)
+Target: sovryn.app staging/test infrastructure
+
+OBJECTIVE:
+----------
+Attempt to exploit path traversal vulnerabilities using the exposed file paths
+from authentication error disclosure:
+- /app/dist/errorHandlers/baseError.js
+- /app/dist/utils/genToken.js
+- /app/dist/utils/authenticateMiddleware.js
+
+ATTACK VECTORS TESTED:
+======================
+
+1. BASIC PATH TRAVERSAL
+------------------------
+Techniques:
+- ../etc/passwd
+- ../../etc/passwd
+- ../../../etc/passwd
+- Multiple ../ sequences
+
+2. ENCODED PATH TRAVERSAL
+--------------------------
+Techniques:
+- URL encoding: %2e%2e%2f
+- Double URL encoding: %252e%252e%252f
+- Mixed encoding
+- Unicode encoding
+
+3. ALTERNATIVE ENCODINGS
+-------------------------
+Techniques:
+- Double slashes: ....//
+- Null bytes: %00
+- Backslashes: ..\\
+- Mixed separators
+
+4. QUERY PARAMETER INJECTION
+------------------------------
+Techniques:
+- ?file=../../etc/passwd
+- ?path=../app/dist/utils/genToken.js
+- POST body injection
+
+5. DIRECT FILE ACCESS
+----------------------
+Techniques:
+- Direct access to exposed paths
+- Relative path access
+- Absolute path access
+
+TARGET FILES:
+=============
+1. System Files:
+   - /etc/passwd
+   - /etc/shadow
+   - /etc/hosts
+   - /proc/version
+
+2. Application Files (from error disclosure):
+   - /app/dist/utils/genToken.js
+   - /app/dist/utils/authenticateMiddleware.js
+   - /app/dist/errorHandlers/baseError.js
+
+3. Configuration Files:
+   - .env
+   - package.json
+   - config.json
+   - docker-compose.yml
+
+4. Source Code:
+   - Source files in /app/dist/
+   - Node modules
+   - Build artifacts
+
+ENDPOINTS TESTED:
+=================
+1. https://maintenance-mode.test.sovryn.app/maintenance
+2. https://indexer.staging.sovryn.app/v2/30/pools
+3. https://alpha-staging.sovryn.app
+
+RESULTS SUMMARY:
+================
+
+OVERALL RESULT: PATH TRAVERSAL NOT SUCCESSFUL
+----------------------------------------------
+All path traversal attempts were blocked or handled safely by the application.
+
+PROTECTION MECHANISMS IDENTIFIED:
+---------------------------------
+
+1. Cloudflare WAF Protection:
+   - Multiple path traversal attempts blocked with HTTP 400 Bad Request
+   - Cloudflare appears to detect and block malicious URL patterns
+   - Blocks various encoding techniques (URL encoding, double encoding)
+   - Response: "<html><head><title>400 Bad Request</title></head><body><center><h1>400 Bad Request</h1></center><hr><center>cloudflare</center></body></html>"
+
+2. Next.js SPA Routing:
+   - Staging web application (alpha-staging.sovryn.app) uses client-side routing
+   - Invalid paths return: "Sorry can't find that!"
+   - This is expected behavior for Next.js single-page applications
+   - No server-side file access through web routes
+
+3. API Validation:
+   - Maintenance API returns validation errors instead of file access
+   - Error: "Validation Error" with status 422
+   - No path traversal through API endpoints
+
+4. Indexer API:
+   - Returns JSON error responses: "Resource not found" or "Unsupported network"
+   - No file system access through API endpoints
+
+DETAILED RESULTS BY ENDPOINT:
+------------------------------
+
+1. MAINTENANCE MODE API (https://maintenance-mode.test.sovryn.app/maintenance):
+   - Basic traversal (../etc/passwd): Returns validation error (422)
+   - Encoded traversal (%2e%2e%2f): Returns validation error (422)
+   - Direct file access (/app/dist/utils/genToken.js): Returns validation error (422)
+   - Query parameters (?file=../../etc/passwd): Returns validation error (422)
+   - POST body injection: Returns validation error (422)
+   - Result: API validates input and rejects invalid requests, no file access
+
+2. INDEXER API (https://indexer.staging.sovryn.app):
+   - Basic traversal (/v2/30/pools/../../etc/passwd): Returns "Resource not found"
+   - Encoded traversal: Returns "Resource not found" or "Unsupported network"
+   - Result: API routes are strictly validated, no path traversal possible
+
+3. STAGING WEB APP (https://alpha-staging.sovryn.app):
+   - Basic traversal (../etc/passwd): Returns "Sorry can't find that!"
+   - Encoded traversal: Returns "Sorry can't find that!" or Cloudflare 400
+   - Direct file access (.env, package.json): Returns HTML (SPA routing)
+   - Result: Next.js SPA routing handles all requests, no server-side file access
+
+4. CLOUDFLARE PROTECTION:
+   - Many encoded traversal attempts blocked at Cloudflare level
+   - HTTP 400 Bad Request responses
+   - Blocks various encoding techniques
+   - Result: WAF effectively prevents path traversal attacks
+
+TECHNIQUES TESTED:
+------------------
+
+1. Basic Path Traversal:
+   - ../etc/passwd
+   - ../../etc/passwd
+   - ../../../etc/passwd
+   - Multiple ../ sequences (up to 30 levels)
+   - Result: All blocked or handled safely
+
+2. URL Encoding:
+   - %2e%2e%2f (../)
+   - %252e%252e%252f (double encoded ../)
+   - Mixed encoding
+   - Result: Cloudflare blocks most attempts
+
+3. Alternative Encodings:
+   - ....// (double slashes)
+   - ..%2f..%2f (encoded)
+   - Result: Blocked by Cloudflare or handled by application
+
+4. Query Parameters:
+   - ?file=../../etc/passwd
+   - ?path=../app/dist/utils/genToken.js
+   - Result: API validation errors, no file access
+
+5. POST Body Injection:
+   - {"file":"../../etc/passwd"}
+   - Result: Validation errors, no file access
+
+6. Direct File Access:
+   - /app/dist/utils/genToken.js
+   - /app/dist/errorHandlers/baseError.js
+   - .env
+   - package.json
+   - Result: No direct file access possible
+
+SECURITY ASSESSMENT:
+--------------------
+
+POSITIVE FINDINGS:
+- Cloudflare WAF effectively blocks path traversal attempts
+- Application validates input and rejects invalid requests
+- No direct file system access through web routes
+- API endpoints properly validate paths
+
+NEGATIVE FINDINGS:
+- Error messages still expose internal file paths (from previous analysis)
+- Stack traces reveal application structure (from previous analysis)
+- However, these do not enable actual file access
+
+RECOMMENDATIONS:
+----------------
+
+1. Continue using Cloudflare WAF protection
+2. Maintain strict input validation on all endpoints
+3. Consider removing file paths from error messages (already recommended)
+4. Implement rate limiting on error endpoints to prevent enumeration
+5. Regular security audits to ensure protection remains effective
+
+CONCLUSION:
+-----------
+Path traversal vulnerabilities are NOT present in the tested endpoints.
+The application and infrastructure (Cloudflare WAF) effectively prevent
+path traversal attacks through multiple layers of protection.
+

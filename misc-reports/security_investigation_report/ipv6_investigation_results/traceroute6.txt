@@ -1,0 +1,2 @@
+traceroute6 to 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9) from 2603:3024:1f00:bb00:410:993:2e4c:7be3, 64 hops max, 12 byte packets
+ 1  2603:3024:1f00:bb00:410:993:2e4c:7be3  3257.391 ms !A  3006.796 ms !A  3030.774 ms !A

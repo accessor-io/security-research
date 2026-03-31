@@ -1,0 +1,14 @@
+RHOSTS => sovryn.app
+VHOST => sovryn.app
+THREADS => 10
+[*] Scanned 1 of 6 hosts (16% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[*] Scanned 3 of 6 hosts (50% complete)
+[-] [2606:4700:20::ac43:445e] /robots.txt - No response
+[*] Scanned 4 of 6 hosts (66% complete)
+[-] [2606:4700:20::681a:b5] /robots.txt - No response
+[-] [2606:4700:20::681a:1b5] /robots.txt - No response
+[*] Scanned 6 of 6 hosts (100% complete)
+[*] Auxiliary module execution completed

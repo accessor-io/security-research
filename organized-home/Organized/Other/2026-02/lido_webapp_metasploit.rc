@@ -1,0 +1,203 @@
+workspace -a lido_webapp
+workspace lido_webapp
+
+setg RHOSTS
+setg RPORT 80
+setg VHOST
+setg THREADS 20
+
+echo ========================================
+echo LIDO WEB APPLICATION SECURITY TESTING
+echo Metasploit Suite - Verified Modules Only
+echo ========================================
+echo ""
+echo "SET TARGET BEFORE RUNNING:"
+echo "  setg RHOSTS lido.fi"
+echo "  setg VHOST lido.fi"
+echo "  setg RPORT 443"
+echo ""
+
+echo [*] Phase 1: Port Scanning
+use auxiliary/scanner/portscan/tcp
+set PORTS 80,443,8080,8443,3000,8000,9000
+run
+back
+
+echo [*] Phase 2: HTTP Service Information
+use auxiliary/scanner/http/http_version
+run
+back
+
+use auxiliary/scanner/http/http_header
+run
+back
+
+use auxiliary/scanner/http/options
+run
+back
+
+use auxiliary/scanner/http/title
+run
+back
+
+use auxiliary/scanner/http/verb_auth_bypass
+run
+back
+
+use auxiliary/scanner/http/http_put
+run
+back
+
+echo [*] Phase 3: SSL/TLS Assessment
+use auxiliary/scanner/ssl/ssl_version
+run
+back
+
+use auxiliary/scanner/http/cert
+run
+back
+
+echo [*] Phase 4: Directory and File Discovery
+use auxiliary/scanner/http/dir_scanner
+run
+back
+
+use auxiliary/scanner/http/brute_dirs
+run
+back
+
+use auxiliary/scanner/http/robots_txt
+run
+back
+
+use auxiliary/scanner/http/backup_file
+run
+back
+
+echo [*] Phase 5: File and Directory Enumeration
+use auxiliary/scanner/http/files_dir
+run
+back
+
+use auxiliary/scanner/http/prev_dir_same_name_file
+run
+back
+
+echo [*] Phase 6: Authentication Testing
+use auxiliary/scanner/http/http_login
+set USERNAME admin
+set PASS_FILE /usr/share/metasploit-framework/data/wordlists/http_default_pass.txt
+run
+back
+
+use auxiliary/scanner/http/trace_axd
+run
+back
+
+echo [*] Phase 7: SQL Injection Testing
+use auxiliary/scanner/http/blind_sql_query
+run
+back
+
+use auxiliary/scanner/http/error_sql_injection
+run
+back
+
+echo [*] Phase 8: XSS Testing
+use auxiliary/scanner/http/xpath
+run
+back
+
+echo [*] Phase 9: Path Traversal
+use auxiliary/scanner/http/http_traversal
+run
+back
+
+echo [*] Phase 10: File Inclusion
+use auxiliary/scanner/http/dir_listing
+run
+back
+
+echo [*] Phase 11: Information Disclosure
+use auxiliary/scanner/http/trace
+run
+back
+
+use auxiliary/scanner/http/webdav_scanner
+run
+back
+
+echo [*] Phase 12: CMS Detection
+use auxiliary/scanner/http/wordpress_scanner
+run
+back
+
+use auxiliary/scanner/http/drupal_scanner
+run
+back
+
+echo [*] Phase 13: WebDAV Testing
+use auxiliary/scanner/http/webdav_website_content
+run
+back
+
+echo [*] Phase 14: Host Header Injection
+use auxiliary/scanner/http/host_header_injection
+run
+back
+
+echo [*] Phase 15: Git Repository Scanner
+use auxiliary/scanner/http/git_scanner
+run
+back
+
+echo [*] Phase 16: Subversion Scanner
+use auxiliary/scanner/http/svn_scanner
+run
+back
+
+echo [*] Phase 17: Log4Shell Scanner
+use auxiliary/scanner/http/log4shell_scanner
+run
+back
+
+echo [*] Phase 18: MS15-034 Scanner
+use auxiliary/scanner/http/ms15_034_http_sys_memory_dump
+run
+back
+
+echo [*] Phase 19: Open Proxy Detection
+use auxiliary/scanner/http/open_proxy
+run
+back
+
+echo [*] Phase 20: DNS Enumeration
+use auxiliary/gather/dns_enum
+run
+back
+
+echo [*] Phase 21: Certificate Transparency
+use auxiliary/gather/certificate_transparency
+run
+back
+
+echo [*] Phase 22: Final Data Collection
+hosts
+services
+loot
+creds
+notes
+
+echo ""
+echo ========================================
+echo SCAN COMPLETE
+echo ========================================
+echo ""
+echo "Review results:"
+echo "  hosts -l"
+echo "  services -p 80,443"
+echo "  loot"
+echo "  creds"
+echo "  notes"
+echo ""
+

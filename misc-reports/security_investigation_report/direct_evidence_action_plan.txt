@@ -1,0 +1,217 @@
+DIRECT EVIDENCE ACTION PLAN: IP ADDRESSES TO MAKAYLA ALLISA FENNELL
+====================================================================
+
+CRITICAL PATH TO DIRECT EVIDENCE:
+==================================
+
+PATH 1: COMCAST SUBPOENA (HIGHEST PRIORITY)
+--------------------------------------------
+This is the MOST DIRECT path to evidence.
+
+IP Addresses to Subpoena:
+- 73.15.155.38 (San Francisco, Comcast)
+- 98.51.0.114 (San Jose, Comcast - mobile)
+- 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9 (SF IPv6, Comcast)
+
+What to Request:
+1. Account holder name for each IP at time of attack
+2. Service address (where service is installed)
+3. Billing address
+4. Phone numbers on account
+5. Email addresses on account
+6. Payment method (credit card, bank account)
+7. Account creation date
+8. Account status
+
+Cross-Reference Check:
+- Does account holder name = "Makayla Allisa Fennell"?
+- Does account holder name = "Michael Albert Fennell"?
+- Does service address = "2304 Warfield Wy C, San Jose CA 95122"?
+- Does service address = "765 Geary Street, San Francisco"?
+- Does phone number = "415-799-1189" or "831-295-8951"?
+- Does billing address match known addresses?
+
+IF MATCH FOUND = DIRECT EVIDENCE
+
+PATH 2: VERIZON SUBPOENA (HIGH PRIORITY)
+----------------------------------------
+This connects to the Instacart fraud attack.
+
+IP Address: 174.202.102.205
+Date/Time: October 11, 2025, 10:21 PM (Eastern Time for Indiana)
+Location: Indianapolis, Indiana (Verizon Mobile)
+
+What to Request:
+1. Account holder name for IP at that date/time
+2. Cell tower location (precise GPS coordinates)
+3. Device IMEI number
+4. Phone number associated with device
+5. Billing address
+6. Account creation date
+7. Device type/model
+
+Cross-Reference Check:
+- Does account holder = "Makayla Allisa Fennell"?
+- Does billing address match known addresses?
+- Does phone number match known numbers?
+- Does cell tower location match known addresses?
+
+IF MATCH FOUND = DIRECT EVIDENCE
+
+PATH 3: PROPERTY RECORDS VERIFICATION
+--------------------------------------
+This verifies address connections.
+
+Address 1: 2304 Warfield Wy C, San Jose CA 95122
+- Check property records (owner/tenant)
+- Check utility records (Comcast, electricity, water)
+- Check voter registration
+- Check DMV records
+
+Address 2: 765 Geary Street, San Francisco CA
+- Check property records (owner/tenant)
+- Check utility records (Comcast, electricity, water)
+- Check voter registration
+- Check DMV records
+
+Cross-Reference:
+- Is "Makayla Allisa Fennell" on property records?
+- Is "Michael Albert Fennell" on property records?
+- Does Comcast show service at these addresses?
+- Do IP attacks come from Comcast accounts at these addresses?
+
+IF ALL MATCH = DIRECT EVIDENCE
+
+PATH 4: INSTACART/DOCUSIGN SUBPOENA
+------------------------------------
+This connects to the fraud attack.
+
+From Instacart Attack:
+- Fake name: Timothy Beasley
+- Fake email: timbeasley620@gmail.com
+- IP: 174.202.102.205
+- Device: Mobile
+- Signature: Drawn on device
+
+What to Request from Instacart:
+1. Account information (your account that was compromised)
+2. IP logs for all access
+3. Device information
+4. Payment information used
+5. All account activity
+
+What to Request from DocuSign:
+1. Signature metadata
+2. Device fingerprint
+3. IP information
+4. Account details
+5. All available metadata
+
+Cross-Reference:
+- Does device IMEI match Verizon device?
+- Does payment information match known accounts?
+- Does signature analysis reveal anything?
+- Does device fingerprint match other attacks?
+
+PATH 5: GMAIL INVESTIGATION
+---------------------------
+This investigates the fake email.
+
+Email: timbeasley620@gmail.com
+
+What to Request:
+1. Account creation IP address
+2. Account creation date
+3. Recovery email address
+4. Recovery phone number
+5. Account activity logs
+6. All IP addresses used to access account
+
+Cross-Reference:
+- Does creation IP match known attack IPs?
+- Does recovery phone match known numbers?
+- Does recovery email reveal real identity?
+- Does account activity show connections?
+
+IMMEDIATE ACTIONS (TODAY):
+==========================
+
+1. FILE POLICE REPORT:
+   - Include all IP addresses
+   - Include all timestamps
+   - Include court records (Makayla Allisa Fennell)
+   - Include known addresses
+   - Include phone numbers
+   - Include Instacart fraud evidence
+   - Request subpoenas for Comcast and Verizon
+
+2. REQUEST PROPERTY RECORDS:
+   - San Francisco Assessor's Office (765 Geary Street)
+   - San Jose Assessor's Office (2304 Warfield Wy)
+   - Request owner/tenant records
+   - Request utility records
+
+3. CONTACT COMCAST ABUSE:
+   - Email: abuse@comcast.net
+   - Phone: +1-888-565-4329
+   - Report IPs: 73.15.155.38, 98.51.0.114
+   - Request account information (may require subpoena)
+
+4. CONTACT VERIZON ABUSE:
+   - Report IP: 174.202.102.205
+   - Date: October 11, 2025, 10:21 PM
+   - Request account information (may require subpoena)
+
+LEGAL BASIS FOR SUBPOENAS:
+==========================
+
+1. Computer Fraud and Abuse Act (18 U.S.C. § 1030)
+2. California Penal Code § 502 (Computer Crimes)
+3. Identity Theft (18 U.S.C. § 1028)
+4. Wire Fraud (18 U.S.C. § 1343)
+5. Unauthorized Access to Protected Computer Systems
+
+EXPECTED TIMELINE:
+==================
+
+Week 1:
+- Police report filed
+- Subpoenas requested
+- Property records requested
+
+Week 2-3:
+- Subpoenas executed
+- Comcast provides account information
+- Verizon provides account information
+- Property records received
+
+Week 4:
+- Cross-reference all data
+- Direct evidence identified
+- Criminal charges filed
+
+BEST CASE SCENARIO:
+===================
+
+Comcast Response:
+- IP 98.51.0.114 account holder: Makayla Allisa Fennell
+- Service address: 2304 Warfield Wy C, San Jose CA 95122
+- Phone: 415-799-1189
+- Billing address matches court records
+= DIRECT EVIDENCE CONFIRMED
+
+Verizon Response:
+- IP 174.202.102.205 account holder: Makayla Allisa Fennell
+- Billing address matches known address
+- Phone number matches known number
+- Cell tower location matches address
+= DIRECT EVIDENCE CONFIRMED
+
+Property Records:
+- Makayla Allisa Fennell listed at 2304 Warfield Wy C
+- Comcast service at that address
+- IP attacks from that Comcast account
+= DIRECT EVIDENCE CONFIRMED
+
+THIS IS THE PATH TO DIRECT EVIDENCE!
+

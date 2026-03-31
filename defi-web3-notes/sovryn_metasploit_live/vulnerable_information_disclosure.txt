@@ -1,0 +1,320 @@
+VULNERABLE INFORMATION DISCLOSURE ANALYSIS - sovryn.app
+========================================================
+Analysis Date: $(date)
+Source: Deep investigation of testing infrastructure and API endpoints
+
+CRITICAL FINDINGS:
+==================
+
+1. MAINTENANCE MODE API - COMPLETE FEATURE FLAG EXPOSURE
+--------------------------------------------------------
+Endpoint: https://maintenance-mode.test.sovryn.app/maintenance
+Status: PUBLICLY ACCESSIBLE
+Risk Level: HIGH
+
+Exposed Information:
+- Total Features: 140
+- Features in Maintenance: 0 (all features active)
+- Admin Visibility Flags: All 140 features marked with showInAdmin: true
+- Feature Groups: 18 groups exposed
+  * NULL, D2, D2-Staking, Fixed-interest-loans, Bridge, Rewards
+  * Lend/Borrow, Funding, AMM, Perpetuals, D2-Convert
+  * D2-Runes-Bridge, Trading, Boltz, Staking, Market making
+  * D2-Rewards, BOB
+
+Vulnerable Data:
+- Complete application architecture revealed
+- All feature names and internal identifiers
+- Feature creation/update timestamps (development timeline)
+- Admin-only features exposed
+- Feature grouping reveals system design
+
+Security Impact:
+- Origins can map entire application structure
+- Identify admin features and capabilities
+- Understand feature dependencies
+- Plan targeted attacks on specific features
+- Discover hidden/experimental features
+
+2. INDEXER API - FINANCIAL DATA EXPOSURE
+-----------------------------------------
+Endpoints:
+- https://indexer.staging.sovryn.app/v2/30/pools
+- https://indexer.staging.sovryn.app/v2/30/tokens/all
+- https://indexer.staging.sovryn.app/v2/60808/pools
+- https://indexer.staging.sovryn.app/v2/60808/tokens/all
+- https://indexer.staging.sovryn.app/legacy/cmc/tvl
+- https://indexer.staging.sovryn.app/legacy/cmc/summary
+- https://indexer.staging.sovryn.app/tokens
+- https://indexer.staging.sovryn.app/sdex/volume
+
+Status: PUBLICLY ACCESSIBLE (No Authentication Required)
+Risk Level: MEDIUM-HIGH
+
+Exposed Financial Data:
+
+Pool Data (RSK Network - Chain ID 30):
+- 13 pools exposed
+- All pools have zero APR (potential issue)
+- Contract addresses (legacyIdentifier, identifier)
+- Smart token addresses
+- Liquidity data (baseLiquidity, quoteLiquidity)
+- Trading volumes (baseVolume, quoteVolume, daily volumes)
+- Fee structures
+- Token metadata (symbols, names, addresses, decimals)
+- Price data
+
+Token Data:
+- 18 tokens on RSK network exposed
+- Token addresses, symbols, names
+- USD prices (real-time pricing data)
+- Price update timestamps
+- Tradeability flags
+- Spam detection flags
+- Logo URLs (GitHub repository paths)
+
+Trading Volume Data (/sdex/volume):
+- Trading pairs with contract addresses
+- Base and quote symbols
+- Trading volumes (base and quote)
+- USD volume conversions
+- Price change percentages (24h, weekly)
+- High/low prices
+- Last trade prices
+- Total volume USD: $229,201.40
+
+Token List (/tokens):
+- 35+ tokens across multiple chains (30, 60808)
+- Complete token metadata
+- Cross-chain token information
+- Price data with timestamps
+- Chain-specific token addresses
+
+Security Impact:
+- Financial data can be used for market manipulation
+- Contract addresses enable targeted attacks
+- Volume data reveals trading patterns
+- Price data can be scraped for competitive intelligence
+- Token addresses enable smart contract analysis
+
+3. STAGING ENVIRONMENT - CODE VERSION EXPOSURE
+----------------------------------------------
+Endpoint: https://alpha-staging.sovryn.app
+Status: PUBLICLY ACCESSIBLE
+Risk Level: MEDIUM
+
+Exposed Information:
+- Git Commit Hash: d78a68a9c45ba288f9fa9c48d5478568f5a24313
+- Commit Status: Not found in public GitHub repository
+  * Possible private repository
+  * Different branch
+  * Force-pushed/deleted commit
+- Different code version than production
+- Tiledesk Project ID: 6630fec533185b00131a4ebd (same as production)
+
+Security Impact:
+- Different code versions may have different vulnerabilities
+- Commit hash can be used to identify code changes
+- Staging environment may have debug features enabled
+- Code differences reveal development priorities
+
+4. API ERROR MESSAGES - INFORMATION DISCLOSURE
+-----------------------------------------------
+Endpoints Tested:
+- https://indexer.staging.sovryn.app/v2/30/pools (POST request)
+- https://fastbtc.test.sovryn.app (POST with invalid data)
+
+Error Messages Exposed:
+- "chainId is required" - Reveals API parameter structure
+- "Transport unknown" - Reveals internal transport mechanism
+- "Cannot POST /v2/30/pools" - Reveals HTTP method restrictions
+- Validation errors expose required fields
+
+Security Impact:
+- Error messages reveal API structure
+- Help origins understand API endpoints
+- Reveal validation logic
+- Aid in API enumeration
+
+5. SERVICE STATUS ENDPOINTS
+----------------------------
+Endpoints:
+- https://graph-wrapper.test.sovryn.app
+- https://notify.test.sovryn.app/
+
+Status: PUBLICLY ACCESSIBLE
+Response: "Sovryn Graph Wrapper Service Running. Stay Sovryn."
+Risk Level: LOW-MEDIUM
+
+Exposed Information:
+- Service names and status
+- Infrastructure components
+- Service availability
+
+Security Impact:
+- Reveals infrastructure components
+- Can be used for service enumeration
+- May aid in DoS targeting
+
+6. CONSOLE LOG STATEMENTS
+---------------------------
+Location: Staging environment HTML source
+Status: EXPOSED IN CLIENT CODE
+Risk Level: LOW
+
+Exposed Information:
+- console.log("Sovryn-frontend commit:")
+- console.log("d78a68a9c45ba288f9fa9c48d5478568f5a24313")
+- console.error calls in JavaScript
+
+Security Impact:
+- Debug information exposed
+- Commit hashes visible in browser console
+- May reveal development practices
+
+7. API KEY REFERENCES IN CODE
+------------------------------
+Location: Staging JavaScript bundle
+Status: VARIABLE NAMES ONLY (No actual keys)
+Risk Level: LOW
+
+Found References:
+- API_KEY (multiple occurrences)
+- Token (multiple occurrences)
+- These are variable names, not actual credentials
+
+Security Impact:
+- Variable names reveal code structure
+- No actual keys exposed (unlike production)
+
+AGGREGATED RISK ASSESSMENT:
+===========================
+
+HIGH RISK:
+----------
+1. Maintenance Mode API - Complete feature flag exposure
+   - 140 features exposed
+   - Admin visibility flags revealed
+   - Application architecture mapped
+
+2. Indexer API - Financial data exposure
+   - Real-time pricing data
+   - Trading volumes
+   - Contract addresses
+   - Liquidity information
+
+MEDIUM RISK:
+------------
+3. Staging Environment Access
+   - Different code version
+   - Commit hash exposure
+   - Potential debug features
+
+4. API Error Messages
+   - API structure revealed
+   - Validation logic exposed
+
+LOW RISK:
+---------
+5. Service Status Endpoints
+6. Console Log Statements
+7. API Key Variable Names
+
+ATTACK SCENARIOS:
+=================
+
+1. FEATURE FLAG MANIPULATION
+-----------------------------
+- Origin studies maintenance mode API
+- Identifies admin features
+- Attempts to access admin endpoints
+- Tests feature flag bypasses
+
+2. FINANCIAL DATA EXPLOITATION
+-------------------------------
+- Scrape pricing data for market manipulation
+- Analyze trading volumes for patterns
+- Target high-volume pools for attacks
+- Use contract addresses for smart contract analysis
+
+3. STAGING ENVIRONMENT EXPLOITATION
+------------------------------------
+- Compare staging vs production code
+- Identify vulnerabilities in staging
+- Test exploits on staging before production
+- Access debug features if enabled
+
+4. API ENUMERATION
+-------------------
+- Use error messages to map API structure
+- Identify all available endpoints
+- Test parameter injection
+- Discover undocumented endpoints
+
+RECOMMENDATIONS:
+================
+
+IMMEDIATE ACTIONS:
+------------------
+1. RESTRICT MAINTENANCE MODE API
+   - Implement authentication (API key, JWT, IP whitelist)
+   - Remove from public access
+   - Rate limit requests
+   - Log all access attempts
+
+2. PROTECT INDEXER API
+   - Implement API key authentication
+   - Rate limit based on IP/user
+   - Remove sensitive financial data from staging
+   - Sanitize error messages
+
+3. SECURE STAGING ENVIRONMENT
+   - Implement VPN or IP whitelist
+   - Remove commit hashes from client code
+   - Disable debug features
+   - Use different domain/subdomain
+
+4. SANITIZE ERROR MESSAGES
+   - Remove detailed validation errors
+   - Use generic error messages
+   - Don't reveal API structure
+   - Log detailed errors server-side only
+
+SHORT-TERM ACTIONS:
+-------------------
+5. Remove console.log statements from production builds
+6. Implement API versioning
+7. Add request logging and monitoring
+8. Review all public endpoints for information disclosure
+
+LONG-TERM ACTIONS:
+------------------
+9. Implement API gateway with authentication
+10. Separate staging/test infrastructure from public access
+11. Regular security audits of API endpoints
+12. Implement data classification and access controls
+
+NEXT STEPS FOR TESTING:
+=======================
+
+1. Test maintenance mode API for authentication bypass
+2. Attempt to modify feature flags via API
+3. Test indexer API for SQL injection or other vulnerabilities
+4. Analyze contract addresses for known vulnerabilities
+5. Test staging environment for debug endpoints
+6. Attempt to access admin features identified in feature flags
+7. Test API endpoints for rate limiting bypass
+8. Analyze error messages for additional information disclosure
+
+
+
+
+
+
+
+
+
+
+
+
+

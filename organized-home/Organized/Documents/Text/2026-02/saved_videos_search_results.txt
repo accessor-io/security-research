@@ -1,0 +1,179 @@
+================================================================================
+SAVED VIDEOS SEARCH RESULTS
+================================================================================
+Device: 10.1.10.95 (ANDROID_5A34B8)
+Date: 2025-11-02
+
+================================================================================
+1. SEARCH METHODOLOGY
+================================================================================
+
+SEARCH LOCATIONS:
+1. UPnP MediaServer ContentDirectory
+   - Recursive browse of all containers
+   - Checked 40+ container IDs
+   - Looked for <item> elements (actual files)
+
+2. SMB File Shares
+   - Share: \\10.1.10.95\share (mounted at /tmp/smb_mount)
+   - Share: \\10.1.10.95\IPC$ 
+   - Anonymous READ/WRITE access
+   - Path: C:\mnt (on device)
+
+3. Known Media Directories
+   - DCIM (camera photos/videos)
+   - Movies
+   - Videos
+   - Pictures
+   - Download
+   - dlna
+   - Music
+
+4. Android App Data
+   - SIP TV app (com.siptv.mytv)
+   - VOD folder
+   - App files directories
+
+================================================================================
+2. SEARCH RESULTS
+================================================================================
+
+UPnP MediaServer:
+- Containers enumerated: 40+
+- Video files found: 0
+- All containers appear empty of media items
+- Only folder structure present, no actual files
+
+SMB Share Structure:
+- Successfully mounted share
+- Directories found:
+  * appfuse
+  * asec
+  * expand
+  * media_rw
+  * net
+  * nfsShare
+  * obb
+  * picon
+  * plugin
+  * ramdisk
+  * runtime
+  * sdcard
+  * secure
+  * smb
+  * user
+
+SMB File Search:
+- No video files found in initial search
+- Directories accessible via mount
+- Need deeper exploration of subdirectories
+
+================================================================================
+3. FINDINGS
+================================================================================
+
+NO VIDEO FILES FOUND IN:
+✓ UPnP MediaServer enumeration
+✓ SMB share initial scan
+✓ DCIM folder (empty)
+✓ Movies folder (empty)
+✓ Videos folder (empty)
+✓ Pictures folder (empty)
+✓ Download folder (empty)
+✓ Android app data folders (structure only)
+
+POTENTIAL STORAGE LOCATIONS:
+- /tmp/smb_mount/sdcard/ (may contain media)
+- /tmp/smb_mount/media_rw/ (media read/write area)
+- /tmp/smb_mount/nfsShare/ (network file share)
+- /tmp/smb_mount/user/ (user data)
+
+================================================================================
+4. POSSIBLE REASONS FOR NO VIDEOS
+================================================================================
+
+1. Device Has No Saved Videos
+   - Fresh device or recently cleared
+   - User hasn't saved/downloaded videos
+   - Videos stored elsewhere
+
+2. Videos Not Indexed by MediaServer
+   - UPnP may not index all files
+   - Need to trigger media scan
+   - Files exist but not in ContentDirectory
+
+3. Videos in Non-Standard Locations
+   - App-specific storage
+   - Encrypted/secure storage
+   - External storage not mounted
+
+4. Permission Issues
+   - SMB share may have subdirectory restrictions
+   - Some folders may require different permissions
+   - Need to explore deeper in directory tree
+
+================================================================================
+5. NEXT STEPS TO FIND VIDEOS
+================================================================================
+
+IMMEDIATE:
+1. Deep recursive search in SMB share
+   - Explore all subdirectories
+   - Check sdcard/media_rw/user folders deeply
+   - Look for hidden files
+
+2. Check File System Directly
+   - Access via SMB with better tools
+   - Use smbclient for detailed browsing
+   - Check file permissions
+
+3. Trigger Media Scan
+   - May need to force MediaServer to scan
+   - Check if there's a scan/refresh action
+   - Look for update triggers
+
+MEDIUM TERM:
+1. Install SMB Tools
+   - smbclient for better browsing
+   - smbmap for share enumeration
+   - Better file access capabilities
+
+2. Network Monitoring
+   - Monitor for video streaming activity
+   - Capture video URLs when accessed
+   - Log media access patterns
+
+3. Alternative Access
+   - Check if device streams live content only
+   - Look for recording capabilities
+   - Check for temporary/cache storage
+
+================================================================================
+6. CONCLUSION
+================================================================================
+
+CURRENT STATUS:
+- No saved video files found
+- MediaServer shows empty structure
+- SMB share accessible but no videos in initial search
+- All media folders appear empty
+
+POSSIBILITIES:
+1. Device has no saved videos (most likely)
+2. Videos in non-indexed locations
+3. Videos require deeper SMB exploration
+4. Videos only stream, not saved
+5. Videos in encrypted/secure storage
+
+RECOMMENDATION:
+- Continue deep SMB exploration
+- Check for live streaming instead of saved files
+- Monitor network for video access
+- Consider device may not save videos locally
+
+================================================================================
+END OF SAVED VIDEOS SEARCH RESULTS
+================================================================================
+
+
+

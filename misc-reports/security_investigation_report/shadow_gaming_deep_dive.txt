@@ -1,0 +1,174 @@
+DEEP DIVE - SHADOW GAMING IP: 66.51.117.186
+============================================
+
+IP: 66.51.117.186
+ISP: Shadow (AS396919)
+Location: Portland, OR (datacenter)
+Type: Cloud Gaming / Proxy Service
+
+SHADOW GAMING COMPANY INFO:
+===========================
+Corporate Address: 600 California St, San Francisco, CA 94108
+Phone: +1-650-597-2177
+Email: network@shadow.tech
+Website: shadow.tech
+
+CRITICAL CONNECTION:
+====================
+Shadow Gaming HQ is in San Francisco (600 California St)
+- Same city as attack IPs (73.15.155.38 in SF)
+- Same city as suspect address (765 Geary Street, SF)
+- Same city as phone number (415-799-1189)
+- Distance: ~1 mile from suspect address
+
+This suggests:
+- Origin might be local SF customer of Shadow
+- Using Shadow cloud gaming service as proxy
+- Shadow's infrastructure is in Portland, but HQ/customers in SF
+
+INVESTIGATION VALUE:
+====================
+- Shadow can be subpoenaed for customer using this IP
+- Customer location (if in SF, strengthens case)
+- Billing information
+- Account details
+- Service address
+
+LEGAL JURISDICTION:
+===================
+- Shadow HQ in SF = local jurisdiction
+- Can subpoena from SF courts
+- Easier than international companies
+
+
+DETAILED ANALYSIS:
+==================
+
+IP: 66.51.117.186
+Network: 66.51.116.0/22 (1,024 addresses)
+ASN: AS396919 (Shadow)
+Location: Portland, OR 97204 (datacenter)
+Coordinates: 45.5234°N, 122.6762°W
+Timezone: America/Los_Angeles (PST/PDT)
+
+WHOIS INFORMATION:
+==================
+Organization: Shadow (SU-645)
+Address: 600 California St, San Francisco, CA 94108
+Registered: 2021-10-08
+Last Updated: 2024-12-20
+Tech Contact: Cedric Maunoury (cedric.maunoury@shadow.tech)
+Network Contact: network@shadow.tech
+
+TRACEROUTE ANALYSIS:
+====================
+From your location (Petaluma) to Shadow (Portland):
+
+1. 10.1.10.1 [AS0] - Your gateway
+2. 96.120.89.201 [AS7922] - Comcast
+3. 96.108.161.73 [AS7922] - Comcast
+4. 68.87.193.133 [AS33651] - Level 3/CenturyLink
+5. 96.110.41.113 [AS7922] - Comcast
+6. 96.110.33.94 [AS7922] - Comcast
+7. 142.44.208.141 [AS16276] - OVH (Shadow's infrastructure)
+
+Routing: Bay Area → Regional → Portland
+Latency: 13-67ms (regional routing, normal)
+
+REVERSE DNS:
+============
+No reverse DNS record (common for datacenter IPs)
+
+CRITICAL FINDINGS:
+==================
+
+1. SHADOW HQ IN SF:
+   - Corporate address: 600 California St, SF 94108
+   - Same city as all other evidence
+   - ~1 mile from suspect address (765 Geary)
+   - Local jurisdiction for subpoenas
+
+2. INFRASTRUCTURE LOCATION:
+   - IP is in Portland datacenter
+   - But company HQ and customers in SF
+   - Origin likely SF-based customer
+
+3. NETWORK ROUTING:
+   - Routes through Comcast (your ISP)
+   - Regional routing (Bay Area to Portland)
+   - Normal latency for distance
+
+4. INVESTIGATION VALUE:
+   - Can subpoena Shadow for customer records
+   - Customer location (if SF, confirms local origin)
+   - Billing address
+   - Service address
+   - Account information
+
+5. LEGAL ADVANTAGE:
+   - Shadow HQ in SF = local jurisdiction
+   - Easier to subpoena than international companies
+   - Can serve subpoena at corporate address
+
+SUBPOENA INFORMATION:
+=====================
+
+For Law Enforcement:
+- Company: Shadow
+- Address: 600 California St, San Francisco, CA 94108
+- Contact: network@shadow.tech
+- Phone: +1-650-597-2177
+- IP to investigate: 66.51.117.186
+- Date range: [INSERT ATTACK DATES]
+- Request: Customer account information, billing address, service address
+
+WHAT TO REQUEST:
+- Customer account holder name
+- Billing address
+- Service address (where customer connects from)
+- Account creation date
+- Payment method
+- Any other account details
+
+CROSS-REFERENCE:
+================
+If Shadow customer is in SF:
+- Matches attack IP location (73.15.155.38 in SF)
+- Matches suspect address (765 Geary, SF)
+- Matches phone number (415-799-1189, SF)
+- Confirms local origin hypothesis
+
+If Shadow customer is remote:
+- Using Shadow to proxy from remote location
+- But other evidence still points to SF
+- Could be accomplice or compromised account
+
+
+INFRASTRUCTURE DETAILS:
+=======================
+Shadow uses OVH (AS16276) for infrastructure:
+- OVH is major cloud provider
+- Datacenter in Portland
+- Shadow rents infrastructure from OVH
+- IP routes through OVH to Shadow's service
+
+This means:
+- Shadow doesn't own the datacenter
+- They lease infrastructure from OVH
+- Customer connects to Shadow service hosted on OVH
+- Shadow has customer records, not OVH
+
+INVESTIGATION STRATEGY:
+=======================
+1. Subpoena Shadow (not OVH) for customer records
+2. Shadow has customer account information
+3. OVH only has infrastructure, not customer data
+4. Focus on Shadow's customer database
+
+KEY QUESTION:
+=============
+When origin used 66.51.117.186, who was the Shadow customer?
+- If customer is in SF → Strong evidence of local origin
+- If customer is remote → Still need to investigate
+- Customer location is critical piece of evidence
+

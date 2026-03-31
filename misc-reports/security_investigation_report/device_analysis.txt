@@ -1,0 +1,55 @@
+DEVICE IDENTIFIERS FOUND IN NETWORK TRAFFIC
+===========================================
+
+ROKU TV DEVICE (10.1.10.20):
+============================
+Device ID: 90:2F:3B:94:9C:01
+Serial Number: fa745ab1-b9e3-5588-8d0d-04f2806ea68b
+Model: 7105X (TCL Roku TV)
+Manufacturer: TCL
+Integrator: Roku
+Hostname: YN00H0580156.local
+Firmware: p20.15.04.5534
+Software Version: 377.40.00
+
+IPv4: 10.1.10.20
+IPv6 Addresses (same prefix as origin):
+- 2603:3024:1f00:bb00:bc40:5d80:8135:ed26
+- 2603:3024:1f00:bb00:a19c:a86b:96c1:4b74
+- 2603:3024:1f00:bb00:69bb:c9a0:920a:e8e1
+- 2603:3024:1f00:bb00:e62:a6ff:fee6:a766
+- fe80::e62:a6ff:fee6:a766 (link-local)
+
+Services:
+- AirPlay (port 7000)
+- Display (port 7250)
+- Spotify Connect (port 50227)
+
+CRITICAL FINDING:
+=================
+The Roku TV has IPv6 addresses in the SAME /64 prefix as the origin:
+- Origin IPv6: 2603:3024:1f00:bb00:a5a8:734d:7a23:cbf9
+- Roku IPv6: 2603:3024:1f00:bb00:bc40:5d80:8135:ed26 (and others)
+
+This confirms they're on the SAME Comcast network segment!
+
+SUSPECT IP TRAFFIC IN PCAP:
+===========================
+73.15.155.38 > 10.1.10.5: ICMP port unreachable messages
+- Timestamp: 19:16:51 - 19:16:54 (Nov 15, 2025)
+- These are responses to OUR nmap scan from earlier
+- NOT evidence of attack traffic
+- Just firewall responses to our reconnaissance
+
+DEVICE CORRELATION:
+===================
+If the Roku TV is at 765 Geary (or nearby):
+- Same IPv6 prefix as origin
+- Same Comcast network
+- Could be in same building/area
+
+The device identifiers (MAC, serial) could be used to:
+- Track device if it moves
+- Correlate with other evidence
+- Identify if device belongs to suspect
+

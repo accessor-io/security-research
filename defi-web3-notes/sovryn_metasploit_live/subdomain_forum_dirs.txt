@@ -1,0 +1,13 @@
+RHOSTS => forum.sovryn.app
+VHOST => forum.sovryn.app
+THREADS => 20
+[*] Detecting error code
+[*] Detecting error code
+[*] Using code '301' as not found for 184.104.178.43
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 1 of 2 hosts (50% complete)
+[*] Scanned 2 of 2 hosts (100% complete)
+[*] Auxiliary module execution completed

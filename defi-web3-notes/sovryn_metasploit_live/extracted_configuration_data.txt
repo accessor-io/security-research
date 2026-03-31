@@ -1,0 +1,451 @@
+EXTRACTED CONFIGURATION DATA - sovryn.app
+==========================================
+Extraction Date: $(date)
+Source: https://sovryn.app and related endpoints
+
+NETWORK CONFIGURATION:
+=====================
+
+Chain IDs Discovered:
+- Chain ID 30: RSK (Rootstock) Network
+- Chain ID 60808: BOB (BitcoinOS) Network
+
+RPC Endpoints:
+- https://rsk-live.sovryn.app/rpc (RSK Mainnet)
+- https://rpc.gobob.xyz/ (BOB Network)
+- https://ethereum-rpc.publicnode.com/ (Ethereum Public RPC)
+
+API Endpoints:
+- https://indexer.sovryn.app (Main Indexer API)
+  * /v2/30/pools (RSK pools)
+  * /v2/30/tokens/all (RSK tokens)
+  * /v2/60808/pools (BOB pools)
+  * /v2/60808/tokens/all (BOB tokens)
+  * /legacy/cmc/tvl (TVL data)
+  * /legacy/cmc/summary (Summary data)
+  * /tokens (Token list)
+  * /sdex/volume (Trading volume)
+- https://backend.sovryn.app (Backend API)
+  * /redash/310/results.json (Analytics/Redash integration)
+- https://amm-apy.sovryn.app (AMM APY Calculator)
+  * /amm (AMM pool data)
+- https://maintenance-mode.sovryn.app/maintenance (Maintenance status)
+
+POOL CONTRACT ADDRESSES (Chain ID 30 - RSK):
+============================================
+
+Bancor Pool Contracts:
+- 0x4531dd0f24d204c08b251084e12ce3d3e70dd03e - WBTC/POWA Pool (Legacy ID)
+- 0xd715192612f03d20bae53a5054af530c9bb0fa3f - WBTC/DOC Pool
+- 0x448c2474b255576554eed36c24430ccfac131ce3 - WBTC/RUSDT Pool
+- 0x26463990196b74ad5644865e4d4567e4a411e065 - WBTC/BPRO Pool
+- 0xe76ea314b32fcf641c6c57f14110c5baa1e45ff4 - WBTC/SOV Pool
+- 0xe321442dc4793c17f41fe3fb192a856a4864ceaf - WBTC/MOC Pool
+
+Smart Token Contracts:
+- 0xbfd61419d30650fd943855b2bbe4c2a2e54857f9 - WBTC/POWA Smart Token
+- 0x5c1c2ffb9e0b99f3ac6b66b166fbee1755c02ff4 - WBTC/DOC Smart Token
+- 0x30a9b9be9aa8fd64ee43b1b6c9bd474601373d34 - WBTC/RUSDT Smart Token
+- 0x836d5af1714c732899940c015a128cc7fd0ea14c - WBTC/BPRO Smart Token
+- 0x09c5faf7723b13434abdf1a65ab1b667bc02a902 - WBTC/SOV Smart Token
+- 0x7fef930ebaa90b2f8619722adc55e3f1d965b79b - WBTC/MOC Smart Token
+
+SMART CONTRACT ADDRESSES (Chain ID 30 - RSK):
+=============================================
+
+Token Contracts:
+- 0x0000000000000000000000000000000000000000 - BTC (Rootstock Bitcoin)
+- 0x055a902303746382fbb7d18f6ae0df56efdc5213 - FISH (BabelFish)
+- 0x1d931bf8656d795e50ef6d639562c5bd8ac2b78f - ETH (Ethereum Bridged)
+- 0x2acc95758f8b5f583470ba265eb685a8f45fc9d5 - RIF (Rootstock Infrastructure Framework)
+- 0x2d919f19d4892381d58edebeca66d5642cef1a1f - RDOC
+- 0x2e6b1d146064613e8f521eb3c6e65070af964ebb - MYNT
+- 0x440cd83c160de5c96ddb20246815ea44c7abbca8 - BPRO (BitPro)
+- 0x542fda317318ebf1d3deaf76e0b632741a7e677d - WBTC (Wrapped Bitcoin)
+- 0x6d9659bdf5b1a1da217f7bbaf7dbaf8190e2e71b - BNB (Binance Coin Bridged)
+- 0x6f6f88ac9f8a1f0b2863afb3b705487d07a78151 - OSSOV (BitcoinOS Sovryn Token)
+- 0x9ac7fe28967b30e3a4e6e03286d715b42b453d10 - MOC (Money On Chain)
+- 0xb5999795be0ebb5bab23144aa5fd6a02d080299f - XUSD
+- 0xc1411567d2670e24d9c4daaa7cda95686e1250aa - DLLR (Sovryn Dollar)
+- 0xdb107fa69e33f05180a4c2ce9c2e7cb481645c2d - ZUSD
+- 0xe700691da7b9851f2f35f8b8182c69c53ccad9db - DOC (Dollar On Chain)
+- 0xef213441a85df4d7acbdae0cf78004e1e486bb96 - RUSDT
+- 0xefc78fc7d48b64958315949279ba181c2114abbd - SOV (Sovryn Token)
+- 0xfe8929d36ac789c562008abd59f5dd7e1eb1f5b6 - POWA (POWA•RANGERS•GO)
+
+TOKEN METADATA:
+===============
+
+BTC (Rootstock Bitcoin):
+- Address: 0x0000000000000000000000000000000000000000
+- Decimals: 18
+- USD Price: $102,055.98
+- Tradeable: Yes
+
+SOV (Sovryn):
+- Address: 0xefc78fc7d48b64958315949279ba181c2114abbd
+- Decimals: 18
+- USD Price: $0.1393
+- Tradeable: Yes
+
+DLLR (Sovryn Dollar):
+- Address: 0xc1411567d2670e24d9c4daaa7cda95686e1250aa
+- Decimals: 18
+- USD Price: $1.0031
+- Tradeable: Yes
+
+WBTC (Wrapped Bitcoin):
+- Address: 0x542fda317318ebf1d3deaf76e0b632741a7e677d
+- Decimals: 18
+- USD Price: $102,055.98
+- Tradeable: Yes
+
+APPLICATION CONFIGURATION:
+==========================
+
+Build Information:
+- Version: 1.1.39
+- Commit: ca3519fece80f76f7a937e487ecc18966471e8f8
+- Build ID: ca3519f
+- GitHub: https://github.com/DistributedCollective/sovryn-dapp
+
+Third-Party Integrations:
+- Tiledesk Widget: projectid: 6630fec533185b00131a4ebd
+- Google Analytics: G-JBTNXPNWY2
+- Tiledesk API: https://api.tiledesk.com/v3/
+- Widget URL: https://widget.tiledesk.com/v6/
+
+Subdomains and External Links:
+- origins.sovryn.app (Token launchpad)
+- stay.sovryn.app
+- bos-origins.sovryn.app
+- forum.sovryn.app (redirects to forum.sovryn.com)
+- wiki.sovryn.com
+- sovryn.com
+
+PROTOCOL DATA:
+==============
+
+Total Value Locked (TVL):
+- ~75,705.279 BTC
+- ~$7,726,176,469.73 USD
+
+24 Hour Volume:
+- ~2.40851626 BTC
+- ~$245,803.48 USD
+
+Staking Information:
+- SOV Staking APR: Up to 12.96%
+- AMM Pool APR: Up to 0.25%
+- DLLR Lending APR: 7.96%
+
+TOKEN SALE CONFIGURATION (BOS):
+===============================
+
+BOS Sale Details:
+- Sale ID: 982bd8f6-026f-4d24-89b1-968ab5b71d0c (Phase 3)
+- Protocol ID: 15df7a54-5b56-4135-b1aa-16a4e2e8bc73
+- Status: Completed
+- Start Date: 2025-07-10T06:45:00.000Z
+- End Date: 2025-10-22T09:00:00.000Z
+- Mode: Stages
+- UTXO Vault ID: 58
+- BOS Claims: Open
+- Claim URL: https://origins.sovryn.app/bos/vesting-claim
+- Sovryn retains 10% of $BOS
+- $SOV stakers decide allocation
+- Presale Claims: Now open
+
+BOS Sale Stages (Phase 3):
+- Stage 13: Price 0.0093, Amount 37,692,896
+- Stage 14: Price 0.0094, Amount 25,200,000
+- Stage 15: Price 0.00945, Amount 25,200,000
+- Stage 16: Price 0.00950, Amount 25,200,000
+- Stage 17: Price 0.00955, Amount 25,200,000
+- Stage 18: Price 0.00960, Amount 25,200,000
+- Stage 19: Price 0.00965, Amount 25,200,000
+- Stage 20: Price 0.00970, Amount 25,200,000
+- Stage 21: Price 0.00975, Amount 25,200,000
+- Stage 22: Price 0.00980, Amount 25,200,000
+- Stage 23: Price 0.00985, Amount 25,200,000
+- Stage 24: Price 0.00990, Amount 23,100,000
+- Stage 25: Price 0.00995, Amount 23,100,000
+- Stage 26: Price 0.01000, Amount 21,000,000
+- Stage 27: Price 0.01005, Amount 21,000,000
+- Stage 28: Price 0.01010, Amount 18,900,000
+- Stage 29: Price 0.01015, Amount 18,900,000
+- Stage 30: Price 0.01020, Amount 18,900,000
+- Stage 31: Price 0.01020, Amount 10,000,000 (Reserve)
+
+BOS Accepted Assets:
+- BTC: Min 0.0005, Fee 0, Bonus 5%
+- SOL: Min 0.3, Fee 0
+- ETH: Min 0.02, Fee 0
+- ADA: Min 65, Fee 0, Bonus 5%
+- ARB: Min 120, Fee 0
+- BNB: Min 0.08, Fee 0
+- RBTC: Min 0.0005, Fee 0
+- POLYGON: Min 200, Fee 0
+- ETH_USDT: Min 50, Fee 0
+- ETH_USDC: Min 50, Fee 0
+- ETH_DAI: Min 50, Fee 0
+- ETH_WBTC: Min 0.0005, Fee 0
+- BNB_USDT: Min 50, Fee 0
+- BNB_USDC: Min 50, Fee 0
+- BNB_DAI: Min 50, Fee 0
+- POLYGON_USDT: Min 50, Fee 0
+- ARB_AETH: Min 0.02, Fee 0
+
+CASL Sale Details:
+- Sale ID: 7a16de9c-6c9e-4c39-a0aa-27b561bbd800
+- Protocol ID: badf95d6-22ee-424e-bf5e-78f7d3e8bc9d
+- Status: Ready (Live)
+- Start Date: 2025-05-13T11:00:00.000Z
+- Mode: Stages
+- UTXO Vault ID: 6
+- Sale URL: https://origins.sovryn.app/chateaushi
+
+CASL Sale Stages:
+- Stage 0: Price 0.00123, Amount 257,201.1754878
+- Stage 1: Price 0.00123, Amount 200,000,000
+- Stage 2: Price 0.00138, Amount 200,000,000
+- Stage 3: Price 0.00155, Amount 200,000,000
+- Stage 4: Price 0.00173, Amount 200,000,000
+- Stage 5: Price 0.00194, Amount 200,000,000
+- Stage 6: Price 0.00217, Amount 200,000,000
+- Stage 7: Price 0.00243, Amount 200,000,000
+- Stage 8: Price 0.00272, Amount 200,000,000
+- Stage 9: Price 0.00305, Amount 200,000,000
+- Stage 10: Price 0.00342, Amount 200,000,000
+- Stage 11: Price 0.00342, Amount 200,000,000 (Reserve)
+
+CASL Accepted Assets:
+- BTC: Min 0.0005, Bonus 5%
+- SOL: Bonus 5%
+- ETH
+- ETH_USDT
+- ETH_USDC
+- BNB: Min 0.08
+- BNB_USDT
+- BNB_USDC
+- ADA: Min 65, Bonus 5%
+
+NETWORK CONFIGURATION (Origins):
+================================
+
+Supported Networks:
+- Bitcoin (BTC)
+- Ethereum (ETH)
+- Solana (SOL)
+- Arbitrum (ARB)
+- Polygon (POLYGON)
+- BNB Chain (BNB)
+- Cardano (ADA)
+- RSK/Rootstock (RBTC)
+
+Network-Specific Token Addresses:
+- Arbitrum WBTC: 0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f
+- Arbitrum TBTC: 0x6c84a8f1c29108F47a79964b5Fe888D4f4D0dE40
+- Arbitrum USDT: 0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9
+- Arbitrum USDC: 0xaf88d065e77c8cC2239327C5EDb3A432268e5831
+- Arbitrum DAI: 0xDA10009cBd5D07dd0CeCc66161FC93D7c9000da1
+- Polygon USDT: 0xc2132D05D31c914a87C6611C10748AEb04B58e8F
+- Polygon USDC: 0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359
+- Polygon WETH: 0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619
+
+SECURITY HEADERS:
+=================
+
+- X-Frame-Options: DENY
+- Content-Security-Policy: frame-ancestors 'self'
+- Strict-Transport-Security: max-age=31536000
+- X-Content-Type-Options: nosniff
+- Server: cloudflare
+- Cache-Status: Netlify Edge
+
+INFRASTRUCTURE:
+===============
+
+- CDN: Cloudflare
+- Hosting: Netlify Edge
+- Framework: Next.js
+- Server-Side Rendering: Enabled
+- Email Protection: Cloudflare enabled
+
+API ENDPOINTS DISCOVERED:
+=========================
+
+Authentication:
+- /api/auth/login
+- /api/auth/login?screen_hint=signup
+
+Static Assets:
+- /_next/static/ (Next.js static assets)
+- /static/js/ (JavaScript bundles)
+- /static/css/ (CSS files)
+- /static/media/ (Media files)
+
+Configuration Files:
+- /release.json
+- /manifest.json
+- /robots.txt
+
+KEYS AND CREDENTIALS ANALYSIS:
+==============================
+
+ACCESS KEYS SUMMARY:
+===================
+
+AWS Access Keys: NOT FOUND
+- No AWS access key IDs (AKIA pattern) found in client-side code
+- No AWS secret access keys found
+- No AWS credentials exposed
+
+Other Access Keys Found:
+- REACT_APP_REDASH_API_KEY: EXPOSED (see details below)
+- REACT_APP_DATADOG_CLIENT_TOKEN: EXPOSED (see details below)
+
+API Keys/Secrets: NOT FOUND
+- No hardcoded API keys found (other than Redash/Datadog)
+- No bearer tokens found in JavaScript bundles
+- No authorization tokens exposed
+- No private keys found in client-side code
+
+Private Keys: NOT FOUND
+- No cryptographic private keys found in JavaScript
+- References to "privateKey" are variable names, not actual keys
+- No blockchain private keys exposed
+
+Environment Variable References Found:
+- REACT_APP_REDASH_API_KEY (Referenced in code - VALUE EXPOSED - see CRITICAL FINDING below)
+- REACT_APP_DATADOG_CLIENT_TOKEN (Referenced in code - VALUE EXPOSED - see CRITICAL FINDING below)
+- REACT_APP_TILEDESK_ID (Referenced in code - value exposed: 6630fec533185b00131a4ebd)
+- REACT_APP_GRAPH_RSK (GraphQL endpoint reference)
+- REACT_APP_GRAPH_ZERO (GraphQL endpoint reference)
+- REACT_APP_GRAPH_MYNT (GraphQL endpoint reference)
+- REACT_APP_GRAPH_BOB (GraphQL endpoint reference)
+- REACT_APP_GRAPH_BOB_STAKING (GraphQL endpoint reference)
+- REACT_APP_GRAPH_BOB_AAVE (GraphQL endpoint reference)
+- REACT_APP_RATES_HISTORY_API_URL (API endpoint reference)
+- REACT_APP_ESTIMATOR_URI (API endpoint reference)
+- REACT_APP_GOOGLE_ANALYTICS (Value exposed: G-JBTNXPNWY2)
+- REACT_APP_CHAIN_ID (Chain ID configuration)
+- REACT_APP_NETWORK (Network configuration)
+- REACT_APP_ENABLE_SERVICE_WORKER (Feature flag)
+- REACT_APP_STAGING (Environment flag)
+- REACT_APP_ENABLE_TESTNET_FAST_BTC (Feature flag)
+- REACT_APP_BYPASS_MAINTENANCE (Feature flag)
+- REACT_APP_RELEASE_DATA (Release data reference)
+
+CRITICAL FINDING - EXPOSED API KEYS:
+====================================
+
+REACT_APP_REDASH_API_KEY: EXPOSED
+- Value: SSlE3jXGWFC4Bk3MeWcRIJiduSdeJ8ThQoaqltk9
+- Location: JavaScript bundle (main.c2c74d44.js)
+- Risk: HIGH - Redash API key exposed in client-side code
+- Impact: Unauthorized access to Redash analytics/dashboards
+- Recommendation: Rotate immediately and move to server-side only
+
+REACT_APP_DATADOG_CLIENT_TOKEN: EXPOSED
+- Value: pub820957a87b480ca3c518405dcb1a8585
+- Location: JavaScript bundle (main.c2c74d44.js)
+- Risk: MEDIUM - Datadog client token exposed (public token, but still sensitive)
+- Impact: Potential abuse of monitoring/analytics service
+- Recommendation: Verify if this is a public token or rotate if sensitive
+
+Sensitive Keys Status:
+- REACT_APP_REDASH_API_KEY: EXPOSED in client-side JavaScript bundle
+- REACT_APP_DATADOG_CLIENT_TOKEN: EXPOSED in client-side JavaScript bundle
+- These should NOT be in client-side code - they are build-time injected
+
+Public Identifiers Found:
+- Tiledesk Project ID: 6630fec533185b00131a4ebd (Public widget identifier - exposed)
+- Google Analytics ID: G-JBTNXPNWY2 (Public tracking ID - exposed)
+
+API Keys: EXPOSED IN CLIENT CODE
+- CRITICAL: REACT_APP_REDASH_API_KEY exposed in JavaScript bundle
+- CRITICAL: REACT_APP_DATADOG_CLIENT_TOKEN exposed in JavaScript bundle
+- These keys are hardcoded in the production build
+- Anyone can extract these keys from the JavaScript bundle
+- Keys are accessible via browser DevTools or simple curl commands
+
+Security Assessment:
+- CRITICAL VULNERABILITY: API keys exposed in client-side JavaScript bundle
+- Environment variables are injected at build time into the bundle
+- REACT_APP_ prefixed variables are intentionally exposed to client (React design)
+- However, sensitive API keys should NEVER use REACT_APP_ prefix
+- Redash API key should be server-side only
+- Datadog token exposure depends on token type (public vs private)
+- Configuration violates security best practices for sensitive credentials
+
+IMMEDIATE ACTIONS REQUIRED:
+===========================
+
+1. Rotate REACT_APP_REDASH_API_KEY immediately:
+   - Current exposed key: SSlE3jXGWFC4Bk3MeWcRIJiduSdeJ8ThQoaqltk9
+   - Revoke this key in Redash dashboard
+   - Generate new key and move to server-side API endpoint
+   - Never use REACT_APP_ prefix for sensitive keys
+
+2. Verify REACT_APP_DATADOG_CLIENT_TOKEN:
+   - Current exposed token: pub820957a87b480ca3c518405dcb1a8585
+   - Verify if this is a public/client-side token (acceptable) or private token
+   - If private, rotate immediately
+   - Consider using Datadog RUM public key if client-side monitoring needed
+
+3. Code Changes Required:
+   - Remove REACT_APP_ prefix from sensitive API keys
+   - Create server-side proxy endpoints for Redash API calls
+   - Use Next.js API routes (/api/*) for sensitive operations
+   - Never expose API keys in client-side JavaScript bundles
+
+Additional Recommendations:
+- Verify these environment variables are not exposed in server-side rendered content
+- Check API responses for any leaked authentication tokens
+- Review browser localStorage/sessionStorage for stored credentials
+- Analyze network traffic for authentication headers
+- Check if environment variables are exposed in Next.js server-side rendering
+- Verify .env files are not accessible via web server
+- Audit all REACT_APP_ prefixed environment variables for sensitivity
+
+SECURITY IMPLICATIONS:
+=====================
+
+1. RPC Endpoints Exposed:
+   - Public RPC endpoints visible in network traffic
+   - Could be used for rate limiting attacks
+   - May reveal infrastructure details
+
+2. Contract Addresses Exposed:
+   - All token contract addresses publicly accessible
+   - Can be used for blockchain analysis
+   - Reveals protocol structure
+
+3. API Endpoints Exposed:
+   - Indexer API endpoints fully exposed
+   - No authentication required for public data
+   - Could be used for data scraping
+
+4. Build Information Exposed:
+   - Git commit hash exposed
+   - Version information accessible
+   - Could aid in vulnerability research
+
+5. Third-Party Integrations:
+   - Tiledesk project ID exposed
+   - Google Analytics ID exposed
+   - External service dependencies revealed
+
+NEXT STEPS FOR CONFIGURATION DATA ANALYSIS:
+===========================================
+
+1. Extract contract ABIs from blockchain explorers
+2. Analyze pool contract addresses from API responses
+3. Map all network configurations per chain
+4. Document all API endpoint parameters
+5. Extract environment variable references from JavaScript
+6. Analyze token sale smart contracts
+7. Map bridge contract addresses
+8. Document protocol-specific configurations
+

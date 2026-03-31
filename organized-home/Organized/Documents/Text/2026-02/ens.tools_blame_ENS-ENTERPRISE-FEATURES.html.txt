@@ -1,0 +1,789 @@
+327c7d83 (acc               2025-11-11 11:57:49 -0800   1) <!DOCTYPE html>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   2) <html lang="en">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   3) <head>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   4)     <meta charset="UTF-8">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   5)     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800   6)     <title>config - Comprehensive Feature Guide - ENS Tools Documentation</title>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   7)     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+327c7d83 (acc               2025-11-11 11:57:49 -0800   8)     <style>
+327c7d83 (acc               2025-11-11 11:57:49 -0800   9)         * {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  10)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  11)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  12)             box-sizing: border-box;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  13)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  14)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  15)         body {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  16)             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  17)             line-height: 1.7;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  18)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  19)             background-color: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  20)             display: flex;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  21)             min-height: 100vh;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  22)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  23)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  24)         .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  25)             width: 300px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  26)             background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  27)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  28)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  29)             overflow-y: auto;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  30)             position: fixed;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  31)             height: 100vh;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  32)             left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  33)             top: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  34)             box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  35)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  36)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  37)         .sidebar-header {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  38)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  39)             background: rgba(0,0,0,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  40)             border-bottom: 1px solid rgba(255,255,255,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  41)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  42)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  43)         .sidebar h1 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  44)             font-size: 1.4em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  45)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  46)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  47)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  48)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  49)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  50)         .sidebar h2 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  51)             font-size: 0.75em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  52)             margin: 20px 20px 10px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  53)             color: #95a5a6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  54)             text-transform: uppercase;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  55)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  56)             letter-spacing: 1.5px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  57)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  58)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  59)         .sidebar ul {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  60)             list-style: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  61)             margin: 0 0 20px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  62)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  63)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  64)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  65)         .sidebar li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  66)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  67)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  68)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  69)         .sidebar a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  70)             color: #bdc3c7;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  71)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  72)             display: block;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  73)             padding: 10px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  74)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  75)             border-left: 3px solid transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  76)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  77)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  78)         .sidebar a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  79)             background: rgba(52, 152, 219, 0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  80)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  81)             border-left-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  82)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  83)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  84)         .sidebar a.active {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  85)             background: rgba(52, 152, 219, 0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  86)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  87)             border-left-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  88)             font-weight: 500;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  89)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800  90)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800  91)         .search-box {
+327c7d83 (acc               2025-11-11 11:57:49 -0800  92)             width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  93)             padding: 12px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  94)             margin: 15px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  95)             border: 1px solid rgba(255,255,255,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  96)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  97)             background: rgba(0,0,0,0.2);
+327c7d83 (acc               2025-11-11 11:57:49 -0800  98)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800  99)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 100)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 101)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 102)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 103)         .search-box:focus {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 104)             outline: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 105)             border-color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 106)             background: rgba(0,0,0,0.3);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 107)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 108)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 109)         .search-box::placeholder {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 110)             color: #95a5a6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 111)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 112)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 113)         .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 114)             flex: 1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 115)             margin-left: 300px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 116)             background: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 117)             padding: 50px 60px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 118)             max-width: 1100px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 119)             box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 120)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 121)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 122)         .main-content h1 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 123)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 124)             font-size: 2.5em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 125)             margin-bottom: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 126)             padding-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 127)             border-bottom: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 128)             font-weight: 700;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 129)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 130)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 131)         .main-content h2 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 132)             color: #34495e;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 133)             font-size: 1.8em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 134)             border-bottom: 2px solid #ecf0f1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 135)             padding-bottom: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 136)             margin-top: 50px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 137)             margin-bottom: 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 138)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 139)             scroll-margin-top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 140)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 141)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 142)         .main-content h3 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 143)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 144)             font-size: 1.4em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 145)             margin-top: 35px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 146)             margin-bottom: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 147)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 148)             scroll-margin-top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 149)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 150)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 151)         .main-content h4 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 152)             color: #666;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 153)             font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 154)             margin-top: 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 155)             margin-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 156)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 157)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 158)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 159)         .main-content code {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 160)             background-color: #f4f4f4;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 161)             padding: 3px 8px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 162)             border-radius: 4px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 163)             font-family: 'Fira Code', 'Courier New', monospace;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 164)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 165)             color: #e74c3c;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 166)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 167)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 168)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 169)         .main-content pre {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 170)             background-color: #2d2d2d;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 171)             color: #f8f8f2;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 172)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 173)             border-radius: 8px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 174)             overflow-x: auto;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 175)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 176)             box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 177)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 178)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 179)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 180)         .main-content pre code {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 181)             background-color: transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 182)             padding: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 183)             color: inherit;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 184)             border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 185)             font-size: 0.9em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 186)             line-height: 1.6;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 187)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 188)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 189)         .main-content blockquote {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 190)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 191)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 192)             padding: 15px 25px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 193)             background: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 194)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 195)             font-style: italic;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 196)             border-radius: 0 4px 4px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 197)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 198)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 199)         .main-content table {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 200)             border-collapse: collapse;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 201)             width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 202)             margin: 25px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 203)             box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 204)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 205)             overflow: hidden;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 206)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 207)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 208)         .main-content th, .main-content td {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 209)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 210)             padding: 12px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 211)             text-align: left;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 212)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 213)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 214)         .main-content th {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 215)             background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 216)             color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 217)             font-weight: 600;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 218)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 219)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 220)         .main-content tr:nth-child(even) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 221)             background-color: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 222)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 223)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 224)         .main-content tr:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 225)             background-color: #f0f0f0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 226)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 227)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 228)         .main-content a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 229)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 230)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 231)             border-bottom: 1px solid transparent;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 232)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 233)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 234)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 235)         .main-content a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 236)             color: #2980b9;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 237)             border-bottom-color: #2980b9;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 238)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 239)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 240)         .main-content ul, .main-content ol {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 241)             margin: 20px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 242)             padding-left: 35px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 243)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 244)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 245)         .main-content li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 246)             margin: 10px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 247)             line-height: 1.8;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 248)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 249)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 250)         .main-content li ul, .main-content li ol {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 251)             margin-top: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 252)             margin-bottom: 10px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 253)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 254)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 255)         .main-content hr {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 256)             border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 257)             border-top: 2px solid #ecf0f1;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 258)             margin: 40px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 259)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 260)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 261)         .main-content p {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 262)             margin: 15px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 263)             line-height: 1.8;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 264)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 265)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 266)         .table-of-contents {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 267)             background: #f8f9fa;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 268)             border: 1px solid #e0e0e0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 269)             border-left: 4px solid #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 270)             padding: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 271)             margin: 30px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 272)             border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 273)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 274)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 275)         .table-of-contents h3 {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 276)             margin-top: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 277)             margin-bottom: 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 278)             color: #2c3e50;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 279)             font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 280)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 281)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 282)         .table-of-contents ul {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 283)             list-style: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 284)             padding-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 285)             margin: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 286)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 287)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 288)         .table-of-contents li {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 289)             margin: 8px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 290)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 291)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 292)         .table-of-contents a {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 293)             color: #555;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 294)             text-decoration: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 295)             display: block;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 296)             padding: 5px 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 297)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 298)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 299)         .table-of-contents a:hover {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 300)             color: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 301)             padding-left: 5px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 302)             transition: all 0.2s;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 303)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 304)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 305)         @media (max-width: 1024px) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 306)             .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 307)                 transform: translateX(-100%);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 308)                 transition: transform 0.3s ease;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 309)                 z-index: 1000;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 310)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 311)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 312)             .sidebar.open {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 313)                 transform: translateX(0);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 314)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 315)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 316)             .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 317)                 margin-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 318)                 padding: 30px 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 319)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 320)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 321)             .menu-toggle {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 322)                 position: fixed;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 323)                 top: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 324)                 left: 20px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 325)                 z-index: 1001;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 326)                 background: #3498db;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 327)                 color: white;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 328)                 border: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 329)                 padding: 10px 15px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 330)                 border-radius: 6px;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 331)                 cursor: pointer;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 332)                 font-size: 1.2em;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 333)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 334)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 335)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 336)         @media print {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 337)             .sidebar {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 338)                 display: none;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 339)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 340)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 341)             .main-content {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 342)                 margin-left: 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 343)                 max-width: 100%;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 344)             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 345)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 346)     </style>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 347)     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 348)     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 349) </head>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 350) <body>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 351)     <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')" style="display: none;">☰</button>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 352)     <div class="sidebar" id="sidebar">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 353)         <div class="sidebar-header">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 354)             <h1>ENS Tools Docs</h1>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 355)         </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 356)         <input type="text" class="search-box" placeholder="Search documentation..." id="searchBox">
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 357)         <h2>Getting Started</h2><ul><li><a href="ENSIP19-QUICKSTART.html" class="">ENSIP-19 Quick Start Guide</a></li><li><a href="PROJECT-OVERVIEW.html" class="">Project Overview</a></li></ul><h2>Core Documentation</h2><ul><li><a href="API-REFERENCE.html" class="">API Reference</a></li><li><a href="BUSINESS-LOGIC.html" class="">Business Logic</a></li><li><a href="CODE-USAGE.html" class="">Code Usage</a></li><li><a href="FUNCTIONALITY.html" class="">Functionality Documentation</a></li><li><a href="MISSING-ENS-FUNCTIONALITY.html" class="">Missing ENS Functionality Analysis</a></li><li><a href="MISSING-FUNCTIONALITY-REPORT.html" class="">Missing Functionality Report</a></li><li><a href="TERMINAL-USAGE.html" class="">Terminal Usage</a></li></ul><h2>Implementation</h2><ul><li><a href="AUDIT-LOG-IMPLEMENTATION.html" class="">Audit Log & User Configuration System</a></li><li><a href="BASE-METADATA-IMPLEMENTATION.html" class="">Base Chain Metadata Implementation</a></li><li><a href="ENSIP19-IMPLEMENTATION.html" class="">ENSIP-19 Implementation Summary</a></li><li><a href="GRANULAR-PERMISSIONS-INTEGRATION.html" class="">Granular Permissions Integration</a></li><li><a href="IMPLEMENTATION-COMPLETE.html" class="">Implementation Complete</a></li><li><a href="IMPLEMENTATION-SUMMARY.html" class="">Implementation Summary: Audit Log & User Configuration System</a></li><li><a href="IMPORT-REVIEW-COMPLETE.html" class="">Import Review Complete</a></li><li><a href="INTEGRATION-COMPLETE.html" class="">ENSIP-19 Integration Complete</a></li><li><a href="MARKETPLACE-IMPLEMENTATION.html" class="">Marketplace Implementation - OpenSea Seaport Integration</a></li><li><a href="MARKETPLACE-SUMMARY.html" class="">Marketplace Implementation Summary</a></li><li><a href="PRODUCTION-SEAPORT-IMPLEMENTATION.html" class="">Production-Ready Seaport Implementation</a></li><li><a href="PRODUCTION-UPDATE-SUMMARY.html" class="">Production Update Summary</a></li><li><a href="REFACTORING-COMPLETE.html" class="">ENSConsole Refactoring - Complete Implementation Guide</a></li><li><a href="TOOLING-ORGANIZATION-COMPLETE.html" class="">Tooling Organization Complete</a></li></ul><h2>Features</h2><ul><li><a href="ACCESSOR-ETH-USDC-TRANSACTIONS.html" class="">USDC Transactions to accessor.eth</a></li><li><a href="ACTION-SCHEMA-QUICK-REFERENCE.html" class="">Action Schema System - Quick Reference</a></li><li><a href="BEST-PRACTICES-ACTION-SCHEMA.html" class="">Best Practices: ENS Action Schema System</a></li><li><a href="COMPREHENSIVE-FEATURES.html" class="">Comprehensive config Features</a></li><li><a href="ENS-ACTION-SCHEMA-GUIDE.html" class="">ENS Action Schema System - Complete Guide</a></li><li><a href="ENS-ENTERPRISE-FEATURES.html" class="active">config - Comprehensive Feature Guide</a></li><li><a href="ENS-MARKETPLACE-DOCUMENTATION.html" class="">ENS Marketplace Documentation</a></li><li><a href="SCHEMA-PREVIEW-EDITOR.html" class="">ENSIP-19 Schema Preview & Editor</a></li><li><a href="SRC-COMPREHENSIVE-FEATURES.html" class="">Comprehensive config Features</a></li><li><a href="SRC-ENS-ENTERPRISE-FEATURES.html" class="">config - Comprehensive Feature Guide</a></li><li><a href="USDC-TRANSACTION-CHECK.html" class="">USDC Transaction Check: accessor.eth</a></li></ul><h2>Setup & Deployment</h2><ul><li><a href="DEPLOYMENT-CHECKLIST.html" class="">Deployment Checklist - Required Updates</a></li><li><a href="ENCRYPTION-SETUP.html" class="">Encryption Setup Guide</a></li><li><a href="PRODUCTION-READY.html" class="">Production-Ready ENS Integration</a></li><li><a href="PRODUCTION-SETUP.html" class="">ENS Tools Production Setup Guide</a></li><li><a href="SEAPORT-PRODUCTION-READY.html" class="">Seaport Production-Ready Implementation Summary</a></li><li><a href="SRC-PRODUCTION-READY.html" class="">Production-Ready ENS Integration</a></li><li><a href="TOOLING-ORGANIZATION.html" class="">Tooling Organization</a></li></ul><h2>Security</h2><ul><li><a href="SECURITY-FIXES-APPLIED.html" class="">Security Fixes Applied</a></li><li><a href="SECURITY-VULNERABILITIES-REPORT.html" class="">Security Vulnerabilities Report</a></li></ul><h2>Legal & Compliance</h2><ul><li><a href="FINANCIAL-RISK-DISCLOSURE.html" class="">Financial Risk Disclosure</a></li><li><a href="LEGAL-COMPLIANCE.html" class="">Legal Compliance</a></li><li><a href="PRIVACY-POLICY.html" class="">Privacy Policy</a></li><li><a href="TERMS-OF-AGREEMENT.html" class="">Terms of Agreement</a></li><li><a href="USAGE-POLICY.html" class="">Usage Policy</a></li><li><a href="USER-AGREEMENTS.html" class="">User Agreements</a></li></ul><h2>Other</h2><ul><li><a href="APPLICATION-TREE.html" class="">ENS Tools Application Directory Tree</a></li><li><a href="Attributions.html" class="">Documentation</a></li><li><a href="BEST-PRACTICES.html" class="">Best Practices</a></li><li><a href="CONDITIONS-AND-RESULTS.html" class="">Conditions and Results</a></li><li><a href="CONTRACT-NAMING-IMPROVEMENTS.html" class="">Contract Naming & Metadata Deployment Improvements</a></li><li><a href="CONTRACTS-LIST.html" class="">Contracts List</a></li><li><a href="COST-ESTIMATE-SINCE-SEPT-10-2024.html" class="">Cost Estimate Report: Work Since September 10, 2024</a></li><li><a href="DELEGATION-SYSTEM-DOCUMENTATION.html" class="">ENS Delegation System Documentation</a></li><li><a href="DOCUMENTATION-INDEX.html" class="">Documentation Index</a></li><li><a href="DOCUMENTATION-PACKAGE.html" class="">ENS Tools Documentation Package</a></li><li><a href="FIXES-APPLIED.html" class="">Error Fixes Applied</a></li><li><a href="HELP-AND-SUGGESTIONS.html" class="">Help and Suggestions</a></li><li><a href="IMPROVEMENT-ROADMAP.html" class="">ENS Tools - Improvement Roadmap</a></li><li><a href="IMPROVEMENTS-IMPLEMENTED.html" class="">Improvements Implemented</a></li><li><a href="MODULE-CONSOLIDATION-PLAN.html" class="">Module Consolidation Plan</a></li><li><a href="PRESENTATION-SCRIPT.html" class="">config Presentation Talking Points</a></li><li><a href="PROJECT-HOURS-ESTIMATE-REPORT.html" class="">ENS.Tools Development Hours Estimate Report</a></li><li><a href="REFACTORING-PROGRESS.html" class="">ENSConsole Refactoring Progress</a></li><li><a href="REVENUE-BREAKDOWN.html" class="">Revenue Breakdown Document - config</a></li><li><a href="REVENUE-ESTIMATE.html" class="">Revenue Estimate for config</a></li><li><a href="SRC-Attributions.html" class="">Documentation</a></li><li><a href="SRC-FIXES-APPLIED.html" class="">Error Fixes Applied</a></li><li><a href="SRC-Guidelines.html" class="">General guidelines</a></li><li><a href="WEB3-PROVIDER-DISCLOSURE.html" class="">Web3 Provider Disclosure</a></li></ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 358)     </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 359)     
+327c7d83 (acc               2025-11-11 11:57:49 -0800 360)     <div class="main-content">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 361)         <div class="table-of-contents">
+327c7d83 (acc               2025-11-11 11:57:49 -0800 362) <h3>Table of Contents</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 363) <ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 364) <li><a href="#overview">Overview</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 365) <li><a href="#core-feature-modules">Core Feature Modules</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 366)   <li><a href="#1-dashboard">1. **Dashboard**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 367)   <li><a href="#2-advanced-analytics">2. **Advanced Analytics**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 368)   <li><a href="#3-dao-registry">3. **DAO Registry**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 369)   <li><a href="#4-contract-registry">4. **Contract Registry**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 370)   <li><a href="#5-integration-registry">5. **Integration Registry**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 371)   <li><a href="#6-advanced-metadata-tools">6. **Advanced Metadata Tools**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 372)   <li><a href="#7-naming-convention-toolkit">7. **Naming Convention Toolkit**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 373)   <li><a href="#8-domain-management">8. **Domain Management**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 374)   <li><a href="#9-metadata-editor-original">9. **Metadata Editor** (Original)</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 375)   <li><a href="#10-security-monitor">10. **Security Monitor**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 376)   <li><a href="#11-governance-panel">11. **Governance Panel**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 377)   <li><a href="#12-audit-log">12. **Audit Log**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 378)   <li><a href="#13-protocol-reference">13. **Protocol Reference**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 379)   <li><a href="#14-best-practices">14. **Best Practices**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 380)   <li><a href="#15-settings">15. **Settings**</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 381) <li><a href="#key-features-by-use-case">Key Features by Use Case</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 382)   <li><a href="#for-dao-operators">For DAO Operators</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 383)   <li><a href="#for-protocol-developers">For Protocol Developers</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 384)   <li><a href="#for-security-teams">For Security Teams</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 385)   <li><a href="#for-compliance-officers">For Compliance Officers</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 386) <li><a href="#technical-architecture">Technical Architecture</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 387)   <li><a href="#multi-chain-support">Multi-Chain Support</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 388)   <li><a href="#integration-ecosystem">Integration Ecosystem</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 389)   <li><a href="#security-features">Security Features</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 390)   <li><a href="#data-standards">Data Standards</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 391) <li><a href="#best-practices-implemented">Best Practices Implemented</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 392)   <li><a href="#naming-conventions">Naming Conventions</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 393)   <li><a href="#security">Security</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 394)   <li><a href="#metadata-management">Metadata Management</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 395)   <li><a href="#governance">Governance</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 396) <li><a href="#integration-standards">Integration Standards</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 397)   <li><a href="#dao-registry-format">DAO Registry Format</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 398)   <li><a href="#metadata-tools-standards">Metadata Tools Standards</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 399)   <li><a href="#naming-convention-standards">Naming Convention Standards</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 400) <li><a href="#deployment-considerations">Deployment Considerations</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 401)   <li><a href="#prerequisites">Prerequisites</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 402)   <li><a href="#configuration">Configuration</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 403)   <li><a href="#operations">Operations</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 404) <li><a href="#future-enhancements">Future Enhancements</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 405)   <li><a href="#planned-features">Planned Features</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 406)   <li><a href="#integration-roadmap">Integration Roadmap</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 407) <li><a href="#support-and-documentation">Support and Documentation</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 408)   <li><a href="#resources">Resources</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 409)   <li><a href="#contributing">Contributing</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 410) <li><a href="#license">License</a></li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 411) </ul>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 412) </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 413) 
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 414)         <h1>config - Comprehensive Feature Guide</h1>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 415) <h2 id="overview">Overview</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 416) <p>A complete, industry-standard ENS management platform built following best practices from DAO Registry (accessor-io/dao-registry) and ENS Metadata Tools specifications. This enterprise-grade system provides full lifecycle management for ENS domains, contracts, DAOs, and integrations across multiple chains.</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 417) <h2 id="core-feature-modules">Core Feature Modules</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 418) <h3 id="1-dashboard">1. <strong>Dashboard</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 419) <li>Real-time overview of domains, contracts, and security metrics</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 420) <li>Treasury value tracking and governance activity</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 421) <li>Security posture monitoring with fuse protection, multisig coverage</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 422) <li>Domain portfolio with expiration tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 423) <li>Recent alerts and notifications</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 424) <h3 id="2-advanced-analytics">2. <strong>Advanced Analytics</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 425) <p>Comprehensive cross-chain analytics dashboard with:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 426) <li><strong>Network Metrics</strong>: TVL, transaction volume, contract distribution across Ethereum, Polygon, Arbitrum, Optimism, Base</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 427) <li><strong>DAO Performance</strong>: Ranked DAOs by activity, member count, treasury size, proposal count</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 428) <li><strong>Integration Health</strong>: Real-time monitoring of oracles, APIs, bridges, IPFS, subgraphs</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 429) <li><strong>Activity Feed</strong>: Live stream of all registry actions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 430) <li><strong>Growth Insights</strong>: Month-over-month trends, participation rates, security scores</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 431) <h3 id="3-dao-registry-">3. <strong>DAO Registry</strong> </h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 432) <p>Full DAO discovery and management system:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 433) <li><strong>DAO Database</strong>: Searchable registry of all DAOs with ENS names</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 434) <li><strong>Filtering</strong>: By category (DeFi, Infrastructure, NFT/Art, DeSci, Gaming, Impact), chain, status</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 435) <li><strong>DAO Profiles</strong>: Complete information including:</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 436) <p>- Governance token and treasury value - Member count and proposal statistics - Verification status - Social links (Twitter, Discord, GitHub)</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 437) <li><strong>Registry Stats</strong>: Total DAOs, active members, combined treasury, active proposals</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 438) <li><strong>Analytics View</strong>: Distribution charts and growth metrics</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 439) <li><strong>Add/Register DAOs</strong>: Simple registration workflow for new DAOs</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 440) <h3 id="4-contract-registry">4. <strong>Contract Registry</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 441) <p>Smart contract management and monitoring:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 442) <li><strong>Contract Database</strong>: Comprehensive registry of all deployed contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 443) <li><strong>Contract Types</strong>: DAO, Treasury, Token, NFT, DeFi, Registry, Bridge</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 444) <li><strong>Security Classification</strong>: Critical, High, Medium, Low with appropriate safeguards</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 445) <li><strong>Protection Status</strong>: Multisig control, upgradeability, verification badges</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 446) <li><strong>Detailed Metrics</strong>: Version tracking, deployment dates, interaction counts, TVL</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 447) <li><strong>Security Overview</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 448) <p>- Security level distribution - Protection status dashboard - Contract type breakdown - Activity metrics</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 449) <li><strong>Alerts</strong>: Warnings for deprecated contracts, unverified contracts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 450) <h3 id="5-integration-registry">5. <strong>Integration Registry</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 451) <p>External service and API management:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 452) <li><strong>Integration Types</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 453) <p>- Smart Contracts - REST/GraphQL APIs - Oracles (Chainlink, UMA) - Cross-chain Bridges - IPFS/Decentralized Storage - The Graph Subgraphs - Transaction Relayers</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 454) <li><strong>Health Monitoring</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 455) <p>- Real-time uptime tracking (target 99.9%+) - API call volume (24h) - Status indicators</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 456) <li><strong>Integration Profiles</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 457) <p>- Contract addresses or endpoints - ENS name resolution - Version management - Chain support</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 458) <li><strong>Monitoring Dashboard</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 459) <p>- Service health overview - API call distribution - Alerts and warnings for degraded services</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 460) <h3 id="6-advanced-metadata-tools">6. <strong>Advanced Metadata Tools</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 461) <p>Industry-standard metadata management based on ENS best practices:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 462) <li><strong>Metadata Editor</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 463) <p>- Standard fields (avatar, description, url, email, social) - Custom field support - Field type validation (text, url, address, email, number) - Real-time preview</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 464) <li><strong>Templates Library</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 465) <p>- DAO Governance Contract - Treasury/Vault Contract - Token Contract (ERC-20/ERC-721) - API/Service Endpoint - NFT Collection</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 466) <li><strong>Verification System</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 467) <p>- Field-by-field verification - Verification rate tracking - Unverified field alerts</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 468) <li><strong>Change History</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 469) <p>- Complete audit trail of all metadata changes - Timestamp, user, old/new values - On-chain verification</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 470) <li><strong>Bulk Operations</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 471) <p>- Multi-domain updates - Import/Export (JSON, CSV, YAML) - Batch verification - Template application across domains</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 472) <h3 id="7-naming-convention-toolkit">7. <strong>Naming Convention Toolkit</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 473) <p>Advanced ENS naming validation and generation:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 474) <li><strong>Name Validator</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 475) <p>- Syntax validation - Character restrictions - Length recommendations - Anti-pattern detection - Best practice scoring (0-100)</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 476) <li><strong>Naming Templates</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 477) <p>- Core Infrastructure (app, dao, vault, registry, token) - Environments (dev, staging, prod) - Infrastructure (api, oracle, bridge) - Automatic parent domain substitution</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 478) <li><strong>Hierarchy Visualizer</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 479) <p>- Visual domain tree - Security level indicators - Relationship mapping</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 480) <li><strong>Bulk Generator</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 481) <p>- Generate multiple subdomains - Export naming schemes - JSON/CSV output</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 482) <h3 id="8-domain-management">8. <strong>Domain Management</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 483) <p>Complete ENS domain lifecycle management:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 484) <li>Domain registration and renewal</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 485) <li>Wrapped name management with fuse controls</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 486) <li>Subdomain creation and delegation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 487) <li>Transfer and ownership management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 488) <li>Resolver configuration</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 489) <li>Expiration tracking and alerts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 490) <h3 id="9-metadata-editor-original">9. <strong>Metadata Editor</strong> (Original)</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 491) <p>Basic metadata editing interface:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 492) <li>Address records (ETH, BTC, etc.)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 493) <li>Text records (url, description, notice, social)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 494) <li>Content hash management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 495) <li>Batch updates</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 496) <li>Change approval workflows</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 497) <h3 id="10-security-monitor">10. <strong>Security Monitor</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 498) <p>Comprehensive security oversight:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 499) <li>Fuse status monitoring (CANNOT_UNWRAP, CANNOT_SET_RESOLVER, etc.)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 500) <li>Wrapped name security assessment</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 501) <li>Ownership verification</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 502) <li>Multisig configuration tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 503) <li>Security alerts and recommendations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 504) <li>Expiration warnings</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 505) <li>Unusual activity detection</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 506) <h3 id="11-governance-panel">11. <strong>Governance Panel</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 507) <p>DAO governance integration:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 508) <li>Active proposal tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 509) <li>Voting power calculation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 510) <li>Proposal creation and submission</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 511) <li>Vote delegation management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 512) <li>Execution queue monitoring</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 513) <li>Governance token distribution</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 514) <li>Historical vote records</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 515) <h3 id="12-audit-log">12. <strong>Audit Log</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 516) <p>Complete change tracking system:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 517) <li>All domain operations logged</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 518) <li>Metadata change history</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 519) <li>Security event recording</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 520) <li>User attribution</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 521) <li>Timestamp tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 522) <li>Filterable and searchable</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 523) <li>Export capabilities</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 524) <h3 id="13-protocol-reference">13. <strong>Protocol Reference</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 525) <p>Comprehensive ENS protocol documentation:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 526) <li><strong>Ownership & Registration</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 527) <p>- ENS Registry structure - .eth Registrar mechanics - Name wrapper functionality</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 528) <li><strong>Advanced Architecture</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 529) <p>- Resolver system - Reverse resolution - Wildcard resolution</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 530) <li><strong>Resolution Records</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 531) <p>- Address records (multicoin) - Text records (standards) - Content hashes (IPFS, Swarm)</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 532) <li><strong>DNS Integration</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 533) <p>- DNSSEC validation - DNS name imports</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 534) <li><strong>Governance</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 535) <p>- ENS DAO structure - Voting mechanisms - Proposal lifecycle</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 536) <h3 id="14-best-practices">14. <strong>Best Practices</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 537) <p>Curated guidelines for ENS management:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 538) <li><strong>Contract Naming</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 539) <p>- Standard patterns for critical contracts - Environment segregation - Version management</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 540) <li><strong>Metadata Standards</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 541) <p>- Required fields by contract type - IPFS best practices - Social link formatting</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 542) <li><strong>Security Best Practices</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 543) <p>- Fuse usage recommendations - Multisig requirements - Key management</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 544) <li><strong>Governance Recommendations</strong>: </li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 545) <p>- Timelock configurations - Proposal thresholds - Emergency procedures</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 546) <h3 id="15-settings">15. <strong>Settings</strong></h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 547) <p>System configuration and preferences:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 548) <li>Network selection and RPC configuration</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 549) <li>Wallet connection management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 550) <li>Notification preferences</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 551) <li>API key management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 552) <li>Access control and permissions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 553) <li>Backup and export settings</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 554) <li>Theme and display options</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 555) <h2 id="key-features-by-use-case">Key Features by Use Case</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 556) <h3 id="for-dao-operators">For DAO Operators</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 557) <li>Centralized management of all DAO contracts via ENS</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 558) <li>Governance proposal tracking and execution</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 559) <li>Treasury monitoring and security controls</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 560) <li>Member access management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 561) <li>Cross-chain operation coordination</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 562) <h3 id="for-protocol-developers">For Protocol Developers</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 563) <li>Contract registry with version tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 564) <li>Integration monitoring and health checks</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 565) <li>API endpoint management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 566) <li>Development/staging/production environment separation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 567) <li>Comprehensive audit logging</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 568) <h3 id="for-security-teams">For Security Teams</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 569) <li>Real-time security monitoring</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 570) <li>Multisig enforcement tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 571) <li>Fuse protection verification</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 572) <li>Unusual activity alerts</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 573) <li>Security posture scoring</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 574) <h3 id="for-compliance-officers">For Compliance Officers</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 575) <li>Complete audit trail of all operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 576) <li>Change approval workflows</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 577) <li>Multi-signature verification</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 578) <li>Historical record keeping</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 579) <li>Export capabilities for external audits</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 580) <h2 id="technical-architecture">Technical Architecture</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 581) <h3 id="multi-chain-support">Multi-Chain Support</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 582) <li>Ethereum Mainnet</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 583) <li>Polygon</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 584) <li>Arbitrum</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 585) <li>Optimism</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 586) <li>Base</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 587) <li>Extensible for additional networks</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 588) <h3 id="integration-ecosystem">Integration Ecosystem</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 589) <li><strong>Oracles</strong>: Chainlink, UMA</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 590) <li><strong>Indexing</strong>: The Graph</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 591) <li><strong>Storage</strong>: IPFS</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 592) <li><strong>Bridges</strong>: Multi-chain asset transfer</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 593) <li><strong>Relayers</strong>: Gasless transactions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 594) <li><strong>APIs</strong>: RESTful and GraphQL endpoints</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 595) <h3 id="security-features">Security Features</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 596) <li>Multisig requirement enforcement</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 597) <li>Fuse-based protection</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 598) <li>Time-locked operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 599) <li>Access control lists</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 600) <li>Audit logging</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 601) <li>Change approval workflows</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 602) <h3 id="data-standards">Data Standards</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 603) <li>EIP-137 (ENS)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 604) <li>EIP-181 (Reverse Resolution)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 605) <li>EIP-2390 (ENS Wildcard)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 606) <li>Standard text record schemas</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 607) <li>Multicoin address formats</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 608) <li>IPFS content addressing</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 609) <h2 id="best-practices-implemented">Best Practices Implemented</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 610) <h3 id="naming-conventions">Naming Conventions</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 611) <p>✓ Uses standard patterns (app, dao, vault, token, api, oracle, bridge) ✓ Environment segregation (dev, staging, prod) ✓ Clear, descriptive subdomain names ✓ Validation against anti-patterns ✓ Hierarchy depth limits (2-3 levels)</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 612) <h3 id="security">Security</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 613) <p>✓ Critical contracts require multisig ✓ Appropriate fuse burning for production ✓ Regular security audits scheduled ✓ Change approval workflows ✓ Comprehensive audit logging ✓ Security scoring and alerts</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 614) <h3 id="metadata-management">Metadata Management</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 615) <p>✓ Standard field usage (avatar, url, description, social) ✓ IPFS for media assets ✓ Verification of critical fields ✓ Version tracking and history ✓ Template-based consistency ✓ Bulk operation support</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 616) <h3 id="governance">Governance</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 617) <p>✓ On-chain proposal tracking ✓ Transparent voting records ✓ Timelock protection ✓ Quorum requirements ✓ Multi-signature execution ✓ Emergency procedures</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 618) <h2 id="integration-standards">Integration Standards</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 619) <h3 id="dao-registry-format">DAO Registry Format</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 620) <p>Follows accessor-io/dao-registry specifications:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 621) <li>DAO identification via ENS names</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 622) <li>Standard metadata fields</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 623) <li>Category classification</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 624) <li>Verification system</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 625) <li>Cross-chain tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 626) <li>Member and treasury statistics</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 627) <h3 id="metadata-tools-standards">Metadata Tools Standards</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 628) <p>Implements ENS metadata tool best practices:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 629) <li>Standard field schemas</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 630) <li>Validation rules</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 631) <li>Template library</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 632) <li>Bulk operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 633) <li>Import/Export formats</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 634) <li>Change tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 635) <li>Verification workflow</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 636) <h3 id="naming-convention-standards">Naming Convention Standards</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 637) <p>Based on industry best practices:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 638) <li>Semantic naming patterns</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 639) <li>Security-level based conventions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 640) <li>Environment separation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 641) <li>Version management</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 642) <li>Hierarchy standards</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 643) <li>Validation rules</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 644) <h2 id="deployment-considerations">Deployment Considerations</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 645) <h3 id="prerequisites">Prerequisites</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 646) <li>Ethereum wallet (MetaMask, WalletConnect, etc.)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 647) <li>ENS domain ownership</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 648) <li>Multisig setup for critical operations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 649) <li>API keys for integrations (Chainlink, The Graph, etc.)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 650) <h3 id="configuration">Configuration</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 651) <ol><li>Connect wallet to desired network(s)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 652) <li>Import existing ENS domains</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 653) <li>Configure integrations (oracles, APIs, storage)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 654) <li>Set up multisig signers</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 655) <li>Configure notification preferences</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 656) <li>Define access control policies</li></ol>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 657) <h3 id="operations">Operations</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 658) <li>Regular security audits (quarterly recommended)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 659) <li>Metadata review and updates (monthly)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 660) <li>Expiration monitoring (automated alerts)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 661) <li>Integration health checks (real-time)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 662) <li>Governance participation tracking</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 663) <li>Audit log reviews</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 664) <h2 id="future-enhancements">Future Enhancements</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 665) <h3 id="planned-features">Planned Features</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 666) <li>[ ] Cross-chain name resolution</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 667) <li>[ ] Advanced analytics ML models</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 668) <li>[ ] Automated compliance reporting</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 669) <li>[ ] Integration marketplace</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 670) <li>[ ] Mobile application</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 671) <li>[ ] Advanced governance tools (delegation, vote markets)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 672) <li>[ ] Real-time collaboration features</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 673) <li>[ ] Smart contract upgrade automation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 674) <li>[ ] Treasury yield optimization tools</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 675) <li>[ ] ENS name marketplace integration</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 676) <h3 id="integration-roadmap">Integration Roadmap</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 677) <li>[ ] Additional oracle providers</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 678) <li>[ ] More L2 network support</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 679) <li>[ ] Alternative storage providers (Arweave, Sia)</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 680) <li>[ ] Additional bridge protocols</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 681) <li>[ ] DeFi protocol integrations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 682) <li>[ ] NFT marketplace connections</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 683) <li>[ ] Identity verification systems</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 684) <li>[ ] Compliance tool integrations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 685) <h2 id="support-and-documentation">Support and Documentation</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 686) <h3 id="resources">Resources</h3>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 687) <li>Protocol Reference: Built-in comprehensive ENS documentation</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 688) <li>Best Practices Guide: Curated recommendations</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 689) <li>Video Tutorials: Coming soon</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 690) <li>API Documentation: For integration developers</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 691) <li>Community Discord: For support and discussions</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 692) <h3 id="contributing">Contributing</h3>
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 693) <p>config is built following open standards. Contributions welcome for:</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 694) <li>Additional integration support</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 695) <li>Enhanced analytics</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 696) <li>Security improvements</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 697) <li>UX enhancements</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 698) <li>Documentation improvements</li>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 699) <h2 id="license">License</h2>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 700) <p>Built for enterprise use following ENS protocol standards and DAO registry best practices.</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 701) <hr>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 702) <p>Organization: ENS Tools</p>
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 703) <p>Domain: https://config</p>
+00000000 (Not Committed Yet 2025-12-19 19:37:01 -0800 704) <p>config - Complete Feature Guide</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 705) <p>Status: PRODUCTION READY</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 706) <p>Last Updated: 2025-10-22</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 707) <p>Version: 2.0</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 708) <p>Compliance: ENS Protocol + accessor-io/naming-convention-toolkit</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 709) <p>Author: CORY L. THORBECK</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 710) <p>ENS: ACCESSOR.ETH</p>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 711)     </div>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 712)     
+327c7d83 (acc               2025-11-11 11:57:49 -0800 713)     <script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 714)         // Search functionality
+327c7d83 (acc               2025-11-11 11:57:49 -0800 715)         const searchBox = document.getElementById('searchBox');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 716)         const links = document.querySelectorAll('.sidebar a');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 717)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 718)         searchBox.addEventListener('input', (e) => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 719)             const query = e.target.value.toLowerCase();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 720)             let visibleCount = 0;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 721)             
+327c7d83 (acc               2025-11-11 11:57:49 -0800 722)             links.forEach(link => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 723)                 const text = link.textContent.toLowerCase();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 724)                 const parent = link.closest('li');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 725)                 const category = link.closest('ul').previousElementSibling;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 726)                 
+327c7d83 (acc               2025-11-11 11:57:49 -0800 727)                 if (text.includes(query) || query === '') {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 728)                     link.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 729)                     if (parent) parent.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 730)                     if (category && query !== '') category.style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 731)                     visibleCount++;
+327c7d83 (acc               2025-11-11 11:57:49 -0800 732)                 } else {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 733)                     link.style.display = 'none';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 734)                     if (parent) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 735)                         const siblings = Array.from(parent.parentElement.children);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 736)                         const hasVisible = siblings.some(s => s.querySelector('a') && s.querySelector('a').style.display !== 'none');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 737)                         if (!hasVisible && category) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 738)                             category.style.display = 'none';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 739)                         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 740)                     }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 741)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 742)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 743)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 744)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 745)         // Mobile menu toggle
+327c7d83 (acc               2025-11-11 11:57:49 -0800 746)         if (window.innerWidth <= 1024) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 747)             document.querySelector('.menu-toggle').style.display = 'block';
+327c7d83 (acc               2025-11-11 11:57:49 -0800 748)         }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 749)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 750)         // Smooth scroll for anchor links
+327c7d83 (acc               2025-11-11 11:57:49 -0800 751)         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 752)             anchor.addEventListener('click', function (e) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 753)                 e.preventDefault();
+327c7d83 (acc               2025-11-11 11:57:49 -0800 754)                 const target = document.querySelector(this.getAttribute('href'));
+327c7d83 (acc               2025-11-11 11:57:49 -0800 755)                 if (target) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 756)                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 757)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 758)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 759)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 760)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 761)         // Highlight current section in TOC
+327c7d83 (acc               2025-11-11 11:57:49 -0800 762)         const observerOptions = {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 763)             root: null,
+327c7d83 (acc               2025-11-11 11:57:49 -0800 764)             rootMargin: '-20% 0px -70% 0px',
+327c7d83 (acc               2025-11-11 11:57:49 -0800 765)             threshold: 0
+327c7d83 (acc               2025-11-11 11:57:49 -0800 766)         };
+327c7d83 (acc               2025-11-11 11:57:49 -0800 767)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 768)         const observer = new IntersectionObserver((entries) => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 769)             entries.forEach(entry => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 770)                 if (entry.isIntersecting) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 771)                     const id = entry.target.getAttribute('id');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 772)                     if (id) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 773)                         document.querySelectorAll('.table-of-contents a').forEach(link => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 774)                             link.classList.remove('active');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 775)                             if (link.getAttribute('href') === '#' + id) {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 776)                                 link.classList.add('active');
+327c7d83 (acc               2025-11-11 11:57:49 -0800 777)                             }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 778)                         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 779)                     }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 780)                 }
+327c7d83 (acc               2025-11-11 11:57:49 -0800 781)             });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 782)         }, observerOptions);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 783)         
+327c7d83 (acc               2025-11-11 11:57:49 -0800 784)         document.querySelectorAll('h2, h3').forEach(heading => {
+327c7d83 (acc               2025-11-11 11:57:49 -0800 785)             observer.observe(heading);
+327c7d83 (acc               2025-11-11 11:57:49 -0800 786)         });
+327c7d83 (acc               2025-11-11 11:57:49 -0800 787)     </script>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 788) </body>
+327c7d83 (acc               2025-11-11 11:57:49 -0800 789) </html>

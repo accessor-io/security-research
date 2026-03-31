@@ -1,0 +1,6 @@
+[*] Setting default action SCAN - view all 3 actions with the show actions command
+RHOSTS => 104.26.0.181
+RPORT => 443
+THREADS => 10
+[*] 104.26.0.181:443      - Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

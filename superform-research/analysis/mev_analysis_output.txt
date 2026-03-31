@@ -1,0 +1,150 @@
+/Users/acc/Library/Python/3.8/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+============================================================
+MEV and Front-Running Risk Analysis
+Superform Exploit Addresses
+============================================================
+
+Current block: 23946041
+Note: Registry address: 0x17A332dC7B40aE701485023b219E9D6f493a2514
+To get Router/SuperPositions/Factory, we'd need to query the registry contract
+Using known addresses from Superform protocol...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 50'}
+
+============================================================
+Analyzing: SUPER_REGISTRY
+Address: 0x17A332dC7B40aE701485023b219E9D6f493a2514
+============================================================
+Fetching transactions...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+Found 0 outgoing transfers
+Found 0 incoming transfers
+Detected 0 potential sandwich patterns (outgoing)
+Detected 0 potential sandwich patterns (incoming)
+
+Checking for MEV bot interactions...
+
+============================================================
+Analyzing: USDC_TOKEN
+Address: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+============================================================
+Fetching transactions...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+Found 0 outgoing transfers
+Found 0 incoming transfers
+Detected 0 potential sandwich patterns (outgoing)
+Detected 0 potential sandwich patterns (incoming)
+
+Checking for MEV bot interactions...
+
+============================================================
+Analyzing: WETH_TOKEN
+Address: 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
+============================================================
+Fetching transactions...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+Found 0 outgoing transfers
+Found 0 incoming transfers
+Detected 0 potential sandwich patterns (outgoing)
+Detected 0 potential sandwich patterns (incoming)
+
+Checking for MEV bot interactions...
+
+============================================================
+Analyzing: STETH_TOKEN
+Address: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+============================================================
+Fetching transactions...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+Found 0 outgoing transfers
+Found 0 incoming transfers
+Detected 0 potential sandwich patterns (outgoing)
+Detected 0 potential sandwich patterns (incoming)
+
+Checking for MEV bot interactions...
+
+============================================================
+Analyzing: iETHv2_VAULT
+Address: 0xA0D3707c569ff8C87FA923d3823eC5D81c98Be78
+============================================================
+Fetching transactions...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+Found 0 outgoing transfers
+Found 0 incoming transfers
+Detected 0 potential sandwich patterns (outgoing)
+Detected 0 potential sandwich patterns (incoming)
+
+Checking for MEV bot interactions...
+
+============================================================
+Analyzing: AAVE_POOL
+Address: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2
+============================================================
+Fetching transactions...
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+API Error: {'code': -32602, 'message': 'Invalid hex string: 500'}
+Found 0 outgoing transfers
+Found 0 incoming transfers
+Detected 0 potential sandwich patterns (outgoing)
+Detected 0 potential sandwich patterns (incoming)
+
+Checking for MEV bot interactions...
+
+============================================================
+SUMMARY
+============================================================
+
+SUPER_REGISTRY: 0x17A332dC7B40aE701485023b219E9D6f493a2514
+  Unique interactors: 0
+  Outgoing transactions analyzed: 0
+  Incoming transactions analyzed: 0
+  Sandwich patterns (outgoing): 0
+  Sandwich patterns (incoming): 0
+  MEV bot interactions detected: 0
+
+USDC_TOKEN: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  Unique interactors: 0
+  Outgoing transactions analyzed: 0
+  Incoming transactions analyzed: 0
+  Sandwich patterns (outgoing): 0
+  Sandwich patterns (incoming): 0
+  MEV bot interactions detected: 0
+
+WETH_TOKEN: 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
+  Unique interactors: 0
+  Outgoing transactions analyzed: 0
+  Incoming transactions analyzed: 0
+  Sandwich patterns (outgoing): 0
+  Sandwich patterns (incoming): 0
+  MEV bot interactions detected: 0
+
+STETH_TOKEN: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+  Unique interactors: 0
+  Outgoing transactions analyzed: 0
+  Incoming transactions analyzed: 0
+  Sandwich patterns (outgoing): 0
+  Sandwich patterns (incoming): 0
+  MEV bot interactions detected: 0
+
+iETHv2_VAULT: 0xA0D3707c569ff8C87FA923d3823eC5D81c98Be78
+  Unique interactors: 0
+  Outgoing transactions analyzed: 0
+  Incoming transactions analyzed: 0
+  Sandwich patterns (outgoing): 0
+  Sandwich patterns (incoming): 0
+  MEV bot interactions detected: 0
+
+AAVE_POOL: 0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2
+  Unique interactors: 0
+  Outgoing transactions analyzed: 0
+  Incoming transactions analyzed: 0
+  Sandwich patterns (outgoing): 0
+  Sandwich patterns (incoming): 0
+  MEV bot interactions detected: 0
+
+Detailed results saved to: mev_analysis_results.json

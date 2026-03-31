@@ -1,0 +1,216 @@
+TESTING INFRASTRUCTURE ENDPOINT ANALYSIS - sovryn.app
+====================================================
+Analysis Date: $(date)
+Source: JavaScript bundle analysis and endpoint testing
+
+SUMMARY:
+========
+Multiple staging, test, and development infrastructure endpoints were discovered
+in the production JavaScript bundle and tested for accessibility and information disclosure.
+
+ACCESSIBLE ENDPOINTS:
+====================
+
+1. STAGING/TEST WEB APPLICATIONS
+--------------------------------
+
+https://alpha-staging.sovryn.app
+- Status: ACCESSIBLE (HTTP 200)
+- Content: Full Next.js application (staging version)
+- Git Commit: d78a68a9c45ba288f9fa9c48d5478568f8a24313 (different from production)
+- Security Headers: Present (Cloudflare, HSTS)
+- Robots.txt: Allows all crawlers (no restrictions)
+- Sensitive Files: .env, .git/config, package.json return HTML (SPA routing)
+- Risk: MEDIUM - Staging environment accessible, may have weaker security
+
+https://alpha-test.sovryn.app
+- Status: ACCESSIBLE (HTTP 200)
+- Content: Full Next.js application (test version)
+- Security Headers: Present
+- Risk: MEDIUM - Test environment accessible
+
+https://staging.sovryn.com
+- Status: TIMEOUT/UNREACHABLE
+- Risk: LOW
+
+2. INDEXER API ENDPOINTS
+------------------------
+
+https://indexer.staging.sovryn.app
+- Status: ACCESSIBLE (HTTP 200)
+- Content-Type: application/json
+- CORS: Enabled (access-control-allow-origin: *)
+- Endpoints Tested:
+  * /v2/30/pools - Returns pool data for RSK network
+  * Returns full pool information including:
+    - Contract addresses (legacyIdentifier, identifier)
+    - Token addresses and metadata
+    - Liquidity, volume, APR data
+    - Smart token addresses
+- Risk: MEDIUM - Staging API accessible, exposes internal data structure
+
+https://indexer.test.sovryn.app
+- Status: ACCESSIBLE (HTTP 200)
+- Content-Type: application/json
+- Error Response: {"type":"General","error":"Unsupported network: 30"}
+- CORS: Enabled
+- Security Headers: Present (CSP, COEP, COOP, CORP)
+- Risk: MEDIUM - Test API accessible, may have different validation
+
+3. MAINTENANCE MODE API
+-----------------------
+
+https://maintenance-mode.test.sovryn.app/maintenance
+- Status: ACCESSIBLE (HTTP 200)
+- Content-Type: application/json
+- Content-Length: 29,949 bytes
+- Response: Full feature flag configuration
+- Contains:
+  - Feature flags for all application features
+  - Maintenance status per feature
+  - Feature groups (Trading, AMM, Staking, Bridge, D2, etc.)
+  - Feature IDs, names, labels
+  - Created/updated timestamps
+  - Admin visibility flags
+- Features Exposed:
+  * Trading features (margin trades, spot trades, swaps)
+  * AMM features (add/remove liquidity)
+  * Staking features (staking, unstaking, delegation)
+  * Bridge features (ETH, BSC, SOV bridges)
+  * D2 features (Zero protocol, LOC, stability pool)
+  * Perpetuals features
+  * Fixed-interest loans
+  * Market making features
+  * Boltz integration
+  * BOB network features
+- Risk: HIGH - Exposes complete feature flag configuration and application structure
+
+4. BLOCKCHAIN RPC ENDPOINTS
+----------------------------
+
+https://testnet.sovryn.app/rpc
+- Status: ACCESSIBLE
+- Protocol: JSON-RPC 2.0
+- Chain ID: 0x1f (31 decimal - RSK Testnet)
+- Risk: LOW - Testnet RPC endpoint
+
+https://bob-rpc.test.sovryn.app
+- Status: ACCESSIBLE
+- Error: "Blast API is no longer available" (deprecated endpoint)
+- Risk: LOW - Deprecated endpoint
+
+5. SERVICE ENDPOINTS
+---------------------
+
+https://fastbtc.test.sovryn.app
+- Status: ACCESSIBLE (HTTP 400)
+- Error: Requires proper request format
+- Risk: LOW - Service endpoint accessible
+
+https://runebridge.test.sovryn.app
+- Status: ERROR (HTTP 502 Bad Gateway)
+- Risk: LOW - Service down or misconfigured
+
+https://graph-wrapper.test.sovryn.app
+- Status: ACCESSIBLE (HTTP 200)
+- Response: "Sovryn Graph Wrapper Service Running. Stay Sovryn."
+- Risk: LOW - Service status endpoint
+
+https://notify.test.sovryn.app/
+- Status: ACCESSIBLE (HTTP 200)
+- Response: "Sovryn Notification Service Running. Stay Sovryn."
+- Risk: LOW - Service status endpoint
+
+SECURITY IMPLICATIONS:
+======================
+
+1. INFORMATION DISCLOSURE
+--------------------------
+- Staging/test environments reveal different code versions
+- Git commit hashes expose build information
+- Feature flag API exposes complete application structure
+- Pool data API exposes contract addresses and internal data
+
+2. RECONNAISSANCE VALUE
+------------------------
+- Origins can study staging/test environments for vulnerabilities
+- Feature flags reveal application capabilities and structure
+- Contract addresses can be analyzed for vulnerabilities
+- Different code versions may have different security postures
+
+3. ATTACK SURFACE EXPANSION
+---------------------------
+- Multiple environments increase attack surface
+- Staging/test environments may have weaker security controls
+- Testnet RPC endpoints could be used for testing exploits
+- Service endpoints reveal infrastructure components
+
+4. CONFIGURATION EXPOSURE
+-------------------------
+- Maintenance mode API exposes all feature flags
+- Feature groups reveal application architecture
+- Timestamps reveal development timeline
+- Admin visibility flags reveal administrative features
+
+RECOMMENDATIONS:
+================
+
+1. IMMEDIATE ACTIONS
+--------------------
+- Restrict access to staging/test environments (IP whitelist, VPN, authentication)
+- Remove or protect maintenance mode API endpoint
+- Review feature flag exposure - consider removing sensitive flags
+- Implement rate limiting on all test/staging endpoints
+
+2. ACCESS CONTROL
+------------------
+- Implement authentication for staging/test environments
+- Use VPN or IP whitelisting for internal infrastructure
+- Remove public access to testnet RPC endpoints if not needed
+- Protect service status endpoints from public access
+
+3. INFORMATION DISCLOSURE
+-------------------------
+- Remove git commit hashes from client-side code
+- Sanitize error messages in test environments
+- Limit feature flag API to authenticated users only
+- Remove or obfuscate internal service endpoints
+
+4. MONITORING
+-------------
+- Monitor access to staging/test environments
+- Alert on unusual access patterns
+- Log all API requests to test infrastructure
+- Track feature flag API access
+
+5. CODE HARDENING
+-----------------
+- Remove staging/test URLs from production JavaScript bundle
+- Use environment-specific configuration files
+- Implement build-time filtering of sensitive endpoints
+- Use feature flags only for client-side features, not infrastructure
+
+NEXT STEPS:
+===========
+
+1. Test authentication mechanisms on staging environments
+2. Analyze feature flag API for sensitive configuration
+3. Test RPC endpoints for rate limiting and abuse potential
+4. Review staging environment security headers
+5. Test for SQL injection or other vulnerabilities in API endpoints
+6. Analyze pool data API for information disclosure
+7. Test maintenance mode API for privilege escalation
+8. Review service endpoints for additional functionality
+
+
+
+
+
+
+
+
+
+
+
+
+

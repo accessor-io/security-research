@@ -1,0 +1,8 @@
+==========================================
+Complete Reentrancy Test
+==========================================
+
+Step 1: Deploy MockLido...
+MockLido: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+Step 2: Deploy MaliciousPostTokenRebaseReceiver...

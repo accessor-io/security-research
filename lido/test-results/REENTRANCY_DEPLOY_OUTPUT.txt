@@ -1,0 +1,13 @@
+==========================================
+Deploy Reentrancy Test Contracts
+==========================================
+
+Deploying MockLido contract...
+No files changed, compilation skipped
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+Transaction hash: 0xb9e297cc81595952b5a439f358e80a73c3383709a0ff1185780a9ed22826c5cc
+
+MockLido deployed at: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+
+Deploying MaliciousPostTokenRebaseReceiver contract...

@@ -1,0 +1,539 @@
+================================================================================
+DEEP DIVE INVESTIGATION REPORT: IP ADDRESS 66.51.117.186
+================================================================================
+Generated: 2025-01-27
+Classification: MEDIUM-HIGH RISK
+
+================================================================================
+1. NETWORK INFORMATION
+================================================================================
+
+IP Address: 66.51.117.186
+Location: Los Angeles, California, United States
+Infrastructure Type: DATACENTER/HOSTING (NOT residential - classification error corrected)
+ASN: AS4213
+Provider: Krypt Technologies / Virmach (dual association noted)
+
+Network Details:
+- Total IPs under AS4213: ~387,992 addresses
+- Network Classification: Commercial hosting infrastructure
+- Abuse Contact Status: UNVALIDATED (see section 3)
+
+================================================================================
+2. PROVIDER SECURITY PROFILE
+================================================================================
+
+Krypt Technologies (AS4213):
+- Fraud Score: 46/100 (Scamalytics)
+  Interpretation: Approximately 46% of traffic from this provider's IP space
+  is potentially fraudulent
+  
+- Reputation: MEDIUM-HIGH RISK PROVIDER
+  
+- Historical Association: 
+  * Carnegie Mellon University Software Engineering Institute report
+    identifies Krypt Technologies as associated with "bulletproof hosting"
+    services
+  * Bulletproof hosting providers are known for:
+    - Hosting malware distribution sites
+    - Operating botnet command & control infrastructure
+    - Supporting phishing operations
+    - Lax abuse response policies
+    - Hosting content that other providers would terminate
+
+Virmach Association:
+- Secondary provider association identified in WHOIS records
+- Abuse contact: report-abuse@virmach.com
+- Abuse phone: +1-234-567-8951
+
+================================================================================
+3. ABUSE CONTACT VALIDATION ISSUES
+================================================================================
+
+CRITICAL FINDING: Abuse contact validation failure
+
+Virmach Abuse Contact (ABUSE8691-ARIN):
+- Validation Status: UNVALIDATED since March 12, 2024
+- Last Response: No response to ARIN validation attempts
+- Impact: Cannot reliably report abuse incidents through official channels
+- Risk: Indicates potential lack of abuse response capability
+
+Krypt Technologies Abuse Contact:
+- Email: abuse@krypt.com
+- Phone: +1-888-365-2656
+- Status: Contact information available but responsiveness unknown
+
+================================================================================
+4. THREAT INTELLIGENCE FINDINGS
+================================================================================
+
+IP-Specific Intelligence:
+- AbuseIPDB: Reports of abusive behavior associated with this IP
+- VirusTotal: IP flagged for hosting malicious content
+- Initial Risk Score: 29% (moderate)
+- Provider-Level Risk: 46% (medium-high)
+
+Network Range Analysis:
+- IP belongs to 66.51.117.0/24 network block (estimated)
+- Full subnet analysis recommended for comprehensive threat assessment
+
+Threat Categories Identified:
+- Fraudulent traffic (46% provider-level)
+- Malware hosting associations
+- Potential botnet/C2 infrastructure
+- Phishing site hosting capability
+
+================================================================================
+5. TECHNICAL RECONNAISSANCE
+================================================================================
+
+Hosting Environment:
+- Datacenter infrastructure (Los Angeles)
+- Likely VPS/shared hosting environment
+- Multiple clients may utilize this IP over time
+
+Services/Ports:
+- Specific port scan data not available in public sources
+- Recommend active reconnaissance through Shodan/Censys for:
+  * Open ports
+  * Running services
+  * HTTP headers
+  * SSL certificate information
+  * Historical scan data
+
+Reverse DNS:
+- Hostname information not readily available
+- Recommend DNS PTR lookup for hostname identification
+
+================================================================================
+6. RISK ASSESSMENT SUMMARY
+================================================================================
+
+Overall Risk Level: MEDIUM-HIGH
+
+Factors Contributing to Risk:
+1. High provider fraud score (46%)
+2. Bulletproof hosting association (historical)
+3. Abuse contact validation failure (Virmach)
+4. Confirmed abuse reports on threat intelligence platforms
+5. VirusTotal malicious content flags
+6. Large IP space (387K+ addresses) increases attack surface
+
+Positive Indicators:
+- No recent critical security incidents publicly reported
+- IP not currently on major blacklists (full assessment pending)
+- Located in United States (potentially better legal recourse)
+
+================================================================================
+7. RECOMMENDATIONS
+================================================================================
+
+IMMEDIATE ACTIONS (Priority: HIGH):
+1. Block or restrict this IP address if it appears in security logs
+2. Review all firewall logs for connections from 66.51.117.186
+3. Check authentication logs for any sessions from this IP
+4. Analyze network traffic patterns from this IP
+5. Review any file access or data transfer logs associated with this IP
+
+INVESTIGATION STEPS:
+1. Query internal security logs for all activity from 66.51.117.186:
+   - Authentication attempts
+   - Failed login attempts
+   - Successful logins
+   - File access events
+   - Network connections
+   - API calls
+   - Database queries
+
+2. Check for temporal patterns:
+   - Time of day patterns
+   - Frequency of connections
+   - Connection duration
+   - Data volume transferred
+
+3. Cross-reference with other security events:
+   - Any coinciding security incidents
+   - Related IP addresses
+   - Associated user accounts
+   - Compromised credentials
+
+ACTIVE RECONNAISSANCE:
+1. Perform Shodan/Censys queries for:
+   - Open ports and services
+   - HTTP server information
+   - SSL/TLS certificate details
+   - Historical scan data
+
+2. DNS reconnaissance:
+   - Reverse DNS (PTR) lookup
+   - Forward DNS queries for associated domains
+   - DNS history analysis
+
+3. Passive DNS analysis:
+   - Historical domain associations
+   - Subdomain enumeration
+
+NETWORK MONITORING:
+1. Implement continuous monitoring for:
+   - New connections from this IP
+   - Any connections from AS4213 range
+   - Similar connection patterns from other IPs
+
+2. Consider blocking AS4213 range if:
+   - Multiple IPs from this ASN show malicious behavior
+   - Your organization has no legitimate need for connections from Krypt Technologies
+   - Risk tolerance cannot accommodate 46% fraud score
+
+THREAT INTELLIGENCE ENHANCEMENT:
+1. Subscribe to additional threat feeds that include AS4213
+2. Set up automated alerts for new reports on 66.51.117.186
+3. Monitor AbuseIPDB and VirusTotal for updates
+4. Track AS4213 reputation trends
+
+ABUSE REPORTING:
+1. Document all suspicious activity
+2. Report to both providers:
+   - Krypt Technologies: abuse@krypt.com
+   - Virmach: report-abuse@virmach.com (note: unvalidated contact)
+3. Submit reports to AbuseIPDB
+4. Consider reporting to ICANN if DNS abuse is involved
+
+================================================================================
+8. INVESTIGATION LIMITATIONS
+================================================================================
+
+Public Intelligence Limitations:
+- Real-time threat data may be incomplete
+- Datacenter IPs can change ownership frequently
+- Historical associations may not reflect current usage
+- Some threat intelligence platforms require paid access
+
+Provider Transparency:
+- Abuse contact validation failure indicates potential lack of transparency
+- Response time to abuse reports unknown
+- Internal abuse handling procedures not publicly available
+
+Dynamic Nature:
+- IP addresses can be reassigned
+- Services hosted on IP can change rapidly
+- Risk profile can shift significantly over time
+
+================================================================================
+9. FOLLOW-UP ACTIONS REQUIRED
+================================================================================
+
+To Complete Investigation:
+1. Perform active port scanning (Shodan/Censys/GreyNoise)
+2. Conduct DNS analysis (reverse and forward lookups)
+3. Review internal security logs comprehensively
+4. Check for associated domains and subdomains
+5. Analyze network traffic captures if available
+6. Cross-reference with internal threat intelligence
+7. Review firewall and IDS/IPS logs
+8. Check SIEM for related security events
+9. Analyze any user accounts that may have interacted with this IP
+10. Review access logs for sensitive systems
+
+================================================================================
+10. BLOCKCHAIN.COM CROSS-REFERENCE ANALYSIS
+================================================================================
+
+Investigation Date: 2025-01-27
+Cross-Reference Target: blockchain.com (Blockchain.com cryptocurrency services)
+
+FINDINGS:
+
+Public Intelligence:
+- No direct public evidence found linking 66.51.117.186 to blockchain.com requests
+- Blockchain.com infrastructure details:
+  * Domain: blockchain.com
+  * DNS Provider: Cloudflare, Inc.
+  * Nameservers: beth.ns.cloudflare.com, jay.ns.cloudflare.com
+  * IP Addresses: 104.17.172.30, 104.17.173.30 (Cloudflare-managed)
+
+Risk Context:
+- This IP is from a high-risk provider (46% fraud score, bulletproof hosting)
+- Datacenter IPs are commonly used for:
+  * Automated cryptocurrency operations
+  * API abuse and rate limit testing
+  * Wallet enumeration attempts
+  * Phishing site hosting (impersonating blockchain.com)
+  * Botnet operations targeting cryptocurrency services
+
+Known Blockchain.com Threats:
+- Blockchain.com compensation payment scams reported
+- Phishing attempts impersonating blockchain.com communications
+- Official emails only from @blockchain.com or @blockchain.info domains
+- Company does not initiate contact via social media or messaging apps
+
+RECOMMENDED LOG INVESTIGATIONS:
+
+If you have access to blockchain.com infrastructure logs, check for:
+
+1. API Endpoint Requests:
+   - /api/exchange/v2/balance
+   - /api/exchange/v2/account
+   - /api/exchange/v2/orders
+   - /api/exchange/v2/trades
+   - /api/v2/receive
+   - /api/v2/accounts
+   - Any /api/ endpoints
+
+2. Authentication Attempts:
+   - Login requests from 66.51.117.186
+   - Failed authentication attempts
+   - Successful authentication sessions
+   - Password reset requests
+   - 2FA verification attempts
+
+3. Rate Limiting Events:
+   - Excessive API calls
+   - Requests exceeding rate limits
+   - Potential brute force attempts
+   - Automated scraping patterns
+
+4. Suspicious Activity Patterns:
+   - Unusual request frequencies
+   - Non-standard user agents
+   - Missing or suspicious referer headers
+   - Concurrent requests from multiple endpoints
+
+5. Network Layer Analysis:
+   - TCP connections from 66.51.117.186
+   - SSL/TLS handshakes
+   - WebSocket connections
+   - Connection duration and data transfer volumes
+
+6. Domain and DNS:
+   - DNS queries for blockchain.com subdomains
+   - Any associated domains resolving to 66.51.117.186
+   - DNS cache poisoning attempts
+
+COMMAND TO CHECK INTERNAL LOGS:
+
+For Apache/Nginx access logs:
+grep "66.51.117.186" /var/log/apache2/access.log
+grep "66.51.117.186" /var/log/nginx/access.log
+
+For application logs:
+grep -r "66.51.117.186" /var/log/application/
+grep -r "66.51.117.186" /var/log/blockchain/
+
+For firewall logs:
+grep "66.51.117.186" /var/log/firewall.log
+grep "66.51.117.186" /var/log/ufw.log
+
+For API logs:
+grep "66.51.117.186" /var/log/api/access.log
+grep -i "blockchain.com" /var/log/* | grep "66.51.117.186"
+
+SECURITY IMPLICATIONS:
+
+If requests from 66.51.117.186 to blockchain.com are found:
+
+HIGH RISK INDICATORS:
+- Multiple failed authentication attempts
+- API rate limit violations
+- Unusual API endpoint access patterns
+- Requests from datacenter IP (not typical for end users)
+- Automated behavior patterns (no browser headers)
+- Wallet address enumeration attempts
+- Account takeover attempts
+
+MEDIUM RISK INDICATORS:
+- Successful API calls from this IP
+- Legitimate user sessions (verify user identity)
+- Normal browsing patterns
+- Proper authentication flow
+
+RESPONSE ACTIONS IF ACTIVITY DETECTED:
+
+1. Immediate:
+   - Block IP at firewall level
+   - Review all sessions from this IP
+   - Check for compromised accounts
+   - Analyze data accessed or transferred
+
+2. Investigation:
+   - Correlate with other security events
+   - Check user accounts that may have accessed from this IP
+   - Review API keys or tokens used from this IP
+   - Analyze request patterns and timing
+
+3. Reporting:
+   - Document all activity
+   - Report to blockchain.com security team if you're an external party
+   - Report to AbuseIPDB
+   - Consider law enforcement reporting if financial crimes detected
+
+4. Remediation:
+   - Rotate compromised credentials
+   - Review and strengthen authentication mechanisms
+   - Enhance rate limiting if abuse detected
+   - Implement additional monitoring for AS4213 range
+
+STATUS: Investigation pending - Requires access to blockchain.com infrastructure logs
+to determine if any requests from 66.51.117.186 have been recorded.
+
+================================================================================
+11. REFERENCES AND SOURCES
+================================================================================
+
+Provider Information:
+- Scamalytics: Krypt Technologies fraud score analysis
+- Carnegie Mellon University SEI: Bulletproof hosting report
+- WHOIS/ARIN: Network registration and abuse contact information
+
+Threat Intelligence Platforms:
+- AbuseIPDB: Abuse reports and reputation
+- VirusTotal: Malware and malicious content associations
+- Scamalytics: Provider-level fraud analysis
+
+Network Information:
+- AS4213: Autonomous System registration
+- IP geolocation services
+- BGP routing information
+
+================================================================================
+12. LOCAL NETWORK DEVICE DISCOVERY (UPnP MediaServer)
+================================================================================
+
+Discovery Date: 2025-11-02
+Source: UPnP Device Advertisement
+
+DEVICE INFORMATION:
+
+Device Details:
+- Location: http://10.1.10.95:25806/
+- Device Name: Living Room 1_8457(HiMediaServer)
+- UUID: uuid:bb5e-21ce-2222-11b2-f918-001e-b8b8-345a-
+- Device Type: urn:schemas-upnp-org:device:MediaServer:1
+- Manufacturer: Hisilicon Technologies Co.,Ltd
+- Model: Hisilicon MediaServer v1.1
+- DLNA Profile: DMS-1.50
+- IP Address: 10.1.10.95 (Private network - RFC1918)
+- Port: 25806
+
+CAPABILITIES IDENTIFIED:
+
+Upload Capabilities:
+- av-upload (Audio/Video upload)
+- image-upload (Image upload)
+- audio-upload (Audio upload)
+
+UPnP Services Active:
+1. ConnectionManager Service
+   - Control URL: /upnp/service/ConnectionManager/Control
+   - Event URL: /upnp/service/ConnectionManager/Event
+   - SCPD: /upnp/service/cms.xml
+
+2. ContentDirectory Service
+   - Control URL: /upnp/service/ContentDirectory/cds_control
+   - Event URL: /upnp/service/ContentDirectory/cds_event
+   - SCPD: /upnp/service/cds.xml
+
+SECURITY ANALYSIS:
+
+Risk Assessment: MEDIUM
+
+Identified Risks:
+1. UPnP Exposure:
+   - Device advertises services on local network
+   - UPnP services accessible if router forwards ports
+   - Potential for unauthorized media access
+
+2. File Upload Capabilities:
+   - Device accepts file uploads (av, image, audio)
+   - Could be exploited for malware distribution
+   - May allow unauthorized content storage
+
+3. Hisilicon Device Profile:
+   - Common in Chinese-made streaming devices/TV boxes
+   - May have firmware vulnerabilities
+   - Often lack security updates
+
+4. Network Context:
+   - Device on same network as investigation origin
+   - If compromised, could be used as pivot point
+   - Local network device discovery suggests UPnP enabled on network
+
+Potential Attack Vectors:
+- UPnP SSDP flooding
+- ContentDirectory injection attacks
+- Unauthorized file upload to device storage
+- Device compromise via UPnP vulnerabilities
+- Network pivoting if device compromised
+
+RECOMMENDATIONS:
+
+1. Immediate Actions:
+   - Verify this device is legitimate and authorized
+   - Check if UPnP is enabled on router
+   - Review device firmware version and update status
+   - Disable UPnP if not needed
+
+2. Network Security:
+   - Ensure device not exposed to internet (check port forwarding)
+   - Place on isolated VLAN if possible
+   - Monitor network traffic to/from 10.1.10.95
+   - Review router UPnP configuration
+
+3. Device Hardening:
+   - Update firmware if available
+   - Disable unnecessary services
+   - Review file upload permissions
+   - Change default credentials if applicable
+
+4. Monitoring:
+   - Log UPnP discovery requests
+   - Monitor connections to port 25806
+   - Watch for unusual file upload patterns
+   - Alert on connections from external networks
+
+RELATIONSHIP TO 66.51.117.186 INVESTIGATION:
+
+Context:
+- This local device discovery occurred during investigation
+- Device could potentially be compromised if attacker has network access
+- UPnP-enabled devices can be used for network reconnaissance
+- If 66.51.117.186 accessed local network, this device would be visible
+
+Potential Connection:
+- If 66.51.117.186 made requests to blockchain.com from this network:
+  * This device could be used as intermediate hop
+  * UPnP could be leveraged for local network access
+  * Device compromise could provide network foothold
+
+Investigation Steps:
+1. Check if 10.1.10.95 made outbound connections to blockchain.com
+2. Review firewall logs for connections from 10.1.10.95
+3. Check if device has been accessed from external IPs
+4. Verify device hasn't been used for proxy/VPN services
+5. Review device logs for suspicious activity
+
+TECHNICAL DETAILS:
+
+Service Control Protocol Documents Retrieved:
+- ConnectionManager SCPD: Retrieved successfully
+- ContentDirectory SCPD: Retrieved successfully
+- Device Description: Retrieved successfully
+
+Available Actions (from SCPD):
+- GetProtocolInfo
+- GetCurrentConnectionIDs
+- GetCurrentConnectionInfo
+- GetSearchCapabilities
+- GetSortCapabilities
+- GetSystemUpdateID
+- Browse (ContentDirectory)
+- CreateObject (ContentDirectory)
+- DestroyObject (ContentDirectory)
+- UpdateObject (ContentDirectory)
+
+STATUS: Device identified and documented. Further investigation recommended to
+determine if device is compromised or used maliciously.
+
+================================================================================
+END OF REPORT
+================================================================================
+

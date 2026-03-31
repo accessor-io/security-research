@@ -1,0 +1,108 @@
+TRACEROUTE COMPARISON - TWO DIFFERENT PATHS TO 45.85.129.205
+============================================================
+
+TRACEROUTE 1 (From your location):
+1. [AS15169] 142.251.51.78 - 6.095 ms (Google)
+2. [AS7979] 23.111.28.178 - 6.611 ms (Servers.com)
+3. [AS7979] 172.255.0.225 - 7.187 ms (Servers.com)
+4. [AS7979] 172.255.0.211 - 8.362 ms (Servers.com)
+
+TRACEROUTE 2 (Different location):
+1. [AS0] 10.1.0.1 - 203.158 ms (Private gateway)
+2. [AS212238] 149.88.110.60 - 197.338 ms
+3. [AS60068] 169.150.194.250 - 196.866 ms
+4. [AS60068] 138.199.0.124 - 198.848 ms
+5. [AS1299] 62.115.9.65 - 202.545 ms (Telia Carrier)
+6-11. [AS1299] Various Telia hops - 210-245 ms
+12. [AS7979] 172.255.4.103 - 233.700 ms (Servers.com)
+
+KEY DIFFERENCES:
+================
+
+LATENCY:
+- Traceroute 1: 6-8 ms (very fast, local/regional)
+- Traceroute 2: 197-245 ms (slow, long distance)
+
+PATH:
+- Traceroute 1: Google → Servers.com (direct, US-based)
+- Traceroute 2: Unknown ISP → AS60068 → Telia → Servers.com (European routing)
+
+STARTING POINT:
+- Traceroute 1: Your network (SF Bay Area based on previous evidence)
+- Traceroute 2: Different network (10.1.0.1 is private IP, different gateway)
+
+ASN ANALYSIS:
+=============
+AS1299 = Telia Carrier (major European telecommunications provider)
+- Routes traffic across Europe
+- High latency suggests distant origin
+- European routing to Amsterdam destination makes sense
+
+AS60068 = Unknown (need to identify)
+- Could be regional ISP or carrier
+- Routes to Telia
+
+AS212238 = Unknown (need to identify)  
+- First public hop after private gateway
+- Could reveal origin location
+
+CRITICAL QUESTION:
+==================
+WHERE DID THIS SECOND TRACEROUTE COME FROM?
+
+If this is from:
+- Origin's machine: Shows their actual location/ISP
+- Different network: Shows another perspective
+- Same machine, different time: Network path changed
+
+The 200+ ms latency suggests this is from a DIFFERENT geographic location,
+possibly much further from Amsterdam than your location.
+
+
+CRITICAL FINDING - SECOND TRACEROUTE ORIGIN:
+============================================
+
+Hop 2 (149.88.110.60):
+- Location: Kyiv, Ukraine
+- ASN: AS212238 (Datacamp Limited)
+- This is the FIRST PUBLIC HOP after private gateway
+
+This means the second traceroute originates from or routes through:
+- Ukraine/Eastern Europe region
+- Different continent from first traceroute (US-based)
+
+PATH ANALYSIS:
+==============
+Origin (private 10.1.0.1) → Kyiv, Ukraine → AS60068 → Telia (Sweden) → Amsterdam
+
+This routing pattern suggests:
+1. Origin is in Eastern Europe or nearby region
+2. Routing through major European carriers (Telia)
+3. High latency (200+ ms) confirms long distance
+
+POSSIBLE SCENARIOS:
+===================
+1. Origin's actual location (if they ran this traceroute)
+   - Would reveal they're in Eastern Europe/Ukraine region
+   - Explains why they use proxies (hiding Eastern European origin)
+
+2. VPN/Proxy exit point
+   - Origin using VPN that exits in Ukraine
+   - Then routes through European carriers
+
+3. Different machine/network entirely
+   - Someone else's traceroute
+   - Different investigation source
+
+CRITICAL QUESTION FOR USER:
+===========================
+WHERE DID YOU GET THIS SECOND TRACEROUTE?
+
+- From origin's machine/account logs?
+- From a different network?
+- From a VPN connection?
+- From another source?
+
+This could be the origin's ACTUAL location if they ran this traceroute
+to test connectivity to their proxy service.
+

@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+*.log
+node_modules/
+**/node_modules/
+
+# Never commit accidental keys
+*.pem
+id_rsa
+id_ed25519
+
+# Large / sensitive capture types if copied by mistake
+*.pcapng
+*.pcap
+*.dmg

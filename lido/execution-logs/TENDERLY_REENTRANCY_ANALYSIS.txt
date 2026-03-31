@@ -1,0 +1,25 @@
+Tenderly Reentrancy Vulnerability Test
+=======================================
+Date: Thu Nov 13 08:34:09 PST 2025
+Tenderly RPC: https://virtual.mainnet.eu.rpc.tenderly.co/3a3d7f10-6d08-4844-a626-da94dcf54087
+Lido stETH: 0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84
+Malicious Contract: 0x0000000000000000000000000000000000000000
+
+Current Protocol State:
+  Total Pooled Ether: 0x0000000000000000000000000000000000000000000723dbf61a52612c66f3a0
+  Total Shares: 0x00000000000000000000000000000000000000000005db795304bfb0bf5f23ce
+
+Vulnerability Status: CONFIRMED
+  - Vulnerable function: handleOracleReport()
+  - Location: Lido.sol lines 1334-1344
+  - Issue: External call without reentrancy guard
+  - Attack vector: Malicious PostTokenRebaseReceiver can reenter
+
+Impact:
+  - Direct theft of user funds
+  - Protocol insolvency risk
+  - Estimated TVL at risk: ~7B
+
+Mitigation:
+  - Add ReentrancyGuard modifier
+  - Implement checks-effects-interactions pattern

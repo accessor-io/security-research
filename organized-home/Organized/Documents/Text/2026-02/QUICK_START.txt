@@ -1,0 +1,66 @@
+================================================================================
+QUICK START GUIDE - GCP Proxy Setup
+================================================================================
+
+Since automated CLI setup has issues, here's the SIMPLEST way:
+
+STEP 1: Create VM (Web Console - 2 minutes)
+--------------------------------------------
+1. Go to: https://console.cloud.google.com/compute/instances
+2. Click "Create Instance"
+3. Settings:
+   - Name: brazil-proxy
+   - Region: southamerica-east1 (São Paulo)
+   - Machine: e2-micro
+   - Boot disk: Ubuntu 22.04 LTS
+   - Firewall: Check "Allow HTTP" and "Allow HTTPS"
+4. Click "Create"
+
+STEP 2: Install Proxy (SSH via Web - 3 minutes)
+--------------------------------------------------
+1. Click "SSH" button next to your VM (opens browser terminal)
+2. Copy/paste this entire block:
+
+sudo apt-get update && sudo apt-get install -y dante-server && sudo tee /etc/danted.conf > /dev/null <<'CONFIG'
+logoutput: /var/log/danted.log
+internal: 0.0.0.0 port = 1080
+external: eth0
+method: username none
+user.privileged: root
+user.notprivileged: nobody
+client pass {
+    from: 0.0.0.0/0 to: 0.0.0.0/0
+    log: error connect disconnect
+}
+pass {
+    from: 0.0.0.0/0 to: 0.0.0.0/0
+    protocol: tcp udp
+    log: error connect disconnect
+}
+CONFIG
+sudo systemctl enable danted && sudo systemctl start danted && echo "Proxy started!"
+
+STEP 3: Open Firewall (Web Console - 1 minute)
+-------------------------------------------------
+1. Go to: https://console.cloud.google.com/networking/firewalls
+2. Click "Create Firewall Rule"
+3. Settings:
+   - Name: allow-socks5
+   - Direction: Ingress
+   - Targets: All instances
+   - Source: 0.0.0.0/0
+   - Protocol: TCP, Port: 1080
+4. Click "Create"
+
+STEP 4: Get IP and Configure Firefox (1 minute)
+-------------------------------------------------
+1. Go back to: https://console.cloud.google.com/compute/instances
+2. Copy the "External IP" of your VM
+3. Run on your Mac:
+   ./setup-proxy-via-web.sh
+4. Enter the IP when prompted
+5. Restart Firefox
+
+DONE! Your browser will now use a Brazilian IP.
+
+================================================================================

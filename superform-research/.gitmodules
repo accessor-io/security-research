@@ -1,0 +1,9 @@
+[submodule "lib/forge-std"]
+	path = lib/forge-std
+	url = https://github.com/foundry-rs/forge-std
+[submodule "testnet_exploit/lib/forge-std"]
+	path = testnet_exploit/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std
+[submodule "exploit_current/lib/openzeppelin-contracts"]
+	path = exploit_current/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts

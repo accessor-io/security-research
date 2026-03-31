@@ -1,0 +1,332 @@
+================================================================================
+SOAP ENDPOINT ANALYSIS: UPnP MediaServer (10.1.10.95:25806)
+================================================================================
+Analysis Date: 2025-11-02
+Device: Living Room 1_8457(HiMediaServer)
+
+================================================================================
+1. SOAP ENDPOINTS DISCOVERED
+================================================================================
+
+SERVICE 1: ConnectionManager Service
+- Control Endpoint: http://10.1.10.95:25806/upnp/service/ConnectionManager/Control
+- Event Endpoint: http://10.1.10.95:25806/upnp/service/ConnectionManager/Event
+- Service Type: urn:schemas-upnp-org:service:ConnectionManager:1
+- Service ID: urn:upnp-org:serviceId:ConnectionManager
+
+SERVICE 2: ContentDirectory Service
+- Control Endpoint: http://10.1.10.95:25806/upnp/service/ContentDirectory/cds_control
+- Event Endpoint: http://10.1.10.95:25806/upnp/service/ContentDirectory/cds_event
+- Service Type: urn:schemas-upnp-org:service:ContentDirectory:1
+- Service ID: urn:upnp-org:serviceId:ContentDirectory
+
+================================================================================
+2. SOAP PROTOCOL DETAILS
+================================================================================
+
+Protocol: SOAP 1.0/1.1 (UPnP Standard)
+Encoding: XML with SOAP encoding
+Namespace: http://schemas.xmlsoap.org/soap/envelope/
+Encoding Style: http://schemas.xmlsoap.org/soap/encoding/
+
+Required Headers:
+- Content-Type: text/xml; charset=utf-8
+- SOAPAction: [Action Name with service namespace]
+- HTTP Method: POST (Control endpoints only accept POST)
+
+================================================================================
+3. CONNECTIONMANAGER SERVICE ACTIONS
+================================================================================
+
+ACTION 1: GetProtocolInfo
+Purpose: Retrieves protocol information for source and sink
+Arguments:
+  - Source (out): SourceProtocolInfo (string)
+  - Sink (out): SinkProtocolInfo (string)
+Risk: LOW - Read-only information retrieval
+
+ACTION 2: GetCurrentConnectionIDs
+Purpose: Gets list of active connection IDs
+Arguments:
+  - ConnectionIDs (out): CurrentConnectionIDs (string)
+Risk: LOW - Read-only enumeration
+
+ACTION 3: GetCurrentConnectionInfo
+Purpose: Retrieves detailed information about a specific connection
+Arguments:
+  - ConnectionID (in): A_ARG_TYPE_ConnectionID (integer)
+  - RcsID (out): A_ARG_TYPE_RcsID (integer)
+  - AVTransportID (out): A_ARG_TYPE_AVTransportID (integer)
+  - ProtocolInfo (out): A_ARG_TYPE_ProtocolInfo (string)
+  - PeerConnectionManager (out): A_ARG_TYPE_ConnectionManager (string)
+  - PeerConnectionID (out): A_ARG_TYPE_ConnectionID (integer)
+  - Direction (out): A_ARG_TYPE_Direction (Input/Output)
+  - Status (out): A_ARG_TYPE_ConnectionStatus (string)
+Risk: LOW - Read-only connection information
+
+STATE VARIABLES:
+- SourceProtocolInfo (string, events: yes)
+- SinkProtocolInfo (string, events: yes)
+- CurrentConnectionIDs (string, events: yes)
+- Connection Status Values: OK, ContentFormatMismatch, InsufficientBandwidth, 
+  UnreliableChannel, Unknown
+
+================================================================================
+4. CONTENTDIRECTORY SERVICE ACTIONS
+================================================================================
+
+ACTION 1: GetSearchCapabilities
+Purpose: Returns search capabilities of the device
+Arguments:
+  - SearchCaps (out): SearchCapabilities (string)
+Risk: LOW - Read-only capability query
+
+ACTION 2: GetSortCapabilities
+Purpose: Returns sort capabilities of the device
+Arguments:
+  - SortCaps (out): SortCapabilities (string)
+Risk: LOW - Read-only capability query
+
+ACTION 3: GetSystemUpdateID
+Purpose: Gets system-wide update ID
+Arguments:
+  - Id (out): SystemUpdateID (ui4 - unsigned integer)
+Risk: LOW - Read-only metadata
+
+ACTION 4: Browse
+Purpose: Browse content directory structure
+Arguments:
+  - ObjectID (in): A_ARG_TYPE_ObjectID (string) - Container/object to browse
+  - BrowseFlag (in): A_ARG_TYPE_BrowseFlag (string)
+    * Allowed: "BrowseMetadata" or "BrowseDirectChildren"
+  - Filter (in): A_ARG_TYPE_Filter (string) - XPath filter for results
+  - StartingIndex (in): A_ARG_TYPE_Index (ui4) - Pagination start
+  - RequestedCount (in): A_ARG_TYPE_Count (ui4) - Items per page
+  - SortCriteria (in): A_ARG_TYPE_SortCriteria (string) - Sort order
+  - Result (out): A_ARG_TYPE_Result (string) - XML DIDL-Lite document
+  - NumberReturned (out): A_ARG_TYPE_Count (ui4) - Items returned
+  - TotalMatches (out): A_ARG_TYPE_Count (ui4) - Total available
+  - UpdateID (out): A_ARG_TYPE_UpdateID (ui4) - Directory version
+Risk: MEDIUM - Can enumerate all media content, potential information disclosure
+
+ACTION 5: CreateObject
+Purpose: Creates new object/container in content directory
+Arguments:
+  - ContainerID (in): A_ARG_TYPE_ObjectID (string) - Parent container
+  - Elements (in): A_ARG_TYPE_Result (string) - DIDL-Lite XML object description
+  - ObjectID (out): A_ARG_TYPE_ObjectID (string) - Created object ID
+  - Result (out): A_ARG_TYPE_Result (string) - Result metadata
+Risk: HIGH - Allows content creation/modification, potential for:
+  * Unauthorized file creation
+  * Malicious content injection
+  * Storage exhaustion attacks
+  * Path traversal if not properly validated
+
+STATE VARIABLES:
+- SearchCapabilities (string, events: no)
+- SortCapabilities (string, events: no)
+- SystemUpdateID (ui4, events: yes)
+
+================================================================================
+5. SOAP REQUEST TESTING RESULTS
+================================================================================
+
+Test Attempts:
+1. GetProtocolInfo (ConnectionManager)
+   - Status: FAILED
+   - Error: -111 "Invalid Service"
+   - Analysis: SOAPAction header or namespace may be incorrect
+
+2. GetSystemUpdateID (ContentDirectory)
+   - Status: FAILED
+   - Error: -111 "Invalid Service"
+   - Analysis: Endpoint URL or SOAPAction format issue
+
+3. Browse (ContentDirectory)
+   - Status: FAILED
+   - Error: -111 "Invalid Service"
+   - Analysis: May require proper SOAPAction format or authentication
+
+Error Code Analysis:
+- Error Code: -111
+- Error Description: "Invalid Service"
+- Possible Causes:
+  * Incorrect SOAPAction header format
+  * Missing required namespace declarations
+  * Wrong endpoint URL (though URLs match device description)
+  * Service not actually active despite being advertised
+  * Requires authentication not present in our requests
+
+================================================================================
+6. SOAPACTION HEADER FORMAT
+================================================================================
+
+UPnP SOAPAction Format:
+SOAPAction: "urn:schemas-upnp-org:service:ServiceType:Version#ActionName"
+
+For ConnectionManager:
+SOAPAction: "urn:schemas-upnp-org:service:ConnectionManager:1#GetProtocolInfo"
+
+For ContentDirectory:
+SOAPAction: "urn:schemas-upnp-org:service:ContentDirectory:1#GetSystemUpdateID"
+SOAPAction: "urn:schemas-upnp-org:service:ContentDirectory:1#Browse"
+SOAPAction: "urn:schemas-upnp-org:service:ContentDirectory:1#CreateObject"
+
+================================================================================
+7. SECURITY IMPLICATIONS
+================================================================================
+
+CRITICAL FINDINGS:
+
+1. CreateObject Action - HIGH RISK
+   - Allows creation of new content objects
+   - Could be exploited for:
+     * Unauthorized file uploads
+     * Malicious content injection
+     * Storage-based DoS attacks
+     * Path traversal attacks if validation fails
+   - Device advertises: av-upload, image-upload, audio-upload
+   - This confirms file upload capability
+
+2. Browse Action - MEDIUM RISK
+   - Can enumerate entire content directory
+   - May reveal:
+     * Personal media content
+     * File system structure
+     * Metadata about stored files
+     * Internal device information
+
+3. No Authentication Visible
+   - SOAP requests tested without authentication
+   - Error -111 may indicate missing auth, or simply wrong format
+   - If no auth required, device is highly vulnerable
+
+4. Error Response Analysis
+   - Device responds with proper SOAP fault envelopes
+   - Error codes follow UPnP standard
+   - Does not leak additional information in errors
+
+POTENTIAL ATTACK VECTORS:
+
+1. Unauthorized Content Upload:
+   POST /upnp/service/ContentDirectory/cds_control
+   SOAPAction: CreateObject
+   - Upload malicious files
+   - Fill storage to cause DoS
+   - Inject executable content
+
+2. Content Enumeration:
+   POST /upnp/service/ContentDirectory/cds_control
+   SOAPAction: Browse
+   - Enumerate all media files
+   - Discover file structure
+   - Identify valuable content
+
+3. Information Disclosure:
+   POST /upnp/service/ConnectionManager/Control
+   SOAPAction: GetCurrentConnectionInfo
+   - Discover active connections
+   - Identify connected devices
+   - Map network topology
+
+4. UPnP SSDP Amplification:
+   - Use device for SSDP reflection attacks
+   - Amplify DDoS traffic
+
+================================================================================
+8. RECOMMENDED SOAP REQUEST FORMATS
+================================================================================
+
+CORRECT SOAP REQUEST FORMAT:
+
+Example: GetSystemUpdateID
+
+POST /upnp/service/ContentDirectory/cds_control HTTP/1.1
+Host: 10.1.10.95:25806
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "urn:schemas-upnp-org:service:ContentDirectory:1#GetSystemUpdateID"
+Content-Length: [length]
+
+<?xml version="1.0"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" 
+            s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+  <s:Body>
+    <u:GetSystemUpdateID xmlns:u="urn:schemas-upnp-org:service:ContentDirectory:1">
+    </u:GetSystemUpdateID>
+  </s:Body>
+</s:Envelope>
+
+Example: Browse Root Directory
+
+POST /upnp/service/ContentDirectory/cds_control HTTP/1.1
+Host: 10.1.10.95:25806
+Content-Type: text/xml; charset=utf-8
+SOAPAction: "urn:schemas-upnp-org:service:ContentDirectory:1#Browse"
+Content-Length: [length]
+
+<?xml version="1.0"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/" 
+            s:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
+  <s:Body>
+    <u:Browse xmlns:u="urn:schemas-upnp-org:service:ContentDirectory:1">
+      <ObjectID>0</ObjectID>
+      <BrowseFlag>BrowseDirectChildren</BrowseFlag>
+      <Filter>*</Filter>
+      <StartingIndex>0</StartingIndex>
+      <RequestedCount>100</RequestedCount>
+      <SortCriteria></SortCriteria>
+    </u:Browse>
+  </s:Body>
+</s:Envelope>
+
+================================================================================
+9. NEXT STEPS FOR TESTING
+================================================================================
+
+1. Verify SOAPAction Header Format:
+   - Ensure quotes are present around SOAPAction value
+   - Verify namespace matches exactly
+
+2. Test Each Action Methodically:
+   - Start with read-only actions (GetSystemUpdateID)
+   - Progress to enumeration (Browse with ObjectID=0)
+   - Finally test write operations (CreateObject)
+
+3. Analyze Successful Responses:
+   - DIDL-Lite XML structure
+   - Available content objects
+   - File paths and metadata
+
+4. Security Testing:
+   - Attempt path traversal in ObjectID parameters
+   - Test CreateObject with malicious content
+   - Verify access controls exist
+   - Check for authentication requirements
+
+5. Document Discovered Content:
+   - Catalog all browseable objects
+   - Map directory structure
+   - Identify sensitive information
+
+================================================================================
+10. KNOWN ISSUES
+================================================================================
+
+Current Status:
+- SOAP endpoints respond (no connection errors)
+- All tested actions return error -111 "Invalid Service"
+- Device description XML is valid and complete
+- SCPD documents are accessible and well-formed
+
+Possible Resolution:
+- SOAPAction header format may need adjustment
+- May require additional HTTP headers
+- Device may have authentication we haven't accounted for
+- Device firmware may have bugs preventing SOAP operations
+
+================================================================================
+END OF ANALYSIS
+================================================================================
+
+
+

@@ -1,0 +1,158 @@
+=== app-feature-advanced-services ===
+--- Branch last commits ---
+develop 2025-09-24 08:19:05 -0700 Cory L. Thorbeck docs: comprehensive project documentation suite
+feature/advanced-services 2025-10-12 21:24:46 -0700 Cory L. Thorbeck fix: resolve TypeScript errors in backend controllers and config
+feature/fix-wallet-connection-and-ui 2025-09-24 08:18:27 -0700 Cory L. Thorbeck feat: enhance wallet connection system and UI components
+feature/security-hardening 2025-09-18 16:57:44 -0700 Cory L. Thorbeck Initial commit: ENS Tools project setup
+feature/typescript-migration 2025-09-19 06:14:32 -0700 Cory L. Thorbeck test: add comprehensive testing infrastructure
+feature/wallet-integration 2025-09-19 06:13:25 -0700 Cory L. Thorbeck feat: enhance frontend with Web3 components and ENS management
+main 2025-09-19 06:14:32 -0700 Cory L. Thorbeck test: add comprehensive testing infrastructure
+origin/develop 2025-09-24 08:19:05 -0700 Cory L. Thorbeck docs: comprehensive project documentation suite
+origin/feature/advanced-services 2025-10-12 21:24:46 -0700 Cory L. Thorbeck fix: resolve TypeScript errors in backend controllers and config
+origin/feature/fix-wallet-connection-and-ui 2025-09-24 08:18:27 -0700 Cory L. Thorbeck feat: enhance wallet connection system and UI components
+origin/feature/security-hardening 2025-09-18 16:57:44 -0700 Cory L. Thorbeck Initial commit: ENS Tools project setup
+origin/feature/typescript-migration 2025-09-19 06:14:32 -0700 Cory L. Thorbeck test: add comprehensive testing infrastructure
+origin/feature/wallet-integration 2025-09-19 06:13:25 -0700 Cory L. Thorbeck feat: enhance frontend with Web3 components and ENS management
+origin/main 2025-09-19 06:14:32 -0700 Cory L. Thorbeck test: add comprehensive testing infrastructure
+
+--- Full git log (all branches) ---
+0f12545 (origin/feature/advanced-services, feature/advanced-services) fix: resolve TypeScript errors in backend controllers and config
+6495427 feat: implement real blockchain integration and remove mock code
+c39755a update standardized scripting
+1e632ab feat: expand advanced ens tooling
+93ddd6a feat: enhance core components and infrastructure
+fd7657b feat: add SDK, extension, web components, and data assets
+11019f9 (origin/develop, develop) docs: comprehensive project documentation suite
+7fb9c2f feat: add comprehensive advanced services suite
+df123cb (origin/feature/fix-wallet-connection-and-ui, feature/fix-wallet-connection-and-ui) feat: enhance wallet connection system and UI components
+adcdeee refactor: remove all emojis from codebase
+988911e feat(utilities): add additional utility components and services
+c7dc900 refactor(config): enhance development tools and project configuration
+c0e5a3c refactor(frontend): enhance UI components and user experience
+3caa0a0 refactor(services): improve ENS service implementations and API routes
+e00540b refactor(types): enhance TypeScript type definitions and interfaces
+4bc2c68 refactor(backend): enhance core ENS services and API controllers
+1641a58 build: enhance build configuration and dependency management
+2ae0459 docs: add comprehensive documentation and usage examples
+f901257 test: add comprehensive test suite for ENS management features
+e8efcc1 feat(scripts): add demonstration and utility scripts
+e2a50d1 feat(tasks): add command-line tools for ENS batch operations
+c32a318 feat(routes): implement advanced API endpoints for ENS operations
+9ed90bc feat(services-js): add JavaScript-based ENS utility services
+eb6caac feat(services): implement advanced ENS backend services
+ec154a6 feat(advanced-ui): implement advanced ENS management utilities
+031f8ac feat(components): add core UI components for enhanced ENS management
+6c9ecc5 fix(navigation): prevent HTML UI rendering in API response results
+546cc6a feat(html): integrate wallet selector and fix UI display issues
+7756d26 feat(wallet-selector): implement comprehensive wallet connection component
+c9b675b fix(app): temporarily disable problematic route import for server startup
+bf8db85 fix(middleware): resolve TypeScript errors in error and logging middleware
+fda63ff fix(tsconfig): configure TypeScript for JavaScript interoperability
+77fb77d (origin/main, origin/feature/typescript-migration, main, feature/typescript-migration) test: add comprehensive testing infrastructure
+1bda41f (origin/feature/wallet-integration, feature/wallet-integration) feat: enhance frontend with Web3 components and ENS management
+5fd684f feat: update dependencies and enhance application features
+dca40ab docs: update documentation and project configuration
+8590ec5 feat: add deployment configurations and automation scripts
+9aef691 feat: enhance API routes and service layer for advanced ENS operations
+c330759 feat: enhance frontend with Web3 components and ENS management
+14febd3 feat: implement TypeScript backend architecture
+7869310 build: add webpack, jest, eslint, and typescript configurations
+a32e40c refactor: extract inline JavaScript from HTML to organized modules
+d4aac3b cleanup: remove debug logging after resolving demo API key issue
+68ff38e debug: add logging to identify demo API key issue
+25fc0c2 fix: resolve Infura API key configuration issues
+1c008cb (origin/feature/security-hardening, feature/security-hardening) Initial commit: ENS Tools project setup
+
+=== ens.tools ===
+--- Branch last commits ---
+2025-11-01-cwk5-d2110 2025-11-07 14:54:36 -0800 acc feat: UI improvements and industry-standard wallet connection
+2025-11-07-feature 2025-11-07 14:54:36 -0800 acc feat: UI improvements and industry-standard wallet connection
+2025-11-07-ui-improvements 2025-11-07 14:54:36 -0800 acc feat: UI improvements and industry-standard wallet connection
+main 2025-12-01 12:05:45 -0800 acc Restyle UI to match ens.tools website
+test-setup 2025-11-11 11:57:49 -0800 acc Fix wallet connection detection and add scrolling to app views
+origin/2025-11-01-cwk5-d2110 2025-11-07 14:54:36 -0800 acc feat: UI improvements and industry-standard wallet connection
+origin/HEAD 2025-12-01 12:05:45 -0800 acc Restyle UI to match ens.tools website
+origin/cursor/implement-enterprise-ens-system-improvements-f69b 2025-11-05 19:23:25 +0000 Cursor Agent feat: Add ErrorBoundary and improve error handling
+origin/main 2025-12-01 12:05:45 -0800 acc Restyle UI to match ens.tools website
+origin/test-setup 2025-11-07 14:54:36 -0800 acc feat: UI improvements and industry-standard wallet connection
+
+--- Full git log (all branches) ---
+3325e26 (HEAD -> main, origin/main, origin/HEAD) Restyle UI to match ens.tools website
+53e0500 Simplify UI: remove excessive gradients and effects
+b0a0eb8 Redesign UI with dark terminal aesthetic
+08034f1 Fix missing state variables, imports, and TypeScript errors
+261e9c3 Fix React bugs: unused imports, stale callbacks, render-phase state updates, and separator logic
+ae4855f Move schemas README to docs folder and update gitignore
+9be62ad Add build automation and AI orchestration scripts
+56207d1 Add trailing newlines and minor config updates
+aaa669d Remove schemas README and add trailing newlines to lib files
+9921514 Rename Web3ProviderCompat to lowercase and add feature flags utility
+d1aa64e Add trailing newlines to devtools and hooks files
+1a07c6c Update UI styling with refined color scheme and aurora background
+b5e40e3 Add lazy loading, keyboard shortcuts, and console/app mode switching
+04f3ca9 Add build configuration and feature flags system
+a2c7c2d Add Kamiko-inspired marketplace component with modern UI
+7c357e9 Merge ErrorBoundary improvements: Add error boundary wrapper and enhance error handling
+327c7d8 Fix wallet connection detection and add scrolling to app views
+63f95f3 (test-setup) Fix wallet connection detection and add scrolling to app views
+9ebd019 Merge pull request #3 from accessor-io/2025-11-01-cwk5-d2110
+40b06b1 (origin/test-setup, origin/2025-11-01-cwk5-d2110, 2025-11-07-ui-improvements, 2025-11-07-feature, 2025-11-01-cwk5-d2110) feat: UI improvements and industry-standard wallet connection
+95c3efa Update .gitignore to exclude documentation package folder
+ff9bdd9 Add documentation build artifacts to .gitignore
+ee58a1c Add USDC transaction tracking utilities and server documentation
+a4192cc Add new frontend features: contexts, database layer, and enhanced service modules
+2707126 Add server infrastructure: middleware, routes, services, and database migrations
+d381cfe Update components: enhance domain management, delegation, and workflow features
+6fb54dd Update marketplace and permission services with new features
+931e5dd Enhance ENS library: add write operations, update addresses, and improve transfer functionality
+9ab74c2 Consolidate Seaport service: merge advanced features and error handling into main service
+0c37ca9 Update FeeCollection contract with enhanced functionality
+18a5434 Add granular permissions system integration
+6a37e15 Merge pull request #1 from accessor-io/2025-11-01-cwk5-d2110
+783dafb Merge branch 'main' into 2025-11-01-cwk5-d2110
+b773fa0 Add additional components and utilities
+09354d0 Add ENS DNSSEC configuration tools
+fe1ad22 Improve user interface with enhanced styling and layout
+ba0bda6 feat: add home page with feature showcase
+9961733 (origin/cursor/implement-enterprise-ens-system-improvements-f69b) feat: Add ErrorBoundary and improve error handling
+8e029a6 (refs/original/refs/heads/2025-11-01-cwk5-d2110) Enhance user configuration handling with encryption and improve audit logging features
+1e6c7b8 Enhance user configuration handling with encryption and improve audit logging features
+5d96b49 (refs/original/refs/heads/main) feat: add export all data feature in settings
+8b0e46f feat: add export all data feature in settings
+bfa9e7e feat: add logging for group changes and edits
+dd3b49c feat: add logging for group changes and edits
+01e65ab feat: replace group assignment input with icon dropdown menu
+1a11666 feat: replace group assignment input with icon dropdown menu
+e0ba0ef (refs/original/HEAD) feat: update sidebar design - remove admin user footer and make header pink
+ddeb72b feat: update sidebar design - remove admin user footer and make header pink
+f1fef4b feat: make cards non-transparent with progressive background colors based on nesting depth
+aea825b feat: make cards non-transparent with progressive background colors based on nesting depth
+f558377 Improve wallet connection and UI organization
+c51d6cc Improve wallet connection and UI organization
+63b6a3d Add domain summary cards to expanded rows showing resolved address, resolver, status, and registration age
+7eb2ada Add loading states and disable buttons during wrap/unwrap operations
+d263a3f Add focus styling to expanded domain rows with blue background and left border
+65074f0 Update NameBrowser Wrap/Unwrap button to open ENS app
+580b9d9 Add native wrap/unwrap actions to quick action buttons in Dashboard and DomainManagement
+1bbf0a4 Fix Name Browser loading issue - remove problematic useEffect dependency and add better error handling
+887a80c Add quick action buttons to domain expansion rows in DomainManagement and NameBrowser
+41cc177 Add quick action buttons to domain expansion rows
+df2979b Update all branding references from ENS Enterprise Management System to ens.tools
+02898fb Add expandable listing details to marketplace and update branding
+f3fd7ae Add ENS Name Browser with advanced filtering, sorting, and premium auction pricing
+70bc1cb Replace mock data in AuditLog with real audit log service
+b7ecd8f Fix import paths in ENSIPXRegistration.tsx
+0a90105 Fix UI import paths in DomainManagement.tsx
+ec670c7 Replace all ENSIP-19 references with ENSIP-X and rename files accordingly
+425479a Fix import paths in App.tsx to use new file structure
+c1fa024 Fix border and font size adjustments in notes section
+34afb9b Refine notes section borders and font sizes
+9425050 Enhance notes section UI with subtle color and spacing
+e6f9093 Add toggleable notes section to expanded domain rows
+1bdcfca Remove admin user section from sidebar (replaced by wallet connect)
+33995c1 Fix toast stacking: add gap spacing between alerts
+2564f5c Update branding to ens.tools
+21b9309 Reorganize codebase into feature-based structure and fix import issues
+2f8f7fc Add schema preview editor and supporting services
+8019c0c Initial commit: ENS Enterprise Management System with unified contract registration workflow
+

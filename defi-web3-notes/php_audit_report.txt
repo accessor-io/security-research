@@ -1,0 +1,51 @@
+======================================================================
+PHP AUDIT REPORT: https://mail.bet777.eu
+Run: 2026-03-10 17:15:31
+======================================================================
+
+## ENDPOINTS FOUND
+----------------------------------------
+CRITICAL	/phpmyadmin	200	phpMyAdmin - web DB admin
+  URL: https://mail.bet777.eu/phpmyadmin/
+CRITICAL	/phpmyadmin/	200	phpMyAdmin - web DB admin
+  URL: https://mail.bet777.eu/phpmyadmin/
+
+## CRITICAL ENDPOINT DETAILS (phpMyAdmin / DB)
+----------------------------------------
+
+### /phpmyadmin (HTTP 200)
+  server: cloudflare
+  x-ob_mode: 1
+  set-cookie: pmaCookieVer=4; expires=Fri, 10-Apr-2026 00:14:59 GMT; Max-Age=2592000; path=/phpmyadmin/; secure; HttpOnly
+  content-type: text/html; charset=utf-8
+  x-frame-options: DENY
+  content-security-policy: default-src 'self' ;script-src 'self' 'unsafe-inline' 'unsafe-eval' ;;style-src 'self' 'unsafe-inline' ;img-src 'self' data: ;
+  Versions (from page):
+    - phpMyAdmin: 4.5.4.1
+  [!] phpMyAdmin 4.5.4.1 is EOL - check CVE database for vulnerabilities
+  [Session cookies present - login required]
+
+
+### /phpmyadmin/ (HTTP 200)
+  server: cloudflare
+  x-ob_mode: 1
+  set-cookie: pmaCookieVer=4; expires=Fri, 10-Apr-2026 00:15:02 GMT; Max-Age=2592000; path=/phpmyadmin/; secure; HttpOnly
+  content-type: text/html; charset=utf-8
+  x-frame-options: DENY
+  content-security-policy: default-src 'self' ;script-src 'self' 'unsafe-inline' 'unsafe-eval' ;;style-src 'self' 'unsafe-inline' ;img-src 'self' data: ;
+  Versions (from page):
+    - phpMyAdmin: 4.5.4.1
+  [!] phpMyAdmin 4.5.4.1 is EOL - check CVE database for vulnerabilities
+  [Session cookies present - login required]
+
+
+## DATABASE ACCESS
+----------------------------------------
+MySQL 3306: closed/filtered
+
+## RECOMMENDATIONS
+----------------------------------------
+1. Restrict phpMyAdmin: IP allowlist, VPN, or HTTP Basic auth
+2. If MySQL 3306 is open: bind to 127.0.0.1 only, use firewall
+3. Ensure strong DB passwords, disable root remote login
+4. Consider Cloudflare Access or similar for /phpmyadmin

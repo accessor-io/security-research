@@ -1,0 +1,142 @@
+workspace -a cbridge_investigation
+workspace cbridge_investigation
+setg RHOSTS cbridge.celer.network
+
+print_status "Starting cBridge vulnerability discovery..."
+print_status "Target: cbridge.celer.network"
+print_status "Focus: Web application security testing"
+
+print_status "\n[1/10] Port Scanning..."
+use auxiliary/scanner/portscan/tcp
+set PORTS 80,443,8080,8443,3000,8000,8888,9000,22,21,25,53
+set THREADS 10
+run
+back
+
+print_status "\n[2/10] HTTP Version Detection..."
+use auxiliary/scanner/http/http_version
+set RPORT 80
+run
+back
+
+print_status "\n[3/10] HTTPS Version Detection..."
+use auxiliary/scanner/http/http_version
+set RPORT 443
+run
+back
+
+print_status "\n[4/10] HTTP Header Analysis..."
+use auxiliary/scanner/http/http_header
+set RPORT 80
+run
+back
+
+print_status "\n[5/10] HTTPS Header Analysis..."
+use auxiliary/scanner/http/http_header
+set RPORT 443
+run
+back
+
+print_status "\n[6/10] SSL/TLS Version and Certificate Analysis..."
+use auxiliary/scanner/ssl/ssl_version
+set RPORT 443
+run
+back
+
+print_status "\n[7/10] HTTP Methods Enumeration..."
+use auxiliary/scanner/http/options
+set RPORT 80
+run
+back
+
+print_status "\n[8/10] HTTPS Methods Enumeration..."
+use auxiliary/scanner/http/options
+set RPORT 443
+run
+back
+
+print_status "\n[9/10] HTTP Page Title Extraction..."
+use auxiliary/scanner/http/title
+set RPORT 80
+run
+back
+
+print_status "\n[10/10] Robots.txt Discovery..."
+use auxiliary/scanner/http/robots_txt
+set RPORT 80
+run
+back
+
+print_status "\n[11/10] Directory Brute Force (Common Directories)..."
+use auxiliary/scanner/http/dir_scanner
+set RPORT 80
+set DICTIONARY /usr/share/metasploit-framework/data/wmap/wmap_dirs.txt
+set THREADS 10
+run
+back
+
+print_status "\n[12/10] HTTP Verb Tampering..."
+use auxiliary/scanner/http/http_verb_tamper
+set RPORT 80
+set PATH /transfer
+run
+back
+
+print_status "\n[13/10] HTTP PUT Method Test..."
+use auxiliary/scanner/http/http_put
+set RPORT 80
+set PATH /transfer
+run
+back
+
+print_status "\n[14/10] XSS Detection (Reflected Parameters)..."
+use auxiliary/scanner/http/http_traversal
+set RPORT 80
+run
+back
+
+print_status "\n[15/10] SQL Injection Scanner..."
+use auxiliary/scanner/http/http_sql_injection
+set RPORT 80
+set PATH /transfer
+run
+back
+
+print_status "\n[16/10] HTTP Authentication Scanner..."
+use auxiliary/scanner/http/http_login
+set RPORT 80
+set AUTH_URI /transfer
+run
+back
+
+print_status "\n[17/10] HTTP Error Code Detection..."
+use auxiliary/scanner/http/http_404
+set RPORT 80
+run
+back
+
+print_status "\n[18/10] HTTP TRACE Method Test..."
+use auxiliary/scanner/http/http_trace
+set RPORT 80
+run
+back
+
+print_status "\n[19/10] HTTP TRACE Method Test (HTTPS)..."
+use auxiliary/scanner/http/http_trace
+set RPORT 443
+run
+back
+
+print_status "\n[20/10] WebDAV Scanner..."
+use auxiliary/scanner/http/webdav_scanner
+set RPORT 80
+run
+back
+
+print_status "\nInvestigation Complete!"
+print_status "Review results with: hosts, services, loot"
+hosts
+services
+loot
+
+
